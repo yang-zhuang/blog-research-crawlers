@@ -1,0 +1,15 @@
+{
+  "slug": "customers-paradigm",
+  "url": "https://www.langchain.com/blog/customers-paradigm",
+  "title": "How Paradigm runs and monitors thousands of agents in parallel with LangChain and LangSmith",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "September 4, 2024",
+  "categories": [
+    "Case Studies",
+    "LangSmith",
+    "LangChain"
+  ],
+  "read_time_min": "3"
+}

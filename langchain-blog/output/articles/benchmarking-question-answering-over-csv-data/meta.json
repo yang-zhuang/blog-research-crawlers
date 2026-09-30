@@ -1,0 +1,13 @@
+{
+  "slug": "benchmarking-question-answering-over-csv-data",
+  "url": "https://www.langchain.com/blog/benchmarking-question-answering-over-csv-data",
+  "title": "Benchmarking Question/Answering Over CSV Data",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "August 14, 2023",
+  "categories": [
+    "LangChain"
+  ],
+  "read_time_min": "16"
+}

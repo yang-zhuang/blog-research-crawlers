@@ -1,0 +1,14 @@
+{
+  "slug": "production-monitoring",
+  "url": "https://www.langchain.com/blog/production-monitoring",
+  "title": "You don’t know what your agent will do until it’s in production",
+  "authors": [
+    "Harrison Chase",
+    "Sam Crowder"
+  ],
+  "date": "February 26, 2026",
+  "categories": [
+    "Conceptual Guide"
+  ],
+  "read_time_min": "14"
+}

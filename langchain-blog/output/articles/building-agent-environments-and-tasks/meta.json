@@ -1,0 +1,14 @@
+{
+  "slug": "building-agent-environments-and-tasks",
+  "url": "https://www.langchain.com/blog/building-agent-environments-and-tasks",
+  "title": "How We Build Agent Environments & Tasks",
+  "authors": [
+    "Vivek Trivedy",
+    "Nick Hollon"
+  ],
+  "date": "August 25, 2026",
+  "categories": [
+    "Observability & Evals"
+  ],
+  "read_time_min": "12"
+}

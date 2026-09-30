@@ -1,0 +1,13 @@
+{
+  "slug": "gpteam-a-multi-agent-simulation",
+  "url": "https://www.langchain.com/blog/gpteam-a-multi-agent-simulation",
+  "title": "GPTeam: A multi-agent simulation",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "June 5, 2023",
+  "categories": [
+    "Agent Architecture"
+  ],
+  "read_time_min": "11"
+}

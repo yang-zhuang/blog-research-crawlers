@@ -1,0 +1,14 @@
+{
+  "slug": "how-we-deployed-our-multi-agent-flow-to-langgraph-cloud-2",
+  "url": "https://www.langchain.com/blog/how-we-deployed-our-multi-agent-flow-to-langgraph-cloud-2",
+  "title": "How We Deployed our Multi-Agent Flow to LangGraph Cloud",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "July 15, 2024",
+  "categories": [
+    "LangGraph",
+    "Agent Architecture"
+  ],
+  "read_time_min": "6"
+}

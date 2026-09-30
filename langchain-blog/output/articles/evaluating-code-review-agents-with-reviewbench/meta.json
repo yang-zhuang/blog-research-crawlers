@@ -1,0 +1,13 @@
+{
+  "slug": "evaluating-code-review-agents-with-reviewbench",
+  "url": "https://www.langchain.com/blog/evaluating-code-review-agents-with-reviewbench",
+  "title": "Evaluating code review agents with ReviewBench",
+  "authors": [
+    "Nick Hollon"
+  ],
+  "date": "July 31, 2026",
+  "categories": [
+    "Observability & Evals"
+  ],
+  "read_time_min": "6"
+}

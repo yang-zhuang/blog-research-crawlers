@@ -1,0 +1,14 @@
+{
+  "slug": "voyage-embeddings-in-langchain-and-chat-langchain",
+  "url": "https://www.langchain.com/blog/voyage-embeddings-in-langchain-and-chat-langchain",
+  "title": "Embeddings Drive the Quality of RAG: Voyage AI in Chat LangChain",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "November 2, 2023",
+  "categories": [
+    "LangChain",
+    "Tutorials & How-Tos"
+  ],
+  "read_time_min": "6"
+}

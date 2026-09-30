@@ -1,0 +1,13 @@
+{
+  "slug": "mission-control-operating-self-hosted-langsmith-on-kubernetes",
+  "url": "https://www.langchain.com/blog/mission-control-operating-self-hosted-langsmith-on-kubernetes",
+  "title": "Mission Control: Operating Self-Hosted LangSmith on Kubernetes",
+  "authors": [
+    "Gethin Dibben"
+  ],
+  "date": "May 26, 2026",
+  "categories": [
+    "LangSmith"
+  ],
+  "read_time_min": "6"
+}

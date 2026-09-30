@@ -1,0 +1,14 @@
+{
+  "slug": "regression-testing",
+  "url": "https://www.langchain.com/blog/regression-testing",
+  "title": "Regression Testing with LangSmith",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "May 1, 2024",
+  "categories": [
+    "Tutorials & How-Tos",
+    "LangSmith"
+  ],
+  "read_time_min": "4"
+}

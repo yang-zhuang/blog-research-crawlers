@@ -1,0 +1,418 @@
+[
+  {
+    "slug": "2026-07-04-harness",
+    "url": "https://lilianweng.github.io/posts/2026-07-04-harness/",
+    "title": "Harness Engineering for Self-Improvement",
+    "date": "July 4, 2026",
+    "read_time_min": "31",
+    "author": "Lilian Weng"
+  },
+  {
+    "slug": "2026-06-24-scaling-laws",
+    "url": "https://lilianweng.github.io/posts/2026-06-24-scaling-laws/",
+    "title": "Scaling Laws, Carefully",
+    "date": "June 24, 2026",
+    "read_time_min": "25",
+    "author": "Lilian Weng"
+  },
+  {
+    "slug": "2025-05-01-thinking",
+    "url": "https://lilianweng.github.io/posts/2025-05-01-thinking/",
+    "title": "Why We Think",
+    "date": "May 1, 2025",
+    "read_time_min": "40",
+    "author": "Lilian Weng"
+  },
+  {
+    "slug": "2024-11-28-reward-hacking",
+    "url": "https://lilianweng.github.io/posts/2024-11-28-reward-hacking/",
+    "title": "Reward Hacking in Reinforcement Learning",
+    "date": "November 28, 2024",
+    "read_time_min": "37",
+    "author": "Lilian Weng"
+  },
+  {
+    "slug": "2024-07-07-hallucination",
+    "url": "https://lilianweng.github.io/posts/2024-07-07-hallucination/",
+    "title": "Extrinsic Hallucinations in LLMs",
+    "date": "July 7, 2024",
+    "read_time_min": "29",
+    "author": "Lilian Weng"
+  },
+  {
+    "slug": "2024-04-12-diffusion-video",
+    "url": "https://lilianweng.github.io/posts/2024-04-12-diffusion-video/",
+    "title": "Diffusion Models for Video Generation",
+    "date": "April 12, 2024",
+    "read_time_min": "20",
+    "author": "Lilian Weng"
+  },
+  {
+    "slug": "2024-02-05-human-data-quality",
+    "url": "https://lilianweng.github.io/posts/2024-02-05-human-data-quality/",
+    "title": "Thinking about High-Quality Human Data",
+    "date": "February 5, 2024",
+    "read_time_min": "20",
+    "author": "Lilian Weng"
+  },
+  {
+    "slug": "2023-10-25-adv-attack-llm",
+    "url": "https://lilianweng.github.io/posts/2023-10-25-adv-attack-llm/",
+    "title": "Adversarial Attacks on LLMs",
+    "date": "October 25, 2023",
+    "read_time_min": "33",
+    "author": "Lilian Weng"
+  },
+  {
+    "slug": "2023-06-23-agent",
+    "url": "https://lilianweng.github.io/posts/2023-06-23-agent/",
+    "title": "LLM Powered Autonomous Agents",
+    "date": "June 23, 2023",
+    "read_time_min": "31",
+    "author": "Lilian Weng"
+  },
+  {
+    "slug": "2023-03-15-prompt-engineering",
+    "url": "https://lilianweng.github.io/posts/2023-03-15-prompt-engineering/",
+    "title": "Prompt Engineering",
+    "date": "March 15, 2023",
+    "read_time_min": "21",
+    "author": "Lilian Weng"
+  },
+  {
+    "slug": "2023-01-27-the-transformer-family-v2",
+    "url": "https://lilianweng.github.io/posts/2023-01-27-the-transformer-family-v2/",
+    "title": "The Transformer Family Version 2.0",
+    "date": "January 27, 2023",
+    "read_time_min": "45",
+    "author": "Lilian Weng"
+  },
+  {
+    "slug": "2023-01-10-inference-optimization",
+    "url": "https://lilianweng.github.io/posts/2023-01-10-inference-optimization/",
+    "title": "Large Transformer Model Inference Optimization",
+    "date": "January 10, 2023",
+    "read_time_min": "9",
+    "author": "Lilian Weng"
+  },
+  {
+    "slug": "2022-09-08-ntk",
+    "url": "https://lilianweng.github.io/posts/2022-09-08-ntk/",
+    "title": "Some Math behind Neural Tangent Kernel",
+    "date": "September 8, 2022",
+    "read_time_min": "17",
+    "author": "Lilian Weng"
+  },
+  {
+    "slug": "2022-06-09-vlm",
+    "url": "https://lilianweng.github.io/posts/2022-06-09-vlm/",
+    "title": "Generalized Visual Language Models",
+    "date": "June 9, 2022",
+    "read_time_min": "24",
+    "author": "Lilian Weng"
+  },
+  {
+    "slug": "2022-04-15-data-gen",
+    "url": "https://lilianweng.github.io/posts/2022-04-15-data-gen/",
+    "title": "Learning with not Enough Data Part 3: Data Generation",
+    "date": "April 15, 2022",
+    "read_time_min": "28",
+    "author": "Lilian Weng"
+  },
+  {
+    "slug": "2022-02-20-active-learning",
+    "url": "https://lilianweng.github.io/posts/2022-02-20-active-learning/",
+    "title": "Learning with not Enough Data Part 2: Active Learning",
+    "date": "February 20, 2022",
+    "read_time_min": "22",
+    "author": "Lilian Weng"
+  },
+  {
+    "slug": "2021-12-05-semi-supervised",
+    "url": "https://lilianweng.github.io/posts/2021-12-05-semi-supervised/",
+    "title": "Learning with not Enough Data Part 1: Semi-Supervised Learning",
+    "date": "December 5, 2021",
+    "read_time_min": "26",
+    "author": "Lilian Weng"
+  },
+  {
+    "slug": "2021-09-25-train-large",
+    "url": "https://lilianweng.github.io/posts/2021-09-25-train-large/",
+    "title": "How to Train Really Large Models on Many GPUs?",
+    "date": "September 24, 2021",
+    "read_time_min": "21",
+    "author": "Lilian Weng"
+  },
+  {
+    "slug": "2021-07-11-diffusion-models",
+    "url": "https://lilianweng.github.io/posts/2021-07-11-diffusion-models/",
+    "title": "What are Diffusion Models?",
+    "date": "July 11, 2021",
+    "read_time_min": "31",
+    "author": "Lilian Weng"
+  },
+  {
+    "slug": "2021-05-31-contrastive",
+    "url": "https://lilianweng.github.io/posts/2021-05-31-contrastive/",
+    "title": "Contrastive Representation Learning",
+    "date": "May 31, 2021",
+    "read_time_min": "39",
+    "author": "Lilian Weng"
+  },
+  {
+    "slug": "2021-03-21-lm-toxicity",
+    "url": "https://lilianweng.github.io/posts/2021-03-21-lm-toxicity/",
+    "title": "Reducing Toxicity in Language Models",
+    "date": "March 21, 2021",
+    "read_time_min": "22",
+    "author": "Lilian Weng"
+  },
+  {
+    "slug": "2021-01-02-controllable-text-generation",
+    "url": "https://lilianweng.github.io/posts/2021-01-02-controllable-text-generation/",
+    "title": "Controllable Neural Text Generation",
+    "date": "January 2, 2021",
+    "read_time_min": "42",
+    "author": "Lilian Weng"
+  },
+  {
+    "slug": "2020-10-29-odqa",
+    "url": "https://lilianweng.github.io/posts/2020-10-29-odqa/",
+    "title": "How to Build an Open-Domain Question Answering System?",
+    "date": "October 29, 2020",
+    "read_time_min": "33",
+    "author": "Lilian Weng"
+  },
+  {
+    "slug": "2020-08-06-nas",
+    "url": "https://lilianweng.github.io/posts/2020-08-06-nas/",
+    "title": "Neural Architecture Search",
+    "date": "August 6, 2020",
+    "read_time_min": "32",
+    "author": "Lilian Weng"
+  },
+  {
+    "slug": "2020-06-07-exploration-drl",
+    "url": "https://lilianweng.github.io/posts/2020-06-07-exploration-drl/",
+    "title": "Exploration Strategies in Deep Reinforcement Learning",
+    "date": "June 7, 2020",
+    "read_time_min": "36",
+    "author": "Lilian Weng"
+  },
+  {
+    "slug": "2020-04-07-the-transformer-family",
+    "url": "https://lilianweng.github.io/posts/2020-04-07-the-transformer-family/",
+    "title": "The Transformer Family",
+    "date": "April 7, 2020",
+    "read_time_min": "25",
+    "author": "Lilian Weng"
+  },
+  {
+    "slug": "2020-01-29-curriculum-rl",
+    "url": "https://lilianweng.github.io/posts/2020-01-29-curriculum-rl/",
+    "title": "Curriculum for Reinforcement Learning",
+    "date": "January 29, 2020",
+    "read_time_min": "24",
+    "author": "Lilian Weng"
+  },
+  {
+    "slug": "2019-11-10-self-supervised",
+    "url": "https://lilianweng.github.io/posts/2019-11-10-self-supervised/",
+    "title": "Self-Supervised Representation Learning",
+    "date": "November 10, 2019",
+    "read_time_min": "38",
+    "author": "Lilian Weng"
+  },
+  {
+    "slug": "2019-09-05-evolution-strategies",
+    "url": "https://lilianweng.github.io/posts/2019-09-05-evolution-strategies/",
+    "title": "Evolution Strategies",
+    "date": "September 5, 2019",
+    "read_time_min": "22",
+    "author": "Lilian Weng"
+  },
+  {
+    "slug": "2019-06-23-meta-rl",
+    "url": "https://lilianweng.github.io/posts/2019-06-23-meta-rl/",
+    "title": "Meta Reinforcement Learning",
+    "date": "June 23, 2019",
+    "read_time_min": "22",
+    "author": "Lilian Weng"
+  },
+  {
+    "slug": "2019-05-05-domain-randomization",
+    "url": "https://lilianweng.github.io/posts/2019-05-05-domain-randomization/",
+    "title": "Domain Randomization for Sim2Real Transfer",
+    "date": "May 5, 2019",
+    "read_time_min": "14",
+    "author": "Lilian Weng"
+  },
+  {
+    "slug": "2019-03-14-overfit",
+    "url": "https://lilianweng.github.io/posts/2019-03-14-overfit/",
+    "title": "Are Deep Neural Networks Dramatically Overfitted?",
+    "date": "March 14, 2019",
+    "read_time_min": "21",
+    "author": "Lilian Weng"
+  },
+  {
+    "slug": "2019-01-31-lm",
+    "url": "https://lilianweng.github.io/posts/2019-01-31-lm/",
+    "title": "Generalized Language Models",
+    "date": "January 31, 2019",
+    "read_time_min": "36",
+    "author": "Lilian Weng"
+  },
+  {
+    "slug": "2018-12-27-object-recognition-part-4",
+    "url": "https://lilianweng.github.io/posts/2018-12-27-object-recognition-part-4/",
+    "title": "Object Detection Part 4: Fast Detection Models",
+    "date": "December 27, 2018",
+    "read_time_min": "19",
+    "author": "Lilian Weng"
+  },
+  {
+    "slug": "2018-11-30-meta-learning",
+    "url": "https://lilianweng.github.io/posts/2018-11-30-meta-learning/",
+    "title": "Meta-Learning: Learning to Learn Fast",
+    "date": "November 30, 2018",
+    "read_time_min": "30",
+    "author": "Lilian Weng"
+  },
+  {
+    "slug": "2018-10-13-flow-models",
+    "url": "https://lilianweng.github.io/posts/2018-10-13-flow-models/",
+    "title": "Flow-based Deep Generative Models",
+    "date": "October 13, 2018",
+    "read_time_min": "21",
+    "author": "Lilian Weng"
+  },
+  {
+    "slug": "2018-08-12-vae",
+    "url": "https://lilianweng.github.io/posts/2018-08-12-vae/",
+    "title": "From Autoencoder to Beta-VAE",
+    "date": "August 12, 2018",
+    "read_time_min": "21",
+    "author": "Lilian Weng"
+  },
+  {
+    "slug": "2018-06-24-attention",
+    "url": "https://lilianweng.github.io/posts/2018-06-24-attention/",
+    "title": "Attention? Attention!",
+    "date": "June 24, 2018",
+    "read_time_min": "21",
+    "author": "Lilian Weng"
+  },
+  {
+    "slug": "2018-05-05-drl-implementation",
+    "url": "https://lilianweng.github.io/posts/2018-05-05-drl-implementation/",
+    "title": "Implementing Deep Reinforcement Learning Models with Tensorflow + OpenAI Gym",
+    "date": "May 5, 2018",
+    "read_time_min": "13",
+    "author": "Lilian Weng"
+  },
+  {
+    "slug": "2018-04-08-policy-gradient",
+    "url": "https://lilianweng.github.io/posts/2018-04-08-policy-gradient/",
+    "title": "Policy Gradient Algorithms",
+    "date": "April 8, 2018",
+    "read_time_min": "52",
+    "author": "Lilian Weng"
+  },
+  {
+    "slug": "2018-02-19-rl-overview",
+    "url": "https://lilianweng.github.io/posts/2018-02-19-rl-overview/",
+    "title": "A (Long) Peek into Reinforcement Learning",
+    "date": "February 19, 2018",
+    "read_time_min": "31",
+    "author": "Lilian Weng"
+  },
+  {
+    "slug": "2018-01-23-multi-armed-bandit",
+    "url": "https://lilianweng.github.io/posts/2018-01-23-multi-armed-bandit/",
+    "title": "The Multi-Armed Bandit Problem and Its Solutions",
+    "date": "January 23, 2018",
+    "read_time_min": "10",
+    "author": "Lilian Weng"
+  },
+  {
+    "slug": "2017-12-31-object-recognition-part-3",
+    "url": "https://lilianweng.github.io/posts/2017-12-31-object-recognition-part-3/",
+    "title": "Object Detection for Dummies Part 3: R-CNN Family",
+    "date": "December 31, 2017",
+    "read_time_min": "13",
+    "author": "Lilian Weng"
+  },
+  {
+    "slug": "2017-12-15-object-recognition-part-2",
+    "url": "https://lilianweng.github.io/posts/2017-12-15-object-recognition-part-2/",
+    "title": "Object Detection for Dummies Part 2: CNN, DPM and Overfeat",
+    "date": "December 15, 2017",
+    "read_time_min": "7",
+    "author": "Lilian Weng"
+  },
+  {
+    "slug": "2017-10-29-object-recognition-part-1",
+    "url": "https://lilianweng.github.io/posts/2017-10-29-object-recognition-part-1/",
+    "title": "Object Detection for Dummies Part 1: Gradient Vector, HOG, and SS",
+    "date": "October 29, 2017",
+    "read_time_min": "15",
+    "author": "Lilian Weng"
+  },
+  {
+    "slug": "2017-10-15-word-embedding",
+    "url": "https://lilianweng.github.io/posts/2017-10-15-word-embedding/",
+    "title": "Learning Word Embedding",
+    "date": "October 15, 2017",
+    "read_time_min": "18",
+    "author": "Lilian Weng"
+  },
+  {
+    "slug": "2017-09-28-information-bottleneck",
+    "url": "https://lilianweng.github.io/posts/2017-09-28-information-bottleneck/",
+    "title": "Anatomize Deep Learning with Information Theory",
+    "date": "September 28, 2017",
+    "read_time_min": "9",
+    "author": "Lilian Weng"
+  },
+  {
+    "slug": "2017-08-20-gan",
+    "url": "https://lilianweng.github.io/posts/2017-08-20-gan/",
+    "title": "From GAN to WGAN",
+    "date": "August 20, 2017",
+    "read_time_min": "21",
+    "author": "Lilian Weng"
+  },
+  {
+    "slug": "2017-08-01-interpretation",
+    "url": "https://lilianweng.github.io/posts/2017-08-01-interpretation/",
+    "title": "How to Explain the Prediction of a Machine Learning Model?",
+    "date": "August 1, 2017",
+    "read_time_min": "18",
+    "author": "Lilian Weng"
+  },
+  {
+    "slug": "2017-07-22-stock-rnn-part-2",
+    "url": "https://lilianweng.github.io/posts/2017-07-22-stock-rnn-part-2/",
+    "title": "Predict Stock Prices Using RNN: Part 2",
+    "date": "July 22, 2017",
+    "read_time_min": "9",
+    "author": "Lilian Weng"
+  },
+  {
+    "slug": "2017-07-08-stock-rnn-part-1",
+    "url": "https://lilianweng.github.io/posts/2017-07-08-stock-rnn-part-1/",
+    "title": "Predict Stock Prices Using RNN: Part 1",
+    "date": "July 8, 2017",
+    "read_time_min": "12",
+    "author": "Lilian Weng"
+  },
+  {
+    "slug": "2017-06-21-overview",
+    "url": "https://lilianweng.github.io/posts/2017-06-21-overview/",
+    "title": "An Overview of Deep Learning for Curious People",
+    "date": "June 21, 2017",
+    "read_time_min": "12",
+    "author": "Lilian Weng"
+  }
+]

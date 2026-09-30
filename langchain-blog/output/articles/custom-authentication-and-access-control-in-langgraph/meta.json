@@ -1,0 +1,14 @@
+{
+  "slug": "custom-authentication-and-access-control-in-langgraph",
+  "url": "https://www.langchain.com/blog/custom-authentication-and-access-control-in-langgraph",
+  "title": "Custom Authentication and Access Control for LangGraph Platform",
+  "authors": [
+    "Ankush Gola"
+  ],
+  "date": "December 19, 2024",
+  "categories": [
+    "Agent Architecture",
+    "LangGraph"
+  ],
+  "read_time_min": "4"
+}

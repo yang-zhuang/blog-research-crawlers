@@ -1,0 +1,13 @@
+{
+  "slug": "code-interpreter-api",
+  "url": "https://www.langchain.com/blog/code-interpreter-api",
+  "title": "Code Interpreter API",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "July 16, 2023",
+  "categories": [
+    "Observability & Evals"
+  ],
+  "read_time_min": "5"
+}

@@ -1,0 +1,15 @@
+{
+  "slug": "full-text-search-in-smithdb-designing-an-inverted-index-for-object-storage",
+  "url": "https://www.langchain.com/blog/full-text-search-in-smithdb-designing-an-inverted-index-for-object-storage",
+  "title": "Full Text Search in SmithDB: Designing an Inverted Index for Object Storage",
+  "authors": [
+    "Ankush Gola",
+    "Akshay Aurora",
+    "Sumedh Arani"
+  ],
+  "date": "June 10, 2026",
+  "categories": [
+    "Systems at LangChain"
+  ],
+  "read_time_min": "15"
+}

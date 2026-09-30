@@ -1,0 +1,15 @@
+{
+  "slug": "runtime-behind-production-deep-agents",
+  "url": "https://www.langchain.com/blog/runtime-behind-production-deep-agents",
+  "title": "The runtime behind production deep agents",
+  "authors": [
+    "Sydney Runkle",
+    "Vivek Trivedy"
+  ],
+  "date": "April 20, 2026",
+  "categories": [
+    "Conceptual Guide",
+    "Deep Agents"
+  ],
+  "read_time_min": "24"
+}

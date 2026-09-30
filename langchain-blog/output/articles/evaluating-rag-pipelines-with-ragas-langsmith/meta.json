@@ -1,0 +1,15 @@
+{
+  "slug": "evaluating-rag-pipelines-with-ragas-langsmith",
+  "url": "https://www.langchain.com/blog/evaluating-rag-pipelines-with-ragas-langsmith",
+  "title": "Evaluating RAG pipelines with Ragas + LangSmith",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "August 23, 2023",
+  "categories": [
+    "Tutorials & How-Tos",
+    "Partner",
+    "LangSmith"
+  ],
+  "read_time_min": "10"
+}

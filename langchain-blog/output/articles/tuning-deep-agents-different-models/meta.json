@@ -1,0 +1,16 @@
+{
+  "slug": "tuning-deep-agents-different-models",
+  "url": "https://www.langchain.com/blog/tuning-deep-agents-different-models",
+  "title": "Tuning Deep Agents to Work Well with Different Models",
+  "authors": [
+    "Vivek Trivedy",
+    "Mason Daugherty"
+  ],
+  "date": "April 29, 2026",
+  "categories": [
+    "Deep Agents",
+    "Agent Architecture",
+    "Open Source"
+  ],
+  "read_time_min": "5"
+}

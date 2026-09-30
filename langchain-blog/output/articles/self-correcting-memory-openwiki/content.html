@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Building Self-Correcting Memory in OpenWiki</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.7 -apple-system, "Segoe UI", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+</style>
+</head>
+<body>
+<div class="text-rich-text-v2-blog-post google-next w-richtext" fs-toc-element="contents" fs-toc-offsettop="8rem"><h2>Memory Has a Forgetting Problem</h2><p>A memory system is only as good as its ability to forget.</p><p>Most discussions about agent memory focus on creating memories and making them retrievable later. Long term memory introduces another interesting problem that is often overlooked. As the source of truth changes, facts that were once correct can become stale without the memory system having any reliable way to notice. Over time, this causes the memory system to degrade due to things like memory drift and memory poisoning.</p><p>This problem is especially obvious in memory systems like OpenWiki because the source of truth is code that evolves over time. At first, a wiki might accurately describe API behavior or various features that exist, but as the code changes those behaviors and features may also change. If the documented knowledge about them doesn’t stay in sync with the code then those parts of the wiki become stale.</p><p>To make OpenWiki capable of forgetting and self-correcting, we needed a way to preserve not just what the wiki believes, but the evidence behind those beliefs. That gives OpenWiki a way to notice when the evidence supporting a claim has changed and identify what parts of the wiki may need to be revisited.</p><h2>Grounding What the Wiki Believes</h2><p>The first step was to give OpenWiki a persistent record of the material factual claims it makes. This means that when the agent writes a wiki page, it must also identify the claims in that page and the evidence in code that supports them.</p><p>As an example, if the wiki says that failed tasks are retried three times by default, OpenWiki records that claim alongside the code that supports it.</p><pre class="w-code-block" contenteditable="false" style="display:block;overflow-x:auto;background:#fefefe;color:#545454;padding:0.5em"><code class="language-json" style="white-space:pre-wrap"><span><span>{
+</span></span><span><span>  </span><span class="hljs-attr">"statement"</span><span>: </span><span style="color:#008000">"Failed tasks are retried three times by default."</span><span>,
+</span></span><span><span>  </span><span class="hljs-attr">"evidence"</span><span>: [
+</span></span><span><span>    </span><span style="color:#008000">"repo://src/scheduler.ts#L393-L404"</span><span>
+</span></span><span>  ]
+</span><span>}</span></code></pre><p>‍<code>‍</code>The runtime then records a version for the supporting evidence so the claim can be validated again later. Doing this creates a link between each claim in the wiki and the code that supports it. Instead of treating the wiki as a collection of text, OpenWiki can track individual claims and the evidence they depend on.</p><h2>Knowing When Knowledge Goes Stale</h2><p>Once a claim is linked to evidence, OpenWiki can detect when that evidence changes by comparing the version of the source that originally supported a claim against the version that exists. If they differ, the claim is flagged as stale.</p><p>A stale claim does not necessarily mean that the claim is wrong. It means that OpenWiki can no longer safely assume that the claim is still true without checking the source again. Many code changes do not immediately invalidate a dependent claim, but they do create a reason to reconsider it.</p><p>OpenWiki does not need to persist a separate status flag for this. The stored evidence version is enough to validate the claim’s freshness again on every update, so uncertainty remains durable until the evidence is rechecked.</p><figure class="w-richtext-align-center w-richtext-figure-type-image"><div><img alt="" loading="lazy" src="https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a8d2673c6b2e1d98b95d5ac_openwiki-memory.png"/></div></figure><h2>Correcting Stale Claims</h2><p>Detecting stale knowledge is only useful if the system has a way to correct it.</p><p>When OpenWiki determines that a claim is stale, it can inspect the current supporting evidence and determine if the claim is true or false. If the claim remains true, OpenWiki can refresh the evidence version. If the claim is now false, the wiki content and its supporting evidence are updated together.</p><p>The important behavior is that stale claims remain stale until that verification actually takes place. Over time, this creates a self-correcting feedback loop. Changes to the source make previously trusted claims stale and that uncertainty persists until each claim is validated again. Wiki updates bring the documentation back in sync with what is true now.</p><p>This is different from just regenerating the wiki from scratch. OpenWiki persists what it already knows, tracks which claims have become stale, and corrects those claims as the source continues to evolve.</p><h2>Connecting Claims to OKF v0.2</h2><p>Claims give OpenWiki an internal record of what each page believes and the versioned evidence that supports it. Open Knowledge Format (OKF) v0.2 makes the page level result portable and inspectable outside of OpenWiki.</p><p>OpenWiki projects claim evidence into each page's OKF <code>sources</code> metadata, records which producer last changed the page body with <code>generated</code>, and adds <code>verified</code> only after the page's complete claim set has been reconciled, rechecked, and persisted. The wiki's root index declares <code>okf_version: "0.2"</code>, making the Markdown bundle recognizable to other tools that consume OKF.</p><p>The creates a useful separation of responsibilities. Claims determine whether individual beliefs remain trustworthy. OKF communicates the provenance, evidence sources, and verification history of the document containing them. Detailed claims and precise evidence versions stay in OpenWiki’s sidecars, while the portable Markdown exposes a standard trust summary as part of the OKF front matter.</p><h2>How This Runs in Practice</h2><p>Staleness detection runs at the start of every wiki update, before the agent does anything. The runtime walks the full claim set and compares each claim's persisted evidence version against the current source. This is a deterministic check with no model calls, so it stays fast even as the wiki accumulates thousands of claims.</p><p>The agent never sweeps the claim set itself. When it reads a page during an update, any stale claims on that page are surfaced alongside the content, and it resolves them as part of the work it is already doing: re-verify the claim and refresh its evidence, or correct the claim and the wiki text together. Anything left unresolved stays flagged for a future update rather than being silently dropped.</p><p>The practical effect is that update cost scales with how much the code changed, not with how many claims the wiki holds.</p><h2>Evaluating the Ability to Forget</h2><p>To measure this, we built an evaluation that replays a code repository through a series of git commits with pre-defined checkpoints where the wiki is updated. The various commits introduce new features, changes to existing behavior, bug fixes, and reverts.</p><p>After each update, we evaluated factual claims in the wiki and classified each as being one of the following:</p><ul role="list"><li>Supported: the claims is backed by the code at the current checkpoint.</li><li>Stale: the claim was accurate an earlier checkpoint, but the code has since changed and it no longer holds.</li><li>Hallucinated: the claim was never true at any point in the repo’s history.</li><li>Unverified: the claim can’t be confirmed or refuted against the code.</li></ul><p>We ran the same sequence with and without the OpenWiki claims runtime.</p><div class="w-embed"><div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Baseline (n = 2000)</th>
+<th>Claims (n = 2000)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Supported</td>
+<td>92.9%</td>
+<td>97.8%</td>
+</tr>
+<tr>
+<td>Stale</td>
+<td>3.5%</td>
+<td>0.5%</td>
+</tr>
+<tr>
+<td>Hallucinated</td>
+<td>0.7%</td>
+<td>0%</td>
+</tr>
+<tr>
+<td>Unverified</td>
+<td>2.9%</td>
+<td>1.7%</td>
+</tr>
+</tbody>
+</table>
+</div></div><p>Across each update we saw that stale claims fell from 80 in the baseline to 9 with the claims runtime, while hallucinated claims fell from 15 to 0.</p><p>We also saw the self-correction behavior directly in individual runs. In one example, a code change left 17% of the wiki’s claims stale at the first checkpoint. By the next checkpoint, stale claims had returned to 0% and supported claims had recovered from 77% to 98%</p><div class="w-embed"><div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th>Supported</th>
+<th>Stale</th>
+<th>Hallucinated</th>
+<th>Unverified</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1</td>
+<td>77%</td>
+<td>17%</td>
+<td>&lt;1%</td>
+<td>5%</td>
+</tr>
+<tr>
+<td>T2</td>
+<td>98%</td>
+<td>0%</td>
+<td>&lt;1%</td>
+<td>2%</td>
+</tr>
+</tbody>
+</table>
+</div></div><p>This is the behavior we care most about. The claims runtime gives OpenWiki a way to identify when existing knowledge may no longer be trustworthy, persist that uncertainty across updates, and later correct it as the code continues to evolve.</p><h2>What Makes Memory Self-Correcting</h2><p>Memory systems must have a way to say what they believe and why they believe it. More importantly, when something that was once valid becomes stale, the system must have a way to forget and self-correct.</p><p>The claims runtime gives OpenWiki that capability. Claims durably connect wiki knowledge to source evidence so that changes to the evidence flag affected claims as stale. Future wiki updates then have the ability to validate or self-correct stale claims without rebuilding the wiki from scratch.</p><p>In this model, forgetting is not all about deleting old memories. Instead, it is about knowing when a belief should no longer be trusted. This gives OpenWiki a way to proactively forget and evolve with the source code it represents instead of slowly drifting away from it.</p><h2>Try OpenWiki 0.4.0</h2><p>If you already use OpenWiki, upgrading to 0.4.0 will automatically begin generating claims for your wiki and migrate to OKF v0.2 in your next update. Check out the repo or learn more about OpenWiki using our official documentation:</p><ul role="list"><li><a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="5232e4d3-3679-a78f-0e7e-9270e5474f6b" data-wf-native-id-path="5232e4d3-3679-a78f-0e7e-9270e5474f6b" href="https://docs.langchain.com/oss/openwiki/overview">OpenWiki Documentation</a></li><li><a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="37feda59-9e59-fb5e-54a0-d15590089538" data-wf-native-id-path="37feda59-9e59-fb5e-54a0-d15590089538" href="https://github.com/langchain-ai/openwiki">OpenWiki Code Repository</a></li></ul><p>Try it out today:</p><pre class="w-code-block" contenteditable="false" style="display:block;overflow-x:auto;background:#2b2b2b;color:#f8f8f2;padding:0.5em"><code class="language-python" style="white-space:pre-wrap"><span><span>npm install -g openwiki@latest
+</span></span><span>
+</span><span>openwiki --init</span></code></pre></div>
+</body>
+</html>

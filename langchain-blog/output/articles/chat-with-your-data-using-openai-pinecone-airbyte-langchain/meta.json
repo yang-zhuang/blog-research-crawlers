@@ -1,0 +1,13 @@
+{
+  "slug": "chat-with-your-data-using-openai-pinecone-airbyte-langchain",
+  "url": "https://www.langchain.com/blog/chat-with-your-data-using-openai-pinecone-airbyte-langchain",
+  "title": "Chat with your data using OpenAI, Pinecone, Airbyte and Langchain",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "August 8, 2023",
+  "categories": [
+    "Tutorials & How-Tos"
+  ],
+  "read_time_min": "18"
+}

@@ -1,0 +1,14 @@
+{
+  "slug": "switchyard-agent-routing-benchmark",
+  "url": "https://www.langchain.com/blog/switchyard-agent-routing-benchmark",
+  "title": "How many of your agent's calls actually need a frontier model?",
+  "authors": [
+    "Srimanth Tangedipalli",
+    "Karan Singh"
+  ],
+  "date": "August 11, 2026",
+  "categories": [
+    "Partner"
+  ],
+  "read_time_min": "11"
+}

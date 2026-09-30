@@ -1,0 +1,14 @@
+{
+  "slug": "customers-new-computer",
+  "url": "https://www.langchain.com/blog/customers-new-computer",
+  "title": "Improving Memory Retrieval: How New Computer achieved 50% higher recall with LangSmith",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "July 2, 2024",
+  "categories": [
+    "Case Studies",
+    "LangSmith"
+  ],
+  "read_time_min": "5"
+}

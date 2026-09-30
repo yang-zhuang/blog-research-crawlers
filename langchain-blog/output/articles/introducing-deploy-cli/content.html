@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Introducing deploy cli</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.7 -apple-system, "Segoe UI", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+</style>
+</head>
+<body>
+<div class="text-rich-text-v2-blog-post google-next w-richtext" fs-toc-element="contents" fs-toc-offsettop="8rem"><p>We’re excited to introduce the deploy cli, a new set of commands within the <code>langgraph-cli</code> package that makes it simple to deploy and manage agents directly from the command line.</p><p>The first command in this new set, <code>langgraph deploy</code>, lets you deploy an agent to <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="f53277d3-31da-e78f-f30e-bf41763d5fc8" data-wf-native-id-path="f53277d3-31da-e78f-f30e-bf41763d5fc8" href="https://docs.langchain.com/langsmith/deployments?ref=blog.langchain.com#langsmith-deployment">LangSmith Deployment</a> in a single step. This makes it easy to integrate LangSmith Deployment into existing CI/CD workflows using tools like GitHub Actions, GitLab CI, or Bitbucket Pipelines.</p><p>When you run the command, the cli builds a Docker image for your local LangGraph project and provisions <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="2e8310a8-edde-c403-783c-763bc514d95a" data-wf-native-id-path="2e8310a8-edde-c403-783c-763bc514d95a" href="https://docs.langchain.com/langsmith/data-plane?ref=blog.langchain.com#server-infrastructure">the infrastructure</a> needed to run it. This includes setting up supporting services like Postgres for persistence and Redis for streaming messages, so your agent can run reliably in production without any manual infrastructure setup.</p><p>Alongside <code>langgraph deploy</code>, we’re also introducing a few other commands to help create and manage deployments in your workspace.</p><p>You can:</p><ul role="list"><li>View all available commands using <code>langgraph deploy --help</code></li><li>List deployments in your workspace using <code>langgraph deploy list</code></li><li>View deployment logs using <code>langgraph deploy logs</code></li><li>Delete deployments using <code>langgraph deploy delete</code></li></ul><p>We’ve also released new <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="7d518f68-fa3b-a5b9-a39e-b7eaaebe1b2d" data-wf-native-id-path="7d518f68-fa3b-a5b9-a39e-b7eaaebe1b2d" href="https://github.com/langchain-ai/deep-agent-template?ref=blog.langchain.com">deep agent</a> and <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="600fc536-3426-3ad5-f5fa-4a631519cced" data-wf-native-id-path="600fc536-3426-3ad5-f5fa-4a631519cced" href="https://github.com/langchain-ai/simple-agent-template?ref=blog.langchain.com">simple agent</a> templates that you can generate with <code>langgraph new</code> .</p><p>To see how easy it is to deploy and manage your agents with the cli, see the below video:</p><figure class="w-richtext-figure-type-video" style="padding-bottom:33.75%"><div><iframe allowfullscreen="" frameborder="0" src="https://www.youtube.com/embed/hcWHufkzicc?feature=oembed"></iframe></div></figure><h2>Try It Out</h2><p>The new commands are available now in the latest version of <strong><code>langgraph-cli</code></strong>. You can use <code>uvx</code> to get started easily:</p><p><code>uvx --from langgraph-cli langgraph deploy<br/></code></p><p>See the docs here: <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="f1bfb29a-ac0f-732d-2c4e-1345395ab29a" data-wf-native-id-path="f1bfb29a-ac0f-732d-2c4e-1345395ab29a" href="https://docs.langchain.com/langsmith/cli?ref=blog.langchain.com#deploy">https://docs.langchain.com/langsmith/cli#deploy</a>.</p><p>As always, we’d love your feedback as we continue improving the developer experience around building and deploying agents.</p></div>
+</body>
+</html>

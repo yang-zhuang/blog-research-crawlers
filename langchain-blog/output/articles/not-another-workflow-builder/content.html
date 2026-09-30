@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Not Another Workflow Builder</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.7 -apple-system, "Segoe UI", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+</style>
+</head>
+<body>
+<div class="text-rich-text-v2-blog-post google-next w-richtext" fs-toc-element="contents" fs-toc-offsettop="8rem"><p id=""><em id="">By Harrison Chase</em></p><p id="">One of the most common requests we've gotten from day zero of LangChain has been a visual workflow builder. We never pursued it and instead let others (LangFlow, Flowise, n8n) build on top of us. With OpenAI launching a <a href="https://openai.com/index/introducing-agentkit/?ref=blog.langchain.com" id="">workflow builder</a> at Dev Day yesterday, I thought it would be interesting to write about why we haven't built one to date, and what different (but related) directions we are more interested in.</p><h2 id="">The problem statement</h2><p id="">First of all, it's worth aligning on the problem statement these no-code workflow builders solve. The main motivation is to allow non-technical users to build agents. There's two main reasons people are interested in this:</p><ol id=""><li id="">Many companies are more resource constrained on engineering talent than others</li><li id="">Non-technical users are the ones who know what agents to build / what they should do</li></ol><p id="">We occasionally see other motivations, like allowing technical users to quickly prototype agents that will get ported into code later. But for the purpose of this blog let's assume that the motivation is to enable everyone in an organization to build their own apps and widgets without support from engineering.</p><h2 id="">Workflows vs agents</h2><p id="">Two words which I've used intentionally above are “workflows” and “agents”. We've written about this before - actually in a blog post <a href="https://blog.langchain.com/how-to-think-about-agent-frameworks/" id="">arguing for workflows</a> (ironically, in response to an OpenAI article arguing against workflows).</p><p id="">The developer community has largely settled on the <a href="https://simonwillison.net/2025/Sep/18/agents/?ref=blog.langchain.com" id="">following definition of an agent</a>:</p><p id="">💡</p><p id="">An LLM agent runs tools in a loop to achieve a goal.</p><p id="">Workflows give you more predictability at the expense of autonomy, while agents give you more autonomy at the expense of predictability. <strong id="">Notably, when building agentic systems we are in pursuit of <em id="">reliably good</em> outcomes, which neither predictability or autonomy alone guarantee.</strong></p><p id="">Workflows are often complicated - branching logic, parallel edges, many different paths. This complexity is represented in the “graph” of the workflow, which is represented in some DSL.</p><p id="">Agents can also contain complicated logic, but by contrast all that logic is abstracted away into natural language, which goes into the prompt. So the overall structure of an agent is simple (just a prompt + tools), though that “prompt” can often times be pretty complex.</p><p id="">OpenAI's AgentKit - and n8n, Flowise, LangFlow - are all visual <strong id="">workflow</strong> builders - not <em id="">agent</em> builders.</p><h2 id="">The issue with visual workflow builders</h2><p id="">So, with all that context, what is the problem with workflow builders:</p><p id=""><strong id="">1.Visual workflow builders are not “low” barrier to entry.</strong></p><p id="">Despite being built for a mass audience, it is still not easy for the average non-technical user to use them.</p><p id=""><strong id="">2.Complex tasks quickly get too complicated to manage in a visual builder.</strong></p><p id="">As soon as they pass a certain level of complexity (which happens pretty quickly) you end up with a mess of nodes and edges that you need to manage in the UI.</p><h2 id="">Other alternatives</h2><p id="">The goal is to create LLM powered systems (whether workflows or agents) that are <em id="">reliably good</em>. There are different types of problems that people may want to solve with LLM powered systems - ranging anywhere from low complexity to high complexity. The best alternative may depend on the level of complexity.</p><p id=""><strong id="">High Complexity: Workflows in Code</strong></p><p id="">For high complexity problems, we've found that in order to achieve a certain level of reliability the systems are not just pure agents, but rather involve some aspect of a workflow. These high complexity problems often require complex workflows. In these scenarios, where you want lots of branching, parallelism and modularity, code is the best option (<a href="https://github.com/langchain-ai/langgraph?ref=blog.langchain.com" id="">LangGraph</a> is designed for this).</p><p id="">Traditionally this would mean that these types of problems just aren’t actually solvable by a non-technical builder. As the cost of code generation goes to zero, however, we expect that more and builders will find themselves capable of building these solutions.</p><p id=""><strong id="">Low Complexity: No-Code Agents</strong></p><p id="">For lower complexity use cases, I would assert that simple agents (prompt + tools) are getting reliably good enough to solve these use cases. Building these agents in a no-code way should be simpler than building a workflow in a no-code way.</p><p id="">As models get better and better, I would expect the ceiling of the type of problems these agents can solve to get higher and higher.</p><h2 id="">The squeeze</h2><p id="">The issue with no code workflow builders are that I think they are getting squeezed from both directions.</p><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Complexity Level</th>
+<th>Best Solution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Low</td>
+<td>No-Code Agent</td>
+</tr>
+<tr>
+<td>Medium</td>
+<td>No-Code Workflow</td>
+</tr>
+<tr>
+<td>High</td>
+<td>Workflow in Code</td>
+</tr>
+</tbody>
+</table></div><p id="">I think agents (prompt + tools) should be strictly easier to create in a no-code way than workflows. I expect models, agent harnesses, and our interfaces for creating, modifying, and <em id="">teaching</em> these agents to get better. This means that these agents will be <em id="">reliably good</em> at more and more tasks.</p><p id="">In the other direction, visual workflow builders become unmanageable for a certain level of complexity. The only real alternative to that is code. Writing code has historically been limited to a small set of people, with the barrier to entry being pretty high. As models get better and better at code generation, and the cost of code generation goes to zero, I expect the decision to go to code becomes easier and easier.</p><h2 id="">The interesting problems</h2><p id="">To be very clear - there are companies that have done a fantastic job at democratizing LLM powered workflow builders (n8n, Flowise, LangFlow, Gumloop, etc). Many of them have found product-market fit - they solve a real problem that exists today and empower non-technical users to build fantastic things.</p><p id="">I do not think the world needs yet another workflow builder. Rather, I think the interesting problems to solve next are:</p><ul id=""><li id="">How can we make it easier to create <em id="">reliably good</em> agents in a no-code way. These should be agents! Not low code workflows.</li><li id="">How can we make code generation models better at writing LLM powered workflows/agents</li></ul></div>
+</body>
+</html>

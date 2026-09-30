@@ -1,0 +1,14 @@
+{
+  "slug": "introducing-langserve",
+  "url": "https://www.langchain.com/blog/introducing-langserve",
+  "title": "Introducing LangServe, the best way to deploy your LangChains",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "October 12, 2023",
+  "categories": [
+    "Company Announcements",
+    "LangChain"
+  ],
+  "read_time_min": "5"
+}

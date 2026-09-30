@@ -1,0 +1,14 @@
+{
+  "slug": "captide",
+  "url": "https://www.langchain.com/blog/captide",
+  "title": "How Captide agents running on LangGraph Platform compress investment research from days to seconds",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "June 24, 2025",
+  "categories": [
+    "Case Studies",
+    "Agent Architecture"
+  ],
+  "read_time_min": "4"
+}

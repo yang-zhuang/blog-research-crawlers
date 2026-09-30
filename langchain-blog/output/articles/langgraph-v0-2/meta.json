@@ -1,0 +1,13 @@
+{
+  "slug": "langgraph-v0-2",
+  "url": "https://www.langchain.com/blog/langgraph-v0-2",
+  "title": "LangGraph v0.2: Increased customization with new checkpointer libraries",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "August 7, 2024",
+  "categories": [
+    "LangGraph"
+  ],
+  "read_time_min": "4"
+}

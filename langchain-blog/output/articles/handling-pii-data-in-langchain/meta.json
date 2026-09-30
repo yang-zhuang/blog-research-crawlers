@@ -1,0 +1,13 @@
+{
+  "slug": "handling-pii-data-in-langchain",
+  "url": "https://www.langchain.com/blog/handling-pii-data-in-langchain",
+  "title": "Handling PII data in LangChain",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "October 3, 2023",
+  "categories": [
+    "Tutorials & How-Tos"
+  ],
+  "read_time_min": "7"
+}

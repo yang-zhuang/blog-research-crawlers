@@ -1,0 +1,13 @@
+{
+  "slug": "introducing-tuna-a-tool-for-rapidly-generating-synthetic-fine-tuning-datasets",
+  "url": "https://www.langchain.com/blog/introducing-tuna-a-tool-for-rapidly-generating-synthetic-fine-tuning-datasets",
+  "title": "Introducing Tuna - A Tool for Rapidly Generating Synthetic Fine-Tuning Datasets",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "November 21, 2023",
+  "categories": [
+    "Deployment"
+  ],
+  "read_time_min": "16"
+}

@@ -1,0 +1,14 @@
+{
+  "slug": "chat-loaders-finetune-a-chatmodel-in-your-voice",
+  "url": "https://www.langchain.com/blog/chat-loaders-finetune-a-chatmodel-in-your-voice",
+  "title": "Chat Loaders: Fine-tune a ChatModel in your Voice",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "August 25, 2023",
+  "categories": [
+    "Observability & Evals",
+    "Agent Architecture"
+  ],
+  "read_time_min": "3"
+}

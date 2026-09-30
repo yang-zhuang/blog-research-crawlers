@@ -1,0 +1,13 @@
+{
+  "slug": "callbacks",
+  "url": "https://www.langchain.com/blog/callbacks",
+  "title": "Callbacks Improvements",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "May 1, 2023",
+  "categories": [
+    "Agent Architecture"
+  ],
+  "read_time_min": "3"
+}

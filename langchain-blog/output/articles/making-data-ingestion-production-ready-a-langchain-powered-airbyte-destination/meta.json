@@ -1,0 +1,14 @@
+{
+  "slug": "making-data-ingestion-production-ready-a-langchain-powered-airbyte-destination",
+  "url": "https://www.langchain.com/blog/making-data-ingestion-production-ready-a-langchain-powered-airbyte-destination",
+  "title": "Making Data Ingestion Production Ready: a LangChain-Powered Airbyte Destination",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "August 8, 2023",
+  "categories": [
+    "Observability & Evals",
+    "Partner"
+  ],
+  "read_time_min": "4"
+}

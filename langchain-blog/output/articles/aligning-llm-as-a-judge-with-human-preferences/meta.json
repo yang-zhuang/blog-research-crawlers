@@ -1,0 +1,14 @@
+{
+  "slug": "aligning-llm-as-a-judge-with-human-preferences",
+  "url": "https://www.langchain.com/blog/aligning-llm-as-a-judge-with-human-preferences",
+  "title": "Aligning LLM-as-a-Judge with Human Preferences",
+  "authors": [
+    "Harrison Chase"
+  ],
+  "date": "June 26, 2024",
+  "categories": [
+    "Harrison's In the Loop",
+    "Observability & Evals"
+  ],
+  "read_time_min": "7"
+}

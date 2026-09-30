@@ -1,0 +1,14 @@
+{
+  "slug": "planning-agents",
+  "url": "https://www.langchain.com/blog/planning-agents",
+  "title": "Plan-and-Execute Agents",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "February 13, 2024",
+  "categories": [
+    "LangGraph",
+    "Agent Architecture"
+  ],
+  "read_time_min": "5"
+}

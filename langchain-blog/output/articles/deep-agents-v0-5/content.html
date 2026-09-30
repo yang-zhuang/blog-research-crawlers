@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Deep Agents v0.5</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.7 -apple-system, "Segoe UI", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+</style>
+</head>
+<body>
+<div class="text-rich-text-v2-blog-post google-next w-richtext" fs-toc-element="contents" fs-toc-offsettop="8rem"><p>See the <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="a133f5d7-d637-4cd7-6945-d369f5c7d221" data-wf-native-id-path="a133f5d7-d637-4cd7-6945-d369f5c7d221" href="https://docs.langchain.com/oss/python/releases/changelog?ref=blog.langchain.com"><strong>changelog</strong></a> for details.</p><h2>Async subagents</h2><p>Deep Agents can now delegate work to remote agents that run in the background. As opposed to the existing inline <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="a133f5d7-d637-4cd7-6945-d369f5c7d229" data-wf-native-id-path="a133f5d7-d637-4cd7-6945-d369f5c7d229" href="https://docs.langchain.com/oss/python/deepagents/subagents?ref=blog.langchain.com"><strong>subagents</strong></a>, which block the main agent until they complete, async subagents return a task ID immediately and execute independently on a remote server.</p><p>See the <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="a133f5d7-d637-4cd7-6945-d369f5c7d22f" data-wf-native-id-path="a133f5d7-d637-4cd7-6945-d369f5c7d22f" href="https://docs.langchain.com/oss/python/deepagents/async-subagents?ref=blog.langchain.com"><strong>Deep Agents docs</strong></a> for more detail.</p><h3>Motivation</h3><p>Inline subagents are effective for short, focused tasks, but they block the supervisor's execution loop while they run. For work that takes minutes rather than seconds—deep research, large-scale code analysis, multi-step data pipelines—this becomes a bottleneck. The supervisor can't respond to the user or make progress on other work until the subagent returns. This was less of an issue when most agents and subagents were short-lived, but as the addressable task length has grown, blocking has become a more serious issue.</p><p>Async subagents remove this constraint. The supervisor can launch several subagents in parallel, continue a conversation with the user, and collect results as they become available. Unlike inline subagents, async subagents are also stateful: they maintain their own thread across interactions, so the supervisor can send follow-up instructions or course-correct mid-task.</p><p>This also opens the door to heterogeneous deployments, where a lightweight orchestrator delegates to specialized remote agents running on different hardware, using different models, or maintaining their own tool sets.</p><h3>Usage</h3><p>The <code>subagents</code> parameter has been widened to accept an <code>AsyncSubAgent</code> spec, which points to a remote agent:</p><pre class="w-code-block" contenteditable="false" style="display:block;overflow-x:auto;background:#2b2b2b;color:#f8f8f2;padding:0.5em"><code class="language-python" style="white-space:pre-wrap"><span><span style="color:#dcc6e0">from</span><span> deepagents </span><span style="color:#dcc6e0">import</span><span> AsyncSubAgent, create_deep_agent
+</span></span><span>
+</span><span>agent = create_deep_agent(
+</span><span><span>    model=</span><span style="color:#abe338">"anthropic:claude-sonnet-4-6"</span><span>,
+</span></span><span>    subagents=[
+</span><span>        AsyncSubAgent(
+</span><span><span>            name=</span><span style="color:#abe338">"researcher"</span><span>,
+</span></span><span><span>            description=</span><span style="color:#abe338">"Performs deep research on a topic."</span><span>,
+</span></span><span><span>            url=</span><span style="color:#abe338">"&lt;https://my-agent-server.dev&gt;"</span><span>,
+</span></span><span><span>            graph_id=</span><span style="color:#abe338">"research_agent"</span><span>,
+</span></span><span>        ),
+</span><span>    ],
+</span><span>)</span></code></pre><p><code>AsyncSubAgent</code> specs can be mixed freely with the existing <code>SubAgent</code> and <code>CompiledSubAgent</code> specs—<code>create_deep_agent</code> routes each to the appropriate middleware based on its type.</p><p>Once configured, the main agent gains five tools for managing background work:</p><div class="w-embed"><div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>start_async_task</td>
+<td>Launch a task on a remote agent. Returns a task ID immediately.</td>
+</tr>
+<tr>
+<td>check_async_task</td>
+<td>Poll a task's status and retrieve its result when complete.</td>
+</tr>
+<tr>
+<td>update_async_task</td>
+<td>Send follow-up instructions to a running task.</td>
+</tr>
+<tr>
+<td>cancel_async_task</td>
+<td>Cancel a running task.</td>
+</tr>
+<tr>
+<td>list_async_tasks</td>
+<td>List all tracked tasks with their current statuses.</td>
+</tr>
+</tbody>
+</table>
+</div></div><p>The interaction model is fire-and-forget: the main agent launches a task, continues working or talking to the user, and checks back for results when needed. Multiple async subagents can run concurrently.</p><h3>Server protocol</h3><p>Any remote agent that implements the <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="2f0ded90-78f4-73ab-62dc-c20558a5b6b4" data-wf-native-id-path="2f0ded90-78f4-73ab-62dc-c20558a5b6b4" href="https://github.com/langchain-ai/agent-protocol?ref=blog.langchain.com"><strong>Agent Protocol</strong></a> is a valid target for async subagents. This means you can point a Deep Agent at any Agent Protocol-compliant server, including any agent <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="2f0ded90-78f4-73ab-62dc-c20558a5b6b8" data-wf-native-id-path="2f0ded90-78f4-73ab-62dc-c20558a5b6b8" href="https://docs.langchain.com/langsmith/deployment?ref=blog.langchain.com"><strong>deployed with LangSmith</strong></a>, a custom FastAPI service using the <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="2f0ded90-78f4-73ab-62dc-c20558a5b6bc" data-wf-native-id-path="2f0ded90-78f4-73ab-62dc-c20558a5b6bc" href="https://github.com/langchain-ai/agent-protocol/tree/main/server?ref=blog.langchain.com"><strong>server stubs</strong></a>, or any other implementation. We’ve added example server implementations for Deep Agents for <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="2f0ded90-78f4-73ab-62dc-c20558a5b6c0" data-wf-native-id-path="2f0ded90-78f4-73ab-62dc-c20558a5b6c0" href="https://github.com/langchain-ai/deepagents/tree/main/examples/async-subagent-server?ref=blog.langchain.com"><strong>Python</strong></a> and <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="2f0ded90-78f4-73ab-62dc-c20558a5b6c4" data-wf-native-id-path="2f0ded90-78f4-73ab-62dc-c20558a5b6c4" href="https://github.com/langchain-ai/deepagentsjs/tree/main/examples/async-subagent-server?ref=blog.langchain.com"><strong>JS</strong></a>.</p><p>If the <code>url</code> field is omitted, Deep Agents will use ASGI transport to communicate with the sub-agent. This allows supervisor and sub-agents to be co-deployed and communicate in the same process.</p><p>For a complete walkthrough—including deployment configuration, tracing, troubleshooting, and a reference implementation—see the <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="2f0ded90-78f4-73ab-62dc-c20558a5b6cf" data-wf-native-id-path="2f0ded90-78f4-73ab-62dc-c20558a5b6cf" href="https://docs.langchain.com/oss/python/deepagents/async-subagents?ref=blog.langchain.com"><strong>async subagents documentation</strong></a>.</p><h3><strong>Why Agent Protocol</strong></h3><p>Async subagents need a standard server protocol, one that any remote agent can implement regardless of how or where it’s deployed. Before landing on Agent Protocol, we looked at what other options were available.</p><p><a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="2f0ded90-78f4-73ab-62dc-c20558a5b6d9" data-wf-native-id-path="2f0ded90-78f4-73ab-62dc-c20558a5b6d9" href="https://agentcommunicationprotocol.dev/introduction/welcome?ref=blog.langchain.com"><strong>ACP</strong></a> (Agent Client Protocol) is purpose built for editor-to-agent communication and has growing adoption in the tooling space. ACP has two problems for our use case. First, it's built around a synchronous session model where the client sends a prompt and waits for a response, which doesn't map cleanly to async subagents. Second, it currently only supports stdio transport, which means the remote agent has to run as a local subprocess. HTTP support is on the roadmap but hasn't shipped, so ACP isn't viable for remote deployments today.</p><p><a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="2f0ded90-78f4-73ab-62dc-c20558a5b6df" data-wf-native-id-path="2f0ded90-78f4-73ab-62dc-c20558a5b6df" href="https://developers.googleblog.com/en/a2a-a-new-era-of-agent-interoperability/?ref=blog.langchain.com"><strong>A2A</strong></a> (Agent-to-Agent Protocol) is a closer fit and is technically compatible. It has full HTTP support and a native async task model. It’s a strong protocol and is designed to solve broad agent interoperability challenges across the industry covering things like push/pull subscriptions, agent discovery, and capability negotiation. However, since async subagents are still evolving, we prioritized a protocol that allows for faster iteration. Support for A2A may be added in a future release.</p><p><a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="2f0ded90-78f4-73ab-62dc-c20558a5b6e5" data-wf-native-id-path="2f0ded90-78f4-73ab-62dc-c20558a5b6e5" href="https://github.com/langchain-ai/agent-protocol?ref=blog.langchain.com"><strong>Agent Protocol</strong></a> is LangChain's own open specification for serving LLM agents and is already the protocol underlying LangGraph Platform. It fits well here for a few reasons.</p><p>The model lines up cleanly. Agent Protocol is built around threads and runs. You create a thread to hold conversation context, start a run to kick off work, and check on it when you need the result. That maps directly onto how async subagents work. It also means subagents are stateful across interactions. When you send a mid-task update, the remote agent picks up in context because the thread history is preserved, rather than starting from scratch.</p><p>The result is a protocol that fits the async task model naturally, works across managed and self-hosted deployments, and stays nimble enough to evolve alongside the feature.</p><h2>Expanded multi-modal support</h2><p>Deep Agents previously supported reading images from its <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="2f0ded90-78f4-73ab-62dc-c20558a5b6f1" data-wf-native-id-path="2f0ded90-78f4-73ab-62dc-c20558a5b6f1" href="https://docs.langchain.com/oss/python/deepagents/backends?ref=blog.langchain.com"><strong>virtual filesystem</strong></a>. This release extends multimodal support to PDFs, audio, video, and other file types. The agent uses the same <code>read_file</code> tool; no API change is required. File type is detected automatically from the extension, and the content is passed to the model as a native content block with the appropriate MIME type. See <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="2f0ded90-78f4-73ab-62dc-c20558a5b6f8" data-wf-native-id-path="2f0ded90-78f4-73ab-62dc-c20558a5b6f8" href="https://docs.langchain.com/oss/python/deepagents/harness?ref=blog.langchain.com#supported-multimodal-file-extensions"><strong>Deep Agents docs</strong></a> for details.</p><p>Importantly, which modalities are supported depends on the underlying model. You can check supported modalities programmatically via <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="2f0ded90-78f4-73ab-62dc-c20558a5b6fe" data-wf-native-id-path="2f0ded90-78f4-73ab-62dc-c20558a5b6fe" href="https://docs.langchain.com/oss/python/langchain/models?ref=blog.langchain.com#model-profiles"><strong>model profiles</strong></a>—each LangChain chat model exposes a profile that declares which input types it accepts.</p></div>
+</body>
+</html>

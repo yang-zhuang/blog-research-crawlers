@@ -1,0 +1,15 @@
+{
+  "slug": "fine-tune-your-llms-with-langsmith-and-lilac",
+  "url": "https://www.langchain.com/blog/fine-tune-your-llms-with-langsmith-and-lilac",
+  "title": "Fine-tune your LLMs with LangSmith and Lilac",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "September 26, 2023",
+  "categories": [
+    "Partner",
+    "LangSmith",
+    "Observability & Evals"
+  ],
+  "read_time_min": "6"
+}

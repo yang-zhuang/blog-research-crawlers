@@ -1,0 +1,13 @@
+{
+  "slug": "building-langgraph",
+  "url": "https://www.langchain.com/blog/building-langgraph",
+  "title": "Building LangGraph: Designing an Agent Runtime from first principles",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "September 4, 2025",
+  "categories": [
+    "LangGraph"
+  ],
+  "read_time_min": "21"
+}

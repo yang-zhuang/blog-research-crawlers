@@ -1,0 +1,13 @@
+{
+  "slug": "pinecone-serverless",
+  "url": "https://www.langchain.com/blog/pinecone-serverless",
+  "title": "Build and deploy a RAG app with Pinecone Serverless",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "January 16, 2024",
+  "categories": [
+    "Tutorials & How-Tos"
+  ],
+  "read_time_min": "4"
+}

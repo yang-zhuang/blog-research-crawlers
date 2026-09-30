@@ -1,0 +1,14 @@
+{
+  "slug": "langsmith-engine-v2-redteam",
+  "url": "https://www.langchain.com/blog/langsmith-engine-v2-redteam",
+  "title": "LangSmith Engine v2: Red teaming and automated testing",
+  "authors": [
+    "Ben Tannyhill",
+    "Trammell Saltzgaber"
+  ],
+  "date": "September 24, 2026",
+  "categories": [
+    "LangSmith"
+  ],
+  "read_time_min": "5"
+}

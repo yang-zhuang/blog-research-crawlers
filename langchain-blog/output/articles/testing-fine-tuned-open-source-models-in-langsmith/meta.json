@@ -1,0 +1,15 @@
+{
+  "slug": "testing-fine-tuned-open-source-models-in-langsmith",
+  "url": "https://www.langchain.com/blog/testing-fine-tuned-open-source-models-in-langsmith",
+  "title": "Testing Fine Tuned Open Source Models in LangSmith",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "October 16, 2023",
+  "categories": [
+    "Tutorials & How-Tos",
+    "LangSmith",
+    "Open Source"
+  ],
+  "read_time_min": "7"
+}

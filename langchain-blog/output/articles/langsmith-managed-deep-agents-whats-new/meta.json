@@ -1,0 +1,14 @@
+{
+  "slug": "langsmith-managed-deep-agents-whats-new",
+  "url": "https://www.langchain.com/blog/langsmith-managed-deep-agents-whats-new",
+  "title": "Managed Deep Agents v0.8: new auth, memory, and channels",
+  "authors": [
+    "Nathan Drezner",
+    "Karthic Subramanian"
+  ],
+  "date": "September 24, 2026",
+  "categories": [
+    "Deep Agents"
+  ],
+  "read_time_min": "8"
+}

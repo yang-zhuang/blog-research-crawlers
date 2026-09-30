@@ -1,0 +1,14 @@
+{
+  "slug": "using-chatgpt-api-to-evaluate-chatgpt",
+  "url": "https://www.langchain.com/blog/using-chatgpt-api-to-evaluate-chatgpt",
+  "title": "Using the ChatGPT API to evaluate the ChatGPT API",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "March 2, 2023",
+  "categories": [
+    "Observability & Evals",
+    "Tutorials & How-Tos"
+  ],
+  "read_time_min": "5"
+}

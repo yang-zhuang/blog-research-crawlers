@@ -1,0 +1,15 @@
+{
+  "slug": "customers-servicenow",
+  "url": "https://www.langchain.com/blog/customers-servicenow",
+  "title": "How ServiceNow uses LangSmith to get visibility into its customer success agents",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "November 17, 2025",
+  "categories": [
+    "Case Studies",
+    "LangSmith",
+    "Observability & Evals"
+  ],
+  "read_time_min": "4"
+}

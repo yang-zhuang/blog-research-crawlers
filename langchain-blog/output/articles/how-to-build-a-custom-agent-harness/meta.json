@@ -1,0 +1,16 @@
+{
+  "slug": "how-to-build-a-custom-agent-harness",
+  "url": "https://www.langchain.com/blog/how-to-build-a-custom-agent-harness",
+  "title": "How to Build a Custom Agent Harness",
+  "authors": [
+    "Sydney Runkle"
+  ],
+  "date": "June 3, 2026",
+  "categories": [
+    "Open Source",
+    "LangChain",
+    "Agent Architecture",
+    "Deep Agents"
+  ],
+  "read_time_min": "6"
+}

@@ -1,0 +1,13 @@
+{
+  "slug": "semi-structured-multi-modal-rag",
+  "url": "https://www.langchain.com/blog/semi-structured-multi-modal-rag",
+  "title": "Multi-Vector Retriever for RAG on tables, text, and images",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "October 20, 2023",
+  "categories": [
+    "LangChain"
+  ],
+  "read_time_min": "6"
+}

@@ -1,0 +1,14 @@
+{
+  "slug": "opengpts",
+  "url": "https://www.langchain.com/blog/opengpts",
+  "title": "OpenGPTs",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "January 31, 2024",
+  "categories": [
+    "Observability & Evals",
+    "Agent Architecture"
+  ],
+  "read_time_min": "7"
+}

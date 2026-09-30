@@ -1,0 +1,14 @@
+{
+  "slug": "agent-toolkits",
+  "url": "https://www.langchain.com/blog/agent-toolkits",
+  "title": "Agent Toolkits",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "March 1, 2023",
+  "categories": [
+    "Agent Architecture",
+    "LangChain"
+  ],
+  "read_time_min": "3"
+}

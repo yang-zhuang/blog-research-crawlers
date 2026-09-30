@@ -1,0 +1,13 @@
+{
+  "slug": "langfriend",
+  "url": "https://www.langchain.com/blog/langfriend",
+  "title": "LangFriend: a Journal with Long-Term Memory",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "March 28, 2024",
+  "categories": [
+    "LangGraph"
+  ],
+  "read_time_min": "6"
+}

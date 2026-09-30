@@ -1,0 +1,15 @@
+{
+  "slug": "traces-start-agent-improvement-loop",
+  "url": "https://www.langchain.com/blog/traces-start-agent-improvement-loop",
+  "title": "The agent improvement loop starts with a trace",
+  "authors": [
+    "Sam Crowder"
+  ],
+  "date": "March 31, 2026",
+  "categories": [
+    "Conceptual Guide",
+    "Observability & Evals",
+    "LangSmith"
+  ],
+  "read_time_min": "12"
+}

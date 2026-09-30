@@ -1,0 +1,13 @@
+{
+  "slug": "javascript-langgraph-v02-cloud-studio",
+  "url": "https://www.langchain.com/blog/javascript-langgraph-v02-cloud-studio",
+  "title": "Build reliable agents in JavaScript with LangGraph.js v0.2: Now supporting Cloud and Studio",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "September 3, 2024",
+  "categories": [
+    "LangGraph"
+  ],
+  "read_time_min": "5"
+}

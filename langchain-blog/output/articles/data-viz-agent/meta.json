@@ -1,0 +1,13 @@
+{
+  "slug": "data-viz-agent",
+  "url": "https://www.langchain.com/blog/data-viz-agent",
+  "title": "Building a Data Visualization Agent with LangGraph Cloud",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "September 12, 2024",
+  "categories": [
+    "LangGraph"
+  ],
+  "read_time_min": "23"
+}

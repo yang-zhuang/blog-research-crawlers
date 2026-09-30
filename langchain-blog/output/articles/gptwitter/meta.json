@@ -1,0 +1,13 @@
+{
+  "slug": "gptwitter",
+  "url": "https://www.langchain.com/blog/gptwitter",
+  "title": "GPTwitter",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "February 1, 2023",
+  "categories": [
+    "Agent Architecture"
+  ],
+  "read_time_min": "6"
+}

@@ -1,0 +1,14 @@
+{
+  "slug": "spade-automatically-digging-up-evals-based-on-prompt-refinements",
+  "url": "https://www.langchain.com/blog/spade-automatically-digging-up-evals-based-on-prompt-refinements",
+  "title": "♠️ SPADE: Automatically Digging up Evals based on Prompt Refinements",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "November 8, 2023",
+  "categories": [
+    "Deployment",
+    "Tutorials & How-Tos"
+  ],
+  "read_time_min": "6"
+}

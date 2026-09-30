@@ -1,0 +1,13 @@
+{
+  "slug": "a-chunk-by-any-other-name",
+  "url": "https://www.langchain.com/blog/a-chunk-by-any-other-name",
+  "title": "A Chunk by Any Other Name: Structured Text Splitting and Metadata-enhanced RAG",
+  "authors": [
+    "Ankush Gola"
+  ],
+  "date": "October 18, 2023",
+  "categories": [
+    "Agent Architecture"
+  ],
+  "read_time_min": "128"
+}

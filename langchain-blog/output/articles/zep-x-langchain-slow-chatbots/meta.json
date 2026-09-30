@@ -1,0 +1,14 @@
+{
+  "slug": "zep-x-langchain-slow-chatbots",
+  "url": "https://www.langchain.com/blog/zep-x-langchain-slow-chatbots",
+  "title": "Zep x LangChain: Diagnosing and Fixing Slow Chatbots",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "July 26, 2023",
+  "categories": [
+    "Agent Architecture",
+    "Partner"
+  ],
+  "read_time_min": "6"
+}

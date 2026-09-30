@@ -1,0 +1,13 @@
+{
+  "slug": "introducing-llm-gateway",
+  "url": "https://www.langchain.com/blog/introducing-llm-gateway",
+  "title": "LangSmith LLM Gateway: runtime governance built into the agent lifecycle",
+  "authors": [
+    "Martha Janicki"
+  ],
+  "date": "May 13, 2026",
+  "categories": [
+    "LangSmith"
+  ],
+  "read_time_min": "6"
+}

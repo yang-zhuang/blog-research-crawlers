@@ -1,0 +1,13 @@
+{
+  "slug": "how-to-turn-claude-code-into-a-domain-specific-coding-agent",
+  "url": "https://www.langchain.com/blog/how-to-turn-claude-code-into-a-domain-specific-coding-agent",
+  "title": "How to turn Claude Code into a domain specific coding agent",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "September 11, 2025",
+  "categories": [
+    "Agent Architecture"
+  ],
+  "read_time_min": "12"
+}

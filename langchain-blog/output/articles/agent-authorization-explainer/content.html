@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Securing your agents with authentication and authorization</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.7 -apple-system, "Segoe UI", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+</style>
+</head>
+<body>
+<div class="text-rich-text-v2-blog-post google-next w-richtext" fs-toc-element="contents" fs-toc-offsettop="8rem"><p id="">Lately, every company has been rushing to build agents. And unlike the AI applications of years before, agents aren't limited to chat. Agents are notable because they can take action; they can fetch files, send messages, call tools and update records — which makes the stakes higher and warrants a more thoughtful approach to securing them.</p><h3 id="">Access Control Primer</h3><p id="">To access sensitive data and use tools, agents need to be authenticated and authorized. While often used interchangeably, the two terms have distinct meanings:</p><ul id=""><li id="">Authentication (AuthN): verifies <em id="">who</em> you are. When accessing data, your agent needs to have a distinct identity from all the other users or applications that also want access.</li><li id="">Authorization (AuthZ): determines <em id="">what you can do</em>. Your agent should have limits on what data it can access or what actions it can take.</li></ul><p id="">Authentication and authorization (collectively referred to as “auth”) are relevant to all types of applications, not just agents. To that end, there are existing frameworks like OAuth 2.0 to facilitate AuthN/Z. Many identity providers today have built extensive services on top of OAuth 2.0 to allow developers to implement access control in their applications. However, compared to the applications served by existing solutions, agents have some unique attributes that make it useful to create additional constructs for access.</p><h3 id="">What Makes Agents Different?</h3><p id="">The biggest distinctions between agents and traditional applications are:</p><ol id=""><li id="">Compared to most applications, agents will need to access an extremely large number of services and tools.</li><li id="">Agents are dynamic, and have significantly more fluid access needs.</li><li id="">Agents are more complex to audit than traditional applications.</li></ol><p id="">Each of these new attributes comes with new considerations for agent authentication and authorization. We break them down below.</p><p id=""><strong id="">1. Agents will need to access an extremely large number of services and tools:</strong></p><ul id=""><li id="">Common constructs will be useful to standardize tool access from agents</li><li id="">A standardized interface abstracting common OAuth 2.0 flows will simplify giving agents access to the data they need</li></ul><p id=""><strong id="">2. Agents having significantly more fluid access needs:</strong></p><ul id=""><li id="">Traditional applications have structured access needs, where the scope of the application’s behavior is well defined. This means access controls can afford to be simpler, mainly checking if a user is allowed to consent to whatever permissions the app is requesting.</li><li id="">Agent behavior is nondeterministic, not well-defined. The correct level of access may be heavily context dependent, which can make it useful to set rules like “Agent A is never allowed to request consent for permission A” or “Agent B must request consent each time permission C is needed”</li></ul><p id=""><strong id="">3. Agents are more complex to audit than traditional applications:</strong></p><ul id=""><li id="">Due to the number of services agents can access, audit logs may be spread across many providers</li><li id="">Each call to an agent may involve many services and actions, which makes individual access trajectories more difficult to interpret</li><li id="">Agents benefit more from a centralized location to track audit events and analyze access patterns</li></ul><p id="">Taken together, these considerations form the shape of a centralized framework to manage agent authentication and authorization. It should consolidate auditable events and allow flexible rule configurations to match the dynamic access needs of agents. In essence, an auth server for agents.</p><h3 id="">An Agent Auth Server</h3><p id="">What might such an auth server look like? We could draw inspiration from existing paradigms for human access, such as Role Based Access Control (RBAC) or Just in Time (JIT) access.</p><p id="">RBAC is an access control mechanism that grants humans access to resources based on their role. Instead of tying permissions to a particular user’s identity, the permission is tied to the role the user holds (i.e. administrator). Roles can be granted and removed from users to dynamically adjust their access based on changing conditions, which can help fulfill the fluid access needs of agents.</p><p id="">JIT access is a security principle where users are granted temporary, privileged access to systems or resources only when needed, for a limited time. For agents, JIT access could be an effective method to allow agents to do powerful things while minimizing potential security risks.</p><p id="">By consolidating agent auth through a single service, access to tools and resources can be centralized and standardized. The server could consolidate disparate audit events, and organize them for easier review.</p><p id="">While some of these components are still being built, that doesn’t mean you, as a developer, cannot build authentication and authorization into your agents today. The foundational frameworks of auth, like OAuth 2.0, can still be used to secure your individual agentic applications.</p><h3 id="">Agent AuthN and AuthZ Today</h3><p id="">Though agents bring new challenges, at a high level they share many similarities with traditional applications. At their core, they’re pieces of software that want access to resources. Most modern applications today use the OAuth 2.0 framework for authorization and the OIDC framework built on top of OAuth 2.0 for authentication. Agents can also effectively use these standards.</p><p id="">However, OAuth 2.0 covers a lot of ground, and not all flows will be relevant for the agents you build. Access patterns can be broadly broken into two categories: Delegated Access and Direct Access</p><div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Delegated Access</th>
+<th>Direct Access</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Definition</td>
+<td>The agent needs to access a resource on behalf of a user</td>
+<td>The agent needs to access a resource without user involvement</td>
+</tr>
+<tr>
+<td>Agent Types</td>
+<td>Useful for agents dedicated to fulfilling human requests OR agents reliant on human oversight</td>
+<td>Useful for ambient agents, which can trigger off events, or agents conducting autonomous processes</td>
+</tr>
+<tr>
+<td>Benefits</td>
+<td>Delegated access allows you to limit your agent’s permissions to what the human is allowed to do. It also lets you associate agent actions with human approvers</td>
+<td>Direct Access access allows your agents to operate independently of humans, and identify when agents are conducting fully autonomous flows</td>
+</tr>
+<tr>
+<td>Examples</td>
+<td>An email assistant needing access to your emails would need you to delegate access to read your emails</td>
+<td>A security agent triaging large amounts of incidents might need access to system logs independent of a human</td>
+</tr>
+</tbody>
+</table></div><p id="">In practice, most agents will have some tasks where they need delegated access, and some where they want direct access. Most of these access scenarios can be covered by a few particular OAuth flows, which we’ll break down in this next section.</p><h3 id="">Delegated Access</h3><p id="">Let’s list some common requirements for tasks in which agents need delegated access.</p><ol id=""><li id="">The agent needs to fulfill human requests, and is available to users as a service</li><li id="">Users should not be able to view the requests of other users without explicit permission. This means you need to…<ol id=""><li id="">Identify who the user accessing your agent is — meaning you need to authenticate users</li><li id="">Control whether users have access to view a particular request to your agent — meaning you need to authorize your users</li></ol></li><li id="">The Agent needs to access data across several platforms (Microsoft, Slack, Jira, Google, Datadog, etc.) to do useful work. This means…<ol id=""><li id="">Your agent needs to obtain access to other services — meaning your agent needs authorization from these other services</li><li id="">While handling user requests, your agent should be limited to what the user is allowed to do. If the user can’t view a top secret Microsoft document, the agent shouldn’t use that document when answering their question.</li></ol></li></ol><p id="">The most common OAuth 2.0 flow used to fulfill Requirement 2 is <a href="https://auth0.com/docs/get-started/authentication-and-authorization-flow/authorization-code-flow?ref=blog.langchain.com" id=""><strong id="">Auth Code Flow</strong></a><strong id="">.</strong></p><p id="">The OAuth 2.0 flow used to fulfill Requirement 3 is the <a href="https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-on-behalf-of-flow?ref=blog.langchain.com" id=""><strong id="">OBO (On-Behalf-Of) Token Flow.</strong></a></p><p id=""><strong id="">In most delegated access scenarios, Auth Code Flow and OBO Token Flow are all you need for your agent.</strong></p><h3 id="">Direct Access</h3><p id="">We can take the same approach for Direct access, and list some requirements:</p><ol id=""><li id="">Your agent needs to access one or more services without human involvement. This means…<ol id=""><li id="">Other services need to be able to identify your agent and distinguish it from other applications — meaning your agent needs to be authenticated to these services</li><li id="">Your agent needs access to other services — these services need to authorize your agent to control what it has access to</li></ol></li></ol><p id=""><strong id="">The OAuth flow used to accomplish the Direct Access scenario above is the </strong><a href="https://auth0.com/docs/get-started/authentication-and-authorization-flow/client-credentials-flow?ref=blog.langchain.com" id=""><strong id="">Client Credentials Flow</strong></a></p><ul id=""><li id="">Client Credentials flow requires that your agent is running in a private environment where its source code is not exposed to third parties - so no mobile apps or Single Page Apps (SPAs)</li><li id="">In production, it’s good practice to use a credential management mechanism to avoid long-lived credentials (which are vulnerable to compromise).</li></ul><p id="">To recap, if you’re looking to set up access for your agent, there’s likely 3 flows you’ll need:</p><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Type of Access</th>
+<th>OAuth 2.0 Flows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Delegated Access</td>
+<td>1. Auth Code Flow                          2. OBO Token Flow</td>
+</tr>
+<tr>
+<td>Direct Access</td>
+<td>3. Client Credentials Flow</td>
+</tr>
+</tbody>
+</table></div><h3 id="">Conclusion</h3><p id="">As agents become more capable, more autonomous, and more useful, the need for a good authentication and authorization story increases.</p><p id="">Part of that story is a continuation of what’s already been built: the existing standards of OAuth 2.0 and OIDC. If you need to implement auth for your agent, you’ll likely find yourself implementing Auth Code Flow, OBO Token Flow, or Client Credentials Flow.</p><p id="">However, agents <em id="">do</em> bring new challenges to the table. Agents will routinely span dozens of services, request access in fluid ways, and trigger chains of actions that are harder to audit. We believe there’ll be a need for new tooling to centralize control and standardize agent access.</p><p id="">We’ve written about <a href="https://blog.arcade.dev/agent-authorization-langgraph-guide?ref=blog.langchain.com" id="">agent access control</a> before with our friends at <a href="https://www.arcade.dev/?ref=blog.langchain.com" id="">Arcade</a>, in case you’re interested in diving deeper.</p></div>
+</body>
+</html>

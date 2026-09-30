@@ -1,0 +1,14 @@
+{
+  "slug": "benchmarking-multi-agent-architectures",
+  "url": "https://www.langchain.com/blog/benchmarking-multi-agent-architectures",
+  "title": "Benchmarking Multi-Agent Architectures",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "June 10, 2025",
+  "categories": [
+    "LangGraph",
+    "Deployment"
+  ],
+  "read_time_min": "7"
+}

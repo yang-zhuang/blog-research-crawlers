@@ -1,0 +1,13 @@
+{
+  "slug": "rebuff",
+  "url": "https://www.langchain.com/blog/rebuff",
+  "title": "Rebuff: Detecting Prompt Injection Attacks",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "May 14, 2023",
+  "categories": [
+    "Agent Architecture"
+  ],
+  "read_time_min": "4"
+}

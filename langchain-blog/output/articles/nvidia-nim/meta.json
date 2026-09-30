@@ -1,0 +1,14 @@
+{
+  "slug": "nvidia-nim",
+  "url": "https://www.langchain.com/blog/nvidia-nim",
+  "title": "LangChain Integrates NVIDIA NIM for GPU-optimized LLM Inference in RAG",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "March 18, 2024",
+  "categories": [
+    "Partner",
+    "Company Announcements"
+  ],
+  "read_time_min": "4"
+}

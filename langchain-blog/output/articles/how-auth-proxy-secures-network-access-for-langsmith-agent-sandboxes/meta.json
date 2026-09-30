@@ -1,0 +1,13 @@
+{
+  "slug": "how-auth-proxy-secures-network-access-for-langsmith-agent-sandboxes",
+  "url": "https://www.langchain.com/blog/how-auth-proxy-secures-network-access-for-langsmith-agent-sandboxes",
+  "title": "How Auth Proxy secures network access for LangSmith agent sandboxes",
+  "authors": [
+    "Mukil Loganathan"
+  ],
+  "date": "May 21, 2026",
+  "categories": [
+    "LangSmith"
+  ],
+  "read_time_min": "9"
+}

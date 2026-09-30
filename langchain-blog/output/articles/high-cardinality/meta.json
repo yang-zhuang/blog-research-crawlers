@@ -1,0 +1,13 @@
+{
+  "slug": "high-cardinality",
+  "url": "https://www.langchain.com/blog/high-cardinality",
+  "title": "Benchmarking Query Analysis in High Cardinality Situations",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "March 15, 2024",
+  "categories": [
+    "LangSmith"
+  ],
+  "read_time_min": "8"
+}

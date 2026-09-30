@@ -1,0 +1,15 @@
+{
+  "slug": "running-untrusted-agent-code-without-a-sandbox",
+  "url": "https://www.langchain.com/blog/running-untrusted-agent-code-without-a-sandbox",
+  "title": "Running Untrusted Agent Code Without a Sandbox",
+  "authors": [
+    "Hunter Lovell"
+  ],
+  "date": "June 30, 2026",
+  "categories": [
+    "Agent Architecture",
+    "Deep Agents",
+    "Open Source"
+  ],
+  "read_time_min": "6"
+}

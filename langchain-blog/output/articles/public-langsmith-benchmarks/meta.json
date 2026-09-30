@@ -1,0 +1,13 @@
+{
+  "slug": "public-langsmith-benchmarks",
+  "url": "https://www.langchain.com/blog/public-langsmith-benchmarks",
+  "title": "Sharing LangSmith Benchmarks",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "November 22, 2023",
+  "categories": [
+    "LangSmith"
+  ],
+  "read_time_min": "11"
+}

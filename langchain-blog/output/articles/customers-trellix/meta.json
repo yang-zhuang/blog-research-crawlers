@@ -1,0 +1,15 @@
+{
+  "slug": "customers-trellix",
+  "url": "https://www.langchain.com/blog/customers-trellix",
+  "title": "How Trellix cut log parsing time from days to minutes with LangGraph Studio and LangSmith",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "April 21, 2025",
+  "categories": [
+    "Case Studies",
+    "LangGraph",
+    "LangSmith"
+  ],
+  "read_time_min": "4"
+}

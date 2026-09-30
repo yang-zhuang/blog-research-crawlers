@@ -1,0 +1,13 @@
+{
+  "slug": "code-execution-with-langgraph",
+  "url": "https://www.langchain.com/blog/code-execution-with-langgraph",
+  "title": "LangGraph for Code Generation",
+  "authors": [
+    "Ankush Gola"
+  ],
+  "date": "February 27, 2024",
+  "categories": [
+    "LangGraph"
+  ],
+  "read_time_min": "4"
+}

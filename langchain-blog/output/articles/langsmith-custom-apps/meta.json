@@ -1,0 +1,14 @@
+{
+  "slug": "langsmith-custom-apps",
+  "url": "https://www.langchain.com/blog/langsmith-custom-apps",
+  "title": "Introducing LangSmith Custom Apps: Build custom interfaces around your agent data",
+  "authors": [
+    "Sam Crowder",
+    "Bonnie Pecevich"
+  ],
+  "date": "September 24, 2026",
+  "categories": [
+    "LangSmith"
+  ],
+  "read_time_min": "5"
+}

@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Implementing Deep Reinforcement Learning Models with Tensorflow + OpenAI Gym</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.7 -apple-system, "Segoe UI", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+</style>
+</head>
+<body>
+<div class="post-content"><!-- Let's see how to implement a number of classic deep reinforcement learning models in code. -->
+<p>The full implementation is available in <a href="https://github.com/lilianweng/deep-reinforcement-learning-gym">lilianweng/deep-reinforcement-learning-gym</a></p>
+<p>In the previous two posts, I have introduced the algorithms of many deep reinforcement learning models. Now it is the time to get our hands dirty and practice how to implement the models in the wild. The implementation is gonna be built in Tensorflow and OpenAI <a href="https://github.com/openai/gym">gym</a> environment. The full version of the code in this tutorial is available in <a href="https://github.com/lilianweng/deep-reinforcement-learning-gym">[lilian/deep-reinforcement-learning-gym]</a>.</p>
+<h1 id="environment-setup">Environment Setup<a aria-hidden="true" class="anchor" hidden="" href="#environment-setup">#</a></h1>
+<ol start="0">
+<li>Make sure you have <a href="https://docs.brew.sh/Installation">Homebrew</a> installed:</li>
+</ol>
+<div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;" tabindex="0"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>/usr/bin/ruby -e <span style="color:#e6db74">"</span><span style="color:#66d9ef">$(</span>curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install<span style="color:#66d9ef">)</span><span style="color:#e6db74">"</span>
+</span></span></code></pre></div><ol>
+<li>I would suggest starting a virtualenv for your development. It makes life so much easier when you have multiple projects with conflicting requirements; i.e. one works in Python 2.7 while the other is only compatible with Python 3.5+.</li>
+</ol>
+<div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;" tabindex="0"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># Install python virtualenv</span>
+</span></span><span style="display:flex;"><span>brew install pyenv-virtualenv
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Create a virtual environment of any name you like with Python 3.6.4 support</span>
+</span></span><span style="display:flex;"><span>pyenv virtualenv 3.6.4 workspace
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Activate the virtualenv named "workspace"</span>
+</span></span><span style="display:flex;"><span>pyenv activate workspace
+</span></span></code></pre></div><p><em>[*] For every new installation below, please make sure you are in the virtualenv.</em></p>
+<ol start="2">
+<li>Install OpenAI gym according to the <a href="https://github.com/openai/gym#installation">instruction</a>. For a minimal installation, run:</li>
+</ol>
+<div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;" tabindex="0"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>git clone https://github.com/openai/gym.git 
+</span></span><span style="display:flex;"><span>cd gym 
+</span></span><span style="display:flex;"><span>pip install -e .
+</span></span></code></pre></div><p>If you are interested in playing with Atari games or other advanced packages, please continue to get a couple of system packages installed.</p>
+<div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;" tabindex="0"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>brew install cmake boost boost-python sdl2 swig wget
+</span></span></code></pre></div><p>For Atari, go to the gym directory and pip install it. This <a href="http://alvinwan.com/installing-arcade-learning-environment-with-python3-on-macosx/">post</a> is pretty helpful if you have troubles with ALE (arcade learning environment) installation.</p>
+<div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;" tabindex="0"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>pip install -e <span style="color:#e6db74">'.[atari]'</span>
+</span></span></code></pre></div><ol start="3">
+<li>Finally clone the “playground” code and install the requirements.</li>
+</ol>
+<div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;" tabindex="0"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>git clone git@github.com:lilianweng/deep-reinforcement-learning-gym.git
+</span></span><span style="display:flex;"><span>cd deep-reinforcement-learning-gym
+</span></span><span style="display:flex;"><span>pip install -e .  <span style="color:#75715e"># install the "playground" project.</span>
+</span></span><span style="display:flex;"><span>pip install -r requirements.txt  <span style="color:#75715e"># install required packages.</span>
+</span></span></code></pre></div><h1 id="gym-environment">Gym Environment<a aria-hidden="true" class="anchor" hidden="" href="#gym-environment">#</a></h1>
+<p>The <a href="https://gym.openai.com/">OpenAI Gym</a> toolkit provides a set of physical simulation environments, games, and robot simulators that we can play with and design reinforcement learning agents for. An environment object can be initialized by <code>gym.make("{environment name}"</code>:</p>
+<div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;" tabindex="0"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#f92672">import</span> gym
+</span></span><span style="display:flex;"><span>env <span style="color:#f92672">=</span> gym<span style="color:#f92672">.</span>make(<span style="color:#e6db74">"MsPacman-v0"</span>)
+</span></span></code></pre></div><figure>
+<img src="https://lilianweng.github.io/posts/2018-05-05-drl-implementation/pacman-original.gif"/>
+<p>The formats of action and observation of an environment are defined by <code>env.action_space</code> and <code>env.observation_space</code>, respectively.</p>
+<p>Types of gym <a href="https://gym.openai.com/docs/#spaces">spaces</a>:</p>
+<ul>
+<li><code>gym.spaces.Discrete(n)</code>: discrete values from 0 to n-1.</li>
+<li><code>gym.spaces.Box</code>: a multi-dimensional vector of numeric values, the upper and lower bounds of each dimension are defined by <code>Box.low</code> and <code>Box.high</code>.</li>
+</ul>
+<p>We interact with the env through two major api calls:</p>
+<p><strong><code>ob = env.reset()</code></strong></p>
+<ul>
+<li>Resets the env to the original setting.</li>
+<li>Returns the initial observation.</li>
+</ul>
+<p><strong><code>ob_next, reward, done, info = env.step(action)</code></strong></p>
+<ul>
+<li>Applies one action in the env which should be compatible with <code>env.action_space</code>.</li>
+<li>Gets back the new observation <code>ob_next</code> (env.observation_space), a reward (float), a <code>done</code> flag (bool), and other meta information (dict). If <code>done=True</code>, the episode is complete and we should reset the env to restart. Read more <a href="https://gym.openai.com/docs/#observations">here</a>.</li>
+</ul>
+<h1 id="naive-q-learning">Naive Q-Learning<a aria-hidden="true" class="anchor" hidden="" href="#naive-q-learning">#</a></h1>
+<p><a href="https://lilianweng.github.io/posts/2018-02-19-rl-overview/#q-learning-off-policy-td-control">Q-learning</a> (Watkins &amp; Dayan, 1992) learns the action value (“Q-value”) and update it according to the <a href="https://lilianweng.github.io/posts/2018-02-19-rl-overview/#bellman-equations">Bellman equation</a>. The key point is while estimating what is the next action, it does not follow the current policy but rather adopt the best Q value (the part in red) independently.</p>
+<div>
+$$
+Q(s, a) \leftarrow (1 - \alpha) Q(s, a) + \alpha (r + \gamma \color{red}{\max_{a' \in \mathcal{A}} Q(s', a')})
+$$
+</div>
+<p>In a naive implementation, the Q value for all (s, a) pairs can be simply tracked in a dict. No complicated machine learning model is involved yet.</p>
+<div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;" tabindex="0"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#f92672">from</span> collections <span style="color:#f92672">import</span> defaultdict
+</span></span><span style="display:flex;"><span>Q <span style="color:#f92672">=</span> defaultdict(float)
+</span></span><span style="display:flex;"><span>gamma <span style="color:#f92672">=</span> <span style="color:#ae81ff">0.99</span>  <span style="color:#75715e"># Discounting factor</span>
+</span></span><span style="display:flex;"><span>alpha <span style="color:#f92672">=</span> <span style="color:#ae81ff">0.5</span>  <span style="color:#75715e"># soft update param</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>env <span style="color:#f92672">=</span> gym<span style="color:#f92672">.</span>make(<span style="color:#e6db74">"CartPole-v0"</span>)
+</span></span><span style="display:flex;"><span>actions <span style="color:#f92672">=</span> range(env<span style="color:#f92672">.</span>action_space)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">update_Q</span>(s, r, a, s_next, done):
+</span></span><span style="display:flex;"><span>    max_q_next <span style="color:#f92672">=</span> max([Q[s_next, a] <span style="color:#66d9ef">for</span> a <span style="color:#f92672">in</span> actions]) 
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Do not include the next state's value if currently at the terminal state.</span>
+</span></span><span style="display:flex;"><span>    Q[s, a] <span style="color:#f92672">+=</span> alpha <span style="color:#f92672">*</span> (r <span style="color:#f92672">+</span> gamma <span style="color:#f92672">*</span> max_q_next <span style="color:#f92672">*</span> (<span style="color:#ae81ff">1.0</span> <span style="color:#f92672">-</span> done) <span style="color:#f92672">-</span> Q[s, a])
+</span></span></code></pre></div><p>Most gym environments have a multi-dimensional continuous observation space (<code>gym.spaces.Box</code>). To make sure our Q dictionary will not explode by trying to memorize an infinite number of keys, we apply a wrapper to discretize the observation. The concept of <a href="https://github.com/openai/gym/tree/master/gym/wrappers">wrappers</a> is very powerful, with which we are capable to customize observation, action, step function, etc. of an env. No matter how many wrappers are applied, <code>env.unwrapped</code> always gives back the internal original environment object.</p>
+<div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;" tabindex="0"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#f92672">import</span> gym
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">DiscretizedObservationWrapper</span>(gym<span style="color:#f92672">.</span>ObservationWrapper):
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">"""This wrapper converts a Box observation into a single integer.
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    """</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">__init__</span>(self, env, n_bins<span style="color:#f92672">=</span><span style="color:#ae81ff">10</span>, low<span style="color:#f92672">=</span><span style="color:#66d9ef">None</span>, high<span style="color:#f92672">=</span><span style="color:#66d9ef">None</span>):
+</span></span><span style="display:flex;"><span>        super()<span style="color:#f92672">.</span><span style="color:#a6e22e">__init__</span>(env)
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">assert</span> isinstance(env<span style="color:#f92672">.</span>observation_space, Box)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        low <span style="color:#f92672">=</span> self<span style="color:#f92672">.</span>observation_space<span style="color:#f92672">.</span>low <span style="color:#66d9ef">if</span> low <span style="color:#f92672">is</span> <span style="color:#66d9ef">None</span> <span style="color:#66d9ef">else</span> low
+</span></span><span style="display:flex;"><span>        high <span style="color:#f92672">=</span> self<span style="color:#f92672">.</span>observation_space<span style="color:#f92672">.</span>high <span style="color:#66d9ef">if</span> high <span style="color:#f92672">is</span> <span style="color:#66d9ef">None</span> <span style="color:#66d9ef">else</span> high
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>n_bins <span style="color:#f92672">=</span> n_bins
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>val_bins <span style="color:#f92672">=</span> [np<span style="color:#f92672">.</span>linspace(l, h, n_bins <span style="color:#f92672">+</span> <span style="color:#ae81ff">1</span>) <span style="color:#66d9ef">for</span> l, h <span style="color:#f92672">in</span>
+</span></span><span style="display:flex;"><span>                         zip(low<span style="color:#f92672">.</span>flatten(), high<span style="color:#f92672">.</span>flatten())]
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>observation_space <span style="color:#f92672">=</span> Discrete(n_bins <span style="color:#f92672">**</span> low<span style="color:#f92672">.</span>flatten()<span style="color:#f92672">.</span>shape[<span style="color:#ae81ff">0</span>])
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">_convert_to_one_number</span>(self, digits):
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> sum([d <span style="color:#f92672">*</span> ((self<span style="color:#f92672">.</span>n_bins <span style="color:#f92672">+</span> <span style="color:#ae81ff">1</span>) <span style="color:#f92672">**</span> i) <span style="color:#66d9ef">for</span> i, d <span style="color:#f92672">in</span> enumerate(digits)])
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">observation</span>(self, observation):
+</span></span><span style="display:flex;"><span>        digits <span style="color:#f92672">=</span> [np<span style="color:#f92672">.</span>digitize([x], bins)[<span style="color:#ae81ff">0</span>]
+</span></span><span style="display:flex;"><span>                  <span style="color:#66d9ef">for</span> x, bins <span style="color:#f92672">in</span> zip(observation<span style="color:#f92672">.</span>flatten(), self<span style="color:#f92672">.</span>val_bins)]
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> self<span style="color:#f92672">.</span>_convert_to_one_number(digits)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>env <span style="color:#f92672">=</span> DiscretizedObservationWrapper(
+</span></span><span style="display:flex;"><span>    env, 
+</span></span><span style="display:flex;"><span>    n_bins<span style="color:#f92672">=</span><span style="color:#ae81ff">8</span>, 
+</span></span><span style="display:flex;"><span>    low<span style="color:#f92672">=</span>[<span style="color:#f92672">-</span><span style="color:#ae81ff">2.4</span>, <span style="color:#f92672">-</span><span style="color:#ae81ff">2.0</span>, <span style="color:#f92672">-</span><span style="color:#ae81ff">0.42</span>, <span style="color:#f92672">-</span><span style="color:#ae81ff">3.5</span>], 
+</span></span><span style="display:flex;"><span>    high<span style="color:#f92672">=</span>[<span style="color:#ae81ff">2.4</span>, <span style="color:#ae81ff">2.0</span>, <span style="color:#ae81ff">0.42</span>, <span style="color:#ae81ff">3.5</span>]
+</span></span><span style="display:flex;"><span>)
+</span></span></code></pre></div><p>Let’s plug in the interaction with a gym env and update the Q function every time a new transition is generated. When picking the action, we use ε-greedy to force exploration.</p>
+<div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;" tabindex="0"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#f92672">import</span> gym
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> numpy <span style="color:#66d9ef">as</span> np
+</span></span><span style="display:flex;"><span>n_steps <span style="color:#f92672">=</span> <span style="color:#ae81ff">100000</span>
+</span></span><span style="display:flex;"><span>epsilon <span style="color:#f92672">=</span> <span style="color:#ae81ff">0.1</span>  <span style="color:#75715e"># 10% chances to apply a random action</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">act</span>(ob):
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> np<span style="color:#f92672">.</span>random<span style="color:#f92672">.</span>random() <span style="color:#f92672">&lt;</span> epsilon:
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># action_space.sample() is a convenient function to get a random action</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># that is compatible with this given action space.</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> env<span style="color:#f92672">.</span>action_space<span style="color:#f92672">.</span>sample()
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Pick the action with highest q value.</span>
+</span></span><span style="display:flex;"><span>    qvals <span style="color:#f92672">=</span> {a: q[state, a] <span style="color:#66d9ef">for</span> a <span style="color:#f92672">in</span> actions}
+</span></span><span style="display:flex;"><span>    max_q <span style="color:#f92672">=</span> max(qvals<span style="color:#f92672">.</span>values())
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># In case multiple actions have the same maximum q value.</span>
+</span></span><span style="display:flex;"><span>    actions_with_max_q <span style="color:#f92672">=</span> [a <span style="color:#66d9ef">for</span> a, q <span style="color:#f92672">in</span> qvals<span style="color:#f92672">.</span>items() <span style="color:#66d9ef">if</span> q <span style="color:#f92672">==</span> max_q]
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> np<span style="color:#f92672">.</span>random<span style="color:#f92672">.</span>choice(actions_with_max_q)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>ob <span style="color:#f92672">=</span> env<span style="color:#f92672">.</span>reset()
+</span></span><span style="display:flex;"><span>rewards <span style="color:#f92672">=</span> []
+</span></span><span style="display:flex;"><span>reward <span style="color:#f92672">=</span> <span style="color:#ae81ff">0.0</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">for</span> step <span style="color:#f92672">in</span> range(n_steps):
+</span></span><span style="display:flex;"><span>    a <span style="color:#f92672">=</span> act(ob)
+</span></span><span style="display:flex;"><span>    ob_next, r, done, _ <span style="color:#f92672">=</span> env<span style="color:#f92672">.</span>step(a)
+</span></span><span style="display:flex;"><span>    update_Q(ob, r, a, ob_next, done)
+</span></span><span style="display:flex;"><span>    reward <span style="color:#f92672">+=</span> r
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> done:
+</span></span><span style="display:flex;"><span>        rewards<span style="color:#f92672">.</span>append(reward)
+</span></span><span style="display:flex;"><span>        reward <span style="color:#f92672">=</span> <span style="color:#ae81ff">0.0</span>
+</span></span><span style="display:flex;"><span>        ob <span style="color:#f92672">=</span> env<span style="color:#f92672">.</span>reset()
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">else</span>:
+</span></span><span style="display:flex;"><span>        ob <span style="color:#f92672">=</span> ob_next
+</span></span></code></pre></div><p>Often we start with a high <code>epsilon</code> and gradually decrease it during the training, known as “epsilon annealing”. The full code of <code>QLearningPolicy</code> is available <a href="https://github.com/lilianweng/deep-reinforcement-learning-gym/blob/master/playground/policies/qlearning.py">here</a>.</p>
+<h1 id="deep-q-network">Deep Q-Network<a aria-hidden="true" class="anchor" hidden="" href="#deep-q-network">#</a></h1>
+<p><a href="https://lilianweng.github.io/posts/2018-02-19-rl-overview/#deep-q-network">Deep Q-network</a> is a seminal piece of work to make the training of Q-learning more stable and more data-efficient, when the Q value is approximated with a nonlinear function. Two key ingredients are experience replay and a separately updated target network.</p>
+<p>The main loss function looks like the following,</p>
+<div>
+$$
+\begin{aligned}
+&amp; Y(s, a, r, s') = r + \gamma \max_{a'} Q_{\theta^{-}}(s', a') \\
+&amp; \mathcal{L}(\theta) = \mathbb{E}_{(s, a, r, s') \sim U(D)} \Big[ \big( Y(s, a, r, s') - Q_\theta(s, a) \big)^2 \Big]
+\end{aligned}
+$$
+</div>
+<p>The Q network can be a multi-layer dense neural network, a convolutional network, or a recurrent network, depending on the problem. In the <a href="https://github.com/lilianweng/deep-reinforcement-learning-gym/blob/master/playground/policies/dqn.py">full implementation</a> of the DQN policy, it is determined by the <code>model_type</code> parameter, one of (“dense”, “conv”, “lstm”).</p>
+<p>In the following example,  I’m using a 2-layer densely connected neural network to learn Q values for the cart pole balancing problem.</p>
+<div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;" tabindex="0"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#f92672">import</span> gym
+</span></span><span style="display:flex;"><span>env <span style="color:#f92672">=</span> gym<span style="color:#f92672">.</span>make(<span style="color:#e6db74">'CartPole-v1'</span>)
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># The observation space is `Box(4,)`, a 4-element vector.</span>
+</span></span><span style="display:flex;"><span>observation_size <span style="color:#f92672">=</span> env<span style="color:#f92672">.</span>observation_space<span style="color:#f92672">.</span>shape[<span style="color:#ae81ff">0</span>]
+</span></span></code></pre></div><p>We have a helper function for creating the networks below:</p>
+<div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;" tabindex="0"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#f92672">import</span> tensorflow <span style="color:#66d9ef">as</span> tf
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">dense_nn</span>(inputs, layers_sizes, scope_name):
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">"""Creates a densely connected multi-layer neural network.
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    inputs: the input tensor
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    layers_sizes (list&lt;int&gt;): defines the number of units in each layer. The output 
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        layer has the size layers_sizes[-1].
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    """</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">with</span> tf<span style="color:#f92672">.</span>variable_scope(scope_name):
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">for</span> i, size <span style="color:#f92672">in</span> enumerate(layers_sizes):
+</span></span><span style="display:flex;"><span>            inputs <span style="color:#f92672">=</span> tf<span style="color:#f92672">.</span>layers<span style="color:#f92672">.</span>dense(
+</span></span><span style="display:flex;"><span>                inputs,
+</span></span><span style="display:flex;"><span>                size,
+</span></span><span style="display:flex;"><span>                <span style="color:#75715e"># Add relu activation only for internal layers.</span>
+</span></span><span style="display:flex;"><span>                activation<span style="color:#f92672">=</span>tf<span style="color:#f92672">.</span>nn<span style="color:#f92672">.</span>relu <span style="color:#66d9ef">if</span> i <span style="color:#f92672">&lt;</span> len(layers_sizes) <span style="color:#f92672">-</span> <span style="color:#ae81ff">1</span> <span style="color:#66d9ef">else</span> <span style="color:#66d9ef">None</span>,
+</span></span><span style="display:flex;"><span>                kernel_initializer<span style="color:#f92672">=</span>tf<span style="color:#f92672">.</span>contrib<span style="color:#f92672">.</span>layers<span style="color:#f92672">.</span>xavier_initializer(),
+</span></span><span style="display:flex;"><span>                name<span style="color:#f92672">=</span>scope_name <span style="color:#f92672">+</span> <span style="color:#e6db74">'_l'</span> <span style="color:#f92672">+</span> str(i)
+</span></span><span style="display:flex;"><span>            )
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> inputs
+</span></span></code></pre></div><p>The Q-network and the target network are updated with a batch of transitions (state, action, reward, state_next, done_flag). The input tensors are:</p>
+<div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;" tabindex="0"><code class="language-python" data-lang="python"><span style="display:flex;"><span>batch_size <span style="color:#f92672">=</span> <span style="color:#ae81ff">32</span>  <span style="color:#75715e"># A tunable hyperparameter.</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>states <span style="color:#f92672">=</span> tf<span style="color:#f92672">.</span>placeholder(tf<span style="color:#f92672">.</span>float32, shape<span style="color:#f92672">=</span>(batch_size, observation_size), name<span style="color:#f92672">=</span><span style="color:#e6db74">'state'</span>)
+</span></span><span style="display:flex;"><span>states_next <span style="color:#f92672">=</span> tf<span style="color:#f92672">.</span>placeholder(tf<span style="color:#f92672">.</span>float32, shape<span style="color:#f92672">=</span>(batch_size, observation_size), name<span style="color:#f92672">=</span><span style="color:#e6db74">'state_next'</span>)
+</span></span><span style="display:flex;"><span>actions <span style="color:#f92672">=</span> tf<span style="color:#f92672">.</span>placeholder(tf<span style="color:#f92672">.</span>int32, shape<span style="color:#f92672">=</span>(batch_size,), name<span style="color:#f92672">=</span><span style="color:#e6db74">'action'</span>)
+</span></span><span style="display:flex;"><span>rewards <span style="color:#f92672">=</span> tf<span style="color:#f92672">.</span>placeholder(tf<span style="color:#f92672">.</span>float32, shape<span style="color:#f92672">=</span>(batch_size,), name<span style="color:#f92672">=</span><span style="color:#e6db74">'reward'</span>)
+</span></span><span style="display:flex;"><span>done_flags <span style="color:#f92672">=</span> tf<span style="color:#f92672">.</span>placeholder(tf<span style="color:#f92672">.</span>float32, shape<span style="color:#f92672">=</span>(batch_size,), name<span style="color:#f92672">=</span><span style="color:#e6db74">'done'</span>)
+</span></span></code></pre></div><p>We have two networks of the same structure. Both have the same network architectures with the state observation as the inputs and Q values over all the actions as the outputs.</p>
+<div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;" tabindex="0"><code class="language-python" data-lang="python"><span style="display:flex;"><span>q <span style="color:#f92672">=</span> dense(states, [<span style="color:#ae81ff">32</span>, <span style="color:#ae81ff">32</span>, <span style="color:#ae81ff">2</span>], name<span style="color:#f92672">=</span><span style="color:#e6db74">'Q_primary'</span>)
+</span></span><span style="display:flex;"><span>q_target <span style="color:#f92672">=</span> dense(states_next, [<span style="color:#ae81ff">32</span>, <span style="color:#ae81ff">32</span>, <span style="color:#ae81ff">2</span>], name<span style="color:#f92672">=</span><span style="color:#e6db74">'Q_target'</span>)
+</span></span></code></pre></div><p>The target network “Q_target” takes the <code>states_next</code> tensor as the input, because we use its prediction to select the optimal next state in the Bellman equation.</p>
+<div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;" tabindex="0"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#75715e"># The prediction by the primary Q network for the actual actions.</span>
+</span></span><span style="display:flex;"><span>action_one_hot <span style="color:#f92672">=</span> tf<span style="color:#f92672">.</span>one_hot(actions, act_size, <span style="color:#ae81ff">1.0</span>, <span style="color:#ae81ff">0.0</span>, name<span style="color:#f92672">=</span><span style="color:#e6db74">'action_one_hot'</span>)
+</span></span><span style="display:flex;"><span>pred <span style="color:#f92672">=</span> tf<span style="color:#f92672">.</span>reduce_sum(q <span style="color:#f92672">*</span> action_one_hot, reduction_indices<span style="color:#f92672">=-</span><span style="color:#ae81ff">1</span>, name<span style="color:#f92672">=</span><span style="color:#e6db74">'q_acted'</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># The optimization target defined by the Bellman equation and the target network.</span>
+</span></span><span style="display:flex;"><span>max_q_next_by_target <span style="color:#f92672">=</span> tf<span style="color:#f92672">.</span>reduce_max(q_target, axis<span style="color:#f92672">=-</span><span style="color:#ae81ff">1</span>)
+</span></span><span style="display:flex;"><span>y <span style="color:#f92672">=</span> rewards <span style="color:#f92672">+</span> (<span style="color:#ae81ff">1.</span> <span style="color:#f92672">-</span> done_flags) <span style="color:#f92672">*</span> gamma <span style="color:#f92672">*</span> max_q_next_by_target
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># The loss measures the mean squared error between prediction and target.</span>
+</span></span><span style="display:flex;"><span>loss <span style="color:#f92672">=</span> tf<span style="color:#f92672">.</span>reduce_mean(tf<span style="color:#f92672">.</span>square(pred <span style="color:#f92672">-</span> tf<span style="color:#f92672">.</span>stop_gradient(y)), name<span style="color:#f92672">=</span><span style="color:#e6db74">"loss_mse_train"</span>)
+</span></span><span style="display:flex;"><span>optimizer <span style="color:#f92672">=</span> tf<span style="color:#f92672">.</span>train<span style="color:#f92672">.</span>AdamOptimizer(<span style="color:#ae81ff">0.001</span>)<span style="color:#f92672">.</span>minimize(loss, name<span style="color:#f92672">=</span><span style="color:#e6db74">"adam_optim"</span>)
+</span></span></code></pre></div><p>Note that <a href="https://www.tensorflow.org/api_docs/python/tf/stop_gradient">tf.stop_gradient()</a> on the target y, because the target network should stay fixed during the loss-minimizing gradient update.</p>
+<figure>
+<img src="https://lilianweng.github.io/posts/2018-05-05-drl-implementation/dqn-tensorboard-graph.png"/>
+<p>The target network is updated by copying the primary Q network parameters over every <code>C</code> number of steps (“hard update”) or polyak averaging towards the primary network (“soft update”)</p>
+<div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;" tabindex="0"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#75715e"># Get all the variables in the Q primary network.</span>
+</span></span><span style="display:flex;"><span>q_vars <span style="color:#f92672">=</span> tf<span style="color:#f92672">.</span>get_collection(tf<span style="color:#f92672">.</span>GraphKeys<span style="color:#f92672">.</span>GLOBAL_VARIABLES, scope<span style="color:#f92672">=</span><span style="color:#e6db74">"Q_primary"</span>)
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Get all the variables in the Q target network.</span>
+</span></span><span style="display:flex;"><span>q_target_vars <span style="color:#f92672">=</span> tf<span style="color:#f92672">.</span>get_collection(tf<span style="color:#f92672">.</span>GraphKeys<span style="color:#f92672">.</span>GLOBAL_VARIABLES, scope<span style="color:#f92672">=</span><span style="color:#e6db74">"Q_target"</span>)
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">assert</span> len(q_vars) <span style="color:#f92672">==</span> len(q_target_vars)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">update_target_q_net_hard</span>():
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Hard update</span>
+</span></span><span style="display:flex;"><span>    sess<span style="color:#f92672">.</span>run([v_t<span style="color:#f92672">.</span>assign(v) <span style="color:#66d9ef">for</span> v_t, v <span style="color:#f92672">in</span> zip(q_target_vars, q_vars)])
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">update_target_q_net_soft</span>(tau<span style="color:#f92672">=</span><span style="color:#ae81ff">0.05</span>):
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Soft update: polyak averaging.</span>
+</span></span><span style="display:flex;"><span>    sess<span style="color:#f92672">.</span>run([v_t<span style="color:#f92672">.</span>assign(v_t <span style="color:#f92672">*</span> (<span style="color:#ae81ff">1.</span> <span style="color:#f92672">-</span> tau) <span style="color:#f92672">+</span> v <span style="color:#f92672">*</span> tau) <span style="color:#66d9ef">for</span> v_t, v <span style="color:#f92672">in</span> zip(q_target_vars, q_vars)])
+</span></span></code></pre></div><h2 id="double-q-learning">Double Q-Learning<a aria-hidden="true" class="anchor" hidden="" href="#double-q-learning">#</a></h2>
+<p>If we look into the standard form of the Q value target, $Y(s, a) = r + \gamma \max_{a’ \in \mathcal{A}} Q_\theta (s’, a’)$, it is easy to notice that we use $Q_\theta$ to select the best next action at state s’ and then apply the action value predicted by the same $Q_\theta$. This two-step reinforcing procedure could potentially lead to overestimation of an (already) overestimated value, further leading to training instability. The solution proposed by double Q-learning (<a href="http://papers.nips.cc/paper/3964-double-q-learning.pdf">Hasselt, 2010</a>) is to decouple the action selection and action value estimation by using two Q networks, $Q_1$ and $Q_2$: when $Q_1$ is being updated, $Q_2$ decides the best next action, and vice versa.</p>
+<div>
+$$
+Y_1(s, a, r, s') = r + \gamma Q_1 (s', \arg\max_{a' \in \mathcal{A}}Q_2(s', a'))\\
+Y_2(s, a, r, s') = r + \gamma Q_2 (s', \arg\max_{a' \in \mathcal{A}}Q_1(s', a'))
+$$
+</div>
+<p>To incorporate double Q-learning into DQN, the minimum modification (<a href="https://arxiv.org/pdf/1509.06461.pdf">Hasselt, Guez, &amp; Silver, 2016</a>) is to use the primary Q network to select the action while the action value is estimated by the target network:</p>
+<div>
+$$
+Y(s, a, r, s') = r + \gamma Q_{\theta^{-}}(s', \arg\max_{a' \in \mathcal{A}} Q_\theta(s', a'))
+$$
+</div>
+<p>In the code, we add a new tensor for getting the action selected by the primary Q network as the input and a tensor operation for selecting this action.</p>
+<div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;" tabindex="0"><code class="language-python" data-lang="python"><span style="display:flex;"><span>actions_next <span style="color:#f92672">=</span> tf<span style="color:#f92672">.</span>placeholder(tf<span style="color:#f92672">.</span>int32, shape<span style="color:#f92672">=</span>(<span style="color:#66d9ef">None</span>,), name<span style="color:#f92672">=</span><span style="color:#e6db74">'action_next'</span>)
+</span></span><span style="display:flex;"><span>actions_selected_by_q <span style="color:#f92672">=</span> tf<span style="color:#f92672">.</span>argmax(q, axis<span style="color:#f92672">=-</span><span style="color:#ae81ff">1</span>, name<span style="color:#f92672">=</span><span style="color:#e6db74">'action_selected'</span>)
+</span></span></code></pre></div><p>The prediction target y in the loss function becomes:</p>
+<div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;" tabindex="0"><code class="language-python" data-lang="python"><span style="display:flex;"><span>actions_next_flatten <span style="color:#f92672">=</span> actions_next <span style="color:#f92672">+</span> tf<span style="color:#f92672">.</span>range(<span style="color:#ae81ff">0</span>, batch_size) <span style="color:#f92672">*</span> q_target<span style="color:#f92672">.</span>shape[<span style="color:#ae81ff">1</span>]
+</span></span><span style="display:flex;"><span>max_q_next_target <span style="color:#f92672">=</span> tf<span style="color:#f92672">.</span>gather(tf<span style="color:#f92672">.</span>reshape(q_target, [<span style="color:#f92672">-</span><span style="color:#ae81ff">1</span>]), actions_next_flatten)
+</span></span><span style="display:flex;"><span>y <span style="color:#f92672">=</span> rewards <span style="color:#f92672">+</span> (<span style="color:#ae81ff">1.</span> <span style="color:#f92672">-</span> done_flags) <span style="color:#f92672">*</span> gamma <span style="color:#f92672">*</span> max_q_next_by_target
+</span></span></code></pre></div><p>Here I used <a href="https://www.tensorflow.org/api_docs/python/tf/gather">tf.gather()</a> to select the action values of interests.</p>
+<figure>
+<img src="https://lilianweng.github.io/posts/2018-05-05-drl-implementation/tf_gather.png" style="width: 60%;"/>
+<figcaption>(Image source: <a ref="https://www.tensorflow.org/api_docs/python/tf/gather" target="_blank">tf.gather() docs</a>)</figcaption>
+</figure>
+<p>During the episode rollout, we compute the <code>actions_next</code> by feeding the next states’ data into the <code>actions_selected_by_q</code> operation.</p>
+<div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;" tabindex="0"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#75715e"># batch_data is a dict with keys, ‘s', ‘a', ‘r', ‘s_next' and ‘done', containing a batch of transitions.</span>
+</span></span><span style="display:flex;"><span>actions_next <span style="color:#f92672">=</span> sess<span style="color:#f92672">.</span>run(actions_selected_by_q, {states: batch_data[<span style="color:#e6db74">'s_next'</span>]})
+</span></span></code></pre></div><h2 id="dueling-q-network">Dueling Q-Network<a aria-hidden="true" class="anchor" hidden="" href="#dueling-q-network">#</a></h2>
+<p>The dueling Q-network (<a href="https://arxiv.org/pdf/1511.06581.pdf">Wang et al., 2016</a>) is equipped with an enhanced network architecture: the output layer branches out into two heads, one for predicting state value, V, and the other for <a href="https://lilianweng.github.io/posts/2018-02-19-rl-overview/#value-function">advantage</a>, A. The Q-value is then reconstructed, $Q(s, a) = V(s) + A(s, a)$.</p>
+<div>
+$$
+\begin{aligned}
+A(s, a) &amp;= Q(s, a) - V(s)\\
+V(s) &amp;= \sum_a Q(s, a) \pi(a \vert s) = \sum_a (V(s) + A(s, a)) \pi(a \vert s) = V(s) + \sum_a A(s, a)\pi(a \vert s)\\
+\text{Thus, }&amp; \sum_a A(s, a)\pi(a \vert s) = 0
+\end{aligned}
+$$
+</div>
+<p>To make sure the estimated advantage values sum up to zero, $\sum_a A(s, a)\pi(a \vert s) = 0$, we deduct the mean value from the prediction.</p>
+<div>
+$$
+Q(s, a) = V(s) + (A(s, a) - \frac{1}{|\mathcal{A}|} \sum_a A(s, a))
+$$
+</div>
+<p>The code change is straightforward:</p>
+<div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;" tabindex="0"><code class="language-python" data-lang="python"><span style="display:flex;"><span>q_hidden <span style="color:#f92672">=</span> dense_nn(states, [<span style="color:#ae81ff">32</span>], name<span style="color:#f92672">=</span><span style="color:#e6db74">'Q_primary_hidden'</span>)
+</span></span><span style="display:flex;"><span>adv <span style="color:#f92672">=</span> dense_nn(q_hidden, [<span style="color:#ae81ff">32</span>, env<span style="color:#f92672">.</span>action_space<span style="color:#f92672">.</span>n], name<span style="color:#f92672">=</span><span style="color:#e6db74">'Q_primary_adv'</span>)
+</span></span><span style="display:flex;"><span>v <span style="color:#f92672">=</span> dense_nn(q_hidden, [<span style="color:#ae81ff">32</span>, <span style="color:#ae81ff">1</span>], name<span style="color:#f92672">=</span><span style="color:#e6db74">'Q_primary_v'</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Average dueling</span>
+</span></span><span style="display:flex;"><span>q <span style="color:#f92672">=</span> v <span style="color:#f92672">+</span> (adv <span style="color:#f92672">-</span> tf<span style="color:#f92672">.</span>reduce_mean(adv, reduction_indices<span style="color:#f92672">=</span><span style="color:#ae81ff">1</span>, keepdims<span style="color:#f92672">=</span><span style="color:#66d9ef">True</span>))
+</span></span></code></pre></div><figure>
+<img src="https://lilianweng.github.io/posts/2018-05-05-drl-implementation/dueling-q-network.png"/>
+<figcaption>(Image source: <a href="https://arxiv.org/pdf/1511.06581.pdf" target="_blank">Wang et al., 2016</a>)</figcaption>
+</figure>
+<p>Check the <a href="https://github.com/lilianweng/deep-reinforcement-learning-gym/blob/master/playground/policies/dqn.py">code</a> for the complete flow.</p>
+<h1 id="monte-carlo-policy-gradient">Monte-Carlo Policy Gradient<a aria-hidden="true" class="anchor" hidden="" href="#monte-carlo-policy-gradient">#</a></h1>
+<p>I reviewed a number of popular policy gradient methods in my <a href="https://lilianweng.github.io/posts/2018-04-08-policy-gradient/">last post</a>. Monte-Carlo policy gradient, also known as <a href="https://lilianweng.github.io/posts/2018-04-08-policy-gradient/#reinforce">REINFORCE</a>, is a classic on-policy method that learns the policy model explicitly. It uses the return estimated from a full on-policy trajectory and updates the policy parameters with policy gradient.</p>
+<p>The returns are computed during rollouts and then fed into the Tensorflow graph as inputs.</p>
+<div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;" tabindex="0"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#75715e"># Inputs</span>
+</span></span><span style="display:flex;"><span>states <span style="color:#f92672">=</span> tf<span style="color:#f92672">.</span>placeholder(tf<span style="color:#f92672">.</span>float32, shape<span style="color:#f92672">=</span>(<span style="color:#66d9ef">None</span>, obs_size), name<span style="color:#f92672">=</span><span style="color:#e6db74">'state'</span>)
+</span></span><span style="display:flex;"><span>actions <span style="color:#f92672">=</span> tf<span style="color:#f92672">.</span>placeholder(tf<span style="color:#f92672">.</span>int32, shape<span style="color:#f92672">=</span>(<span style="color:#66d9ef">None</span>,), name<span style="color:#f92672">=</span><span style="color:#e6db74">'action'</span>)
+</span></span><span style="display:flex;"><span>returns <span style="color:#f92672">=</span> tf<span style="color:#f92672">.</span>placeholder(tf<span style="color:#f92672">.</span>float32, shape<span style="color:#f92672">=</span>(<span style="color:#66d9ef">None</span>,), name<span style="color:#f92672">=</span><span style="color:#e6db74">'return'</span>)
+</span></span></code></pre></div><p>The policy network is contructed. We update the policy parameters by minimizing the loss function, $\mathcal{L} = - (G_t - V(s)) \log \pi(a \vert s)$.
+<a href="https://www.tensorflow.org/api_docs/python/tf/nn/sparse_softmax_cross_entropy_with_logits">tf.nn.sparse_softmax_cross_entropy_with_logits()</a> asks for the raw logits as inputs, rather then the probabilities after softmax, and that’s why we do not have a softmax layer on top of the policy network.</p>
+<div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;" tabindex="0"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#75715e"># Policy network</span>
+</span></span><span style="display:flex;"><span>pi <span style="color:#f92672">=</span> dense_nn(states, [<span style="color:#ae81ff">32</span>, <span style="color:#ae81ff">32</span>, env<span style="color:#f92672">.</span>action_space<span style="color:#f92672">.</span>n], name<span style="color:#f92672">=</span><span style="color:#e6db74">'pi_network'</span>)
+</span></span><span style="display:flex;"><span>sampled_actions <span style="color:#f92672">=</span> tf<span style="color:#f92672">.</span>squeeze(tf<span style="color:#f92672">.</span>multinomial(pi, <span style="color:#ae81ff">1</span>))  <span style="color:#75715e"># For sampling actions according to probabilities.</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">with</span> tf<span style="color:#f92672">.</span>variable_scope(<span style="color:#e6db74">'pi_optimize'</span>):
+</span></span><span style="display:flex;"><span>    loss_pi <span style="color:#f92672">=</span> tf<span style="color:#f92672">.</span>reduce_mean(
+</span></span><span style="display:flex;"><span>        returns <span style="color:#f92672">*</span> tf<span style="color:#f92672">.</span>nn<span style="color:#f92672">.</span>sparse_softmax_cross_entropy_with_logits(
+</span></span><span style="display:flex;"><span>            logits<span style="color:#f92672">=</span>pi, labels<span style="color:#f92672">=</span>actions), name<span style="color:#f92672">=</span><span style="color:#e6db74">'loss_pi'</span>)
+</span></span><span style="display:flex;"><span>    optim_pi <span style="color:#f92672">=</span> tf<span style="color:#f92672">.</span>train<span style="color:#f92672">.</span>AdamOptimizer(<span style="color:#ae81ff">0.001</span>)<span style="color:#f92672">.</span>minimize(loss_pi, name<span style="color:#f92672">=</span><span style="color:#e6db74">'adam_optim_pi'</span>)
+</span></span></code></pre></div><p>During the episode rollout, the return is calculated as follows:</p>
+<div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;" tabindex="0"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#75715e"># env = gym.make(...)</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># gamma = 0.99</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># sess = tf.Session(...)</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">act</span>(ob):
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> sess<span style="color:#f92672">.</span>run(sampled_actions, {states: [ob]})
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">for</span> _ <span style="color:#f92672">in</span> range(n_episodes):
+</span></span><span style="display:flex;"><span>    ob <span style="color:#f92672">=</span> env<span style="color:#f92672">.</span>reset()
+</span></span><span style="display:flex;"><span>    done <span style="color:#f92672">=</span> <span style="color:#66d9ef">False</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    obs <span style="color:#f92672">=</span> []
+</span></span><span style="display:flex;"><span>    actions <span style="color:#f92672">=</span> []
+</span></span><span style="display:flex;"><span>    rewards <span style="color:#f92672">=</span> []
+</span></span><span style="display:flex;"><span>    returns <span style="color:#f92672">=</span> []
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">while</span> <span style="color:#f92672">not</span> done:
+</span></span><span style="display:flex;"><span>        a <span style="color:#f92672">=</span> act(ob)
+</span></span><span style="display:flex;"><span>        new_ob, r, done, info <span style="color:#f92672">=</span> env<span style="color:#f92672">.</span>step(a)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        obs<span style="color:#f92672">.</span>append(ob)
+</span></span><span style="display:flex;"><span>        actions<span style="color:#f92672">.</span>append(a)
+</span></span><span style="display:flex;"><span>        rewards<span style="color:#f92672">.</span>append(r)
+</span></span><span style="display:flex;"><span>        ob <span style="color:#f92672">=</span> new_ob
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Estimate returns backwards.</span>
+</span></span><span style="display:flex;"><span>    return_so_far <span style="color:#f92672">=</span> <span style="color:#ae81ff">0.0</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">for</span> r <span style="color:#f92672">in</span> rewards[::<span style="color:#f92672">-</span><span style="color:#ae81ff">1</span>]:
+</span></span><span style="display:flex;"><span>        return_so_far <span style="color:#f92672">=</span> gamma <span style="color:#f92672">*</span> return_so_far <span style="color:#f92672">+</span> r
+</span></span><span style="display:flex;"><span>        returns<span style="color:#f92672">.</span>append(return_so_far)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    returns <span style="color:#f92672">=</span> returns[::<span style="color:#f92672">-</span><span style="color:#ae81ff">1</span>]
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Update the policy network with the data from one episode.</span>
+</span></span><span style="display:flex;"><span>    sess<span style="color:#f92672">.</span>run([optim_pi], feed_dict<span style="color:#f92672">=</span>{
+</span></span><span style="display:flex;"><span>        states: np<span style="color:#f92672">.</span>array(obs),
+</span></span><span style="display:flex;"><span>        actions: np<span style="color:#f92672">.</span>array(actions),
+</span></span><span style="display:flex;"><span>        returns: np<span style="color:#f92672">.</span>array(returns),
+</span></span><span style="display:flex;"><span>    })
+</span></span></code></pre></div><p>The full implementation of REINFORCE is <a href="https://github.com/lilianweng/deep-reinforcement-learning-gym/blob/master/playground/policies/reinforce.py">here</a>.</p>
+<h1 id="actor-critic">Actor-Critic<a aria-hidden="true" class="anchor" hidden="" href="#actor-critic">#</a></h1>
+<p>The <a href="https://lilianweng.github.io/posts/2018-04-08-policy-gradient/#actor-critic">actor-critic</a> algorithm learns two models at the same time, the actor for learning the best policy and the critic for estimating the state value.</p>
+<ol>
+<li>Initialize the actor network, $\pi(a \vert s)$ and the critic, $V(s)$</li>
+<li>Collect a new transition (s, a, r, s’): Sample the action $a \sim \pi(a \vert s)$ for the current state s, and get the reward r and the next state s'.</li>
+<li>Compute the TD target during episode rollout, $G_t = r + \gamma V(s’)$ and TD error, $\delta_t = r + \gamma V(s’) - V(s)$.</li>
+<li>Update the critic network by minimizing the critic loss: $L_c = (V(s) - G_t)$.</li>
+<li>Update the actor network by minimizing the actor loss: $L_a = - \delta_t \log \pi(a \vert s)$.</li>
+<li>Set s’ = s and repeat step 2.-5.</li>
+</ol>
+<p>Overall the implementation looks pretty similar to REINFORCE with an extra critic network. The full implementation is here.</p>
+<div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;" tabindex="0"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#75715e"># Inputs</span>
+</span></span><span style="display:flex;"><span>states <span style="color:#f92672">=</span> tf<span style="color:#f92672">.</span>placeholder(tf<span style="color:#f92672">.</span>float32, shape<span style="color:#f92672">=</span>(<span style="color:#66d9ef">None</span>, observation_size), name<span style="color:#f92672">=</span><span style="color:#e6db74">'state'</span>)
+</span></span><span style="display:flex;"><span>actions <span style="color:#f92672">=</span> tf<span style="color:#f92672">.</span>placeholder(tf<span style="color:#f92672">.</span>int32, shape<span style="color:#f92672">=</span>(<span style="color:#66d9ef">None</span>,), name<span style="color:#f92672">=</span><span style="color:#e6db74">'action'</span>)
+</span></span><span style="display:flex;"><span>td_targets <span style="color:#f92672">=</span> tf<span style="color:#f92672">.</span>placeholder(tf<span style="color:#f92672">.</span>float32, shape<span style="color:#f92672">=</span>(<span style="color:#66d9ef">None</span>,), name<span style="color:#f92672">=</span><span style="color:#e6db74">'td_target'</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Actor: action probabilities</span>
+</span></span><span style="display:flex;"><span>actor <span style="color:#f92672">=</span> dense_nn(states, [<span style="color:#ae81ff">32</span>, <span style="color:#ae81ff">32</span>, env<span style="color:#f92672">.</span>action_space<span style="color:#f92672">.</span>n], name<span style="color:#f92672">=</span><span style="color:#e6db74">'actor'</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Critic: action value (Q-value)</span>
+</span></span><span style="display:flex;"><span>critic <span style="color:#f92672">=</span> dense_nn(states, [<span style="color:#ae81ff">32</span>, <span style="color:#ae81ff">32</span>, <span style="color:#ae81ff">1</span>], name<span style="color:#f92672">=</span><span style="color:#e6db74">'critic'</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>action_ohe <span style="color:#f92672">=</span> tf<span style="color:#f92672">.</span>one_hot(actions, act_size, <span style="color:#ae81ff">1.0</span>, <span style="color:#ae81ff">0.0</span>, name<span style="color:#f92672">=</span><span style="color:#e6db74">'action_one_hot'</span>)
+</span></span><span style="display:flex;"><span>pred_value <span style="color:#f92672">=</span> tf<span style="color:#f92672">.</span>reduce_sum(critic <span style="color:#f92672">*</span> action_ohe, reduction_indices<span style="color:#f92672">=-</span><span style="color:#ae81ff">1</span>, name<span style="color:#f92672">=</span><span style="color:#e6db74">'q_acted'</span>)
+</span></span><span style="display:flex;"><span>td_errors <span style="color:#f92672">=</span> td_targets <span style="color:#f92672">-</span> tf<span style="color:#f92672">.</span>reshape(pred_value, [<span style="color:#f92672">-</span><span style="color:#ae81ff">1</span>])
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">with</span> tf<span style="color:#f92672">.</span>variable_scope(<span style="color:#e6db74">'critic_train'</span>):
+</span></span><span style="display:flex;"><span>    loss_c <span style="color:#f92672">=</span> tf<span style="color:#f92672">.</span>reduce_mean(tf<span style="color:#f92672">.</span>square(td_errors))
+</span></span><span style="display:flex;"><span>    optim_c <span style="color:#f92672">=</span> tf<span style="color:#f92672">.</span>train<span style="color:#f92672">.</span>AdamOptimizer(<span style="color:#ae81ff">0.01</span>)<span style="color:#f92672">.</span>minimize(loss_c)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">with</span> tf<span style="color:#f92672">.</span>variable_scope(<span style="color:#e6db74">'actor_train'</span>):
+</span></span><span style="display:flex;"><span>    loss_a <span style="color:#f92672">=</span> tf<span style="color:#f92672">.</span>reduce_mean(
+</span></span><span style="display:flex;"><span>        tf<span style="color:#f92672">.</span>stop_gradient(td_errors) <span style="color:#f92672">*</span> tf<span style="color:#f92672">.</span>nn<span style="color:#f92672">.</span>sparse_softmax_cross_entropy_with_logits(
+</span></span><span style="display:flex;"><span>            logits<span style="color:#f92672">=</span>actor, labels<span style="color:#f92672">=</span>actions),
+</span></span><span style="display:flex;"><span>        name<span style="color:#f92672">=</span><span style="color:#e6db74">'loss_actor'</span>)
+</span></span><span style="display:flex;"><span>    optim_a <span style="color:#f92672">=</span> tf<span style="color:#f92672">.</span>train<span style="color:#f92672">.</span>AdamOptimizer(<span style="color:#ae81ff">0.01</span>)<span style="color:#f92672">.</span>minimize(loss_a)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>train_ops <span style="color:#f92672">=</span> [optim_c, optim_a]
+</span></span></code></pre></div><p>The tensorboard graph is always helpful:</p>
+<figure>
+<img src="https://lilianweng.github.io/posts/2018-05-05-drl-implementation/actor-critic-tensorboard-graph.png"/>
+<h1 id="references">References<a aria-hidden="true" class="anchor" hidden="" href="#references">#</a></h1>
+<p>[1] <a href="https://www.tensorflow.org/api_docs/">Tensorflow API Docs</a></p>
+<p>[2] Christopher JCH Watkins, and Peter Dayan. <a href="https://link.springer.com/content/pdf/10.1007/BF00992698.pdf">“Q-learning.”</a> Machine learning 8.3-4 (1992): 279-292.</p>
+<p>[3] Hado Van Hasselt, Arthur Guez, and David Silver. <a href="https://arxiv.org/pdf/1509.06461.pdf">“Deep Reinforcement Learning with Double Q-Learning.”</a> AAAI. Vol. 16. 2016.</p>
+<p>[4] Hado van Hasselt. <a href="http://papers.nips.cc/paper/3964-double-q-learning.pdf">“Double Q-learning.”</a> NIPS, 23:2613–2621, 2010.</p>
+<p>[5] Ziyu Wang, et al. <a href="https://arxiv.org/pdf/1511.06581.pdf">Dueling network architectures for deep reinforcement learning.</a> ICML. 2016.</p>
+</figure></figure></figure></div>
+</body>
+</html>

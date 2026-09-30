@@ -1,0 +1,17 @@
+{
+  "slug": "how-we-build-evals-for-deep-agents",
+  "url": "https://www.langchain.com/blog/how-we-build-evals-for-deep-agents",
+  "title": "How we build evals for Deep Agents",
+  "authors": [
+    "Vivek Trivedy",
+    "Mason Daugherty",
+    "Eugene Yurtsev",
+    "Harrison Chase"
+  ],
+  "date": "March 26, 2026",
+  "categories": [
+    "Deep Agents",
+    "Observability & Evals"
+  ],
+  "read_time_min": "10"
+}

@@ -1,0 +1,14 @@
+{
+  "slug": "customers-lovable",
+  "url": "https://www.langchain.com/blog/customers-lovable",
+  "title": "How Lovable uses LangSmith to debug & monitor agents in production",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "March 25, 2025",
+  "categories": [
+    "Case Studies",
+    "LangSmith"
+  ],
+  "read_time_min": "2"
+}

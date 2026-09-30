@@ -1,0 +1,13 @@
+{
+  "slug": "agent-middleware",
+  "url": "https://www.langchain.com/blog/agent-middleware",
+  "title": "Agent Middleware",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "September 8, 2025",
+  "categories": [
+    "Agent Architecture"
+  ],
+  "read_time_min": "5"
+}

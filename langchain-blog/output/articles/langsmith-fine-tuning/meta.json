@@ -1,0 +1,16 @@
+{
+  "slug": "langsmith-fine-tuning",
+  "url": "https://www.langchain.com/blog/langsmith-fine-tuning",
+  "title": "Introducing LangSmith Fine-Tuning",
+  "authors": [
+    "Ankush Gola",
+    "Jake Broekhuizen",
+    "Vivek Trivedy"
+  ],
+  "date": "September 24, 2026",
+  "categories": [
+    "LangChain Labs",
+    "LangSmith"
+  ],
+  "read_time_min": "8"
+}

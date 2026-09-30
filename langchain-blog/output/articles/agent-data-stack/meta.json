@@ -1,0 +1,13 @@
+{
+  "slug": "agent-data-stack",
+  "url": "https://www.langchain.com/blog/agent-data-stack",
+  "title": "How we built LangChain’s agent-first data stack",
+  "authors": [
+    "Emily Hawkins"
+  ],
+  "date": "July 27, 2026",
+  "categories": [
+    "Agent Architecture"
+  ],
+  "read_time_min": "14"
+}

@@ -1,0 +1,13 @@
+{
+  "slug": "agentic-rag-with-langgraph",
+  "url": "https://www.langchain.com/blog/agentic-rag-with-langgraph",
+  "title": "Self-Reflective RAG with LangGraph",
+  "authors": [
+    "Ankush Gola"
+  ],
+  "date": "February 7, 2024",
+  "categories": [
+    "LangGraph"
+  ],
+  "read_time_min": "6"
+}

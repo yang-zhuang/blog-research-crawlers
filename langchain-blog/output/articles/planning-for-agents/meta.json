@@ -1,0 +1,15 @@
+{
+  "slug": "planning-for-agents",
+  "url": "https://www.langchain.com/blog/planning-for-agents",
+  "title": "Planning for Agents",
+  "authors": [
+    "Harrison Chase"
+  ],
+  "date": "July 20, 2024",
+  "categories": [
+    "Harrison's In the Loop",
+    "Deployment",
+    "Agent Architecture"
+  ],
+  "read_time_min": "6"
+}

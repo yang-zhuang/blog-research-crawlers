@@ -1,0 +1,14 @@
+{
+  "slug": "mental-health-therapy-as-an-llm-state-machine",
+  "url": "https://www.langchain.com/blog/mental-health-therapy-as-an-llm-state-machine",
+  "title": "Mental Health Therapy as an LLM State Machine",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "January 26, 2024",
+  "categories": [
+    "Observability & Evals",
+    "Agent Architecture"
+  ],
+  "read_time_min": "6"
+}

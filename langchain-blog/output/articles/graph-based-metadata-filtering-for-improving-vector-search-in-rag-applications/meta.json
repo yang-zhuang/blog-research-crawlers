@@ -1,0 +1,13 @@
+{
+  "slug": "graph-based-metadata-filtering-for-improving-vector-search-in-rag-applications",
+  "url": "https://www.langchain.com/blog/graph-based-metadata-filtering-for-improving-vector-search-in-rag-applications",
+  "title": "Graph-based metadata filtering for improving vector search in RAG applications",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "April 25, 2024",
+  "categories": [
+    "Tutorials & How-Tos"
+  ],
+  "read_time_min": "11"
+}

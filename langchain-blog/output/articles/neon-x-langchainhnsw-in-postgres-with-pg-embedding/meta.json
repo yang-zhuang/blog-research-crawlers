@@ -1,0 +1,14 @@
+{
+  "slug": "neon-x-langchainhnsw-in-postgres-with-pg-embedding",
+  "url": "https://www.langchain.com/blog/neon-x-langchainhnsw-in-postgres-with-pg-embedding",
+  "title": "Neon x LangChain: HNSW in Postgres with pg_embedding",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "July 12, 2023",
+  "categories": [
+    "Company Announcements",
+    "Observability & Evals"
+  ],
+  "read_time_min": "4"
+}

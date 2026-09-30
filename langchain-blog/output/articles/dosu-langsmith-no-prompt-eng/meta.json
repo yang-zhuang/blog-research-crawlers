@@ -1,0 +1,14 @@
+{
+  "slug": "dosu-langsmith-no-prompt-eng",
+  "url": "https://www.langchain.com/blog/dosu-langsmith-no-prompt-eng",
+  "title": "How Dosu Used LangSmith to Achieve a 30% Accuracy Improvement with No Prompt Engineering",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "May 2, 2024",
+  "categories": [
+    "Case Studies",
+    "LangSmith"
+  ],
+  "read_time_min": "6"
+}

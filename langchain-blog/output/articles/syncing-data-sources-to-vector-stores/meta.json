@@ -1,0 +1,13 @@
+{
+  "slug": "syncing-data-sources-to-vector-stores",
+  "url": "https://www.langchain.com/blog/syncing-data-sources-to-vector-stores",
+  "title": "Syncing data sources to vector stores",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "September 6, 2023",
+  "categories": [
+    "Observability & Evals"
+  ],
+  "read_time_min": "4"
+}

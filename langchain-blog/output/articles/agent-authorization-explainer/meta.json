@@ -1,0 +1,14 @@
+{
+  "slug": "agent-authorization-explainer",
+  "url": "https://www.langchain.com/blog/agent-authorization-explainer",
+  "title": "Securing your agents with authentication and authorization",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "October 13, 2025",
+  "categories": [
+    "Deep Agents",
+    "Tutorials & How-Tos"
+  ],
+  "read_time_min": "6"
+}

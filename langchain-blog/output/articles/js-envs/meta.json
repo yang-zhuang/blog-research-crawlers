@@ -1,0 +1,15 @@
+{
+  "slug": "js-envs",
+  "url": "https://www.langchain.com/blog/js-envs",
+  "title": "Announcing LangChainJS Support for Multiple JS Environments",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "April 11, 2023",
+  "categories": [
+    "Company Announcements",
+    "LangChain",
+    "Open Source"
+  ],
+  "read_time_min": "3"
+}

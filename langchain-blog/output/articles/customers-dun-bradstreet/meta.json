@@ -1,0 +1,15 @@
+{
+  "slug": "customers-dun-bradstreet",
+  "url": "https://www.langchain.com/blog/customers-dun-bradstreet",
+  "title": "How Dun & Bradstreet’s ChatD&B™ uses LangChain and LangSmith to deliver trusted, data-driven AI insights",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "November 18, 2024",
+  "categories": [
+    "Case Studies",
+    "LangChain",
+    "LangSmith"
+  ],
+  "read_time_min": "4"
+}

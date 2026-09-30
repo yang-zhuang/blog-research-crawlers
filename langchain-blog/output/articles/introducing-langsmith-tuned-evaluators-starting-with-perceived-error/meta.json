@@ -1,0 +1,16 @@
+{
+  "slug": "introducing-langsmith-tuned-evaluators-starting-with-perceived-error",
+  "url": "https://www.langchain.com/blog/introducing-langsmith-tuned-evaluators-starting-with-perceived-error",
+  "title": "Introducing LangSmith Tuned Evaluators, starting with Perceived Error",
+  "authors": [
+    "Jake Broekhuizen",
+    "Shamik Karkhanis",
+    "Vivek Trivedy"
+  ],
+  "date": "August 18, 2026",
+  "categories": [
+    "LangSmith",
+    "Observability & Evals"
+  ],
+  "read_time_min": "5"
+}

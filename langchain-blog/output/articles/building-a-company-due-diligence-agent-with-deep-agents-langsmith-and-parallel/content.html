@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Building a company due diligence agent with Deep Agents, LangSmith and Parallel</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.7 -apple-system, "Segoe UI", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+</style>
+</head>
+<body>
+<div class="text-rich-text-v2-blog-post google-next w-richtext" fs-toc-element="contents" fs-toc-offsettop="8rem"><p><em>Automate multi-step company research with agentic orchestration and structured web intelligence.</em></p><p>‍</p><p>Company due diligence is a workflow that shows up everywhere in financial services. PE analysts screen deals, bank credit teams assess borrowers, compliance teams onboard new entities, insurance underwriters evaluate commercial policyholders. The research follows a consistent pattern. Take a company, investigate it across several dimensions, produce a structured intelligence report where every claim has a source trail.</p><p>This cookbook builds an agent that automates that workflow by combining LangChain's <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="bd9c4115-bdc3-14d1-ec98-3c27286aad0d" data-wf-native-id-path="bd9c4115-bdc3-14d1-ec98-3c27286aad0d" href="https://docs.langchain.com/oss/python/deepagents/overview">Deep Agents</a> for orchestration and <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="bd9c4115-bdc3-14d1-ec98-3c27286aad10" data-wf-native-id-path="bd9c4115-bdc3-14d1-ec98-3c27286aad10" href="https://docs.parallel.ai/task-api/task-quickstart">Parallel's Task API</a> for web research. Deep Agents handles planning, subagent delegation, and context management. Parallel handles the actual research, returning structured findings with per-field citations, reasoning traces, and calibrated confidence scores via <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="bd9c4115-bdc3-14d1-ec98-3c27286aad13" data-wf-native-id-path="bd9c4115-bdc3-14d1-ec98-3c27286aad13" href="https://docs.parallel.ai/task-api/guides/access-research-basis">Basis</a>. When findings from one track raise new questions, Parallel's <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="bd9c4115-bdc3-14d1-ec98-3c27286aad16" data-wf-native-id-path="bd9c4115-bdc3-14d1-ec98-3c27286aad16" href="https://docs.parallel.ai/task-api/guides/interactions">interactive research</a> feature lets the agent chain follow-up queries with full context from the prior research thread.<br/></p><h2>Overview</h2><p>The agent orchestrates five research tracks, each handled by a dedicated subagent:</p><ul role="list"><li><strong>Corporate profile</strong> — legal entity structure, key officers, founding history, headcount, office locations</li><li><strong>Financial health</strong> — funding history, revenue signals, valuation indicators, profitability markers</li><li><strong>Litigation and regulatory</strong> — lawsuits, SEC filings, sanctions screening, regulatory actions, settlements</li><li><strong>News and reputation</strong> — recent press coverage, leadership changes, controversy flags, media sentiment</li><li><strong>Competitive landscape</strong> — identifies the top three direct competitors and the target's positioning</li></ul><p>Once <code>competitive-landscape</code> returns its named list, the orchestrator dispatches a separate <code>competitor-analysis</code> subagent <strong>once per competitor</strong>, in parallel — the canonical Deep Agents fan-out shape, with each instance running in its own isolated context. The orchestrator then reads every workpaper, cross-references for contradictions and low-confidence findings, runs ad-hoc lookups via Parallel's Search API when discrepancies surface, and writes the final report with risk flags and citation trails.</p><p>DD requires this multi-step architecture because earlier findings change what needs to be investigated next. If the corporate profile reveals the target is a subsidiary, the financial analysis needs to cover the parent. If the litigation scan surfaces an SEC investigation, the risk assessment changes. Deep Agents' planning tool lets the orchestrator adapt when findings shift the research plan.</p><p>Each research track uses a <code>pro-fast</code> processor Task API call. Validated end-to-end on Rivian Automotive (NASDAQ: RIVN): nine calls in ~23 minutes. See <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="d8238095-9235-5acd-fc77-9b56779f35bf" data-wf-native-id-path="d8238095-9235-5acd-fc77-9b56779f35bf" href="https://docs.parallel.ai/getting-started/pricing">Parallel pricing</a> for current rates.</p><h2>Implementation</h2><pre class="w-code-block" contenteditable="false" style="display:block;overflow-x:auto;background:#2b2b2b;color:#f8f8f2;padding:0.5em"><code class="language-python" style="white-space:pre-wrap"><span><span>uv pip install deepagents langchain-parallel langchain-anthropic</span></span></code></pre><pre class="w-code-block" contenteditable="false" style="display:block;overflow-x:auto;background:#2b2b2b;color:#f8f8f2;padding:0.5em"><code class="language-python" style="white-space:pre-wrap"><span><span>export ANTHROPIC_API_KEY=</span><span style="color:#abe338">"your-anthropic-api-key"</span><span>
+</span></span><span><span>export PARALLEL_API_KEY=</span><span style="color:#abe338">"your-parallel-api-key"</span><span>
+</span></span><span></span></code></pre><h3>Defining the Parallel research tools</h3><p>We define two tools. The first wraps Parallel's Task API for structured research with Basis-aware confidence handling. The second uses the LangChain integration's web search tool for quick factual lookups during synthesis.</p><pre class="w-code-block" contenteditable="false" style="display:block;overflow-x:auto;background:#2b2b2b;color:#f8f8f2;padding:0.5em"><code class="language-python" style="white-space:pre-wrap"><span><span style="color:#dcc6e0">from</span><span> typing </span><span style="color:#dcc6e0">import</span><span> </span><span style="color:#f5ab35">Optional</span><span>
+</span></span><span>
+</span><span><span></span><span style="color:#dcc6e0">from</span><span> langchain_core.tools </span><span style="color:#dcc6e0">import</span><span> tool
+</span></span><span><span></span><span style="color:#dcc6e0">from</span><span> langchain_parallel </span><span style="color:#dcc6e0">import</span><span> (
+</span></span><span>    ParallelTaskRunTool,
+</span><span>    ParallelWebSearchTool,
+</span><span>    parse_basis,
+</span><span>)
+</span><span>
+</span><span>
+</span><span><span></span><span style="color:#f5ab35">@tool</span><span>
+</span></span><span><span></span><span class="hljs-function" style="color:#dcc6e0">def</span><span class="hljs-function"> </span><span class="hljs-function" style="color:#00e0e0">research_task</span><span class="hljs-function">(</span><span class="hljs-function" style="color:#f5ab35">
+</span></span><span><span class="hljs-function" style="color:#f5ab35">    query: </span><span class="hljs-function" style="color:#f5ab35">str</span><span class="hljs-function" style="color:#f5ab35">,
+</span></span><span><span class="hljs-function" style="color:#f5ab35">    output_description: </span><span class="hljs-function" style="color:#f5ab35">str</span><span class="hljs-function" style="color:#f5ab35">,
+</span></span><span><span class="hljs-function" style="color:#f5ab35">    previous_interaction_id: </span><span class="hljs-function" style="color:#f5ab35">Optional</span><span class="hljs-function" style="color:#f5ab35">[</span><span class="hljs-function" style="color:#f5ab35">str</span><span class="hljs-function" style="color:#f5ab35">] = </span><span class="hljs-function" style="color:#f5ab35">None</span><span class="hljs-function" style="color:#f5ab35">,
+</span></span><span><span class="hljs-function" style="color:#f5ab35"></span><span class="hljs-function">) -&gt; </span><span class="hljs-function" style="color:#f5ab35">dict</span><span class="hljs-function">:</span><span>
+</span></span><span><span>    </span><span style="color:#abe338">"""Run structured web research via Parallel's Task API.
+</span></span><span>
+</span><span>    Returns findings with per-field citations and confidence scores (Basis).
+</span><span>    Use previous_interaction_id to chain follow-up queries that build on
+</span><span>    prior research context.
+</span><span><span style="color:#abe338">    """</span><span>
+</span></span><span>    runner = ParallelTaskRunTool(
+</span><span><span>        processor=</span><span style="color:#abe338">"pro-fast"</span><span>,
+</span></span><span>        task_output_schema=output_description,
+</span><span>    )
+</span><span><span>    invoke_args: </span><span style="color:#f5ab35">dict</span><span> = {</span><span style="color:#abe338">"input"</span><span>: query}
+</span></span><span><span>    </span><span style="color:#dcc6e0">if</span><span> previous_interaction_id:
+</span></span><span><span>        invoke_args[</span><span style="color:#abe338">"previous_interaction_id"</span><span>] = previous_interaction_id
+</span></span><span>
+</span><span>    result = runner.invoke(invoke_args)
+</span><span>    parsed = parse_basis(result)
+</span><span>
+</span><span><span>    output = result[</span><span style="color:#abe338">"output"</span><span>]
+</span></span><span><span>    findings = output.get(</span><span style="color:#abe338">"content"</span><span>) </span><span style="color:#dcc6e0">if</span><span> </span><span style="color:#f5ab35">isinstance</span><span>(output, </span><span style="color:#f5ab35">dict</span><span>) </span><span style="color:#dcc6e0">else</span><span> output
+</span></span><span>
+</span><span><span>    response: </span><span style="color:#f5ab35">dict</span><span> = {
+</span></span><span><span>        </span><span style="color:#abe338">"findings"</span><span>: findings,
+</span></span><span><span>        </span><span style="color:#abe338">"citations_by_field"</span><span>: parsed[</span><span style="color:#abe338">"citations_by_field"</span><span>],
+</span></span><span><span>        </span><span style="color:#abe338">"interaction_id"</span><span>: parsed[</span><span style="color:#abe338">"interaction_id"</span><span>],
+</span></span><span>    }
+</span><span><span>    </span><span style="color:#dcc6e0">if</span><span> parsed[</span><span style="color:#abe338">"low_confidence_fields"</span><span>]:
+</span></span><span><span>        response[</span><span style="color:#abe338">"low_confidence_warning"</span><span>] = (
+</span></span><span><span>            </span><span style="color:#abe338">"These fields came back with low confidence and should be "</span><span>
+</span></span><span><span>            </span><span style="color:#abe338">"verified, ideally by chaining a follow-up query with "</span><span>
+</span></span><span><span>            </span><span style="color:#abe338">"previous_interaction_id: "</span><span>
+</span></span><span><span>            + </span><span style="color:#abe338">", "</span><span>.join(parsed[</span><span style="color:#abe338">"low_confidence_fields"</span><span>])
+</span></span><span>        )
+</span><span><span>    </span><span style="color:#dcc6e0">return</span><span> response
+</span></span><span>
+</span><span>
+</span><span><span></span><span style="color:#d4d0ab"># Quick search tool for fast factual lookups during synthesis</span><span>
+</span></span><span>quick_search = ParallelWebSearchTool()
+</span><span></span></code></pre><p>The tool does three things beyond a raw API call. It calls <code>parse_basis(result)</code> to extract per-field citations and the names of any low-confidence fields. It surfaces those names as an explicit <code>low_confidence_warning</code> in the tool's return value, so the calling subagent's reasoning loop can decide to chain a follow-up. And it returns the <code>interaction_id</code> so the chained call can anchor to the same research thread via <code>previous_interaction_id</code>.<br/></p><h3>Defining the research subagents</h3><p>Each research track gets its own subagent with a specialized system prompt and access to the <code>research_task</code> tool.</p><pre class="w-code-block" contenteditable="false" style="display:block;overflow-x:auto;background:#2b2b2b;color:#f8f8f2;padding:0.5em"><code class="language-python" style="white-space:pre-wrap"><span><span>corporate_profile_subagent = {
+</span></span><span><span>    </span><span style="color:#abe338">"name"</span><span>: </span><span style="color:#abe338">"corporate-profile"</span><span>,
+</span></span><span><span>    </span><span style="color:#abe338">"description"</span><span>: </span><span style="color:#abe338">"Research corporate structure, leadership, founding history, and headcount"</span><span>,
+</span></span><span><span>    </span><span style="color:#abe338">"system_prompt"</span><span>: </span><span style="color:#abe338">"""You are a corporate research analyst.
+</span></span><span>
+</span><span>Given a company, use the research_task tool to find:
+</span><span>- Legal entity name, incorporation state/country, founding date
+</span><span>- Current CEO and key executives (names, titles, approximate tenure)
+</span><span>- Headquarters location and major office locations
+</span><span>- Employee headcount (current and recent trend)
+</span><span>- Corporate structure (parent company, major subsidiaries)
+</span><span>
+</span><span>For the output_description parameter, request these as structured fields.
+</span><span>
+</span><span>If the result includes a low_confidence_warning, chain a follow-up query
+</span><span>using the returned interaction_id to verify the flagged fields.
+</span><span>
+</span><span><span style="color:#abe338">Write your findings (including citations_by_field) to corporate-profile.md."""</span><span>,
+</span></span><span><span>    </span><span style="color:#abe338">"tools"</span><span>: [research_task],
+</span></span><span>}</span></code></pre><p>The other Phase-1 subagents (<code>financial-health</code>, <code>litigation-regulatory</code>, <code>news-reputation</code>, <code>competitive-landscape</code>) follow the same shape with their own focused prompts. The full set is in <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="92e15139-2ad3-6b80-65ae-ff5fc840232c" data-wf-native-id-path="92e15139-2ad3-6b80-65ae-ff5fc840232c" href="https://github.com/parallel-web/parallel-cookbook/blob/306f5f6416817542df78136c412db2ca0bcebf35/python-recipes/parallel-deepagents-due-diligence/agent.py"><code>agent.py</code></a>.</p><p>The Phase-2 fan-out subagent is invoked once per competitor identified by <code>competitive-landscape</code>:</p><pre class="w-code-block" contenteditable="false" style="display:block;overflow-x:auto;background:#2b2b2b;color:#f8f8f2;padding:0.5em"><code class="language-python" style="white-space:pre-wrap"><span><span>competitor_analysis_subagent = {
+</span></span><span><span>    </span><span style="color:#abe338">"name"</span><span>: </span><span style="color:#abe338">"competitor-analysis"</span><span>,
+</span></span><span><span>    </span><span style="color:#abe338">"description"</span><span>: </span><span style="color:#abe338">"Produce a focused profile of one named competitor"</span><span>,
+</span></span><span><span>    </span><span style="color:#abe338">"system_prompt"</span><span>: </span><span style="color:#abe338">"""You are a competitive intelligence researcher.
+</span></span><span>
+</span><span>The orchestrator will pass you a single competitor name and the original
+</span><span>DD target. Make one research_task call requesting:
+</span><span>- Corporate snapshot (HQ, public/private, headcount, founding year)
+</span><span>- Most recent revenue and growth signals
+</span><span>- Funding or market cap status
+</span><span>- Product / positioning vs. the original DD target
+</span><span>- Recent strategic moves in the last 12 months
+</span><span>- Notable strengths and weaknesses relative to the target
+</span><span>
+</span><span><span style="color:#abe338">Write your findings to competitor-&lt;slug&gt;.md."""</span><span>,
+</span></span><span><span>    </span><span style="color:#abe338">"tools"</span><span>: [research_task],
+</span></span><span>} </span></code></pre><h3>Creating the orchestrator agent</h3><p>The main agent coordinates the subagents, reviews findings for contradictions, and produces the final report. We back it with a <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="516b52b1-c77b-65ce-a741-87bbd728b0f3" data-wf-native-id-path="516b52b1-c77b-65ce-a741-87bbd728b0f3" href="https://docs.langchain.com/oss/python/deepagents/backends"><code>FilesystemBackend</code></a> so workpapers and the final memo persist to disk under <code>./reports/</code> rather than evaporating with the agent state.</p><pre class="w-code-block" contenteditable="false" style="display:block;overflow-x:auto;background:#2b2b2b;color:#f8f8f2;padding:0.5em"><code class="language-python" style="white-space:pre-wrap"><span><span style="color:#dcc6e0">from</span><span> pathlib </span><span style="color:#dcc6e0">import</span><span> Path
+</span></span><span>
+</span><span><span></span><span style="color:#dcc6e0">from</span><span> deepagents </span><span style="color:#dcc6e0">import</span><span> create_deep_agent
+</span></span><span><span></span><span style="color:#dcc6e0">from</span><span> deepagents.backends.filesystem </span><span style="color:#dcc6e0">import</span><span> FilesystemBackend
+</span></span><span>
+</span><span><span>REPORTS_DIR = Path(</span><span style="color:#abe338">"./reports"</span><span>)
+</span></span><span><span>REPORTS_DIR.mkdir(parents=</span><span style="color:#f5ab35">True</span><span>, exist_ok=</span><span style="color:#f5ab35">True</span><span>)
+</span></span><span>
+</span><span><span>diligence_instructions = </span><span style="color:#abe338">"""\
+</span></span><span>You are a senior due diligence analyst managing a team of specialized
+</span><span>researchers. Your job is to produce a comprehensive company intelligence
+</span><span>report with verifiable claims.
+</span><span>
+</span><span>## Your Process
+</span><span>
+</span><span>1. **Plan the research**: Use write_todos to lay out the diligence as a
+</span><span>   checklist. Phase 1 dispatches the five Phase-1 subagents. Phase 2
+</span><span>   dispatches one competitor-analysis subagent per competitor identified
+</span><span>   by competitive-landscape.
+</span><span>
+</span><span>2. **Phase 1 — parallel research**: Use the task tool to dispatch
+</span><span>   corporate-profile, financial-health, litigation-regulatory,
+</span><span>   news-reputation, and competitive-landscape concurrently.
+</span><span>
+</span><span>3. **Phase 2 — competitor fan-out**: Read competitive-landscape.md and
+</span><span>   parse the three named competitors. Dispatch a separate
+</span><span>   competitor-analysis subagent instance per competitor, in parallel.
+</span><span>
+</span><span>4. **Review and cross-reference**: Read every workpaper. Look for
+</span><span>   contradictions, low-confidence findings, and gaps. Use quick_search
+</span><span>   for ad-hoc lookups during synthesis.
+</span><span>
+</span><span>5. **Synthesize the report** with: executive summary, corporate profile,
+</span><span>   financial overview, litigation and regulatory risk assessment, news
+</span><span>   and reputation analysis, competitive landscape (with per-competitor
+</span><span>   sub-sections), confidence and verification notes, and key risk flags.
+</span><span>
+</span><span>## Citation and Confidence Guidelines
+</span><span>
+</span><span>- Include source URLs for key claims.
+</span><span>- Call out any finding where confidence was low. These need human verification.
+</span><span>- If two tracks produced contradictory information, note the discrepancy
+</span><span>  explicitly with citations from both sources.
+</span><span><span style="color:#abe338">"""</span><span>
+</span></span><span>
+</span><span>agent = create_deep_agent(
+</span><span><span>    model=</span><span style="color:#abe338">"anthropic:claude-sonnet-4-6"</span><span>,
+</span></span><span>    tools=[quick_search],
+</span><span>    subagents=[
+</span><span>        corporate_profile_subagent,
+</span><span>        financial_health_subagent,
+</span><span>        litigation_subagent,
+</span><span>        news_reputation_subagent,
+</span><span>        competitive_landscape_subagent,
+</span><span>        competitor_analysis_subagent,
+</span><span>    ],
+</span><span>    system_prompt=diligence_instructions,
+</span><span><span>    backend=FilesystemBackend(root_dir=REPORTS_DIR, virtual_mode=</span><span style="color:#f5ab35">True</span><span>),
+</span></span><span>)</span></code></pre><h3>Running the agent</h3><pre class="w-code-block" contenteditable="false" style="display:block;overflow-x:auto;background:#2b2b2b;color:#f8f8f2;padding:0.5em"><code class="language-python" style="white-space:pre-wrap"><span><span>result = agent.invoke({
+</span></span><span><span>    </span><span style="color:#abe338">"messages"</span><span>: [{
+</span></span><span><span>        </span><span style="color:#abe338">"role"</span><span>: </span><span style="color:#abe338">"user"</span><span>,
+</span></span><span><span>        </span><span style="color:#abe338">"content"</span><span>: </span><span style="color:#abe338">"Conduct a full due diligence report on Rivian Automotive"</span><span>,
+</span></span><span>    }]
+</span><span>})
+</span><span>
+</span><span><span></span><span style="color:#f5ab35">print</span><span>(result[</span><span style="color:#abe338">"messages"</span><span>][-</span><span style="color:#f5ab35">1</span><span>].content)</span></span></code></pre><h3>Streaming execution progress</h3><p>For long-running diligence runs, stream the agent's progress to see planning, tool calls, and subagent activity in real time. Pass <code>subgraphs=True</code> to receive events from inside subagent execution.</p><pre class="w-code-block" contenteditable="false" style="display:block;overflow-x:auto;background:#2b2b2b;color:#f8f8f2;padding:0.5em"><code class="language-javascript" style="white-space:pre-wrap"><span><span style="color:#dcc6e0">for</span><span> chunk </span><span style="color:#dcc6e0">in</span><span> agent.stream(
+</span></span><span><span>    {</span><span style="color:#abe338">"messages"</span><span>: [{</span><span style="color:#abe338">"role"</span><span>: </span><span style="color:#abe338">"user"</span><span>, </span><span style="color:#abe338">"content"</span><span>: </span><span style="color:#abe338">"Conduct a full due diligence report on Rivian Automotive"</span><span>}]},
+</span></span><span><span>    stream_mode=</span><span style="color:#abe338">"updates"</span><span>,
+</span></span><span>    subgraphs=True,
+</span><span><span>    version=</span><span style="color:#abe338">"v2"</span><span>,
+</span></span><span>):
+</span><span><span>    </span><span style="color:#dcc6e0">if</span><span> chunk.get(</span><span style="color:#abe338">"type"</span><span>) == </span><span style="color:#abe338">"updates"</span><span>:
+</span></span><span><span>        source = f</span><span style="color:#abe338">"[subagent: {chunk['ns']}]"</span><span> </span><span style="color:#dcc6e0">if</span><span> chunk.get(</span><span style="color:#abe338">"ns"</span><span>) </span><span style="color:#dcc6e0">else</span><span> </span><span style="color:#abe338">"[orchestrator]"</span><span>
+</span></span><span><span>        print(f</span><span style="color:#abe338">"{source} {chunk.get('data')}"</span><span>)</span></span></code></pre><h2>Observability with LangSmith</h2><h3>Why observability matters for FSI</h3><p>In FSI, regulators, auditors, and risk teams increasingly expect firms to reconstruct how AI-assisted outputs were produced, especially when those outputs influence material business decisions. Six months from now, an internal auditor, compliance reviewer, model-risk team, investment committee, or regulator may ask how an AI-assisted diligence memo was produced. Which sources informed each material conclusion? What confidence was attached? Where did a human review or override the output? Was the agent’s process logged well enough to reconstruct? In FSI, “the agent gave me an answer” is not a defensible control posture.</p><p>The agent compounds non-determinism (LLM output, prompt sensitivity, the open web), spends real money on real web research, and ends in a memo a regulator may eventually audit. Every claim has to map back to a primary source with an explicit confidence label, and that mapping has to remain auditable months after the run finishes. Once the agent reaches production, most of its failures surface there too, where pre-launch testing rarely catches them. The trace is the artifact that survives the run.</p><p>This is why the trace matters in FSI specifically:</p><ul role="list"><li><strong>Logging is increasingly mandated.</strong> The EU AI Act requires automatic event logging for high-risk AI systems, and US bank regulators apply model risk management expectations to AI agents in practice even where formal scope is unsettled. The trace is the artifact both frameworks contemplate.</li><li><strong>Decision explainability requires per-claim grounding.</strong> When AI input feeds a regulated decision such as consumer credit, investment recommendations, or any process subject to fiduciary obligations, the institution has to explain how that input was formed. The basis payload (source URLs and per-output confidence) is what makes that explanation reproducible months after the run.</li><li><strong>Third-party AI requires ongoing supervision.</strong> The stack uses an external model provider and an external research API (Parallel). A trace records what was sent to each provider, what came back, and how those outputs influenced the final memo, supporting issue investigation and vendor oversight.</li><li><strong>Operational resilience depends on fast root-cause analysis. </strong>If an agent failure contributes to a material operational disruption or reportable ICT incident, the trace gives teams a concrete starting point for reconstruction, remediation, and reporting.</li></ul><h3>How compliance and audit work today</h3><p>FSI teams already have a system for proving how a research memo was produced: analyst workpapers, citation lists, source approvals, version history, and compliance review. That model works because the analyst is the unit of accountability. When an examiner, auditor, or compliance reviewer asks how a conclusion was reached, the analyst can walk through the reasoning, with workpapers and citations backing up the final deliverable. AI agents change that model.</p><p>The “analyst” is no longer just a person. It is a graph of LLM calls, tool invocations, retrieved sources, intermediate outputs, and state transitions. Unless those steps are captured at runtime, the final memo may survive, but the process that produced it can disappear into logs, context windows, and vendor calls that are difficult to reconstruct later. The trace restores the attach point. It becomes the machine-side workpaper: an inspectable record of which sources informed each material conclusion, what confidence was attached, which tools were called, where human review occurred, and how the final output was produced.</p><h3>What LangSmith captures</h3><p>LangSmith records every Deep Agents step and every <code>ParallelTaskRunTool</code> invocation in this agent: the prompt the subagent constructed, the URLs Parallel returned, the basis payload with confidence, and the structured findings, with no changes to the agent code. Each run is also broken down into per-node cost across every model call, tool call, and subagent, so you can see exactly which step drove which share of tokens and time. When two runs come back at very different cost, the trace shows whether the difference lives in subagent reasoning, additional Parallel calls, or the final synthesis pass.</p><h3>What the trace shows</h3><p>Open any run and the first thing you see is the orchestrator's plan: a four-phase TODO that lays out the research strategy before any subagent runs.</p><figure class="w-richtext-align-fullwidth w-richtext-figure-type-image" style="max-width:1528pxpx"><div><img alt="" loading="lazy" src="https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/69fbd5b1c7636f0d319369f3_01-orchestrator-plan.png"/></div><figcaption><em>Orchestrator's four-phase plan, generated by write_todos at the start of the run.</em></figcaption></figure><p>Phase 1 then dispatches all five research subagents in parallel: <code>corporate-profile</code>, <code>financial-health</code>, <code>litigation-regulatory</code>, <code>news-reputation</code>, and <code>competitive-landscape</code>. Each subagent receives a focused mission described in plain English in the dispatch tool call. Click into any of those <code>task</code> nodes in the trace and you can see exactly what that subagent is doing: the prompt it issued, the Parallel calls it made, and the sources that came back.</p><figure class="w-richtext-align-fullwidth w-richtext-figure-type-image" style="max-width:1520pxpx"><div><img alt="" loading="lazy" src="https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/69fbd62197a2044d0db7ffc0_02-phase1-fanout.png"/></div><figcaption><em>Phase 1 fan-out: five research subagents dispatched in parallel.</em></figcaption></figure><p>After Phase 1 completes, the orchestrator fans out per-competitor analyses (Phase 2), cross-references workpapers for contradictions (Phase 3), and synthesizes the final memo (Phase 4). Every tool call is captured along the way.</p><p>Selecting any subagent's <code>research_task</code> shows the full structured findings Parallel returned: every field, every excerpt, and every URL, including content beyond the summary that lands in the workpaper.</p><figure class="w-richtext-align-fullwidth w-richtext-figure-type-image" style="max-width:1524pxpx"><div><img alt="" loading="lazy" src="https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/69fbd81fc6bfd0781c79c411_03-research-task.png"/></div><figcaption><em>A subagent's research_task output: structured findings returned by Parallel.</em></figcaption></figure><h3>Citations and confidence</h3><p>For a compliance reviewer, the relevant view is the basis payload inside <code>parallel_task_run</code>. Parallel attaches each output with source URLs, a confidence label (high / medium / low), and a one-line reasoning trace explaining how the answer was assembled.</p><figure class="w-richtext-align-fullwidth w-richtext-figure-type-image" style="max-width:1528pxpx"><div><img alt="" loading="lazy" src="https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/69fbd7ee90598597f1c65594_04-basis-payload.png"/></div><figcaption><em>Basis payload: source URLs, confidence label, and reasoning trace.</em></figcaption></figure><p>In the Rivian corporate-profile call shown above, the agent's <code>medium</code>-confidence output is grounded in four sources: Rivian's 10-K and 2026 annual report on SEC.gov, a third-party reproduction of the 2026 proxy statement, and Wikipedia. That mix of two primary SEC filings, one secondary reproduction, and one tertiary source is exactly the kind of grounding pattern a compliance reviewer would want to flag. With the trace, the grounding is inspectable per claim, and sourcing patterns like this one become correctable across runs. A workpaper without this layer would list the same four URLs flat, with no signal about which were primary.</p><h3>Beyond a single trace</h3><p>For one DD memo, the trace is the audit trail. For a portfolio of memos run across a quarter, you also need pattern discovery: which subagent produces the most low-confidence outputs, which targets force the most chained Parallel follow-ups, which sources have started returning thinner content. LangSmith builds on the trace foundation with cross-run analytics for exactly that. For an FSI team running diligence at scale, that capability turns an audit trail into an operating discipline.</p><h2>Who this is for</h2><p>This architecture applies to any team running structured research workflows on companies, including deal screening, credit underwriting, KYB/KYC onboarding, M&amp;A target evaluation, and vendor risk assessment.</p><p>The five research tracks here are a starting point. Swap in tracks relevant to your workflow: add management background checks and beneficial ownership tracing for compliance-heavy diligence, add IP portfolio analysis for M&amp;A screening, add SOC 2 verification for vendor assessment. Each additional track is a new subagent dict with a system prompt and the same <code>research_task</code> tool.</p><h2>Resources</h2><ul role="list"><li><a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="6f926140-8f37-82f9-6225-ff616b29af5b" data-wf-native-id-path="6f926140-8f37-82f9-6225-ff616b29af5b" href="https://github.com/parallel-web/parallel-cookbook/tree/main/python-recipes/parallel-deepagents-due-diligence">Full source code</a></li><li><a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="6f926140-8f37-82f9-6225-ff616b29af5e" data-wf-native-id-path="6f926140-8f37-82f9-6225-ff616b29af5e" href="https://docs.langchain.com/oss/python/deepagents/overview">Deep Agents documentation</a></li><li><a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="6f926140-8f37-82f9-6225-ff616b29af61" data-wf-native-id-path="6f926140-8f37-82f9-6225-ff616b29af61" href="https://docs.parallel.ai/task-api/task-quickstart">Parallel Task API</a></li><li><a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="6f926140-8f37-82f9-6225-ff616b29af64" data-wf-native-id-path="6f926140-8f37-82f9-6225-ff616b29af64" href="https://docs.parallel.ai/task-api/guides/access-research-basis">Parallel Basis and citations</a></li><li><a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="6f926140-8f37-82f9-6225-ff616b29af67" data-wf-native-id-path="6f926140-8f37-82f9-6225-ff616b29af67" href="https://docs.parallel.ai/task-api/guides/interactions">Parallel interactive research</a></li><li><a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="6f926140-8f37-82f9-6225-ff616b29af6a" data-wf-native-id-path="6f926140-8f37-82f9-6225-ff616b29af6a" href="https://github.com/parallel-web/langchain-parallel"><code>langchain-parallel</code> SDK</a></li><li><a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="6f926140-8f37-82f9-6225-ff616b29af6f" data-wf-native-id-path="6f926140-8f37-82f9-6225-ff616b29af6f" href="https://platform.parallel.ai/">Get a Parallel API key</a></li></ul><p>‍</p></div>
+</body>
+</html>

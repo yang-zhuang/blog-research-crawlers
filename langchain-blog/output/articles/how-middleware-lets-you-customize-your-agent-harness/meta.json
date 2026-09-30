@@ -1,0 +1,14 @@
+{
+  "slug": "how-middleware-lets-you-customize-your-agent-harness",
+  "url": "https://www.langchain.com/blog/how-middleware-lets-you-customize-your-agent-harness",
+  "title": "How Middleware Lets You Customize Your Agent Harness",
+  "authors": [
+    "Sydney Runkle"
+  ],
+  "date": "March 26, 2026",
+  "categories": [
+    "Agent Architecture",
+    "Deep Agents"
+  ],
+  "read_time_min": "5"
+}

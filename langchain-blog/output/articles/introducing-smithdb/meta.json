@@ -1,0 +1,13 @@
+{
+  "slug": "introducing-smithdb",
+  "url": "https://www.langchain.com/blog/introducing-smithdb",
+  "title": "We built SmithDB, the data layer for agent observability",
+  "authors": [
+    "Ankush Gola"
+  ],
+  "date": "May 13, 2026",
+  "categories": [
+    "LangSmith"
+  ],
+  "read_time_min": "11"
+}

@@ -1,0 +1,15 @@
+{
+  "slug": "command-a-new-tool-for-multi-agent-architectures-in-langgraph",
+  "url": "https://www.langchain.com/blog/command-a-new-tool-for-multi-agent-architectures-in-langgraph",
+  "title": "Command: A new tool for building multi-agent architectures in LangGraph",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "December 10, 2024",
+  "categories": [
+    "Company Announcements",
+    "LangSmith",
+    "Observability & Evals"
+  ],
+  "read_time_min": "2"
+}

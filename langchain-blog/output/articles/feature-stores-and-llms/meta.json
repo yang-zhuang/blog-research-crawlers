@@ -1,0 +1,13 @@
+{
+  "slug": "feature-stores-and-llms",
+  "url": "https://www.langchain.com/blog/feature-stores-and-llms",
+  "title": "Feature Stores and LLMs",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "May 9, 2023",
+  "categories": [
+    "Agent Architecture"
+  ],
+  "read_time_min": "5"
+}

@@ -1,0 +1,15 @@
+{
+  "slug": "making-it-easier-to-build-human-in-the-loop-agents-with-interrupt",
+  "url": "https://www.langchain.com/blog/making-it-easier-to-build-human-in-the-loop-agents-with-interrupt",
+  "title": "Making it easier to build human-in-the-loop agents with interrupt",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "December 14, 2024",
+  "categories": [
+    "Company Announcements",
+    "LangSmith",
+    "Observability & Evals"
+  ],
+  "read_time_min": "4"
+}

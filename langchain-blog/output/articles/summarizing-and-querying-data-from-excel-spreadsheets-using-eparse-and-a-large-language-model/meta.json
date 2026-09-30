@@ -1,0 +1,14 @@
+{
+  "slug": "summarizing-and-querying-data-from-excel-spreadsheets-using-eparse-and-a-large-language-model",
+  "url": "https://www.langchain.com/blog/summarizing-and-querying-data-from-excel-spreadsheets-using-eparse-and-a-large-language-model",
+  "title": "Summarizing and Querying Data from Excel Spreadsheets Using eparse and a Large Language Model",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "August 24, 2023",
+  "categories": [
+    "Agent Architecture",
+    "LangChain"
+  ],
+  "read_time_min": "8"
+}

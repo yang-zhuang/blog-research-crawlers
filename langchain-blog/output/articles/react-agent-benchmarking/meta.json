@@ -1,0 +1,14 @@
+{
+  "slug": "react-agent-benchmarking",
+  "url": "https://www.langchain.com/blog/react-agent-benchmarking",
+  "title": "Benchmarking Single Agent Performance",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "February 10, 2025",
+  "categories": [
+    "LangGraph",
+    "LangSmith"
+  ],
+  "read_time_min": "15"
+}

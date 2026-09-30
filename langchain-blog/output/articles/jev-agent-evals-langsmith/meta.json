@@ -1,0 +1,15 @@
+{
+  "slug": "jev-agent-evals-langsmith",
+  "url": "https://www.langchain.com/blog/jev-agent-evals-langsmith",
+  "title": "Jev-as-a-Judge for Agent Evals",
+  "authors": [
+    "Daniel Shea",
+    "Seán Roche"
+  ],
+  "date": "September 20, 2026",
+  "categories": [
+    "Observability & Evals",
+    "LangSmith"
+  ],
+  "read_time_min": "9"
+}

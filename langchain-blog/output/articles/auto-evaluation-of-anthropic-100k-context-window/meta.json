@@ -1,0 +1,14 @@
+{
+  "slug": "auto-evaluation-of-anthropic-100k-context-window",
+  "url": "https://www.langchain.com/blog/auto-evaluation-of-anthropic-100k-context-window",
+  "title": "Auto-Evaluation of Anthropic 100k Context Window",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "May 16, 2023",
+  "categories": [
+    "Observability & Evals",
+    "Tutorials & How-Tos"
+  ],
+  "read_time_min": "3"
+}
