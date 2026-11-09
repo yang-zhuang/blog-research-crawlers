@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Deploying Ember Cli to Azure Websites</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.7 -apple-system, "Segoe UI", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+ figure { margin: 16px 0; }
+ figcaption { font-size: 14px; color: #666; text-align: center; }
+</style>
+</head>
+<body>
+<div class="content gh-content" data-date="2015-02-21" data-slug="deploying-ember-cli-to-azure-websites"><!--kg-card-begin: markdown--><p><img alt="" loading="lazy" src="https://storage.ghost.io/c/89/e0/89e08557-681a-40be-8264-278bf46d6b25/content/images/2016/08/ember-1.jpg"/></p>
+<p>The Ember Cli is a great command line tool for managing the development of sophisticated web applications using the popular framework Ember.js. One of the many features is a fully automated build and asset compilation with a whole bunch of subtasks. We at Microsoft love both automation and Ember.js, so <a href="https://github.com/felixrieseberg/ember-cli-azure-deploy?ref=felixrieseberg.com">I wrote a npm module enabling Azure Websites to automatically compile and deploy your app</a>.</p>
+<h3 id="emberbuildonazurewebsites">'Ember build' on Azure Websites</h3>
+<p>If you just came here to figure out how to have Azure Websites run <code>ember build</code> as soon as you push a new commit to GitHub, BitBucket or Visual Studio Online, simply run the following command in your app's root folder:</p>
+<pre><code>$ npm install ember-cli-azure-deploy --save-dev -g
+$ azure-deploy init
+</code></pre>
+<h3 id="howdoesthismagicwork">How Does This Magic Work?</h3>
+<p>The engine running on Azure Websites, <a href="https://github.com/projectkudu/kudu?ref=felixrieseberg.com">Kudu</a>, allows for customized deployments, enabling us to run a custom Bash script. Running <code>azure-deploy init</code> creates just such a script. In detail, here's what happens next: As soon as a new commit is made to your repo, Azure is notified and clones the whole repo to a temporary folder. There, it executes <code>deploy.sh</code>, which checks for the existence of KuduSync and Node.</p>
+<p>If the environment is setup okay, we check whether Ember-Cli, Bower and Ember-Cli-Azure-Deploy are installed. If not, we go ahead and install it - and since we're already installing things anyway, we're also pulling down all required Node modules and Bower packages.</p>
+<p>Normally, we could just run <code>ember build</code> at this point. Sadly, the build fails on Azure Websites due to errors with <code>stdin</code>. In order subvert that issue, I use Node's <code>child_process</code> module to execute a command with stdin disabled, which now executes successfully. Once we're done, the deploy script simply copies the the built <code>dist</code> folder over to your website's final deployment destination. Your app is now live - and you didn't even lift a finger!</p>
+<!--kg-card-end: markdown--></div>
+</body>
+</html>

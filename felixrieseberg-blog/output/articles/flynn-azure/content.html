@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Deploying Flynn Clusters on Azure</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.7 -apple-system, "Segoe UI", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+ figure { margin: 16px 0; }
+ figcaption { font-size: 14px; color: #666; text-align: center; }
+</style>
+</head>
+<body>
+<div class="content gh-content" data-date="2015-08-18" data-slug="flynn-azure"><!--kg-card-begin: markdown--><p>Flynn is a next-generation Paas (Platform as a Service) solution that can deploy, run, and scale both twelve-factor apps as well as stateful services. The company behind Flynn (which is also named Flynn) recently joined Y Combinator and is moving fast – and has bold goals: “Flynn deploys apps, scales apps, and manages databases with best practices right out of the box. Automatically doing all the things that were too complicated, expensive, or time consuming to do manually. And because it's open source, modular, and built on a set of core APIs, it's easy to extend or customize to any environment or need. Flynn is simply the easiest, most powerful way to run and scale your applications”.</p>
+<p>It's a pretty bold statement, but I can attest that the team behind Flynn cares about quality like few others - <a href="https://github.com/flynn/flynn/pull/1567/files?ref=felixrieseberg.com">over the course of a few weeks, we worked together to add Microsoft Azure as a target to Flynn's installation tool</a>. More than 5,000 lines of Go code were written so that others are able to spin up intelligent infrastructure for their apps in a few clicks. Let's take it for a ride!</p>
+<p><img alt="" loading="lazy" src="https://storage.ghost.io/c/89/e0/89e08557-681a-40be-8264-278bf46d6b25/content/images/2016/08/Screen-Shot-2015-08-18-at-6-23-11-PM.png"/></p>
+<h3 id="runningtheinstaller">Running the Installer</h3>
+<p>Flynn comes with a fancy command line client, available for both Windows, OS X, and Linux. On Windows, make use of your PowerShell by installing the Windows CLI:</p>
+<pre><code>(New-Object Net.WebClient).DownloadString('https://dl.flynn.io/cli.ps1') | iex
+
+</code></pre>
+<p>On OS X or Linux, curl the CLI straight to your bin folder:</p>
+<pre><code>L=/usr/local/bin/flynn &amp;&amp; curl -sSL -A "`uname -sp`" https://dl.flynn.io/cli | zcat &gt;$L &amp;&amp; chmod +x $L
+</code></pre>
+<p>Using your freshly installed command line client, run <code>flynn install</code> to start the installer. A browser window should pop up, pointing to <code>localhost</code>.</p>
+<h4 id="waitlocalhost">Wait, Localhost?</h4>
+<p>This is a big thing: All your data is in your control. Flynn gives you the convenience of a web app without actually being one. The installer naturally has the power to mess with your Azure Account (to spin up machines and deploy the cluster), but your credentials actually never leave your machine. This might seem trivial, but it's a major security feature - one that was bought with a lot of elbow grease.</p>
+<p>We  had to come up with a somewhat tricky architecture where you, the user, will create your own Flynn Installer web application on Azure. It would have been easy to create a centralized web application able to create new clusters: Users would simply have to authenticate the app (much like you'd authenticate a Facebook, Twitter, or Google app), but it would have also involved asking for complete administrative access to every user's cluster. If you take a peek at <a href="https://github.com/flynn/flynn/blob/0c6dbe812ad32475f12fc06d4e93103e51862171/installer/azure_cluster.go?ref=felixrieseberg.com">some of Flynn's underlying code</a>, you'll find a cool authentication flow.</p>
+<h3 id="goingthroughtheinstallationsteps">Going Through the Installation Steps</h3>
+<p>In the Flynn Installer, select 'Microsoft Azure' in the upper right and click on 'Add Credentials'. A popup will open, asking you if you want the walkthrough. For the walkthrough, I created a series of GIFs showing you all the necessary steps individually. I heavily recommend that you follow the guide, but here's a quick summary:</p>
+<ul>
+<li>In the Azure Management Portal, select the default (or desired) Active Directory and add an application. Choose "an application my organization is developing" and "native client application", using the redirect URI given to you by the Flynn Installer.</li>
+<li>Once the app is created, click on the 'Configure' tab and copy the 'Client ID' to the Flynn Installer. Then, at the very bottom of the page, grant your app the rights to manage use the Azure Service Management API.</li>
+<li>Going back to the applications tab of your directory, select the app and click the 'view endpoints' button, copying the OAuth 2.0 Token Endpoint to the Flynn Installer.</li>
+<li>To finish things up, click the 'Authenticate' button in the Flynn Installer.</li>
+</ul>
+<p>Now that you have your own web app created on Azure and the Flynn Installer authenticated, you can select the specifics for your cluster. Feel free to change the size of individual instances, the number of machines, or the datacenter location for your cluster. As soon as you confirm your selection, Flynn will use 'Azure Resource Management' templates to have Azure create your cluster.</p>
+<p><img alt="Flynn Installing a Cluster" loading="lazy" src="https://storage.ghost.io/c/89/e0/89e08557-681a-40be-8264-278bf46d6b25/content/images/2016/08/Screen-Shot-2015-08-18-at-3-14-16-PM.png"/></p>
+<p>Depending on how big your cluster is, installation will take a while. You can either wait for it to complete or read on to learn about how apps are being deployed.</p>
+<h6 id="issues">Issues</h6>
+<p>Flynn is still in active development, meaning that things can still very much break. In my case, I had to attempt installation a total of three times before my cluster spun up.</p>
+<h3 id="congratsyourerunningflynn">Congrats, you're running Flynn!</h3>
+<p>Flynn can run virtually anything, but it's especially good at running Go, Java, Node.js, PHP, Python, and Ruby. If you're already familiar with the incredible convenience of Heroku buildpacks, you'll be happy to hear that Flynn just uses those. If you're not, think of buildpacks like packages that contain your application, describing the environment and dependencies for your app. They are automatically created as soon as you push a repository/app to Flynn.</p>
+<p>Once installation has completed, the Flynn Installer will ask you install a SSL root certificate used to encrypt the connection between you and your Flynn cluster. It will also give a URL and a passkey to the Flynn dashboard for your cluster, which should look like <a href="https://dashboard.p326.flynnhub.com/?ref=felixrieseberg.com">https://dashboard.p326.flynnhub.com</a>. From there, deploying applications is crazy easy: You can connect the dashboard with GitHub and deploy and scale any application.</p>
+<p><img alt="" loading="lazy" src="https://felixrieseberg.com/flynn-azure/"/></p>
+<p>Fore more information, check out <a href="https://github.com/flynn/flynn?ref=felixrieseberg.com">Flynn's source code</a>, the <a href="https://flynn.io/?ref=felixrieseberg.com">official website</a>, as well as <a href="https://flynn.io/docs?ref=felixrieseberg.com">the documentation</a>.</p>
+<!--kg-card-end: markdown--></div>
+</body>
+</html>

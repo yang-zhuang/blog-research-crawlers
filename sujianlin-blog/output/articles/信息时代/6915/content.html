@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>自己实现了一个bert4keras</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.8 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+ mjx-container { overflow-x: auto; max-width: 100%; }
+</style>
+<script>
+ MathJax = {
+   tex: {
+     inlineMath: [['$', '$'], ['\\(', '\\)']],
+     displayMath: [['$$', '$$'], ['\\[', '\\]']],
+     tags: 'ams'
+   },
+   svg: { fontCache: 'global' }
+ };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+
+<div class="PostContent" id="PostContent">
+<p>分享个人实现的bert4keras：<br/>
+<blockquote class="cite"><div><a href="https://github.com/bojone/bert4keras" target="_blank">https://github.com/bojone/bert4keras</a></div></blockquote></p><p>这是笔者重新实现的keras版的bert，致力于用尽可能清爽的代码来实现keras下调用bert。</p><h2 id="说明">说明<a href="#说明"> #</a></h2><p>目前已经基本实现bert，并且能成功加载官方权重，经验证模型输出跟keras-bert一致，大家可以放心使用。</p><p>本项目的初衷是为了修改、定制上的方便，所以可能会频繁更新。</p><p>因此欢迎star，但不建议fork，因为你fork下来的版本可能很快就过期了。<!--more--></p><h2 id="使用">使用<a href="#使用"> #</a></h2><p>快速安装；</p><pre class="line-numbers"><code class="language-shell">pip install git+https://www.github.com/bojone/bert4keras.git
+
+</code></pre><p>参考代码：</p><pre class="line-numbers"><code class="language-python">#! -*- coding: utf-8 -*-
+
+# 测试代码可用性
+
+
+
+from bert4keras.models import build_transformer_model
+
+from bert4keras.tokenizers import Tokenizer
+
+import numpy as np
+
+
+
+
+
+config_path = '../../kg/bert/chinese_L-12_H-768_A-12/bert_config.json'
+
+checkpoint_path = '../../kg/bert/chinese_L-12_H-768_A-12/bert_model.ckpt'
+
+dict_path = '../../kg/bert/chinese_L-12_H-768_A-12/vocab.txt'
+
+
+
+tokenizer = Tokenizer(dict_path) # 建立分词器
+
+model = build_transformer_model(config_path, checkpoint_path) # 建立模型，加载权重
+
+
+
+# 编码测试
+
+token_ids, segment_ids = tokenizer.encode(u'语言模型')
+
+print(model.predict([np.array([token_ids]), np.array([segment_ids])]))</code></pre><p>之前在<a href="https://spaces.ac.cn/archives/6736" target="_blank">《当Bert遇上Keras：这可能是Bert最简单的打开姿势》</a>中基于keras-bert给出的例子，仍适用于本项目，只需要将base_model的加载方式换成本项目的。</p><p>目前只保证支持Python 2.7，实验环境是Tesorflow 1.8+以及Keras 2.2.4+。<br/>
+（有朋友测试过，python 3也可以直接用，没报错，反正python 3的用户可以直接试试。但我自己没测试过，所以不保证。）</p><p>当然，乐于贡献的朋友如果发现了某些bug的话，也欢迎指出修正甚至Pull Requests～</p><h2 id="背景">背景<a href="#背景"> #</a></h2><p>之前一直用CyberZHG大佬的<a href="https://github.com/CyberZHG/keras-bert" target="_blank">keras-bert</a>，如果纯粹只是为了在keras下对bert进行调用和fine tune来说，keras-bert已经足够能让人满意了。</p><p>然而，如果想要在加载官方预训练权重的基础上，对bert的内部结构进行修改，那么keras-bert就比较难满足我们的需求了，因为keras-bert为了代码的复用性，几乎将每个小模块都封装为了一个单独的库，比如keras-bert依赖于keras-transformer，而keras-transformer依赖于keras-multi-head，keras-multi-head依赖于keras-self-attention，这样一重重依赖下去，改起来就相当头疼了。</p><p>所以，我决定重新写一个keras版的bert，争取在几个文件内把它完整地实现出来，减少这些依赖性，并且保留可以加载官方预训练权重的特性。</p><h2 id="鸣谢">鸣谢<a href="#鸣谢"> #</a></h2><p>感谢CyberZHG大佬实现的keras-bert，本实现有不少地方参考了keras-bert的源码，在此衷心感谢大佬的无私奉献。</p>
+<p style="color: #FF8800; margin-top: 30px; margin-bottom: 0px"><em><strong>转载到请包括本文地址：</strong><a href="https://spaces.ac.cn/archives/6915" rel="bookmark" title="自己实现了一个bert4keras">https://spaces.ac.cn/archives/6915</a></em></p>
+<p style="color: #FF8800; margin-top: 0px; margin-bottom: 15px"><em><strong>更详细的转载事宜请参考：</strong></em><a href="https://spaces.ac.cn/archives/6508#%E6%96%87%E7%AB%A0%E5%A6%82%E4%BD%95%E8%BD%AC%E8%BD%BD/%E5%BC%95%E7%94%A8" rel="bookmark" title="《科学空间FAQ》">《科学空间FAQ》</a></p>
+<div id="content_tips">
+<p style="border-top: 1px solid #ddd; color: #FF8800; padding-top: 5px"><strong>如果您还有什么疑惑或建议，欢迎在下方评论区继续讨论。</strong></p>
+<p style="color: #FF8800"><strong>如果您觉得本文还不错，欢迎<a href="#share">分享</a>/<a href="#pay">打赏</a>本文。打赏并非要从中获得收益，而是希望知道科学空间获得了多少读者的真心关注。当然，如果你无视它，也不会影响你的阅读。再次表示欢迎和感谢！</strong></p>
+</div>
+<div id="pay" style="padding: 10px 0; margin: 20px auto; width: 100%; font-size:16px; text-align: center;">
+<button disable="enable" id="payButton" onclick="var qr = document.getElementById('QR'); if (qr.style.display === 'none') {qr.style.display = 'block';} else {qr.style.display = 'none'}">
+<span>打赏</span>
+</button>
+<div id="QR" style="display: none;">
+<div id="wechat" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="wechat_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/wx.png"/></a>
+<p>微信打赏</p>
+</div>
+<div id="alipay" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="alipay_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/zfb.png"/></a>
+<p>支付宝打赏</p>
+</div>
+<p><font color="red">因为网站后台对打赏并无记录，因此欢迎在打赏时候备注留言。</font>你还可以<a href="http://mail.qq.com/cgi-bin/qm_share?t=qm_mailme&amp;email=tN7d1drY3drrx8H0xcWa19vZ" target="_blank"><strong>点击这里</strong></a>或在下方评论区留言来告知你的建议或需求。</p>
+</div>
+</div>
+<div id="how_to_cite">
+<p><strong>如果您需要引用本文，请参考：</strong></p>
+<p class="cite_style">苏剑林. (Aug. 27, 2019). 《自己实现了一个bert4keras 》[Blog post]. Retrieved from <a href="https://spaces.ac.cn/archives/6915">https://spaces.ac.cn/archives/6915</a></p>
+<p class="cite_style">
+
+                    @online{kexuefm-6915,<br/>
+
+                                title={自己实现了一个bert4keras},<br/>
+
+                                author={苏剑林},<br/>
+
+                                year={2019},<br/>
+
+                                month={Aug},<br/>
+
+                                url={\url{https://spaces.ac.cn/archives/6915}},<br/>
+
+                    }
+
+                    </p>
+</div>
+</div>
+
+</body>
+</html>

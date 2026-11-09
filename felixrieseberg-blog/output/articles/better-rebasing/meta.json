@@ -1,0 +1,11 @@
+{
+  "slug": "better-rebasing",
+  "url": "https://felixrieseberg.com/better-rebasing/",
+  "title": "Avoid Git Merge Conflicts During a Big Rebase",
+  "date": "2021-09-01",
+  "read_time_min": "1",
+  "tags": [
+    "github",
+    "git"
+  ]
+}

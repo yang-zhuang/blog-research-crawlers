@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>洗手盆里的学问</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.8 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+ mjx-container { overflow-x: auto; max-width: 100%; }
+</style>
+<script>
+ MathJax = {
+   tex: {
+     inlineMath: [['$', '$'], ['\\(', '\\)']],
+     displayMath: [['$$', '$$'], ['\\[', '\\]']],
+     tags: 'ams'
+   },
+   svg: { fontCache: 'global' }
+ };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+
+<div class="PostContent" id="PostContent">
+<p>农村的孩子免不了常做家务，当然我家也没有什么特别沉重的家务，通常都是扫地、做饭、洗菜这些简单的活儿。说到洗菜，洗完菜后总喜欢边放水边搅水，然后就在水面上形成一个颇为有趣的漩涡。现在我们从数学物理的角度来分析一下这个漩涡。</p><p>在讲洗手盆的漩涡之前，我们先来看一下一个比较类似的、更古老的问题——牛顿的旋转液面问题。牛顿假设有一个水桶（假设为圆柱形吧，但这不重要），水桶在绕自己的中轴线匀角速度旋转，直到桶内的水也随着匀角速度旋转（即水与水桶相对静止），此时水的液面形状是凹的，我们来看看该液面的形状。</p><p><strong>牛顿的水桶</strong></p><p>要分析形状，我们还要回顾之前提到过的流体静力学平衡：<br/>
+<a href="https://spaces.ac.cn/archives/1964/" target="_blank">http://kexue.fm/archives/1964/</a><!--more--></p><p>该定律告诉我们当流体达到平衡状态时，所受合外力必然与液面垂直。有了这个就相当好办了，取液面上的一滴小水珠，设其质量为m，它受到两个力的作用：地球的重力以及旋转产生的离心力。如图所示：</p><p><div class="pic-container"><div class="typecho-caption aligncenter" style="max-width: 100%"><div style="margin: 5px"><a href="https://spaces.ac.cn/attachment/2033/" title="旋转的水桶.png"><img alt="旋转的水桶" src="https://spaces.ac.cn/usr/uploads/2013/07/3860830289.png" style="max-width:100%"/></a></div><p class="typecho-caption-text">旋转的水桶</p></div></div></p><p>离心力：$m\omega^2 x$<br/>
+重力：$mgy$<br/>
+切向量：$(dx,dy)$</p><p>垂直就意味着：$\frac{dy}{dx}=\tan\theta=\frac{m\omega^2 x}{mg}=\frac{\omega^2 x}{g}$</p><p>解得$y=\frac{\omega^2}{2g}x^2$</p><p>即这是一个旋转抛物面！</p><p><div class="pic-container"><div class="typecho-caption aligncenter" style="max-width: 100%"><div style="margin: 5px"><a href="https://spaces.ac.cn/attachment/2034/" title="旋转抛物面.png"><img alt="旋转抛物面" src="https://spaces.ac.cn/usr/uploads/2013/07/567554968.png" style="max-width:100%"/></a></div><p class="typecho-caption-text">旋转抛物面</p></div></div></p><p>抛物面，读者能够联想到什么呢？天文爱好者应该不难联想到“牛反”！对，就是牛顿反射望远镜，它的主镜面也是旋转抛物面，只不过它一般是用固体制作的。其实当初牛顿发现这是一个旋转抛物面时，也曾想过用旋转的汞来做望远镜的镜面，但是一直以来各种干扰难以克服（稍微一晃就变形了），所以仅限于纸面上。然而随着技术的发展，这种旋转液面望远镜已经面世了，而且前景一片美好。</p><p>以下信息源自互联网：</p><blockquote><p>世界上第一架液体望远镜是在20世纪50年代初，由苏联物理学家乌德用一盆水银布制成的。经过不断改进探索，加拿大科学家阿曼罗·博拉在80年代初制造出了第一架可供天文观测用的液体望远镜，镜头直径为45厘米。后来，博拉又用250千克水银制成了两台直径1米、一台直径1.6米的望远镜，并在水银面上加了一层特殊的透明树脂，既解决了外界因素对水银面的干扰，又避免了水银蒸发从而危害人体健康的问题。</p><p>1995年，美国航天局造出了直径3米的水银望远镜，安装在新墨西哥州，专门监视太空垃圾和近地小行星。其总成本不到50万美元，而通常像这样大小的望远镜制作费用至少为一二千万美元。</p></blockquote><p><strong>回到洗手盆</strong></p><p>有生活经验的朋友会发现，洗手盆水所形成的漩涡明显不是旋转抛物面的，原因很简单，洗手盆的水经过搅动后还没有形成整体匀角速度旋转，仔细观察就会发现，它更像是整体匀速旋转。也就是说，速度大小是固定的，接近中心处角速度大些，较远处角速度小一些。这样我们只要把离心力这一项换成$\frac{m v^2}{x}$就行了，得到：</p><p>$$\frac{dy}{dx}=\tan\theta=\frac{\frac{m v^2}{x}}{mg}=\frac{v^2}{gx}$$</p><p>解得<br/>
+$$y=\frac{v^2}{g} ln x$$</p><p>这是一条对数曲线，将它绕y轴旋转时候就得到了大概的形状，画出来如下图</p><p><div class="pic-container"><div class="typecho-caption aligncenter" style="max-width: 100%"><div style="margin: 5px"><a href="https://spaces.ac.cn/attachment/2032/" title="洗手盆液面.png"><img alt="洗手盆液面" src="https://spaces.ac.cn/usr/uploads/2013/07/3279771997.png" style="max-width:100%"/></a></div><p class="typecho-caption-text">洗手盆液面</p></div></div></p><p>虽然不尽合理（没有与y轴相交的点），但显然这更接近我们所观察到的样子。</p>
+<p style="color: #FF8800; margin-top: 30px; margin-bottom: 0px"><em><strong>转载到请包括本文地址：</strong><a href="https://spaces.ac.cn/archives/2031" rel="bookmark" title="洗手盆里的学问">https://spaces.ac.cn/archives/2031</a></em></p>
+<p style="color: #FF8800; margin-top: 0px; margin-bottom: 15px"><em><strong>更详细的转载事宜请参考：</strong></em><a href="https://spaces.ac.cn/archives/6508#%E6%96%87%E7%AB%A0%E5%A6%82%E4%BD%95%E8%BD%AC%E8%BD%BD/%E5%BC%95%E7%94%A8" rel="bookmark" title="《科学空间FAQ》">《科学空间FAQ》</a></p>
+<div id="content_tips">
+<p style="border-top: 1px solid #ddd; color: #FF8800; padding-top: 5px"><strong>如果您还有什么疑惑或建议，欢迎在下方评论区继续讨论。</strong></p>
+<p style="color: #FF8800"><strong>如果您觉得本文还不错，欢迎<a href="#share">分享</a>/<a href="#pay">打赏</a>本文。打赏并非要从中获得收益，而是希望知道科学空间获得了多少读者的真心关注。当然，如果你无视它，也不会影响你的阅读。再次表示欢迎和感谢！</strong></p>
+</div>
+<div id="pay" style="padding: 10px 0; margin: 20px auto; width: 100%; font-size:16px; text-align: center;">
+<button disable="enable" id="payButton" onclick="var qr = document.getElementById('QR'); if (qr.style.display === 'none') {qr.style.display = 'block';} else {qr.style.display = 'none'}">
+<span>打赏</span>
+</button>
+<div id="QR" style="display: none;">
+<div id="wechat" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="wechat_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/wx.png"/></a>
+<p>微信打赏</p>
+</div>
+<div id="alipay" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="alipay_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/zfb.png"/></a>
+<p>支付宝打赏</p>
+</div>
+<p><font color="red">因为网站后台对打赏并无记录，因此欢迎在打赏时候备注留言。</font>你还可以<a href="http://mail.qq.com/cgi-bin/qm_share?t=qm_mailme&amp;email=tN7d1drY3drrx8H0xcWa19vZ" target="_blank"><strong>点击这里</strong></a>或在下方评论区留言来告知你的建议或需求。</p>
+</div>
+</div>
+<div id="how_to_cite">
+<p><strong>如果您需要引用本文，请参考：</strong></p>
+<p class="cite_style">苏剑林. (Jul. 20, 2013). 《洗手盆里的学问 》[Blog post]. Retrieved from <a href="https://spaces.ac.cn/archives/2031">https://spaces.ac.cn/archives/2031</a></p>
+<p class="cite_style">
+
+                    @online{kexuefm-2031,<br/>
+
+                                title={洗手盆里的学问},<br/>
+
+                                author={苏剑林},<br/>
+
+                                year={2013},<br/>
+
+                                month={Jul},<br/>
+
+                                url={\url{https://spaces.ac.cn/archives/2031}},<br/>
+
+                    }
+
+                    </p>
+</div>
+</div>
+
+</body>
+</html>

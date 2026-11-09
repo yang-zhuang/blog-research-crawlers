@@ -1,0 +1,15 @@
+{
+  "slug": "agent-traces-ai-search-langsmith",
+  "url": "https://www.langchain.com/blog/agent-traces-ai-search-langsmith",
+  "title": "Search agent traces by behavior with AI Search in LangSmith",
+  "authors": [
+    "Arjun Natarajan",
+    "Eugene Yurtsev",
+    "Suraj Vathsa"
+  ],
+  "date": "October 13, 2026",
+  "categories": [
+    "Observability & Evals"
+  ],
+  "read_time_min": "7"
+}

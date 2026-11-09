@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>当概率遇上复变：随机游走基本公式</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.8 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+ mjx-container { overflow-x: auto; max-width: 100%; }
+</style>
+<script>
+ MathJax = {
+   tex: {
+     inlineMath: [['$', '$'], ['\\(', '\\)']],
+     displayMath: [['$$', '$$'], ['\\[', '\\]']],
+     tags: 'ams'
+   },
+   svg: { fontCache: 'global' }
+ };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+
+<div class="PostContent" id="PostContent">
+<p>笔者发现，有很多概率问题，尤其是独立重复实验问题，如果用生成函数的方法来做，会显得特别方便。本文要讲的“随机游走”问题便是其中一例，它又被形象地叫做“醉汉问题”，其本质上是一个二项分布，但是由于取了极限，出现了很多新的性质和应用。我们先考虑如下问题：</p><blockquote>考虑实数轴上的一个粒子，在$t=0$时刻它位于原点，每过一秒，它要不向前移动一格（+1），要不就向后移动一格（-1），问$n$秒后它所处位置的概率分布。</blockquote><p><!--more--><br/>
+不难发现，这个问题跟二项分布是雷同的。如果把这个粒子形象比喻成一个“喝醉酒的人”，那么上面的走法就类似于一个完全不省人事的醉汉走路问题了。（当然，醉汉是在三维空间走路的，这里简单起见，只描述了一维的。）这是一个独立重复实验，每秒的行走可用函数描述为$\frac{1}{2}(z+z^{-1})$，于是$n$秒后的运动分布情况可以用<br/>
+$$\frac{1}{2^n}(z+z^{-1})^n$$<br/>
+来描述，$z^i(i=-n,-n+1,\dots,n-1,n)$的系数表示粒子位于$i$的概率。</p><p><strong>随机游走（维纳过程）</strong><br/>
+下面我们考虑一个更细致的随机行走问题，它导出了我们关于“随机游走”的基本结果。</p><blockquote>考虑实数轴上的一个粒子，在$t=0$时刻它位于原点，每过$\Delta t$秒，它要不向前移动$\Delta s$格（$+\Delta s$），要不就向后移动$\Delta s$格（$-\Delta s$），考虑$\Delta t,\Delta s\to 0$，问$t$秒后它所处位置的概率分布。</blockquote><p>类似上面的做法，我们得到生成函数<br/>
+$$\frac{1}{2^{t/\Delta t}}\left(z^{\Delta s}+z^{-\Delta s}\right)^{t/\Delta t}$$<br/>
+由于$\Delta t,\Delta s\to 0$，我们用$e^{-i\omega}$代替$z$，得到用傅里叶变换描述的生成函数：<br/>
+$$\frac{1}{2^{t/\Delta t}}\left(e^{-i\omega\Delta s }+z^{i\omega\Delta s }\right)^{t/\Delta t}$$<br/>
+使用欧拉公式化简得<br/>
+$$\cos^{t/\Delta t}\left(\omega\Delta s \right)\approx\left(1-\frac{\omega^2 \Delta s ^2 }{2}\right)^{t/\Delta t}$$<br/>
+为了得到意义明显的结果，取$\Delta s^2 =\alpha \Delta t,\Delta t\to 0$，得到<br/>
+$$\exp\left(\frac{-\omega^2 \alpha t }{2}\right)$$<br/>
+根据我们的推导过程，这就是随机游走问题概率分布的傅里叶变换结果。也就是说，假如1秒后，粒子位于$[x,x+dx]$处的概率是$P(x)dx$，那么就有<br/>
+$$\exp\left(\frac{-\omega^2 \alpha t }{2}\right)=\int_{-\infty}^{+\infty}P(x) e^{-i\omega x}dx$$</p><p>通过傅里叶变换的逆变换，得到<br/>
+$$P(x)=\frac{1}{\sqrt{2\pi \alpha t}}\exp\left(-\frac{x^2}{2\alpha t }\right)$$<br/>
+这就是随机游走的概率分布，结果表明粒子的位置服从正态分布。上面的结果可以不费力地推广到高维。</p><p>随机游走（英语：Random Walk，缩写为 RW），是一种数学统计模型，它是一连串的轨迹所组成，其中每一次都是随机的。它能用来表示不规则的变动形式，如同一个人酒后乱步，所形成的随机过程记录。1905年，由卡尔·皮尔逊首次提出。随机游走是很多物理现象的数学基础，比如，在生产一个产品的时候，如果每个步骤的误差大概是一样的，那么最终的误差就是随机游走问题。类似的还有布朗运动、扩散定律等等，甚至量子力学的薛定谔方程在某种意义上也是一种随机游走。不过，由于$\Delta t \propto \Delta s ^2$，它居然是无穷大的速度！这背后的内涵还让笔者在困惑之中，但我们很快会继续回到这个话题上的。</p>
+<p style="color: #FF8800; margin-top: 30px; margin-bottom: 0px"><em><strong>转载到请包括本文地址：</strong><a href="https://spaces.ac.cn/archives/2573" rel="bookmark" title="当概率遇上复变：随机游走基本公式">https://spaces.ac.cn/archives/2573</a></em></p>
+<p style="color: #FF8800; margin-top: 0px; margin-bottom: 15px"><em><strong>更详细的转载事宜请参考：</strong></em><a href="https://spaces.ac.cn/archives/6508#%E6%96%87%E7%AB%A0%E5%A6%82%E4%BD%95%E8%BD%AC%E8%BD%BD/%E5%BC%95%E7%94%A8" rel="bookmark" title="《科学空间FAQ》">《科学空间FAQ》</a></p>
+<div id="content_tips">
+<p style="border-top: 1px solid #ddd; color: #FF8800; padding-top: 5px"><strong>如果您还有什么疑惑或建议，欢迎在下方评论区继续讨论。</strong></p>
+<p style="color: #FF8800"><strong>如果您觉得本文还不错，欢迎<a href="#share">分享</a>/<a href="#pay">打赏</a>本文。打赏并非要从中获得收益，而是希望知道科学空间获得了多少读者的真心关注。当然，如果你无视它，也不会影响你的阅读。再次表示欢迎和感谢！</strong></p>
+</div>
+<div id="pay" style="padding: 10px 0; margin: 20px auto; width: 100%; font-size:16px; text-align: center;">
+<button disable="enable" id="payButton" onclick="var qr = document.getElementById('QR'); if (qr.style.display === 'none') {qr.style.display = 'block';} else {qr.style.display = 'none'}">
+<span>打赏</span>
+</button>
+<div id="QR" style="display: none;">
+<div id="wechat" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="wechat_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/wx.png"/></a>
+<p>微信打赏</p>
+</div>
+<div id="alipay" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="alipay_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/zfb.png"/></a>
+<p>支付宝打赏</p>
+</div>
+<p><font color="red">因为网站后台对打赏并无记录，因此欢迎在打赏时候备注留言。</font>你还可以<a href="http://mail.qq.com/cgi-bin/qm_share?t=qm_mailme&amp;email=tN7d1drY3drrx8H0xcWa19vZ" target="_blank"><strong>点击这里</strong></a>或在下方评论区留言来告知你的建议或需求。</p>
+</div>
+</div>
+<div id="how_to_cite">
+<p><strong>如果您需要引用本文，请参考：</strong></p>
+<p class="cite_style">苏剑林. (Apr. 30, 2014). 《当概率遇上复变：随机游走基本公式 》[Blog post]. Retrieved from <a href="https://spaces.ac.cn/archives/2573">https://spaces.ac.cn/archives/2573</a></p>
+<p class="cite_style">
+
+                    @online{kexuefm-2573,<br/>
+
+                                title={当概率遇上复变：随机游走基本公式},<br/>
+
+                                author={苏剑林},<br/>
+
+                                year={2014},<br/>
+
+                                month={Apr},<br/>
+
+                                url={\url{https://spaces.ac.cn/archives/2573}},<br/>
+
+                    }
+
+                    </p>
+</div>
+</div>
+
+</body>
+</html>

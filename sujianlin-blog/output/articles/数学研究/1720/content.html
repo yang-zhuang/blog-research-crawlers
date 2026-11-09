@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>开始学习数学软件Scilab</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.8 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+ mjx-container { overflow-x: auto; max-width: 100%; }
+</style>
+<script>
+ MathJax = {
+   tex: {
+     inlineMath: [['$', '$'], ['\\(', '\\)']],
+     displayMath: [['$$', '$$'], ['\\[', '\\]']],
+     tags: 'ams'
+   },
+   svg: { fontCache: 'global' }
+ };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+
+<div class="PostContent" id="PostContent">
+<p>其实很早之前我就想学习一款数学软件的使用，以前很感兴趣的是mathematica，也玩弄过一阵子，但毕竟在高中没有多大需要，也就没有坚持下来。更重要的是，这些软件都是要收费的。上了大学后，听了师兄姐对数学建模的讲述，发现他们基本上也是用mathematica或者matlab的，但这两个软件都是要收费的，我不大想用破解版本。既然我都已经用上了ubuntu了，那么我就该好好利用它。据说命令跟matlab很相似的软件是scilab，还有octave，不同的是这些都是开源免费的。</p><p>出于熟悉代码操作和数学软件编程的目的，我选择了学习scilab。虽然网上说octave与matlab的相似程度更高，但是我感觉scilab比octave用的更广一些，所以就用它。所谓“一理通百理明”，先专心学好一个。</p><p>下面是我编写的<strong>第一个scialb程序</strong>，利用威尔逊方法来进行素性测试。这个代码的主要目的是练习条件语句和循环语句，以及一些输出输入的技巧而已。程序本身比较丑陋。</p><pre class="line-numbers"><code class="language-python">//我的第一个scilab程序
+
+//完成于2012.09.27
+
+
+
+label1=['p:';];  //定义标签
+
+B=x_mdialog(['本程序使用威尔逊方法判断进行素数测试。';'请输入要判断的数'],label1,['127';]);  //输入框
+
+p=evstr(B(1));  //提取输入框里边的数字进行赋值
+
+i=1;
+
+j=1;
+
+q=p-1;
+
+while i&lt;q
+
+    j=j*i;
+
+    j=modulo(j,p);//这个是模函数。
+
+    i=i+1;
+
+end
+
+if j==1
+
+    messagebox(['这是一个素数';],['测试结果']);  //输出，其中后边的“测试结果”是输入框的标题
+
+else
+
+    messagebox(['这是一个合数';],['测试结果']);
+
+end
+
+</code></pre><p><!--more--></p><p>这是我的<strong>第二个程序</strong>，主要是为了加强记忆和练习算法而已。程序使用牛顿法来求解三次方程$x^3+ax^2+bx+c=0$，没有进行一些错误判断。因为我觉得细节方面不是我目前的主要任务。</p><pre class="line-numbers"><code class="language-python">//我的第二个scilab程序
+
+//完成于2012.09.28
+
+
+
+label1=['a:';'b:';'c:';'初始值';'精确度';];  //定义标签
+
+B=x_mdialog(['本程序使用牛顿法求解x^3+ax^2+bx+c=0';'请输入系数、初始值、精确度'],label1,['1';'1';'1';'1';'0.001';]);  //输入框
+
+a=evstr(B(1));  //提取输入框里边的数字进行赋值
+
+b=evstr(B(2));
+
+c=evstr(B(3));
+
+d=evstr(B(4));
+
+q=evstr(B(5));
+
+x=d;
+
+e=x^3+a*x^2+b*x+c;
+
+while abs(e)&gt;q
+
+    x=x-e/(3*x^2+2*a*x^2+b);
+
+    e=x^3+a*x^2+b*x+c;
+
+end
+
+
+
+x//输出答案</code></pre><p>下面是我的<strong>第三个scilab程序</strong>。是为了解决“数学研发论坛”上面的一道题目而写的，题目如下：<br/>
+<a href="http://bbs.emath.ac.cn/viewthread.php?tid=3731" target="_blank">http://bbs.emath.ac.cn/viewthread.php?tid=3731</a></p><p>主要是输出素数数列，其中第n个的后n-1位是数列中的第n-1个数。比如7，17，317，6317，...<br/>
+由于要进行素性测试，但是我在scilab没有找到素数判断函数，所以首先我自定义了一个新函数prime()，使用埃拉托斯特尼筛法来判断素数。</p><pre class="line-numbers"><code class="language-python">//我的第三个scilab程序
+
+//输出素数数列，其中第n个的后n-1位是数列中的第n-1个数
+
+//完成于2012.09.28
+
+
+
+function p=prime(x)
+
+    p=1
+
+    for i=3:2:x^0.5;
+
+        if modulo(x,i)==0 then
+
+            p=0;
+
+            break
+
+        end
+
+    end
+
+endfunction
+
+//上面是自定义新函数来进行素数判断。素数则输出1，合数则输出0
+
+//被判断数要大于9
+
+
+
+a=7
+
+j=0;
+
+while j&lt;8
+
+    if prime(a)==1
+
+        a
+
+        j=j+1;
+
+        a=a+10^j;
+
+    else
+
+        a=a+10^j;
+
+    end
+
+end</code></pre><p>以上都是我刚刚开始学习scilab的拙作，权当纪念之用，中高手请忽略。等熟悉了scilab的各种函数和结构等等之后，会尽可能多把编程用于物理等科学问题上。当然，希望高手多多指教啦。</p>
+<p style="color: #FF8800; margin-top: 30px; margin-bottom: 0px"><em><strong>转载到请包括本文地址：</strong><a href="https://spaces.ac.cn/archives/1720" rel="bookmark" title="开始学习数学软件Scilab">https://spaces.ac.cn/archives/1720</a></em></p>
+<p style="color: #FF8800; margin-top: 0px; margin-bottom: 15px"><em><strong>更详细的转载事宜请参考：</strong></em><a href="https://spaces.ac.cn/archives/6508#%E6%96%87%E7%AB%A0%E5%A6%82%E4%BD%95%E8%BD%AC%E8%BD%BD/%E5%BC%95%E7%94%A8" rel="bookmark" title="《科学空间FAQ》">《科学空间FAQ》</a></p>
+<div id="content_tips">
+<p style="border-top: 1px solid #ddd; color: #FF8800; padding-top: 5px"><strong>如果您还有什么疑惑或建议，欢迎在下方评论区继续讨论。</strong></p>
+<p style="color: #FF8800"><strong>如果您觉得本文还不错，欢迎<a href="#share">分享</a>/<a href="#pay">打赏</a>本文。打赏并非要从中获得收益，而是希望知道科学空间获得了多少读者的真心关注。当然，如果你无视它，也不会影响你的阅读。再次表示欢迎和感谢！</strong></p>
+</div>
+<div id="pay" style="padding: 10px 0; margin: 20px auto; width: 100%; font-size:16px; text-align: center;">
+<button disable="enable" id="payButton" onclick="var qr = document.getElementById('QR'); if (qr.style.display === 'none') {qr.style.display = 'block';} else {qr.style.display = 'none'}">
+<span>打赏</span>
+</button>
+<div id="QR" style="display: none;">
+<div id="wechat" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="wechat_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/wx.png"/></a>
+<p>微信打赏</p>
+</div>
+<div id="alipay" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="alipay_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/zfb.png"/></a>
+<p>支付宝打赏</p>
+</div>
+<p><font color="red">因为网站后台对打赏并无记录，因此欢迎在打赏时候备注留言。</font>你还可以<a href="http://mail.qq.com/cgi-bin/qm_share?t=qm_mailme&amp;email=tN7d1drY3drrx8H0xcWa19vZ" target="_blank"><strong>点击这里</strong></a>或在下方评论区留言来告知你的建议或需求。</p>
+</div>
+</div>
+<div id="how_to_cite">
+<p><strong>如果您需要引用本文，请参考：</strong></p>
+<p class="cite_style">苏剑林. (Sep. 28, 2012). 《开始学习数学软件Scilab 》[Blog post]. Retrieved from <a href="https://spaces.ac.cn/archives/1720">https://spaces.ac.cn/archives/1720</a></p>
+<p class="cite_style">
+
+                    @online{kexuefm-1720,<br/>
+
+                                title={开始学习数学软件Scilab},<br/>
+
+                                author={苏剑林},<br/>
+
+                                year={2012},<br/>
+
+                                month={Sep},<br/>
+
+                                url={\url{https://spaces.ac.cn/archives/1720}},<br/>
+
+                    }
+
+                    </p>
+</div>
+</div>
+
+</body>
+</html>

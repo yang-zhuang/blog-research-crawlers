@@ -1,0 +1,14 @@
+{
+  "slug": "managed-deep-agents-browser-use-and-asynchronous-subagents",
+  "url": "https://www.langchain.com/blog/managed-deep-agents-browser-use-and-asynchronous-subagents",
+  "title": "Managed Deep Agents v0.10: Browser use and asynchronous subagents",
+  "authors": [
+    "Nathan Drezner",
+    "Sydney Runkle"
+  ],
+  "date": "October 29, 2026",
+  "categories": [
+    "Agent Architecture"
+  ],
+  "read_time_min": "1"
+}

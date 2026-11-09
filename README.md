@@ -12,7 +12,10 @@
 |------|--------|----------|----------|
 | LangChain 博客 | Webflow + Finsweet | 查询参数 `?8457a1db_page=N` | `div.blog-post-content div.w-richtext` |
 | Lilian Weng 博客 | GitHub Pages / Jekyll | 无分页，单页长列表 | Jekyll 生成的 `article` 正文 |
-| OpenAI / Anthropic / Meta AI / MSR 等 | 各不相同（部分有反爬，见各子目录 README） | 待逐站探明 | 待逐站探明 |
+| Anthropic Research | 自研站（CSS modules） | 无翻页，列表 = 首页 + sitemap.xml | 首页 `<a><time>` 条目 + 详情页正文 |
+| 苏剑林博客 (spaces.ac.cn) | 自建站 | 403 cookie 挑战 + 分类目录页 `/category/<slug>/<N>/` | `div.PostContent`（含 MathJax 公式） |
+| felixrieseberg.com | Ghost 6.71 | 无翻页，列表 = sitemap-posts.xml（42 篇） | `div.gh-content` |
+| OpenAI / Meta AI / MSR 等 | 各不相同（部分有反爬，见各子目录 README） | 待逐站探明 | 待逐站探明 |
 
 做"通用框架 + 站点配置"只会引入不必要的抽象层。每个站复制一份脚本、改掉选择器和翻页逻辑即可，某个站改版也只动自己那份。
 
@@ -32,6 +35,14 @@ G:/Code/blog-research-crawlers/
   anthropic-research/              # Anthropic Research（www.anthropic.com/research）
     crawl_anthropic_research.py    # 爬虫脚本（首页 featured + sitemap 全量 publications）
     README.md                      # 该站点的机制说明与用法（含 featured/publication 分类口径）
+    output/
+  sujianlin-blog/                  # 苏剑林科学空间（spaces.ac.cn），按中文分类目录存储
+    crawl_sujianlin_blog.py        # 爬虫脚本（10 个分类目录页翻页 + 403 cookie 挑战重试）
+    README.md                      # 该站点的机制说明与用法（含分类映射与 MathJax 处理）
+    output/                        # articles/<中文分类>/<slug>/
+  felixrieseberg-blog/             # Felix Rieseberg 博客（felixrieseberg.com，Electron/Claude）
+    crawl_felixrieseberg_blog.py   # 爬虫脚本（sitemap-posts.xml 取全列表，无翻页）
+    README.md                      # 该站点的机制说明与用法
     output/
 ```
 

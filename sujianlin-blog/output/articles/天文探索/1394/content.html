@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>均匀球状星团内恒星的运动</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.8 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+ mjx-container { overflow-x: auto; max-width: 100%; }
+</style>
+<script>
+ MathJax = {
+   tex: {
+     inlineMath: [['$', '$'], ['\\(', '\\)']],
+     displayMath: [['$$', '$$'], ['\\[', '\\]']],
+     tags: 'ams'
+   },
+   svg: { fontCache: 'global' }
+ };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+
+<div class="PostContent" id="PostContent">
+<p>我们考虑一个球状的星团，并假设它是各向同性的，即距离球心r处的物质密度ρ只与r有关，ρ=ρ(r)。那么，在半径为r的球形区域内的总质量为：<br/>
+$$M(r)=\int_0^r 4\pi x^2 \rho(x) dx$$</p><p>想象有一颗质量比较小的恒星（其实相对于星团总质量，每一颗恒星的质量都很小）在星团的引力作用下运动（就好像太阳系绕着银河系运动一样），且恒星并没有受到其他物质（如星际尘埃等）的阻力。我们之前已经证明过，各向同性的球壳内部的引力是为0的，那么这种情况下的运动就相当于恒星只受到它到球心处的一个球形区域内的质量的引力吸引。根据万有引力定律，选择星团球心为参考系，可以得出<br/>
+$$\ddot{\vec{r}}=-GM(r)\frac{\vec{r}}{r^3}$$<!--more--></p><p>将M(r)代入得到<br/>
+$$\ddot{\vec{r}}=-G[\int_0^r 4\pi x^2 \rho(x) dx]\frac{\vec{r}}{r^3}$$</p><p>这是针对普适的情况，假设球状星团是均匀的，即密度ρ是一个常数，那么上式变为</p><p>$$\ddot{\vec{r}}=-4/3 \pi G\rho \vec{r}$$</p><p>这居然是和距离成正比的一种力，无疑，这是最简单的情况了！我们把向量$\vec{r}$改成复数z，那么就可以变成</p><p>$$\ddot{\vec{z}}=-(4/3 \pi G\rho) z=-\mu z$$</p><p>这是二阶线性微分方程，它的特征方程是$\lambda^2+\mu=0$，解得$\lambda=+-\sqrt{\mu} i$，上述方程的通解就是<br/>
+$$z= C_1 \exp (i \sqrt{\mu} t) + C_2 \exp (-i \sqrt{\mu} t) $$</p><p>或者可以改写成关于x,y坐标的三角函数形式，不过BoJone更喜欢复数的形式，呵呵，毕竟运算比较方便。通解表明这是一个周期椭圆运动，角速度就是$\omega=\sqrt{\mu}$，那么运动周期就是：<br/>
+$$T = \frac{2 \pi}{\sqrt{\mu}} = \sqrt{\frac{3\pi}{G\rho}} $$</p><p>换句话说，星团内的任何星体都具有大致相等的运动周期！</p><p>对于一般的星系，我们都可以用这个公式进行最简单的密度估测！太阳系绕银河系运动周期为2.5亿年，大概是8×10<sup>15</sup>秒，代入这条公式计算得到<br/>
+ρ=2.2×10<sup>-21</sup> kg/m<sup>3</sup></p><p>在网上找到：银河系中星际物质的平均密度为每立方厘米1个氢原子；银河系中的星际物质总质量要占银河系总质量的10％；氢原子的质量为1.674×10<sup>-27</sup> kg。那么银河系的平均密度应该是：ρ=1.674×10<sup>-20</sup> kg/m<sup>3</sup></p><p>和估测值相比，相差一个数量级。但是就本文的粗糙计算来讲，这已经是相当精确的结果了</p>
+<p style="color: #FF8800; margin-top: 30px; margin-bottom: 0px"><em><strong>转载到请包括本文地址：</strong><a href="https://spaces.ac.cn/archives/1394" rel="bookmark" title="均匀球状星团内恒星的运动">https://spaces.ac.cn/archives/1394</a></em></p>
+<p style="color: #FF8800; margin-top: 0px; margin-bottom: 15px"><em><strong>更详细的转载事宜请参考：</strong></em><a href="https://spaces.ac.cn/archives/6508#%E6%96%87%E7%AB%A0%E5%A6%82%E4%BD%95%E8%BD%AC%E8%BD%BD/%E5%BC%95%E7%94%A8" rel="bookmark" title="《科学空间FAQ》">《科学空间FAQ》</a></p>
+<div id="content_tips">
+<p style="border-top: 1px solid #ddd; color: #FF8800; padding-top: 5px"><strong>如果您还有什么疑惑或建议，欢迎在下方评论区继续讨论。</strong></p>
+<p style="color: #FF8800"><strong>如果您觉得本文还不错，欢迎<a href="#share">分享</a>/<a href="#pay">打赏</a>本文。打赏并非要从中获得收益，而是希望知道科学空间获得了多少读者的真心关注。当然，如果你无视它，也不会影响你的阅读。再次表示欢迎和感谢！</strong></p>
+</div>
+<div id="pay" style="padding: 10px 0; margin: 20px auto; width: 100%; font-size:16px; text-align: center;">
+<button disable="enable" id="payButton" onclick="var qr = document.getElementById('QR'); if (qr.style.display === 'none') {qr.style.display = 'block';} else {qr.style.display = 'none'}">
+<span>打赏</span>
+</button>
+<div id="QR" style="display: none;">
+<div id="wechat" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="wechat_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/wx.png"/></a>
+<p>微信打赏</p>
+</div>
+<div id="alipay" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="alipay_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/zfb.png"/></a>
+<p>支付宝打赏</p>
+</div>
+<p><font color="red">因为网站后台对打赏并无记录，因此欢迎在打赏时候备注留言。</font>你还可以<a href="http://mail.qq.com/cgi-bin/qm_share?t=qm_mailme&amp;email=tN7d1drY3drrx8H0xcWa19vZ" target="_blank"><strong>点击这里</strong></a>或在下方评论区留言来告知你的建议或需求。</p>
+</div>
+</div>
+<div id="how_to_cite">
+<p><strong>如果您需要引用本文，请参考：</strong></p>
+<p class="cite_style">苏剑林. (Jul. 08, 2011). 《均匀球状星团内恒星的运动 》[Blog post]. Retrieved from <a href="https://spaces.ac.cn/archives/1394">https://spaces.ac.cn/archives/1394</a></p>
+<p class="cite_style">
+
+                    @online{kexuefm-1394,<br/>
+
+                                title={均匀球状星团内恒星的运动},<br/>
+
+                                author={苏剑林},<br/>
+
+                                year={2011},<br/>
+
+                                month={Jul},<br/>
+
+                                url={\url{https://spaces.ac.cn/archives/1394}},<br/>
+
+                    }
+
+                    </p>
+</div>
+</div>
+
+</body>
+</html>

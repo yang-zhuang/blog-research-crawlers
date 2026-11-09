@@ -1,5 +1,364 @@
 [
   {
+    "slug": "agents-are-going-async",
+    "url": "https://www.langchain.com/blog/agents-are-going-async",
+    "title": "Agents Are Going Async",
+    "authors": [
+      "Sydney Runkle",
+      "Thushanth Bengre"
+    ],
+    "date": "November 5, 2026",
+    "categories": [
+      "Agent Architecture",
+      "Open Source"
+    ],
+    "read_time_min": "5"
+  },
+  {
+    "slug": "langsmith-byoc-aws-gc-azure",
+    "url": "https://www.langchain.com/blog/langsmith-byoc-aws-gc-azure",
+    "title": "LangSmith BYOC is now available on AWS, Azure, and Google Cloud",
+    "authors": [
+      "Karthic Subramanian"
+    ],
+    "date": "November 3, 2026",
+    "categories": [
+      "LangSmith"
+    ],
+    "read_time_min": "5"
+  },
+  {
+    "slug": "human-insight-strategic-advantage-agents",
+    "url": "https://www.langchain.com/blog/human-insight-strategic-advantage-agents",
+    "title": "Why human insight is a strategic advantage for building better agents",
+    "authors": [
+      "Gowri Harish",
+      "Sineha Manivannan"
+    ],
+    "date": "November 3, 2026",
+    "categories": [
+      "Deep Agents",
+      "Conceptual Guide"
+    ],
+    "read_time_min": "8"
+  },
+  {
+    "slug": "how-we-optimized-browser-use-for-deep-agents",
+    "url": "https://www.langchain.com/blog/how-we-optimized-browser-use-for-deep-agents",
+    "title": "How We Optimized Browser Use for Deep Agents",
+    "authors": [
+      "Sydney Runkle"
+    ],
+    "date": "November 3, 2026",
+    "categories": [
+      "Deep Agents",
+      "Agent Architecture"
+    ],
+    "read_time_min": "10"
+  },
+  {
+    "slug": "context-engineering-challenges-late-2026",
+    "url": "https://www.langchain.com/blog/context-engineering-challenges-late-2026",
+    "title": "New context engineering challenges in late 2026",
+    "authors": [
+      "Harrison Chase"
+    ],
+    "date": "November 2, 2026",
+    "categories": [
+      "Harrison's In the Loop"
+    ],
+    "read_time_min": "5"
+  },
+  {
+    "slug": "managed-deep-agents-browser-use-and-asynchronous-subagents",
+    "url": "https://www.langchain.com/blog/managed-deep-agents-browser-use-and-asynchronous-subagents",
+    "title": "Managed Deep Agents v0.10: Browser use and asynchronous subagents",
+    "authors": [
+      "Nathan Drezner",
+      "Sydney Runkle"
+    ],
+    "date": "October 29, 2026",
+    "categories": [
+      "Agent Architecture"
+    ],
+    "read_time_min": "7"
+  },
+  {
+    "slug": "browser-use-in-managed-deep-agents",
+    "url": "https://www.langchain.com/blog/browser-use-in-managed-deep-agents",
+    "title": "Browser Use in Managed Deep Agents",
+    "authors": [
+      "Sydney Runkle"
+    ],
+    "date": "October 29, 2026",
+    "categories": [
+      "Deep Agents",
+      "Agent Architecture",
+      "Deployment"
+    ],
+    "read_time_min": "7"
+  },
+  {
+    "slug": "building-agent-memory-openwiki-graphs",
+    "url": "https://www.langchain.com/blog/building-agent-memory-openwiki-graphs",
+    "title": "Building Evidence-Grounded Agent Memory with OpenWiki and Graphs",
+    "authors": [
+      "Eugene Liu"
+    ],
+    "date": "October 28, 2026",
+    "categories": [
+      "Open Source"
+    ],
+    "read_time_min": "8"
+  },
+  {
+    "slug": "proactive-agents",
+    "url": "https://www.langchain.com/blog/proactive-agents",
+    "title": "Why aren’t you building proactive agents yet?",
+    "authors": [
+      "Nathan Drezner"
+    ],
+    "date": "October 28, 2026",
+    "categories": [
+      "Agent Architecture"
+    ],
+    "read_time_min": "6"
+  },
+  {
+    "slug": "design-agent",
+    "url": "https://www.langchain.com/blog/design-agent",
+    "title": "How We Built Our Design Agent",
+    "authors": [
+      "Amal Irgashev",
+      "Shreya Talegaonkar"
+    ],
+    "date": "October 27, 2026",
+    "categories": [
+      "Agent Architecture",
+      "Deep Agents"
+    ],
+    "read_time_min": "22"
+  },
+  {
+    "slug": "components-building-company-harness",
+    "url": "https://www.langchain.com/blog/components-building-company-harness",
+    "title": "The five components of building a \"company harness\"",
+    "authors": [
+      "Harrison Chase",
+      "Caspar Broekhuizen"
+    ],
+    "date": "October 24, 2026",
+    "categories": [
+      "Deep Agents"
+    ],
+    "read_time_min": "6"
+  },
+  {
+    "slug": "context-engineering-starts-with-retrieval",
+    "url": "https://www.langchain.com/blog/context-engineering-starts-with-retrieval",
+    "title": "Context Engineering Starts with Retrieval",
+    "authors": [
+      "Jess Weng"
+    ],
+    "date": "October 23, 2026",
+    "categories": [
+      "Deep Agents",
+      "Conceptual Guide"
+    ],
+    "read_time_min": "12"
+  },
+  {
+    "slug": "how-numan-built-an-eval-first-ai-health-coach-with-langgraph-and-langsmith",
+    "url": "https://www.langchain.com/blog/how-numan-built-an-eval-first-ai-health-coach-with-langgraph-and-langsmith",
+    "title": "How Numan built an eval-first AI health coach with LangGraph and LangSmith",
+    "authors": [
+      "Asif Laldin",
+      "Marcus Wadge-Dale",
+      "Shubhangi Hora",
+      "Konstantinos Georgakilas"
+    ],
+    "date": "October 19, 2026",
+    "categories": [
+      "Case Studies"
+    ],
+    "read_time_min": "10"
+  },
+  {
+    "slug": "common-questions-about-agent-evals",
+    "url": "https://www.langchain.com/blog/common-questions-about-agent-evals",
+    "title": "The Most Common Questions About Agent Evals, Answered",
+    "authors": [
+      "Divya Santhanam"
+    ],
+    "date": "October 15, 2026",
+    "categories": [
+      "Observability & Evals",
+      "LangSmith"
+    ],
+    "read_time_min": "16"
+  },
+  {
+    "slug": "october-2026-langchain-newsletter",
+    "url": "https://www.langchain.com/blog/october-2026-langchain-newsletter",
+    "title": "October 2026: LangChain Newsletter",
+    "authors": [
+      "The LangChain Team"
+    ],
+    "date": "October 15, 2026",
+    "categories": [
+      "Newsletter"
+    ],
+    "read_time_min": "4"
+  },
+  {
+    "slug": "context-engineering-deep-agents-remember",
+    "url": "https://www.langchain.com/blog/context-engineering-deep-agents-remember",
+    "title": "Context Engineering: How Deep Agents Remember",
+    "authors": [
+      "Jess Weng"
+    ],
+    "date": "October 14, 2026",
+    "categories": [
+      "Deep Agents",
+      "Conceptual Guide"
+    ],
+    "read_time_min": "10"
+  },
+  {
+    "slug": "how-orange-business-built-live-intelligence-on-langchain-and-langsmith",
+    "url": "https://www.langchain.com/blog/how-orange-business-built-live-intelligence-on-langchain-and-langsmith",
+    "title": "How Orange Business Built Live Intelligence on LangChain and LangSmith",
+    "authors": [
+      "Sofia Sulikowski"
+    ],
+    "date": "October 13, 2026",
+    "categories": [
+      "Case Studies"
+    ],
+    "read_time_min": "5"
+  },
+  {
+    "slug": "agent-traces-ai-search-langsmith",
+    "url": "https://www.langchain.com/blog/agent-traces-ai-search-langsmith",
+    "title": "Search agent traces by behavior with AI Search in LangSmith",
+    "authors": [
+      "Arjun Natarajan",
+      "Eugene Yurtsev",
+      "Suraj Vathsa"
+    ],
+    "date": "October 13, 2026",
+    "categories": [
+      "Observability & Evals"
+    ],
+    "read_time_min": "7"
+  },
+  {
+    "slug": "building-long-running-agents-with-scaledown-and-deep-agents",
+    "url": "https://www.langchain.com/blog/building-long-running-agents-with-scaledown-and-deep-agents",
+    "title": "Building Long-Running Agents with ScaleDown and Deep Agents",
+    "authors": [
+      "Sydney Runkle",
+      "Srimanth Tangedipalli",
+      "Neal Patel"
+    ],
+    "date": "October 13, 2026",
+    "categories": [
+      "Open Source",
+      "Agent Architecture",
+      "LangChain",
+      "LangSmith"
+    ],
+    "read_time_min": "10"
+  },
+  {
+    "slug": "slack-sdk-managed-deep-agents",
+    "url": "https://www.langchain.com/blog/slack-sdk-managed-deep-agents",
+    "title": "Build great out-of-the-box user experiences with Managed Deep Agents",
+    "authors": [
+      "Nathan Drezner"
+    ],
+    "date": "October 9, 2026",
+    "categories": [
+      "Deep Agents",
+      "Tutorials & How-Tos"
+    ],
+    "read_time_min": "5"
+  },
+  {
+    "slug": "how-snyk-turned-an-internal-support-agent-into-a-customer-feature",
+    "url": "https://www.langchain.com/blog/how-snyk-turned-an-internal-support-agent-into-a-customer-feature",
+    "title": "How Snyk turned an internal support agent into a customer feature",
+    "authors": [
+      "Oliver Armstrong"
+    ],
+    "date": "October 8, 2026",
+    "categories": [
+      "Case Studies"
+    ],
+    "read_time_min": "8"
+  },
+  {
+    "slug": "agents-that-can-pay-with-stripe-link",
+    "url": "https://www.langchain.com/blog/agents-that-can-pay-with-stripe-link",
+    "title": "Agents that can pay: building Restock with Stripe's Link and Managed Deep Agents",
+    "authors": [
+      "Srimanth Tangedipalli",
+      "Sydney Runkle",
+      "Nathan Drezner"
+    ],
+    "date": "October 8, 2026",
+    "categories": [
+      "Deep Agents",
+      "Tutorials & How-Tos",
+      "Partner"
+    ],
+    "read_time_min": "6"
+  },
+  {
+    "slug": "revamping-skills-in-deep-agents",
+    "url": "https://www.langchain.com/blog/revamping-skills-in-deep-agents",
+    "title": "Revamping Skills in Deep Agents",
+    "authors": [
+      "Sydney Runkle"
+    ],
+    "date": "October 7, 2026",
+    "categories": [
+      "Open Source",
+      "Agent Architecture",
+      "Deep Agents"
+    ],
+    "read_time_min": "7"
+  },
+  {
+    "slug": "managed-deep-agents-schedules-per-run-configuration-slack",
+    "url": "https://www.langchain.com/blog/managed-deep-agents-schedules-per-run-configuration-slack",
+    "title": "Managed Deep Agents v0.9: schedules, per-run configuration, and Slack reactions",
+    "authors": [
+      "Nathan Drezner"
+    ],
+    "date": "October 7, 2026",
+    "categories": [
+      "Deep Agents"
+    ],
+    "read_time_min": "4"
+  },
+  {
+    "slug": "how-to-build-a-model-router-in-the-harness",
+    "url": "https://www.langchain.com/blog/how-to-build-a-model-router-in-the-harness",
+    "title": "How to Build a Model Router in the Harness",
+    "authors": [
+      "Sydney Runkle",
+      "Eugene Yurtsev"
+    ],
+    "date": "October 1, 2026",
+    "categories": [
+      "Open Source",
+      "Agent Architecture",
+      "LangChain"
+    ],
+    "read_time_min": "12"
+  },
+  {
     "slug": "building-prod-with-jev-and-langgraph",
     "url": "https://www.langchain.com/blog/building-prod-with-jev-and-langgraph",
     "title": "Building Prod with Jev and LangGraph",
@@ -571,7 +930,7 @@
     ],
     "date": "July 30, 2026",
     "categories": [],
-    "read_time_min": "7"
+    "read_time_min": "6"
   },
   {
     "slug": "deep-agents-v0-7",
@@ -1796,7 +2155,7 @@
       "Deep Agents",
       "Engineering"
     ],
-    "read_time_min": "3"
+    "read_time_min": "4"
   },
   {
     "slug": "your-harness-your-memory",

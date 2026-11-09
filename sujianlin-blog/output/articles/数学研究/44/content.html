@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>关于无理数及其和的证明</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.8 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+ mjx-container { overflow-x: auto; max-width: 100%; }
+</style>
+<script>
+ MathJax = {
+   tex: {
+     inlineMath: [['$', '$'], ['\\(', '\\)']],
+     displayMath: [['$$', '$$'], ['\\[', '\\]']],
+     tags: 'ams'
+   },
+   svg: { fontCache: 'global' }
+ };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+
+<div class="PostContent" id="PostContent">
+<p><img alt="" src="https://spaces.ac.cn/usr/uploads/2009/07/20090731094451.jpg" style="float:right"/>在中学，有理数的定义为整数和分数的集合，统一来说就是能够写成两个整数之比的数。那相对地，无理数自然就是不能写成两个整数之比的数了，也就是无限不循环小数，比如$\pi,\sqrt{2}$等等。历史上无理数的发现带来了第一次数学危机，并生下了一颗“金蛋”，不过发现者却因此丢掉了生命。让我们永远铭记——<span style="color:Red">希帕索斯(Hippasus)</span>。</p><p><strong>历史：</strong></p><blockquote><a href="http://baike.baidu.com/view/1167.htm#2" target="_blank">http://baike.baidu.com/view/1167.htm#2</a></blockquote><p>在这里对无理数就不多说些什么了，主要是谈谈相关的证明而已。<br/>
+先说明，以下是我自己的证明方法，当然我相信有一种方法是通用的，但是我没有找出来。<!--more--></p><p><strong>1. $\sqrt{2}$是无理数。</strong></p><blockquote><p><strong>证：</strong>我们假设$\sqrt{2}$是有理数，并且令$\sqrt{2}=p/q$，$p/q$是最简分数。由于$\sqrt{2}$不是整数，所以q&gt;1。</p><p>我们将两边平方，得到$2={p^2}/{q^2}$，因为$p/q$是最简分数，所以${p^2}/{q^2}$也是最简分数。2的最简分数只能够是$2/1$，由此得出q=1，这与q&gt;1矛盾。所以假设不成立，$\sqrt{2}$是无理数。</p></blockquote><p><strong>2. $\sqrt{2}+\sqrt{3}$是无理数。</strong></p><blockquote><p><strong>证：</strong>这个简单了，相信大家都会。</p><p>我们假设$\sqrt{2}+\sqrt{3}=p$是有理数，两边平方得到$5+2\sqrt{6}=p^2\Rightarrow \sqrt{6}={p^2-5}/2$，于是$\sqrt{6}$是有理数，矛盾。因此假设不成立。</p></blockquote><p><strong>3. $\sqrt{2}+\sqrt{3}+\sqrt{5}$是无理数。</strong></p><p>证：这个可不怎么简单了，我可是想了好久。</p><blockquote>(1) 我们假设$\sqrt{2}+\sqrt{3}+\sqrt{5}=p$是有理数，两边平方得到<br/>
+$10+2\sqrt{6}+2\sqrt{10}+2\sqrt{15}=p^2\Rightarrow \sqrt{6}+\sqrt{10}+\sqrt{15}={p^2-10}/2$，<br/>
+于是$\sqrt{6}+\sqrt{10}+\sqrt{15}$是有理数。两边再次平方，得：<br/>
+$31+10\sqrt{6}+6\sqrt{10}+4\sqrt{15}={(p^2-10)^2}/4$，<br/>
+于是$5\sqrt{6}+3\sqrt{10}+2\sqrt{15}={{(p^2-10)^2}/4-31}/2$<br/>
+由于$\sqrt{6}+\sqrt{10}+\sqrt{15}$是有理数，所以<br/>
+$$3\sqrt{6}+\sqrt{10}={{(p^2-10)^2}/4-31}/2-2(\sqrt{6}+\sqrt{10}+\sqrt{15})$$<br/>
+的左边是一个有理数，但由方法2可证明$3\sqrt{6}+\sqrt{10}$为无理数，矛盾，于是假设不成立。</blockquote><blockquote>(2) 同样假设$\sqrt{2}+\sqrt{3}+\sqrt{5}=p$是有理数，我们将式子变成<br/>
+$\sqrt{2}+\sqrt{3}=p-\sqrt{5}$，两边平方：<br/>
+$$\begin{aligned}(\sqrt{2}+\sqrt{3})^2=(p-\sqrt{5})^2 \\ \Rightarrow 5+2\sqrt{6}=p^2+5-2p\sqrt{5}\end{aligned}$$<br/>
+于是得出$\sqrt{6}+p\sqrt{5}$是有理数，也是矛盾的。</blockquote><p><strong>4. $\sqrt{2}+\sqrt{3}+\sqrt{5}+\sqrt{7}$是无理数。</strong></p><blockquote><p><strong>证：</strong>在报纸上画了一整天，终于有头绪了。</p><p>同样假设$\sqrt{2}+\sqrt{3}+\sqrt{5}+\sqrt{7}=p$是有理数，我们将式子变成<br/>
+$\sqrt{2}+\sqrt{3}+\sqrt{5}=p-\sqrt{7}$，两边平方得到：<br/>
+$$10+2\sqrt{6}+2\sqrt{10}+2\sqrt{15}=p^2+7-2p\sqrt{7}$$<br/>
+$\Rightarrow \sqrt{6}+\sqrt{10}+\sqrt{15}+p\sqrt{7}=(p^2-3)/2$是一个有理数。<br/>
+两边继续平方：<br/>
+$$\begin{aligned}(\sqrt{6}+\sqrt{10}+\sqrt{15})^2=((p^2-3)/2-p\sqrt{7})^2 \\ \Rightarrow 31+10\sqrt{6}+6\sqrt{10}+4\sqrt{15}=((p^2-3)/2)^2+7p^2-p(p^2-3)\sqrt{7} \\ \Rightarrow 2\sqrt{10}+4\sqrt{6}+p(p^2-7)\sqrt{7}=((p^2-3)/2)^2+7p^2-4(\sqrt{6}+\sqrt{10}+\sqrt{15}+p\sqrt{7})\end{aligned}$$<br/>
+由于$\sqrt{6}+\sqrt{10}+\sqrt{15}+p\sqrt{7}=(p^2-3)/2$是有理数，所以$2\sqrt{10}+4\sqrt{6}+p(p^2-7)\sqrt{7}$是有理数，矛盾。</p></blockquote><p><span style="color:Red"><strong>以上是关于平方根和的证明，证明比较粗糙、繁琐，不过原理极其容易理解的。方法范围有限，最多支持到4个平方根和，通用的方法正在寻找中......</strong></span></p>
+<p style="color: #FF8800; margin-top: 30px; margin-bottom: 0px"><em><strong>转载到请包括本文地址：</strong><a href="https://spaces.ac.cn/archives/44" rel="bookmark" title="关于无理数及其和的证明">https://spaces.ac.cn/archives/44</a></em></p>
+<p style="color: #FF8800; margin-top: 0px; margin-bottom: 15px"><em><strong>更详细的转载事宜请参考：</strong></em><a href="https://spaces.ac.cn/archives/6508#%E6%96%87%E7%AB%A0%E5%A6%82%E4%BD%95%E8%BD%AC%E8%BD%BD/%E5%BC%95%E7%94%A8" rel="bookmark" title="《科学空间FAQ》">《科学空间FAQ》</a></p>
+<div id="content_tips">
+<p style="border-top: 1px solid #ddd; color: #FF8800; padding-top: 5px"><strong>如果您还有什么疑惑或建议，欢迎在下方评论区继续讨论。</strong></p>
+<p style="color: #FF8800"><strong>如果您觉得本文还不错，欢迎<a href="#share">分享</a>/<a href="#pay">打赏</a>本文。打赏并非要从中获得收益，而是希望知道科学空间获得了多少读者的真心关注。当然，如果你无视它，也不会影响你的阅读。再次表示欢迎和感谢！</strong></p>
+</div>
+<div id="pay" style="padding: 10px 0; margin: 20px auto; width: 100%; font-size:16px; text-align: center;">
+<button disable="enable" id="payButton" onclick="var qr = document.getElementById('QR'); if (qr.style.display === 'none') {qr.style.display = 'block';} else {qr.style.display = 'none'}">
+<span>打赏</span>
+</button>
+<div id="QR" style="display: none;">
+<div id="wechat" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="wechat_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/wx.png"/></a>
+<p>微信打赏</p>
+</div>
+<div id="alipay" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="alipay_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/zfb.png"/></a>
+<p>支付宝打赏</p>
+</div>
+<p><font color="red">因为网站后台对打赏并无记录，因此欢迎在打赏时候备注留言。</font>你还可以<a href="http://mail.qq.com/cgi-bin/qm_share?t=qm_mailme&amp;email=tN7d1drY3drrx8H0xcWa19vZ" target="_blank"><strong>点击这里</strong></a>或在下方评论区留言来告知你的建议或需求。</p>
+</div>
+</div>
+<div id="how_to_cite">
+<p><strong>如果您需要引用本文，请参考：</strong></p>
+<p class="cite_style">苏剑林. (Jul. 31, 2009). 《关于无理数及其和的证明 》[Blog post]. Retrieved from <a href="https://spaces.ac.cn/archives/44">https://spaces.ac.cn/archives/44</a></p>
+<p class="cite_style">
+
+                    @online{kexuefm-44,<br/>
+
+                                title={关于无理数及其和的证明},<br/>
+
+                                author={苏剑林},<br/>
+
+                                year={2009},<br/>
+
+                                month={Jul},<br/>
+
+                                url={\url{https://spaces.ac.cn/archives/44}},<br/>
+
+                    }
+
+                    </p>
+</div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Running your own Parse with Azure and Docker</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.7 -apple-system, "Segoe UI", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+ figure { margin: 16px 0; }
+ figcaption { font-size: 14px; color: #666; text-align: center; }
+</style>
+</head>
+<body>
+<div class="content gh-content" data-date="2016-01-29" data-slug="running-your-own-parse-with-azure-and-docker"><!--kg-card-begin: markdown--><p>It's always sad when a great developer service rides into the sunset - but in the case of Facebook's Parse, one has to commend the excellent handling of the shutdown. Thanks to a just <a href="https://github.com/ParsePlatform/parse-server?ref=felixrieseberg.com">released open-source version of the Parse</a> core service, you can run your own version of Parse. In this post, I'll explain how to get up and running with Parse and Docker on Azure. The cool part - it'll only take a few minutes.</p>
+<p><img alt="" loading="lazy" src="https://storage.ghost.io/c/89/e0/89e08557-681a-40be-8264-278bf46d6b25/content/images/2016/08/dockerparse.jpg"/></p>
+<h3 id="components">Components</h3>
+<p>This puzzle has only two pieces: A <a href="https://github.com/felixrieseberg/parse-docker?ref=felixrieseberg.com">Docker Image</a> that contains MongoDB, Express, and Parse - and an <a href="https://github.com/felixrieseberg/parse-docker-azure?ref=felixrieseberg.com">Azure Deployment Template</a>, allowing you to spin up an Ubuntu Server with Docker and the mentioned Docker Image preinstalled. Obviously, nothing keeps you from running the image in a different cloud, or in a different environment - like <a href="http://deis.com/?ref=felixrieseberg.com">Deis</a> or <a href="https://mesos.apache.org/?ref=felixrieseberg.com">Mesos</a>.</p>
+<h3 id="fromzerotoparseonazure">From Zero to Parse on Azure</h3>
+<ol>
+<li>
+<p>To deploy, simply head over to the <a href="https://github.com/felixrieseberg/parse-docker-azure?ref=felixrieseberg.com">parse-docker-azure</a> repository and hit the 'Deploy to Azure' button.</p>
+</li>
+<li>
+<p>After logging into the Azure Portal, the deployment wizard needs to know a few parameters. For the virtual machine, you will have to specify location, size, username, password, and DNS prefix. If you're just trying things out, I'd recommend "Standard_D1" for the machine size and "West US" for the location. The required parameters in detail are:</p>
+</li>
+</ol>
+<ul>
+<li><code>vmSize</code>: The size of your virtual machine, which will host the Docker Image. If you're just testing things, go with <code>Standard_D1</code> - otherwise, feel free to specify <a href="https://azure.microsoft.com/en-us/documentation/articles/virtual-machines-size-specs/?ref=felixrieseberg.com">any valid machine size</a>.</li>
+<li><code>location</code>: The location of your virtual machine, for instance "West US", "East US", or "West Europe". You can find <a href="https://azure.microsoft.com/en-us/regions/?ref=felixrieseberg.com">all available locations here</a>.</li>
+<li><code>parseAppId</code>: The Parse application id to host with this server instance.</li>
+<li><code>parseMasterKey</code>: The Parse master key to use for overriding ACL security.</li>
+<li><code>parseFileKey</code>: (Optional) For migrated apps, this is necessary to provide access to files already hosted on Parse.</li>
+<li><code>adminUsername</code>: The admin username for your Ubuntu machine.</li>
+<li><code>adminPassword</code>: The admin password for your Ubuntu machine.</li>
+<li><code>dnsLabelPrefix</code>: The DNS prefix for your machine. If you choose <code>myparseserver</code> and deploy to the "West US" region, the resulting address of the machine will be <code>myparseserver.westus.cloudapp.azure.com</code>.</li>
+</ul>
+<ol start="3">
+<li>As soon as you hit the 'Create' button, Azure will go ahead and deploy the whole thing. Once deployed, you can reach your custom Parse server at <code>http://YOUR=DNS-LABEL-PREFIX.LOCATION.cloudapp.azure.com.com/parse</code>!</li>
+</ol>
+<h3 id="configurationandcustomization">Configuration and Customization</h3>
+<p>It is likely that you will want to change the code running in your custom Parse server.</p>
+<p>The Docker Image is built using the Dockerfile and code found <a href="https://github.com/felixrieseberg/parse-docker?ref=felixrieseberg.com">in this repository</a> - simply fork the repository and change both <code>parse.js</code> and <code>cloud/main.js</code> to your liking. If you're looking for help, <a href="https://parse.com/docs/server/guide?ref=felixrieseberg.com#migrating">consult Parse's migration guide, explaining in detail</a> how you can move your Cloud Code hosted on Facebook Parse to your freshly created Docker Parse installation. So, to reiterate:</p>
+<ol>
+<li>
+<p>Fork the <a href="https://github.com/felixrieseberg/parse-docker?ref=felixrieseberg.com">parse-docker repository</a></p>
+</li>
+<li>
+<p>Configure the Dockerfile, the server file <code>parse.js</code> and the Cloud Code running in <code>cloud/main.js</code> to your liking.</p>
+</li>
+<li>
+<p>Build a Docker Image (using <code>docker build</code>) and <a href="https://docs.docker.com/engine/reference/commandline/push/?ref=felixrieseberg.com">push the image to Docker Hub</a>, so that Azure will be able to find the image.</p>
+</li>
+<li>
+<p>You have now two choices: You can either login to your existing Ubuntu machine and simply use the <code>docker</code> command line tools to replace the existing felixrieseberg/parse image - or continue to create a new Azure Resource Manager template. The latter would allow you to deploy your Parse server with the same one-click logic used to deploy the sample above. If you want to, read on - everyone else is already done.</p>
+</li>
+<li>
+<p>Fork or download the <a href="https://github.com/felixrieseberg/parse-docker-azure?ref=felixrieseberg.com">parse-docker-azure repository</a>. In there, you will find a file called <code>azuredeploy.json</code>. Open it, and search for <code>felixrieseberg/parse</code>. Simply replace that line with your own Docker Image.</p>
+</li>
+<li>
+<p>You can now use the changed ARM template to deploy your solution to Azure. To do so, use either <a href="https://azure.microsoft.com/en-us/documentation/articles/resource-group-template-deploy/?ref=felixrieseberg.com">the Azure CLI</a> - or head over to your browser and open   <code>https://portal.azure.com/#create/Microsoft.Template/uri/</code>, directly followed by the URL to your ARM template. In the case of my <code>parse-docker-azure</code> template, that "Deploy to Azure" button is for instance just a link to the following address:</p>
+</li>
+</ol>
+<pre><code>https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Ffelixrieseberg%2Fparse-docker-azure%2Fmaster%2Fazuredeploy.json
+</code></pre>
+<!--kg-card-end: markdown--></div>
+</body>
+</html>

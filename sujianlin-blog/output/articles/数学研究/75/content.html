@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>微积分学习（一）：极限</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.8 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+ mjx-container { overflow-x: auto; max-width: 100%; }
+</style>
+<script>
+ MathJax = {
+   tex: {
+     inlineMath: [['$', '$'], ['\\(', '\\)']],
+     displayMath: [['$$', '$$'], ['\\[', '\\]']],
+     tags: 'ams'
+   },
+   svg: { fontCache: 'global' }
+ };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+
+<div class="PostContent" id="PostContent">
+<p><strong><span style="color:Red">本文不是微积分教程，而是发表自己学习中的一些看法，以及与同好们讨论相关问题。</span></strong></p><p>拿起任何一本“微积分”教程，都可以看见那专业而严格的数学语言，因此很多人望而生畏。的确，由于牛顿和莱布尼茨创立的微积分是不严格的，因此引发了第二次数学危机。经过法国数学家柯西和德国数学家魏尔斯特拉斯的努力，使得微积分有了前所未有的严密化，克服了第二次数学危机。加之后来的第三次数学危机，数学就更加严密了。</p><p>但是对于初学者，严密化的微积分令人十分费解。因此，我们不妨按照微积分的创立顺序，即“不严密——严密”的顺序来学习。这样不仅能够让我们更高效率地学习，而且增加学习数学的兴趣。<!--more--></p><p>一般来讲，微积分的教程的顺序为：<span style="color:Red">集合、映射，函数、极限、导数、微分、积分、...</span>一直深入下去的。其中“集合、映射，函数”这三个部分只是为了严密地给出定义，真正的求解是从极限开始的（当然前面的基础也不可忽略）。</p><p>极限的意义为：当函数$f(x)$中，x以无限接近的程度去逼近预先给出的$x_0$（或者是$\infty$，<span style="color:Red"><strong>这里是“无限接近”，并不等于，是克服数学危机的主要步骤</strong></span>），求得$f(x)$的值。若$f(x)$趋向一个确定的值，则称极限存在；反之则极限不存在。</p><p>注：当$x_0=\infty$或者$x_0=0$的时候，有正负之分。即$x_0=+\infty,x_0=-\infty$或者$x_0=+0,x_0=-0$，<span style="color:Green">极限存在的条件，除了要趋向一个稳定的值外，对于正负的极限也必须相等</span>，比如$\lim_{x \to +\infty} f(x)=\lim_{x \to -\infty} f(x)$，这样才能够称为极限存在。若$\lim_{x \to +\infty} f(x) \neq \lim_{x \to -\infty} f(x)$，则极限不存在。</p><p><span style="color:Green"><strong>微积分的运算过程是：先运算、化简，然后取值代入。</strong></span></p><p>下面是一些关于求极限的练习题目，我进行了解答。这只是我认为值得一写的题目，并不全面。解答的过程有可能不严密，但是有效，这是我的风格^_^：</p><p><strong>(1) $\lim_{n \to \infty} (\sqrt{n^4+n+1}-n^2)(n+3)$</strong></p><p><strong>解答：</strong><br/>
+<span style="color:Red">这首先要了解一条公式：$\sqrt{a^2+b}=a+\frac{b}{2a+\frac{b}{2a+\frac{b}{2a+...}}}$，我是根据一种方程迭代法推导出来的。应用到求极限很方便。</span>如下：<br/>
+$$\lim_{n \to \infty} (\sqrt{n^4+n+1}-n^2)(n+3) \\ =\lim_{n \to \infty} (n^2+\frac{n+1}{2n^2+\frac{n+1}{2n^2+...}}-n^2)(n+3) \\ =\lim_{n \to \infty} \frac{(n+1)(n+3)}{2n^2+\frac{n+1}{2n^2+...}}$$</p><p>因为$\lim_{n \to \infty} \frac{n+1}{2n^2}  \to 0$，所以可以忽略后面的，只考虑<br/>
+$$\lim_{n \to \infty} \frac{(n+1)(n+3)}{2n^2} \\ =\lim_{n \to \infty} 1/2 (1+1/n)(1+3/n)=1/2$$</p><p><strong>(2) $\lim_{x \to \infty} \frac{\sqrt[3]{x} sin x}{x+1}$</strong></p><p><strong>解答：</strong><br/>
+$$\frac{\sqrt[3]{x} \sin x}{x+1} &lt; \frac{\sqrt[3]{x} \sin x}{x} = x^{-2/3}\sin x$$<br/>
+当$x \to \infty$，有$x^{-2/3}  \to 0,|sin x| \leq 1$，所以<br/>
+$$\lim_{x \to \infty} \frac{\sqrt[3]{x} \sin x}{x+1} \to 0$$</p><p><strong>(3) $\lim_{n \to 0} \frac{e^n-1}{n}=1$</strong></p><p><strong>解答：</strong><br/>
+$e^n=1+n+\frac{n^2}{2!}+\frac{n^3}{3!}+\frac{n^4}{4!}+...$，所以有<br/>
+$$\lim_{n \to 0} \frac{e^n-1}{n} \\ =\lim_{n \to 0} \frac{n+\frac{n^2}{2!}+\frac{n^3}{3!}+\frac{n^4}{4!}+...}{n} \\ =\lim_{n \to 0} 1+\frac{n}{2!}+\frac{n^2}{3!}+\frac{n^3}{4!}+...=1$$</p><p><strong>(4) $\lim_{x \to 0} \frac{\sqrt{1+x sin x}-1}{e^{x^2}-1}$</strong></p><p><strong>解答：</strong><br/>
+这是我认为比较难的题目，要根据结论(3)<br/>
+$$\lim_{x \to 0} \frac{\sqrt{1+x \sin x}-1}{e^{x^2}-1} \\ = \lim_{x \to 0} \frac{(\frac{x \sin x}{2+\frac{x \sin x}{2+...}})}{e^{x^2}-1}$$<br/>
+因为$\lim_{x \to 0} x sin x \to 0$，所以把后面的忽略，只考虑：<br/>
+$$\lim_{x \to 0} \frac{x \sin x}{(e^{x^2}-1)\cdot 2} \\ =\lim_{x \to 0} \frac{{\sin x}/{x}}{{e^{x^2}-1}/{x^2}\cdot 2}$$<br/>
+已知：$\lim_{x \to 0} \frac{sin x}{x} \to 1,\lim_{x \to 0} \frac{e^{x^2}-1}{x^2} \to 1$，<br/>
+所以<br/>
+$$\lim_{x \to 0} \frac{\sqrt{1+x \sin x}-1}{e^{x^2}-1} \to 1/2$$</p><p><span style="color:Red"><strong>陆续补充中，将会与大家探讨更多的内容。</strong></span></p>
+<p style="color: #FF8800; margin-top: 30px; margin-bottom: 0px"><em><strong>转载到请包括本文地址：</strong><a href="https://spaces.ac.cn/archives/75" rel="bookmark" title="微积分学习（一）：极限">https://spaces.ac.cn/archives/75</a></em></p>
+<p style="color: #FF8800; margin-top: 0px; margin-bottom: 15px"><em><strong>更详细的转载事宜请参考：</strong></em><a href="https://spaces.ac.cn/archives/6508#%E6%96%87%E7%AB%A0%E5%A6%82%E4%BD%95%E8%BD%AC%E8%BD%BD/%E5%BC%95%E7%94%A8" rel="bookmark" title="《科学空间FAQ》">《科学空间FAQ》</a></p>
+<div id="content_tips">
+<p style="border-top: 1px solid #ddd; color: #FF8800; padding-top: 5px"><strong>如果您还有什么疑惑或建议，欢迎在下方评论区继续讨论。</strong></p>
+<p style="color: #FF8800"><strong>如果您觉得本文还不错，欢迎<a href="#share">分享</a>/<a href="#pay">打赏</a>本文。打赏并非要从中获得收益，而是希望知道科学空间获得了多少读者的真心关注。当然，如果你无视它，也不会影响你的阅读。再次表示欢迎和感谢！</strong></p>
+</div>
+<div id="pay" style="padding: 10px 0; margin: 20px auto; width: 100%; font-size:16px; text-align: center;">
+<button disable="enable" id="payButton" onclick="var qr = document.getElementById('QR'); if (qr.style.display === 'none') {qr.style.display = 'block';} else {qr.style.display = 'none'}">
+<span>打赏</span>
+</button>
+<div id="QR" style="display: none;">
+<div id="wechat" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="wechat_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/wx.png"/></a>
+<p>微信打赏</p>
+</div>
+<div id="alipay" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="alipay_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/zfb.png"/></a>
+<p>支付宝打赏</p>
+</div>
+<p><font color="red">因为网站后台对打赏并无记录，因此欢迎在打赏时候备注留言。</font>你还可以<a href="http://mail.qq.com/cgi-bin/qm_share?t=qm_mailme&amp;email=tN7d1drY3drrx8H0xcWa19vZ" target="_blank"><strong>点击这里</strong></a>或在下方评论区留言来告知你的建议或需求。</p>
+</div>
+</div>
+<div id="how_to_cite">
+<p><strong>如果您需要引用本文，请参考：</strong></p>
+<p class="cite_style">苏剑林. (Aug. 16, 2009). 《微积分学习（一）：极限 》[Blog post]. Retrieved from <a href="https://spaces.ac.cn/archives/75">https://spaces.ac.cn/archives/75</a></p>
+<p class="cite_style">
+
+                    @online{kexuefm-75,<br/>
+
+                                title={微积分学习（一）：极限},<br/>
+
+                                author={苏剑林},<br/>
+
+                                year={2009},<br/>
+
+                                month={Aug},<br/>
+
+                                url={\url{https://spaces.ac.cn/archives/75}},<br/>
+
+                    }
+
+                    </p>
+</div>
+</div>
+
+</body>
+</html>

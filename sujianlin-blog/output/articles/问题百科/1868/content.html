@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>角的疑惑——为什么使用弧度？</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.8 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+ mjx-container { overflow-x: auto; max-width: 100%; }
+</style>
+<script>
+ MathJax = {
+   tex: {
+     inlineMath: [['$', '$'], ['\\(', '\\)']],
+     displayMath: [['$$', '$$'], ['\\[', '\\]']],
+     tags: 'ams'
+   },
+   svg: { fontCache: 'global' }
+ };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+
+<div class="PostContent" id="PostContent">
+<p>也许当我们从小学数学进入中学数学的过程中，让我们最郁闷的事情就是课本上把用的好好的角度制改为弧度制了，那个好好的360°的周角无端端变成了一个无理数$2\pi$，为此还多了一堆转换公式，那时这可把我折腾了好一阵子。为什么一个完美的360°不用，反而转向一个无理数$2\pi$？这里边涉及到了相当多的原因，在这些原因中，重新体现了数学体系的一致与简约。当然，文章里的观点只是我自己的看法，仅供大家参考。</p><h2 id="弧度制：简约的要求">弧度制：简约的要求<a href="#弧度制：简约的要求"> #</a></h2><p>如果读者已经学过了极限理论，那么我就可以直接说，引入弧度制，是为了在这样的一种角的度量体制下，满足：<br/>
+$$\lim_{x\to 0} \frac{\sin x}{x}=1$$<!--more--></p><p>不难证明，只有弧度制才满足这一极限。假如使用角度为单位的话，我们就有<br/>
+$$\lim_{x\to 0} \frac{\sin x}{x}=\frac{\pi}{180}$$</p><p>这样就显得不简洁了。满足这个极限有什么好处呢？那是为了更进一步的简洁：只有满足这个条件，我们才有：<br/>
+$$(\sin x)'=\cos x, (\cos x)'=-\sin x$$<br/>
+这样的简洁式子。也只有当有了这样的简洁公式后，正（余）弦函数才能有更简单的表达形式：<br/>
+$$\sin x=x-\frac{x^3}{3!}+\frac{x^5}{5!}-...$$</p><p>也只有在这样的条件之下，才会有伟大的欧拉公式：<br/>
+$$e^{i\theta}=\cos\theta + i \sin\theta$$<br/>
+然后才会有复分析各种伟大的数学成果。</p><p>如果使用角度单位，那么<br/>
+$$(\sin x)'=\frac{\pi}{180}\cos x, (\cos x)'=-\frac{\pi}{180}\sin x$$<br/>
+会把我们纠结死的。所以最终我们选择了弧度制。</p><h2 id="弧度制：统一的描述">弧度制：统一的描述<a href="#弧度制：统一的描述"> #</a></h2><p>事实上，使用弧度制，还有另外一个原因：出于我们对角的测量的反思和推广。</p><p>我们一般说的角，都是指平面角。其实角就是两条同源射线的张开程度，我们怎么测量这个张开程度的呢？我们先把一个周角分为360份，每一份叫做一度，然后再分细，然后用这个“量角器”来测量它。在小学我们也许就学过1°=60',1'=60''这样的变换规律。这样很容易让我们认为“度”是一个实在的单位，用物理的语言说，就是角度具有量纲。但事实上，角度是没有量纲的，它不像长度、时间那样具有实在的单位。我们所说的度、分、秒是人为给定的，不能反映其物理实在。</p><p>其实，测量两条射线的张开程度，不一定需要上面的“量角器”来度量，只需要计算长度之比就行。比如说，在一条射线上任取一点，往另外一条射线作高，构成一个直角三角形，高与斜边之比，也就是$\sin\theta$的值，就代表了这个张开程度的大小。但这种测量方式中，$\sin\theta$是不随$\theta$的匀速变化而匀速变化的（不成线性关系），这样用起来不便。后来，数学家巧妙地构思了一种角度的定义：</p><blockquote>以角的交点为圆心，以单位长度为半径作一个单位圆，那么那个角所截的弧的长度就是角的大小。</blockquote><p>这就是数学家测量角的方法！也许有的读者会问这样角不是具有长度的单位了？要注意这里是单位圆，这是描述的方便，它实际上是弧长与半径之比，既然是一个比值，自然就没有量纲了！我们中学的时候学过在弧度制下弧长$l=R\theta$，也许还要求我们证明。现在你该明白，这是弧度的定义！中学要求我们去证明实际上是本末倒置了（但是这也无可厚非）。就好比我问你“为什么第一名属于前三名？”一样，因为“不属于前三名就不可能是第一名！”。</p><p>这个角的定义很容易让我们将其推广到“立体角”的概念：</p><blockquote>从一点引出三条或三条以上的射线，并且以这点为球心作单位球，这些射线在单位球上截出的球面多边形的面积，就是这个立体角的大小。</blockquote><p>这样的推广是很显然的，也是很有用的。当然，在这里我们并不进一步展开论述它的作用。不过，我们已经可以发现，从角度到弧度，反映了数学家追求数学整体的和谐和简洁这一事实所在！</p><p><strong>维基百科相关描述：</strong><br/>
+<a href="http://zh.wikipedia.org/wiki/%E4%B8%89%E8%A7%92%E5%87%BD%E6%95%B0#.E5.BC.A7.E5.BA.A6.E7.9A.84.E9.87.8D.E8.A6.81.E6.80.A7" target="_blank">http://zh.wikipedia.org/wiki/%E4%B8%89%E8%A7%92%E5%87%BD%E6%95%B0</a></p>
+<p style="color: #FF8800; margin-top: 30px; margin-bottom: 0px"><em><strong>转载到请包括本文地址：</strong><a href="https://spaces.ac.cn/archives/1868" rel="bookmark" title="角的疑惑——为什么使用弧度？">https://spaces.ac.cn/archives/1868</a></em></p>
+<p style="color: #FF8800; margin-top: 0px; margin-bottom: 15px"><em><strong>更详细的转载事宜请参考：</strong></em><a href="https://spaces.ac.cn/archives/6508#%E6%96%87%E7%AB%A0%E5%A6%82%E4%BD%95%E8%BD%AC%E8%BD%BD/%E5%BC%95%E7%94%A8" rel="bookmark" title="《科学空间FAQ》">《科学空间FAQ》</a></p>
+<div id="content_tips">
+<p style="border-top: 1px solid #ddd; color: #FF8800; padding-top: 5px"><strong>如果您还有什么疑惑或建议，欢迎在下方评论区继续讨论。</strong></p>
+<p style="color: #FF8800"><strong>如果您觉得本文还不错，欢迎<a href="#share">分享</a>/<a href="#pay">打赏</a>本文。打赏并非要从中获得收益，而是希望知道科学空间获得了多少读者的真心关注。当然，如果你无视它，也不会影响你的阅读。再次表示欢迎和感谢！</strong></p>
+</div>
+<div id="pay" style="padding: 10px 0; margin: 20px auto; width: 100%; font-size:16px; text-align: center;">
+<button disable="enable" id="payButton" onclick="var qr = document.getElementById('QR'); if (qr.style.display === 'none') {qr.style.display = 'block';} else {qr.style.display = 'none'}">
+<span>打赏</span>
+</button>
+<div id="QR" style="display: none;">
+<div id="wechat" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="wechat_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/wx.png"/></a>
+<p>微信打赏</p>
+</div>
+<div id="alipay" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="alipay_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/zfb.png"/></a>
+<p>支付宝打赏</p>
+</div>
+<p><font color="red">因为网站后台对打赏并无记录，因此欢迎在打赏时候备注留言。</font>你还可以<a href="http://mail.qq.com/cgi-bin/qm_share?t=qm_mailme&amp;email=tN7d1drY3drrx8H0xcWa19vZ" target="_blank"><strong>点击这里</strong></a>或在下方评论区留言来告知你的建议或需求。</p>
+</div>
+</div>
+<div id="how_to_cite">
+<p><strong>如果您需要引用本文，请参考：</strong></p>
+<p class="cite_style">苏剑林. (Jan. 07, 2013). 《角的疑惑——为什么使用弧度？ 》[Blog post]. Retrieved from <a href="https://spaces.ac.cn/archives/1868">https://spaces.ac.cn/archives/1868</a></p>
+<p class="cite_style">
+
+                    @online{kexuefm-1868,<br/>
+
+                                title={角的疑惑——为什么使用弧度？},<br/>
+
+                                author={苏剑林},<br/>
+
+                                year={2013},<br/>
+
+                                month={Jan},<br/>
+
+                                url={\url{https://spaces.ac.cn/archives/1868}},<br/>
+
+                    }
+
+                    </p>
+</div>
+</div>
+
+</body>
+</html>

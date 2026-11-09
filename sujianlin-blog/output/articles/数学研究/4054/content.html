@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>【外微分浅谈】2. 反对称的威力</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.8 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+ mjx-container { overflow-x: auto; max-width: 100%; }
+</style>
+<script>
+ MathJax = {
+   tex: {
+     inlineMath: [['$', '$'], ['\\(', '\\)']],
+     displayMath: [['$$', '$$'], ['\\[', '\\]']],
+     tags: 'ams'
+   },
+   svg: { fontCache: 'global' }
+ };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+
+<div class="PostContent" id="PostContent">
+<h3 id="内积与外积">内积与外积<a href="#内积与外积"> #</a></h3><p><strong><font color="red">向量（这里暂时指的是二维或者三维空间中的向量）的强大之处，在于它定义了内积和外积（更多时候称为叉积、向量积等），它们都是两个向量之间的运算，其中，内积被定义为是对称的，而外积则被定义为反对称的，它们都满足分配律。</font></strong></p><p>沿着书本的传统，我们用$\langle,\rangle$表示内积，用$\land$表示外积，对于外积，更多的时候是用$\times$，但为了不至于出现太多的符号，我们统一使用$\land$。我们将向量用基的形式写出来，比如<br/>
+$$\boldsymbol{A}=\boldsymbol{e}_{\mu}A^{\mu} \tag{1} $$<br/>
+其中$\boldsymbol{e}_{\mu}$代表着一组基，而$A^{\mu}$则是向量的分量。我们来计算两个向量$\boldsymbol{A},\boldsymbol{B}$的内积和外积，即<br/>
+$$\begin{aligned}&amp;\langle \boldsymbol{A}, \boldsymbol{B}\rangle=\langle \boldsymbol{e}_{\mu}A^{\mu}, \boldsymbol{e}_{\nu}B^{\nu}\rangle=\langle\boldsymbol{e}_{\mu},\boldsymbol{e}_{\nu}\rangle A^{\mu}A^{\nu}\\<br/>
+&amp;\boldsymbol{A}\land \boldsymbol{B}=(\boldsymbol{e}_{\mu}A^{\mu})\land (\boldsymbol{e}_{\nu}B^{\nu})=\boldsymbol{e}_{\mu}\land\boldsymbol{e}_{\nu} A^{\mu}B^{\nu}<br/>
+\end{aligned} \tag{2} $$<!--more--></p><p>然后呢？没有然后了，因为我们还没给$\langle\boldsymbol{e}_{\mu},\boldsymbol{e}_{\nu}\rangle$和$\boldsymbol{e}_{\mu}\land\boldsymbol{e}_{\nu}$下定义。在解析几何中，我们是这样定义内积的，设$\boldsymbol{e}_{\mu}$是一组标准正交基，那么<br/>
+$$\langle\boldsymbol{e}_{\mu},\boldsymbol{e}_{\nu}\rangle=\delta_{\mu\nu} \tag{3} $$<br/>
+当$\mu=\nu$时，$\delta_{\mu\nu}=1$，否则为0。这样，我们就可以对任意两个向量计算它们的内积了，并且有了这个定义，内积成为了判断垂直的工具（两个向量内积为0），也成为了计算模长的工具（向量与它自身做内积）。</p><p>再来看外积，在二维空间中，外积是这样定义的，设$\boldsymbol{e}_{\mu}$是一组标准正交基，那么<br/>
+$$\boldsymbol{e}_1\land\boldsymbol{e}_2=1 \tag{4} $$<br/>
+注意由反对称性，我们可以得到$\boldsymbol{e}_1\land\boldsymbol{e}_1=\boldsymbol{e}_2\land\boldsymbol{e}_2=0, \boldsymbol{e}_2\land\boldsymbol{e}_1=-1$，因此这样定义已经完整了。此时可以算得<br/>
+$$\boldsymbol{A}\land \boldsymbol{B}=A^1 B^2 - A^2 B^1 \tag{5} $$<br/>
+这时候的外积是一个数，其绝对值正是$\boldsymbol{A}$和$\boldsymbol{B}$所张成的平行四边形的面积。</p><p>而在三维空间中，则定义<br/>
+$$\boldsymbol{e}_1\land\boldsymbol{e}_2=\boldsymbol{e}_3,\boldsymbol{e}_2\land\boldsymbol{e}_3=\boldsymbol{e}_1,\boldsymbol{e}_3\land\boldsymbol{e}_1=\boldsymbol{e}_2 \tag{6} $$<br/>
+这样定义后，三维空间中的内积就是一个向量了，它与原来的两个向量垂直，并且模长等于原来两向量张成的平行四边形的面积。</p><p>回顾整个过程，我们可以这样理解，内积和外积本来就是纯粹代数定义的对称和反对称运算，至于几何意义，则是取决于基的内积和外积确定下来后，进一步赋予的。当然，内外积的定义有一定的历史渊源，但由于它本身并不算困难，因此我们忽略对它历史的研究了。可以看到，对于内积，其定义明显地可以推广到高维空间，而外积则不然。不管怎么样，我们可以清楚这一思路：<font color="red"><strong>纯粹代数定义（主要是定义基的内外积）——寻求几何意义——反观历史渊源</strong></font>。</p><h3 id="反对称的威力">反对称的威力<a href="#反对称的威力"> #</a></h3><p>从我们学算数开始，我们接触的运算基本都是对称的，即满足$ab=ba$的运算，数的加法、乘法都是这样，到了高中，学了向量的内积，还是这样。因为高中其实讲向量外积的学校并不多，所以很多同学直到大学才接触到不可交换（即$ab\neq ba$）的运算，比如矩阵乘法。在所有非交换运算中，反对称运算是比较特殊而且内涵相当丰富的一种。不仅如此，它还带来了运算的方便。比如下面的例子。</p><p>考虑质点在固定的引力中心中运动的问题，那么我们有运动方程<br/>
+$$\ddot{\boldsymbol{x}}=-\frac{\mu\boldsymbol{x}}{|\boldsymbol{x}|^3} \tag{7} $$<br/>
+两边以$\boldsymbol{x}$外积，即<br/>
+$$\boldsymbol{x}\land \ddot{\boldsymbol{x}}=-\boldsymbol{x}\land \frac{\mu\boldsymbol{x}}{|\boldsymbol{x}|^3}=0 \tag{8} $$<br/>
+留意到<br/>
+$$\frac{d}{dt}(\boldsymbol{x}\land \dot{\boldsymbol{x}}) = \dot{\boldsymbol{x}}\land \dot{\boldsymbol{x}}+\boldsymbol{x}\land \ddot{\boldsymbol{x}}=\boldsymbol{x}\land \ddot{\boldsymbol{x}} \tag{9} $$<br/>
+所以上式意味着<br/>
+$$\frac{d}{dt}(\boldsymbol{x}\land \dot{\boldsymbol{x}})=0 \tag{10} $$<br/>
+那么<br/>
+$$\boldsymbol{x}\land \dot{\boldsymbol{x}}=\boldsymbol{C} \tag{11} $$<br/>
+这事实上就是角动量守恒，由于是矢量方程，因此如果用分量形式写出来就是三个方程。这样我们通过简单几个步骤，就得到了三个积分常数。反思根源，就是外积的反对称性$a\land b = -b\land a$决定了$a\land a=0$。这是任何反对称量的性质，也是反对称的威力，它自然地消去了很多本该为0的部分。</p>
+<p style="color: #FF8800; margin-top: 30px; margin-bottom: 0px"><em><strong>转载到请包括本文地址：</strong><a href="https://spaces.ac.cn/archives/4054" rel="bookmark" title="【外微分浅谈】2. 反对称的威力">https://spaces.ac.cn/archives/4054</a></em></p>
+<p style="color: #FF8800; margin-top: 0px; margin-bottom: 15px"><em><strong>更详细的转载事宜请参考：</strong></em><a href="https://spaces.ac.cn/archives/6508#%E6%96%87%E7%AB%A0%E5%A6%82%E4%BD%95%E8%BD%AC%E8%BD%BD/%E5%BC%95%E7%94%A8" rel="bookmark" title="《科学空间FAQ》">《科学空间FAQ》</a></p>
+<div id="content_tips">
+<p style="border-top: 1px solid #ddd; color: #FF8800; padding-top: 5px"><strong>如果您还有什么疑惑或建议，欢迎在下方评论区继续讨论。</strong></p>
+<p style="color: #FF8800"><strong>如果您觉得本文还不错，欢迎<a href="#share">分享</a>/<a href="#pay">打赏</a>本文。打赏并非要从中获得收益，而是希望知道科学空间获得了多少读者的真心关注。当然，如果你无视它，也不会影响你的阅读。再次表示欢迎和感谢！</strong></p>
+</div>
+<div id="pay" style="padding: 10px 0; margin: 20px auto; width: 100%; font-size:16px; text-align: center;">
+<button disable="enable" id="payButton" onclick="var qr = document.getElementById('QR'); if (qr.style.display === 'none') {qr.style.display = 'block';} else {qr.style.display = 'none'}">
+<span>打赏</span>
+</button>
+<div id="QR" style="display: none;">
+<div id="wechat" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="wechat_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/wx.png"/></a>
+<p>微信打赏</p>
+</div>
+<div id="alipay" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="alipay_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/zfb.png"/></a>
+<p>支付宝打赏</p>
+</div>
+<p><font color="red">因为网站后台对打赏并无记录，因此欢迎在打赏时候备注留言。</font>你还可以<a href="http://mail.qq.com/cgi-bin/qm_share?t=qm_mailme&amp;email=tN7d1drY3drrx8H0xcWa19vZ" target="_blank"><strong>点击这里</strong></a>或在下方评论区留言来告知你的建议或需求。</p>
+</div>
+</div>
+<div id="how_to_cite">
+<p><strong>如果您需要引用本文，请参考：</strong></p>
+<p class="cite_style">苏剑林. (Nov. 04, 2016). 《【外微分浅谈】2. 反对称的威力 》[Blog post]. Retrieved from <a href="https://spaces.ac.cn/archives/4054">https://spaces.ac.cn/archives/4054</a></p>
+<p class="cite_style">
+
+                    @online{kexuefm-4054,<br/>
+
+                                title={【外微分浅谈】2. 反对称的威力},<br/>
+
+                                author={苏剑林},<br/>
+
+                                year={2016},<br/>
+
+                                month={Nov},<br/>
+
+                                url={\url{https://spaces.ac.cn/archives/4054}},<br/>
+
+                    }
+
+                    </p>
+</div>
+</div>
+
+</body>
+</html>

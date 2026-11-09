@@ -1,0 +1,13 @@
+{
+  "slug": "deis-azure-coreos",
+  "url": "https://felixrieseberg.com/deis-azure-coreos/",
+  "title": "Host your own Heroku-style platform with Deis and Azure",
+  "date": "2015-02-27",
+  "read_time_min": "4",
+  "tags": [
+    "green",
+    "azure",
+    "deis",
+    "coreos"
+  ]
+}

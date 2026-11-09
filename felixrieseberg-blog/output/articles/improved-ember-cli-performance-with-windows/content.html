@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Improved Ember Cli Performance with Windows</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.7 -apple-system, "Segoe UI", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+ figure { margin: 16px 0; }
+ figcaption { font-size: 14px; color: #666; text-align: center; }
+</style>
+</head>
+<body>
+<div class="content gh-content" data-date="2015-03-11" data-slug="improved-ember-cli-performance-with-windows"><!--kg-card-begin: markdown--><p><img alt="emnber-cli-windows" loading="lazy" src="https://storage.ghost.io/c/89/e0/89e08557-681a-40be-8264-278bf46d6b25/content/images/2016/08/emberwindows-1.png"/></p>
+<p><a href="http://www.emberjs.com/?ref=felixrieseberg.com">Ember</a> and <a href="http://www.ember-cli.com/?ref=felixrieseberg.com">Ember Cli</a> are some of the best tools for the development of sophisticated web applications. A lot of its magic is in the automatic build tool, which also allows for incremental builds during development. Those builds can be a bit slow on Windows - correct configuration of Windows Defender and the Windows Search Index improve the speed dramatically. The Microsoft DX Open Source team built a small tool that makes the configuration of Windows for Ember Cli projects a lot easier. <a href="https://github.com/felixrieseberg/ember-cli-windows?ref=felixrieseberg.com">Check it out on GitHub</a>.</p>
+<p>To optimize performance dramatically, run the following commands using Powershell from the root of your Ember Cli project:</p>
+<pre><code>npm install -g ember-cli-windows
+ember-cli-windows
+</code></pre>
+<p>The script automatically configures Search and Defender to ignore your project's tmp folder and is minimally invasive. Therefore, run <code>ember-cli-windows</code> in every project that you're working on.</p>
+<p>This tool is <a href="https://github.com/felixrieseberg/ember-cli-windows-addon?ref=felixrieseberg.com">also available as an Ember Addon</a>. It has the benefit of being shippable with your project, meaning that other developers on the project do not need to install anything to use the automatic configuration. To install and use, run:</p>
+<pre><code>npm install --save-dev ember-cli-windows-addon
+ember windows
+</code></pre>
+<!--kg-card-end: markdown--></div>
+</body>
+</html>

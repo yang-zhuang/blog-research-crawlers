@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ember-Electron 2: Building Desktop Apps with Ember and Electron</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.7 -apple-system, "Segoe UI", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+ figure { margin: 16px 0; }
+ figcaption { font-size: 14px; color: #666; text-align: center; }
+</style>
+</head>
+<body>
+<div class="content gh-content" data-date="2017-04-10" data-slug="ember-electron-2"><!--kg-card-begin: markdown--><p>Building desktop apps with Electron is powerful: It enables developers to use web technologies to target all major operating systems. However, writing the app itself is only half the battle - one also has to compile binaries and create installers, packages, and bundles for the variety of distribution methods. To assist developers with that, the Electron community is currently converging on a single developer tool: <a href="https://github.com/electron-userland/electron-forge?ref=felixrieseberg.com">electron-forge</a>.</p>
+<p>Today, I'm releasing a full rewrite of <a href="http://ember-electron.js.org/?ref=felixrieseberg.com">ember-electron</a>, integrating forge with the Ember Cli. Ember-Electron still handles build-test-release cycle for Ember developers, but it does using the same tools as React, Angular, and Non-Framework developers. This allows us, as a community, to worker closer together, regardless what our favorite framework and command line tool is. In doing so, ember-electron even gained some features that I previously considered out of scope.</p>
+<h4 id="livereloadandtesting">Live-Reload and Testing</h4>
+<p>Running <code>ember electron</code> checks your app's dependencies for native code, recompiles if necessary, and starts the application in Electron. Whenever you update renderer code, the app will live-reload. Likewise, <code>ember electron:test</code> runs unit tests in Electron - if run with a <code>--server</code> parameter, it even does so with live-reload enabled.</p>
+<h4 id="binariesandinstallers">Binaries and Installers</h4>
+<p>Previously, ember-electron required users to worry about native dependencies. The creation of installers was also only partially supported. Version 2 brings tons of changes: <code>ember electron:package</code> creates fitting binaries for Windows, macOS, and Linux.</p>
+<p><code>ember electron:make</code> is brand new ✨ and creates installers and distribution bundles. For Windows, that means a Squirrel Installer and a Windows Store Package; for macOS, <code>zip</code>/<code>dmg</code> files and a Mac App Store Package, while Linux users enjoy the creation of <code>deb</code>, <code>rpm</code>, and <code>flatpak</code> files.</p>
+<h4 id="hugthesepeople">Hug These People</h4>
+<p>The rewrite and subsequent release of ember-electron 2 was mostly done by its new contributors, Aidan Nulman (<a href="https://github.com/anulman?ref=felixrieseberg.com">@anulman</a>), Florian Pichler (<a href="https://github.com/pichfl?ref=felixrieseberg.com">@pichfl</a>), and Ben Demboski (<a href="https://github.com/bendemboski?ref=felixrieseberg.com">@bendemboski</a>). Huge thanks to them and <a href="https://github.com/felixrieseberg/ember-electron/graphs/contributors?ref=felixrieseberg.com">everyone else</a> who contributed!</p>
+<!--kg-card-end: markdown--></div>
+</body>
+</html>

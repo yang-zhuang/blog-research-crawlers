@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>“十字架”组合计数问题浅试</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.8 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+ mjx-container { overflow-x: auto; max-width: 100%; }
+</style>
+<script>
+ MathJax = {
+   tex: {
+     inlineMath: [['$', '$'], ['\\(', '\\)']],
+     displayMath: [['$$', '$$'], ['\\[', '\\]']],
+     tags: 'ams'
+   },
+   svg: { fontCache: 'global' }
+ };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+
+<div class="PostContent" id="PostContent">
+<p>昨天在<a href="https://mp.weixin.qq.com/s/cuT6c8gQnpwIrJrYpAo8jQ" target="_blank">这个公众号文章</a>看到了一道据说答案有争议的“十字架”组合计数问题：</p><blockquote class="cite"><div>一个正方形中，如果四条边有两条是$i$色，另外两条是其他两种不同颜色，那么称这个正方形是“$i$色主导”的。考虑如下由16条线段、5个正方形组成的“十字架”图形，每条边染上红、黄、蓝三色之一，使得横向和竖向三个正方形的主导色均不相同，问有多少种不同的染色方法。
+
+
+
+<div class="pic-container"><div class="typecho-caption aligncenter" style="max-width: 160px"><div style="margin: 5px"><a href="https://spaces.ac.cn/usr/uploads/2022/10/408695331.png" target="_blank" title="点击查看原图"><img alt="“十字架”示意图" src="https://spaces.ac.cn/usr/uploads/2022/10/408695331.png" style="max-width: 100%"/></a></div><p class="typecho-caption-text">“十字架”示意图</p></div></div>
+</div></blockquote><p>链接的文章有两个答案：吴康老师的54432，以及王慧兴老师的27216。本文先通过编程确认王慧兴老师的27216是正确答案，然后给出自己的理论分析过程。<!--more--></p><h2 id="编程验证">编程验证<a href="#编程验证"> #</a></h2><p>这种数目不大的排列组合题，最简单直接验证答案正确与否的方式自然是编程枚举了。最直接的编程方式是枚举16条线段所有可能的染色方案，然后逐一判断是否符合要求。不过这个方案需要枚举$3^{16}\approx 4300\text{万}$个方案，计算量还是蛮大的，因此可以想点办法降低一下计算量。</p><p>首先，我们自然地将五个正方形标记为“上”、“下”、“左”、“右”、“中”，如下图：<br/>
+<div class="pic-container"><div class="typecho-caption aligncenter" style="max-width: 160px"><div style="margin: 5px"><a href="https://spaces.ac.cn/usr/uploads/2022/10/2196285232.png" target="_blank" title="点击查看原图"><img alt="“十字架”的自然分区标记" src="https://spaces.ac.cn/usr/uploads/2022/10/2196285232.png" style="max-width: 100%"/></a></div><p class="typecho-caption-text">“十字架”的自然分区标记</p></div></div></p><p>很明显，在这五个正方形中，“中”的地位最特殊，所以不管是理论分析还是编程计算，我们都以它为出发点。为了编程的方便，我们将<u>红、黄、蓝</u>三种颜色分别对应于<u>0、1、2</u>三个数字。于是，我们可以很快枚举出“中”的所有可能染色方案为：</p><pre class="line-numbers"><code class="language-python">from itertools import product
+
+
+
+centers = [s for s in product(*[range(3)] * 4) if len(set(s)) == 3]</code></pre><p>然后，我们对每一种“中”的染色方案，枚举其对应的“上”、“下”、“左”、“右”染色方案，方法也很简单，先识别出“中”染色的主导色，然后“上-下”、“左-右”的主导色分别从剩下两种颜色取，将“上”、“下”、“左”、“右”的染色方案数乘起来就行了，要注意给定“中”染色方案后，在枚举“上”、“下”、“左”、“右”方案时，它们都有一条边的染色已经被确定，所以可枚举的数目应该是$3^3$而不是$3^4$。总的参考代码如下：</p><pre class="line-numbers"><code class="language-python">def master(s):
+
+    """识别主导色
+
+    """
+
+    for i in range(3):
+
+        if s.count(i) == 2:
+
+            return i
+
+
+
+N = 0
+
+for c in centers:
+
+    m = master(c)  # 当前主导色
+
+    M = [i for i in range(3) if i != m]  # 剩余两种颜色
+
+    for i in range(2):  # 上、下主导色
+
+        for j in range(2):  # 左、右主导色
+
+            top = [s for s in product([c[0]], *[range(3)] * 3) if len(set(s)) == 3 and master(s) == M[i]]
+
+            bottom = [s for s in product([c[2]], *[range(3)] * 3) if len(set(s)) == 3 and master(s) == M[1 - i]]
+
+            left = [s for s in product([c[1]], *[range(3)] * 3) if len(set(s)) == 3 and master(s) == M[j]]
+
+            right = [s for s in product([c[3]], *[range(3)] * 3) if len(set(s)) == 3 and master(s) == M[1 - j]]
+
+            N += len(top) * len(bottom) * len(left) * len(right)
+
+
+
+print(u'总染色方案数为', N)
+
+</code></pre><p>最后得出总染色方案数为27216。</p><h2 id="理论计算">理论计算<a href="#理论计算"> #</a></h2><p>从理论角度来计算最终的染色方案数，其思路跟实验验证是一样的，都是先中间后两边，只不过把代码中暴力枚举部分通过排列组合公式来计算。</p><p>首先，还是“中”的染色方案数，看组合的话，有“0 0 1 2”、“0 1 1 2”和“0 1 2 2”三种。以“0 0 1 2”为例，在“0 0”中插入一个1，有3个位置可选，然后再插入一个2，有4个位置可选，所以每种组合有$3\times 4=12$中排列，因此“中”的染色方案数就是$12\times 3 = 36$。</p><p>接着，我们将“中”的染色方案分为如下图的两类：1、两个主导色相邻；2、两个主导色相对。<br/>
+<div class="pic-container"><div class="typecho-caption aligncenter" style="max-width: 160px"><div style="margin: 5px"><a href="https://spaces.ac.cn/usr/uploads/2022/10/2273806394.png" target="_blank" title="点击查看原图"><img alt="“中”的方案一：主导色相邻" src="https://spaces.ac.cn/usr/uploads/2022/10/2273806394.png" style="max-width: 100%"/></a></div><p class="typecho-caption-text">“中”的方案一：主导色相邻</p></div><div class="typecho-caption aligncenter" style="max-width: 160px"><div style="margin: 5px"><a href="https://spaces.ac.cn/usr/uploads/2022/10/3692376717.png" target="_blank" title="点击查看原图"><img alt="“中”的方案二：主导色相对" src="https://spaces.ac.cn/usr/uploads/2022/10/3692376717.png" style="max-width: 100%"/></a></div><p class="typecho-caption-text">“中”的方案二：主导色相对</p></div></div></p><p>很明显，两者的占比为2:1，因此“中”的染色方案中，主导色相邻的有24种，主导色相对的有12种，下面分别讨论这两种情况。</p><p>第一，主导色相邻，不失一般性我们就考虑上图左的情况，此时“中”的主导色是“红”，因此“上”、“下”两个主导色只能选“黄”或“蓝”。假设“上”的主导色选“黄”，那么它的染色方案只有3种，而相应地“下”的染色方案也只有3种，因此“上-下”共有$3\times 3=9$种染色方案；如果“上”的主导色选“蓝”，那么它的染色方案也只有3种，但相应地“下”的染色方案有6种，因此“上-下”共有$3\times 6=18$种染色方案。两种情况加起来就是$9+18=27$种方案，“左-右”的分析结果也是一样的，并且“上-下”和“左-右”可以随意组合，因此共有$27\times 27=729$种方案。注意这只是其中一种“中”染色方案对应的“上”、“下”、“左”、“右”方案，所以此种情况下所有染色方案总数就是$729\times 24=17496$种。</p><p>第二，主导色相对，不失一般性我们就考虑上图右的情况，此时“中”的主导色是“红”，因此“上”、“下”两个主导色只能选“黄”或“蓝”。假设“上”的主导色选“黄”，那么它的染色方案只有3种，而相应地“下”的染色方案也只有3种，因此“上-下”共有$3\times 3=9$种染色方案；如果“上”的主导色选“蓝”，那么它的染色方案也只有3种，“下”的染色方案同样只有3种，因此“上-下”共有$3\times 3=9$种染色方案。两种情况加起来就是$9+9=18$种方案。</p><p>但此种情况下，“左-右”的结果跟“上-下”是不一样的，需要另外分析。假设“左”的主导色选“黄”，那么它的染色方案只有3种，而相应地“右”的染色方案也只有3种，因此“左-右”共有$3\times 3=9$种染色方案；如果“左”的主导色选“蓝”，那么它的染色方案就有6种，“右”的染色方案同样有6种，因此“左-右”共有$6\times 6=36$种染色方案。两种情况加起来就是$9+36=45$种方案。所以“上”、“下”、“左”、“右”、“中”总的染色方案数就是$18\times 45\times 12=9720$种。</p><p>最后，两者加起来就是$17496+9720=27216$种。</p><h2 id="文章小结">文章小结<a href="#文章小结"> #</a></h2><p>好久没做数学题了，纯粹温习一下高中数学知识～</p>
+<p style="color: #FF8800; margin-top: 30px; margin-bottom: 0px"><em><strong>转载到请包括本文地址：</strong><a href="https://spaces.ac.cn/archives/9291" rel="bookmark" title="“十字架”组合计数问题浅试">https://spaces.ac.cn/archives/9291</a></em></p>
+<p style="color: #FF8800; margin-top: 0px; margin-bottom: 15px"><em><strong>更详细的转载事宜请参考：</strong></em><a href="https://spaces.ac.cn/archives/6508#%E6%96%87%E7%AB%A0%E5%A6%82%E4%BD%95%E8%BD%AC%E8%BD%BD/%E5%BC%95%E7%94%A8" rel="bookmark" title="《科学空间FAQ》">《科学空间FAQ》</a></p>
+<div id="content_tips">
+<p style="border-top: 1px solid #ddd; color: #FF8800; padding-top: 5px"><strong>如果您还有什么疑惑或建议，欢迎在下方评论区继续讨论。</strong></p>
+<p style="color: #FF8800"><strong>如果您觉得本文还不错，欢迎<a href="#share">分享</a>/<a href="#pay">打赏</a>本文。打赏并非要从中获得收益，而是希望知道科学空间获得了多少读者的真心关注。当然，如果你无视它，也不会影响你的阅读。再次表示欢迎和感谢！</strong></p>
+</div>
+<div id="pay" style="padding: 10px 0; margin: 20px auto; width: 100%; font-size:16px; text-align: center;">
+<button disable="enable" id="payButton" onclick="var qr = document.getElementById('QR'); if (qr.style.display === 'none') {qr.style.display = 'block';} else {qr.style.display = 'none'}">
+<span>打赏</span>
+</button>
+<div id="QR" style="display: none;">
+<div id="wechat" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="wechat_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/wx.png"/></a>
+<p>微信打赏</p>
+</div>
+<div id="alipay" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="alipay_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/zfb.png"/></a>
+<p>支付宝打赏</p>
+</div>
+<p><font color="red">因为网站后台对打赏并无记录，因此欢迎在打赏时候备注留言。</font>你还可以<a href="http://mail.qq.com/cgi-bin/qm_share?t=qm_mailme&amp;email=tN7d1drY3drrx8H0xcWa19vZ" target="_blank"><strong>点击这里</strong></a>或在下方评论区留言来告知你的建议或需求。</p>
+</div>
+</div>
+<div id="how_to_cite">
+<p><strong>如果您需要引用本文，请参考：</strong></p>
+<p class="cite_style">苏剑林. (Oct. 09, 2022). 《“十字架”组合计数问题浅试 》[Blog post]. Retrieved from <a href="https://spaces.ac.cn/archives/9291">https://spaces.ac.cn/archives/9291</a></p>
+<p class="cite_style">
+
+                    @online{kexuefm-9291,<br/>
+
+                                title={“十字架”组合计数问题浅试},<br/>
+
+                                author={苏剑林},<br/>
+
+                                year={2022},<br/>
+
+                                month={Oct},<br/>
+
+                                url={\url{https://spaces.ac.cn/archives/9291}},<br/>
+
+                    }
+
+                    </p>
+</div>
+</div>
+
+</body>
+</html>

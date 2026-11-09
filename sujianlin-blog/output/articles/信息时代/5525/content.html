@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>用Numpy实现高效的Apriori算法</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.8 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+ mjx-container { overflow-x: auto; max-width: 100%; }
+</style>
+<script>
+ MathJax = {
+   tex: {
+     inlineMath: [['$', '$'], ['\\(', '\\)']],
+     displayMath: [['$$', '$$'], ['\\[', '\\]']],
+     tags: 'ams'
+   },
+   svg: { fontCache: 'global' }
+ };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+
+<div class="PostContent" id="PostContent">
+<p><div class="pic-container"><div class="typecho-caption aligncenter" style="max-width: 300px"><div style="margin: 5px"><a href="https://spaces.ac.cn/usr/uploads/2018/05/3503635631.jpg" target="_blank" title="点击查看原图"><img alt="关联规则的经典例子：啤酒与尿布" src="https://spaces.ac.cn/usr/uploads/2018/05/3503635631.jpg" style="max-width: 100%"/></a></div><p class="typecho-caption-text">关联规则的经典例子：啤酒与尿布</p></div></div></p><p>三年前笔者曾写了<a href="https://spaces.ac.cn/archives/3380/" target="_blank">《用Pandas实现高效的Apriori算法》</a>，里边给出了Apriori算法的Python实现，并得到了一些读者的认可。然而，笔者当时的Python还学得并不好，所以现在看来那个实现并不优雅（但速度还过得去），而且还不支持变长的输入数据。而之前承诺过会重写这个算法，把上述问题解决掉，而现在总算完成了～</p><p>关于Apriori算法就不重复介绍了，直接放出代码：<!--more--></p><pre class="line-numbers"><code class="language-python">#! -*- coding: utf-8 -*-
+
+
+
+import numpy as np
+
+
+
+
+
+class Apriori:
+
+
+
+    def __init__(self, min_support, min_confidence):
+
+        self.min_support = min_support # 最小支持度
+
+        self.min_confidence = min_confidence # 最小置信度
+
+
+
+    def count(self, filename='apriori.txt'):
+
+        self.total = 0 # 数据总行数
+
+        items = {} # 物品清单
+
+
+
+        # 统计得到物品清单
+
+        with open(filename) as f:
+
+            for l in f:
+
+                self.total += 1
+
+                for i in l.strip().split(','): # 以逗号隔开
+
+                    if i in items:
+
+                        items[i] += 1.
+
+                    else:
+
+                        items[i] = 1.
+
+
+
+        # 物品清单去重，并映射到ID
+
+        self.items = {i:j/self.total for i,j in items.items() if j/self.total &gt; self.min_support}
+
+        self.item2id = {j:i for i,j in enumerate(self.items)}
+
+
+
+        # 物品清单的0-1矩阵
+
+        self.D = np.zeros((self.total, len(items)), dtype=bool)
+
+
+
+        # 重新遍历文件，得到物品清单的0-1矩阵
+
+        with open(filename) as f:
+
+            for n,l in enumerate(f):
+
+                for i in l.strip().split(','):
+
+                    if i in self.items:
+
+                        self.D[n, self.item2id[i]] = True
+
+
+
+    def find_rules(self, filename='apriori.txt'):
+
+        self.count(filename)
+
+        rules = [{(i,):j for i,j in self.items.items()}] # 记录每一步的频繁项集
+
+        l = 0 # 当前步的频繁项的物品数
+
+
+
+        while rules[-1]: # 包含了从k频繁项到k+1频繁项的构建过程
+
+            rules.append({})
+
+            keys = sorted(rules[-2].keys()) # 对每个k频繁项按字典序排序（核心）
+
+            num = len(rules[-2])
+
+            l += 1
+
+            for i in range(num): # 遍历每个k频繁项对
+
+                for j in range(i+1,num):
+
+                    # 如果前面k-1个重叠，那么这两个k频繁项就可以组合成一个k+1频繁项
+
+                    if keys[i][:l-1] == keys[j][:l-1]:
+
+                        _ = keys[i] + (keys[j][l-1],)
+
+                        _id = [self.item2id[k] for k in _]
+
+                        support = 1. * sum(np.prod(self.D[:, _id], 1)) / self.total # 通过连乘获取共现次数，并计算支持度
+
+                        if support &gt; self.min_support: # 确认是否足够频繁
+
+                            rules[-1][_] = support
+
+
+
+        # 遍历每一个频繁项，计算置信度
+
+        result = {}
+
+        for n,relu in enumerate(rules[1:]): # 对于所有的k，遍历k频繁项
+
+            for r,v in relu.items(): # 遍历所有的k频繁项
+
+                for i,_ in enumerate(r): # 遍历所有的排列，即(A,B,C)究竟是 A,B -&gt; C 还是 A,B -&gt; C 还是 A,B -&gt; C ？
+
+                    x = r[:i] + r[i+1:]
+
+                    confidence = v / rules[n][x] # 不同排列的置信度
+
+                    if confidence &gt; self.min_confidence: # 如果某种排列的置信度足够大，那么就加入到结果
+
+                        result[x+(r[i],)] = (confidence, v)
+
+
+
+        return sorted(result.items(), key=lambda x: -x[1][0]) # 按置信度降序排列
+
+</code></pre><p>使用方法：</p><pre class="line-numbers"><code class="language-python">from pprint import pprint
+
+
+
+# 测试文件来自 https://kexue.fm/archives/3380
+
+model = Apriori(0.06, 0.75)
+
+pprint(model.find_rules('apriori.txt'))
+
+</code></pre><p>输出结果：</p><blockquote>[(('A3', 'F4', 'H4'), (0.8795180722891566, 0.07849462365591398)),<br/>
+(('C3', 'F4', 'H4'), (0.875, 0.07526881720430108)),<br/>
+(('B2', 'F4', 'H4'), (0.7945205479452054, 0.06236559139784946)),<br/>
+(('C2', 'E3', 'D2'), (0.7543859649122807, 0.09247311827956989)),<br/>
+(('D2', 'F3', 'H4', 'A2'), (0.7532467532467533, 0.06236559139784946))]</blockquote><p>结果的含义是前n-1项推出第n项，也就是A3 + F4 --&gt; H4、 D2 + F3 + H4 --&gt; A2等。</p><p>这次的实现相对简洁一点，去掉了Pandas库的依赖，只用到了Numpy库，变量命名也更清晰一些，编程思路没有变化，所以理论上效率不会降低，甚至有可能会提升。应该兼容Python 2.x和3.x，如果有问题欢迎继续指出。</p>
+<p style="color: #FF8800; margin-top: 30px; margin-bottom: 0px"><em><strong>转载到请包括本文地址：</strong><a href="https://spaces.ac.cn/archives/5525" rel="bookmark" title="用Numpy实现高效的Apriori算法">https://spaces.ac.cn/archives/5525</a></em></p>
+<p style="color: #FF8800; margin-top: 0px; margin-bottom: 15px"><em><strong>更详细的转载事宜请参考：</strong></em><a href="https://spaces.ac.cn/archives/6508#%E6%96%87%E7%AB%A0%E5%A6%82%E4%BD%95%E8%BD%AC%E8%BD%BD/%E5%BC%95%E7%94%A8" rel="bookmark" title="《科学空间FAQ》">《科学空间FAQ》</a></p>
+<div id="content_tips">
+<p style="border-top: 1px solid #ddd; color: #FF8800; padding-top: 5px"><strong>如果您还有什么疑惑或建议，欢迎在下方评论区继续讨论。</strong></p>
+<p style="color: #FF8800"><strong>如果您觉得本文还不错，欢迎<a href="#share">分享</a>/<a href="#pay">打赏</a>本文。打赏并非要从中获得收益，而是希望知道科学空间获得了多少读者的真心关注。当然，如果你无视它，也不会影响你的阅读。再次表示欢迎和感谢！</strong></p>
+</div>
+<div id="pay" style="padding: 10px 0; margin: 20px auto; width: 100%; font-size:16px; text-align: center;">
+<button disable="enable" id="payButton" onclick="var qr = document.getElementById('QR'); if (qr.style.display === 'none') {qr.style.display = 'block';} else {qr.style.display = 'none'}">
+<span>打赏</span>
+</button>
+<div id="QR" style="display: none;">
+<div id="wechat" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="wechat_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/wx.png"/></a>
+<p>微信打赏</p>
+</div>
+<div id="alipay" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="alipay_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/zfb.png"/></a>
+<p>支付宝打赏</p>
+</div>
+<p><font color="red">因为网站后台对打赏并无记录，因此欢迎在打赏时候备注留言。</font>你还可以<a href="http://mail.qq.com/cgi-bin/qm_share?t=qm_mailme&amp;email=tN7d1drY3drrx8H0xcWa19vZ" target="_blank"><strong>点击这里</strong></a>或在下方评论区留言来告知你的建议或需求。</p>
+</div>
+</div>
+<div id="how_to_cite">
+<p><strong>如果您需要引用本文，请参考：</strong></p>
+<p class="cite_style">苏剑林. (May. 10, 2018). 《用Numpy实现高效的Apriori算法 》[Blog post]. Retrieved from <a href="https://spaces.ac.cn/archives/5525">https://spaces.ac.cn/archives/5525</a></p>
+<p class="cite_style">
+
+                    @online{kexuefm-5525,<br/>
+
+                                title={用Numpy实现高效的Apriori算法},<br/>
+
+                                author={苏剑林},<br/>
+
+                                year={2018},<br/>
+
+                                month={May},<br/>
+
+                                url={\url{https://spaces.ac.cn/archives/5525}},<br/>
+
+                    }
+
+                    </p>
+</div>
+</div>
+
+</body>
+</html>

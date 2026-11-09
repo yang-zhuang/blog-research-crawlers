@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>【竖直上抛】炮弹能够射多高(第二宇宙速度)？</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.8 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+ mjx-container { overflow-x: auto; max-width: 100%; }
+</style>
+<script>
+ MathJax = {
+   tex: {
+     inlineMath: [['$', '$'], ['\\(', '\\)']],
+     displayMath: [['$$', '$$'], ['\\[', '\\]']],
+     tags: 'ams'
+   },
+   svg: { fontCache: 'global' }
+ };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+
+<div class="PostContent" id="PostContent">
+<blockquote>一枚炮弹以速度$v_0$向上射出，只考虑重力因素，请问炮弹到达多远的距离后就会开始自由下落？</blockquote><p><div class="pic-container" style="float:right; margin: 5px auto 2px 1px"><div style="display: inline-block; background-color: #fff"><div class="typecho-caption aligncenter" style="max-width: 210px; margin: 0 0 0 8px"><div style="margin: 5px"><a href="https://spaces.ac.cn/attachment/343/" title="大炮的发射.jpg"><img alt="大炮的发射" src="https://spaces.ac.cn/usr/uploads/2010/01/2807531250.jpg" style="max-width: 100%"/></a></div><p>大炮的发射</p></div></div></div></p><p>对于这个问题，我们首先采取的是高中生的做法。考虑地球重力，也就是说炮弹在做加速度为<fong color="blue">-g（-9.8m/s<sup>2</sup>）的匀变速运动。根据公式$v_t^2-v_0^2=2as$，可得$s=\frac{v_0^2}{2g}$。<br/>
+此即炮弹能够走得最远距离。</fong></p><p>但是看了这条式子，我们会发现，这个“距离”始终是有限的。换一句话说，只要$v_0$不趋于无穷大，s就不会无穷大。但是我们还听到过牛顿这样说过：<b>假如炮弹以某个速度（就是我们现在所所说的第二宇宙速度）飞离地球，它就永远不会回来了。</b>两者不是矛盾吗？<!--more--></p><p>看了之前我写的<a href="https://spaces.ac.cn/archives/337/">这篇文章</a>的朋友，也是马上就有头绪了。这个加速度a并不是恒定的。恭喜你，答对了！但具体的情况是怎样的呢？请继续往下看——</p><p>设炮弹的路程为s，则在运动过程中：<br/>
+$$s''=v'=-\frac{GM}{(r+s)^2}$$</p><p>令$s''=v \frac{dv}{ds}$，代入<font color="red">（这个过程是多么的熟悉）</font><br/>
+$$vdv=-GM(r+s)^{-2} ds$$<br/>
+两端积分：$\int vdv=\int -GM(r+s)^{-2} ds$<br/>
+$$\frac{1}{2} v^2=GM(r+s)^{-1} +C$$<br/>
+<font color="red">下面的处理有些不同：</font><br/>
+当$v=v_0$时，有s=0，则<br/>
+$$C=\frac{1}{2} v_0^2 - GMr^{-1}$$<br/>
+得出：$v^2=v_0^2+2GM[(r+s)^{-1}-r^{-1}]$<br/>
+炮弹走最远即当v=0时的s的值。于是有$0=v_0^2+2GM[(r+s)^{-1}-r^{-1}]$<br/>
+$s=\frac{v_0^2 r^2}{2GM-v_0^2 r}$————（A）</p><p>其中又有$GM=r^2 g$，g是1kg物体在地球表面所受到的重力，代入<br/>
+$$s=\frac{v_0^2 r}{2rg-v_0^2}=\frac{v_0^2}{2g-\frac{v_0^2}{r}}$$</p><p><font color="red">若$\frac{v_0^2}{r}$很小，则可以忽略，得到低速近似的伽利略公式：$s=\frac{v_0^2}{2g}$</font><br/>
+<font color="red">这与文章开头的结果是一致的。</font></p><p><b>我们发现，当$v=\sqrt{\frac{2GM}{r}}$时，就会出现分母为0的情况，也就是说$s-&gt;\infty$，这时也就是牛顿所说的一去不复返（只是不复返回地球）。于是我们就自然而然地推导出了第二宇宙速度！$v=\sqrt{\frac{2GM}{r}}$</b></p><p><font color="red"><b>Yeah！欢呼吧！科学应该要这样，尽管一点的成就，也应该雀跃。但是记住，不要沾沾自喜！</b></font></p>
+<p style="color: #FF8800; margin-top: 30px; margin-bottom: 0px"><em><strong>转载到请包括本文地址：</strong><a href="https://spaces.ac.cn/archives/342" rel="bookmark" title="【竖直上抛】炮弹能够射多高(第二宇宙速度)？">https://spaces.ac.cn/archives/342</a></em></p>
+<p style="color: #FF8800; margin-top: 0px; margin-bottom: 15px"><em><strong>更详细的转载事宜请参考：</strong></em><a href="https://spaces.ac.cn/archives/6508#%E6%96%87%E7%AB%A0%E5%A6%82%E4%BD%95%E8%BD%AC%E8%BD%BD/%E5%BC%95%E7%94%A8" rel="bookmark" title="《科学空间FAQ》">《科学空间FAQ》</a></p>
+<div id="content_tips">
+<p style="border-top: 1px solid #ddd; color: #FF8800; padding-top: 5px"><strong>如果您还有什么疑惑或建议，欢迎在下方评论区继续讨论。</strong></p>
+<p style="color: #FF8800"><strong>如果您觉得本文还不错，欢迎<a href="#share">分享</a>/<a href="#pay">打赏</a>本文。打赏并非要从中获得收益，而是希望知道科学空间获得了多少读者的真心关注。当然，如果你无视它，也不会影响你的阅读。再次表示欢迎和感谢！</strong></p>
+</div>
+<div id="pay" style="padding: 10px 0; margin: 20px auto; width: 100%; font-size:16px; text-align: center;">
+<button disable="enable" id="payButton" onclick="var qr = document.getElementById('QR'); if (qr.style.display === 'none') {qr.style.display = 'block';} else {qr.style.display = 'none'}">
+<span>打赏</span>
+</button>
+<div id="QR" style="display: none;">
+<div id="wechat" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="wechat_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/wx.png"/></a>
+<p>微信打赏</p>
+</div>
+<div id="alipay" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="alipay_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/zfb.png"/></a>
+<p>支付宝打赏</p>
+</div>
+<p><font color="red">因为网站后台对打赏并无记录，因此欢迎在打赏时候备注留言。</font>你还可以<a href="http://mail.qq.com/cgi-bin/qm_share?t=qm_mailme&amp;email=tN7d1drY3drrx8H0xcWa19vZ" target="_blank"><strong>点击这里</strong></a>或在下方评论区留言来告知你的建议或需求。</p>
+</div>
+</div>
+<div id="how_to_cite">
+<p><strong>如果您需要引用本文，请参考：</strong></p>
+<p class="cite_style">苏剑林. (Jan. 17, 2010). 《【竖直上抛】炮弹能够射多高(第二宇宙速度)？ 》[Blog post]. Retrieved from <a href="https://spaces.ac.cn/archives/342">https://spaces.ac.cn/archives/342</a></p>
+<p class="cite_style">
+
+                    @online{kexuefm-342,<br/>
+
+                                title={【竖直上抛】炮弹能够射多高(第二宇宙速度)？},<br/>
+
+                                author={苏剑林},<br/>
+
+                                year={2010},<br/>
+
+                                month={Jan},<br/>
+
+                                url={\url{https://spaces.ac.cn/archives/342}},<br/>
+
+                    }
+
+                    </p>
+</div>
+</div>
+
+</body>
+</html>

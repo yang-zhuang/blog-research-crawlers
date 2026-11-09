@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Using Travis to Deploy Apps to Azure</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.7 -apple-system, "Segoe UI", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+ figure { margin: 16px 0; }
+ figcaption { font-size: 14px; color: #666; text-align: center; }
+</style>
+</head>
+<body>
+<div class="content gh-content" data-date="2015-09-02" data-slug="using-travis-to-deploy-apps-to-azure"><!--kg-card-begin: markdown--><p>Travis CI is known as everyone's favorite Continuous Integration system, offering free testing for open source projects. It also integrates super-well with GitHub, optionally testing not just all your branches, but also pull request - automatically. All around, it's an amazing tool to test and build applications written in a variety of languages, including Ruby, Node, Objective-C, Go, Java, and virtually everything else that runs on Linux - <a href="http://docs.travis-ci.com/user/languages/csharp/?ref=felixrieseberg.com">thanks to Mono, even C# and F# are supported</a>!</p>
+<p>It also features its own deployment engine, allowing developers to have Travis deploy successfully tested apps. We extended the Travis deployment engine with a provider for Azure Web Apps, enabling you to use your free GitHub account and your free Travis CI testing to deploy apps to your free Azure Web App. In this post, I'll explain how to use Travis to test your projects - and how you can deploy successfully tested apps directly to Azure.</p>
+<p><img alt="" loading="lazy" src="https://storage.ghost.io/c/89/e0/89e08557-681a-40be-8264-278bf46d6b25/content/images/2016/08/travisazure.jpg"/></p>
+<h3 id="requirementsgithubtravisazure">Requirements: GitHub, Travis, Azure</h3>
+<p>In order to use the full integration flow, you'll need an account with all three providers. Feel free to skip this part if you already have GitHub, Travis, and Azure setup.</p>
+<p>All three providers offer paid solutions, but for the basic flow, you won't have to pay a single penny: <a href="http://www.github.com/?ref=felixrieseberg.com">GitHub</a> is free for any public source code; <a href="http://www.travis-ci.org/?ref=felixrieseberg.com">Travis</a> will test your public GitHub repositories for free; and <a href="http://www.azure.com/?ref=felixrieseberg.com">Azure</a> will gladly host simple web apps for free.</p>
+<p>First, create an Azure Web App. When creating the Azure Web App, enable "deployment from source control", choosing "Local Git Repository" as your deployment method. Azure will then go and create a Git repository for your website, meaning that we can "git push" to Azure.</p>
+<p><img alt="Creating a Git Repo for an Azure Web App" loading="lazy" src="https://storage.ghost.io/c/89/e0/89e08557-681a-40be-8264-278bf46d6b25/content/images/2016/08/webappgit.png"/></p>
+<p>If you never used Azure's continuous integration features, it is possible that you also don't have "deployment credentials" setup. Those are the credentials used to authenticate with FTP or Git on Azure - for security reasons, you have to create a separate set of credentials and cannot use the username/password combination used to login into the Azure Management Portal. To set your deployment credentials, select "Deployment Credentials" in your Web App's settings.</p>
+<p><img alt="Setting Deployment Credentials in an Azure Web App" loading="lazy" src="https://storage.ghost.io/c/89/e0/89e08557-681a-40be-8264-278bf46d6b25/content/images/2016/08/webappdplcredentials.png"/></p>
+<p>Then, create a GitHub repository and connect it to Travis. If this is your first time using Travis, check out their "<a href="http://docs.travis-ci.com/user/getting-started/?ref=felixrieseberg.com">Getting Started Guide</a>" - it is quite good and should contain all the information you need.</p>
+<h3 id="adddeploymentinstructions">Add Deployment Instructions</h3>
+<p>Like all Travis settings, you configure your Azure deployment in <code>.travis.yml</code>.</p>
+<pre><code>deploy:
+  provider: azure_web_apps
+  username: "Your Azure Deployment Username"
+  password: "Your Azure Deployment Password"
+  site: "Name of your Azure Web App"
+</code></pre>
+<p>It'd be unwise though to keep your deployment credentials in <code>.travis.yml</code> - for that reason, the Azure provider also accepts environment variables. You can set secret environment variables in the Travis Settings for your repository. Use <code>AZURE_WA_USERNAME</code> for the deployment username, <code>AZURE_WA_PASSWORD</code> for the deployment password, and <code>AZURE_WA_SITE</code> for the site name.</p>
+<p><img alt="" loading="lazy" src="https://storage.ghost.io/c/89/e0/89e08557-681a-40be-8264-278bf46d6b25/content/images/2016/08/Screen-Shot-2015-09-02-at-11-00-04-AM.png"/></p>
+<p>Then, simply include these innocent two lines in your <code>.travis.yml</code>:</p>
+<pre><code>deploy:
+  provider: azure_web_apps
+</code></pre>
+<h5 id="predeploysteps">Pre-Deploy Steps</h5>
+<p>You might want to customize your deployment - maybe you don't want to deploy the "fresh" GitHub repository, but instead have Travis push the content folder with all files generated during testing. This would allow you to use Travis for more than just testing - since the machine is already running, you can execute commands and scripts on your repository before it is being deployed to Azure. To enable this feature, use the <code>skip_cleanup</code> setting:</p>
+<pre><code>deploy:
+ provider: azure_web_apps
+ skip_cleanup: true
+</code></pre>
+<h5 id="conditionaldeployments">Conditional Deployments</h5>
+<p>In most cases, deployments shouldn't happen for every single test run - you most likely want to limit the deployment to a specific branch, tag, or even language runtime. Travis offers settings that make this easily possible. All of the options below can be combined.</p>
+<p>To deploy only when a certain environment variable is present, use:</p>
+<pre><code>deploy:
+ provider: azure_web_apps
+ on:
+   condition: $MY_ENV = super_awesome
+</code></pre>
+<p>To deploy a certain branch only, use:</p>
+<pre><code>deploy:
+ provider: azure_web_apps
+ on:
+   branch: release
+</code></pre>
+<p>Travis users often use multiple runtime versions in their tests. Let's take Node apps as an example: You'll probably test your app against Node 0.10, 0.12, and iojs, but you only want to deploy your application once. You can limit the deployment to only act when certain runtime versions are present. This works for <code>jdk</code>, <code>node</code>, <code>perl</code>, <code>php</code>, <code>python</code>, <code>ruby</code>, <code>scala</code>, and <code>go</code>.</p>
+<pre><code>deploy:
+ provider: azure_web_apps
+ on:
+   node: '0.11' # this should be quoted; otherwise, 0.10 would not work
+</code></pre>
+<p>Now, whenever you push a new commit to GitHub, Travis will test it - and if the test passes, it will deploy it over to Azure. Enjoy your continuous integration!</p>
+<!--kg-card-end: markdown--></div>
+</body>
+</html>

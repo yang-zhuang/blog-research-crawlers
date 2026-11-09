@@ -1,0 +1,13 @@
+{
+  "slug": "building-standalone-node-js-apps",
+  "url": "https://felixrieseberg.com/building-standalone-node-js-apps/",
+  "title": "Building Standalone Node.js Apps with Node Webkit",
+  "date": "2014-11-19",
+  "read_time_min": "4",
+  "tags": [
+    "Node.js",
+    "JavaScript",
+    "node-webkit",
+    "grunt"
+  ]
+}

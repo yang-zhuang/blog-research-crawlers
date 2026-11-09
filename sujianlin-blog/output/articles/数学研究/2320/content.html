@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>三个相切圆的公切圆</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.8 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+ mjx-container { overflow-x: auto; max-width: 100%; }
+</style>
+<script>
+ MathJax = {
+   tex: {
+     inlineMath: [['$', '$'], ['\\(', '\\)']],
+     displayMath: [['$$', '$$'], ['\\[', '\\]']],
+     tags: 'ams'
+   },
+   svg: { fontCache: 'global' }
+ };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+
+<div class="PostContent" id="PostContent">
+<p>在学车的时候，我堂大哥曾问我一道作圆的问题：</p><blockquote><p><div class="pic-container"><div class="typecho-caption aligncenter" style="max-width: 100%"><div style="margin: 5px"><a href="https://spaces.ac.cn/usr/uploads/2014/01/2096075738.png" target="_blank" title="点击查看原图"><img alt="三圆的外切圆和内切圆 (1)" src="https://spaces.ac.cn/usr/uploads/2014/01/2096075738.png" style="max-width:100%"/></a></div><p class="typecho-caption-text">三圆的外切圆和内切圆 (1)</p></div></div></p><p>平面上给出三个两两相切的圆以及它们的圆心，求作一个圆与这三个圆都相切（尺规作图）。</p></blockquote><p>如果从纯几何的途径入手，我们甚至很难判断这样的圆是否存在。但是我之前似乎已经看过类似的题目，于是很快想到一个名词：反演。反演可以将圆反演成直线（圆过反演点），也可以将圆反演成圆（圆不过反演点），而其他的相切、相交等关系保持不变。对反演后的图形进行相同的反演，就变回原来的图形。本题的难点在于圆太多，利用反演，我们可以将它变为两条直线和一个圆的问题。</p><p>假设读者已经有了反演的基本知识，如果没有，请到<br/>
+<a href="http://zh.wikipedia.org/wiki/%E5%8F%8D%E6%BC%94" target="_blank" title="反演">http://zh.wikipedia.org/wiki/反演</a></p><p>阅读相关内容。<!--more--></p><p><strong>下面是作图步骤：</strong></p><p>(1) 选择一个相切点，以相切点为圆心作一个圆（半径随意）；</p><p><div class="pic-container"><div class="typecho-caption aligncenter" style="max-width: 100%"><div style="margin: 5px"><a href="https://spaces.ac.cn/usr/uploads/2014/01/2111346696.png" target="_blank" title="点击查看原图"><img alt="三圆的外切圆和内切圆 (2)" src="https://spaces.ac.cn/usr/uploads/2014/01/2111346696.png" style="max-width:100%"/></a></div><p class="typecho-caption-text">三圆的外切圆和内切圆 (2)</p></div></div></p><p>(2) 以(1)作的圆为基础圆，作给出的三个圆的反演像。其中两个圆变为两条平行直线，第三个圆依旧反演为圆，并与两直线相切。</p><p><div class="pic-container"><div class="typecho-caption aligncenter" style="max-width: 100%"><div style="margin: 5px"><a href="https://spaces.ac.cn/usr/uploads/2014/01/3581632246.png" target="_blank" title="点击查看原图"><img alt="三圆的外切圆和内切圆 (3)" src="https://spaces.ac.cn/usr/uploads/2014/01/3581632246.png" style="max-width:100%"/></a></div><p class="typecho-caption-text">三圆的外切圆和内切圆 (3)</p></div></div></p><p><div class="pic-container"><div class="typecho-caption aligncenter" style="max-width: 100%"><div style="margin: 5px"><a href="https://spaces.ac.cn/usr/uploads/2014/01/544944474.png" target="_blank" title="点击查看原图"><img alt="三圆的外切圆和内切圆 (4)" src="https://spaces.ac.cn/usr/uploads/2014/01/544944474.png" style="max-width:100%"/></a></div><p class="typecho-caption-text">三圆的外切圆和内切圆 (4)</p></div></div></p><p>(3)接下来的步骤就很容易了，显然我们可以作出两个圆，与反演像中的圆和两条直线都相切。作出这两个圆后，继续以(1)的圆为基础圆，将这两个圆反演回去，就得到了所求的圆，分别对应着三个圆的外切圆和内切圆。</p><p><div class="pic-container"><div class="typecho-caption aligncenter" style="max-width: 100%"><div style="margin: 5px"><a href="https://spaces.ac.cn/usr/uploads/2014/01/2263312178.png" target="_blank" title="点击查看原图"><img alt="三圆的外切圆和内切圆 (5)" src="https://spaces.ac.cn/usr/uploads/2014/01/2263312178.png" style="max-width:100%"/></a></div><p class="typecho-caption-text">三圆的外切圆和内切圆 (5)</p></div></div></p><p><div class="pic-container"><div class="typecho-caption aligncenter" style="max-width: 100%"><div style="margin: 5px"><a href="https://spaces.ac.cn/usr/uploads/2014/01/127557497.png" target="_blank" title="点击查看原图"><img alt="三圆的外切圆和内切圆 (6)" src="https://spaces.ac.cn/usr/uploads/2014/01/127557497.png" style="max-width:100%"/></a></div><p class="typecho-caption-text">三圆的外切圆和内切圆 (6)</p></div></div></p>
+<p style="color: #FF8800; margin-top: 30px; margin-bottom: 0px"><em><strong>转载到请包括本文地址：</strong><a href="https://spaces.ac.cn/archives/2320" rel="bookmark" title="三个相切圆的公切圆">https://spaces.ac.cn/archives/2320</a></em></p>
+<p style="color: #FF8800; margin-top: 0px; margin-bottom: 15px"><em><strong>更详细的转载事宜请参考：</strong></em><a href="https://spaces.ac.cn/archives/6508#%E6%96%87%E7%AB%A0%E5%A6%82%E4%BD%95%E8%BD%AC%E8%BD%BD/%E5%BC%95%E7%94%A8" rel="bookmark" title="《科学空间FAQ》">《科学空间FAQ》</a></p>
+<div id="content_tips">
+<p style="border-top: 1px solid #ddd; color: #FF8800; padding-top: 5px"><strong>如果您还有什么疑惑或建议，欢迎在下方评论区继续讨论。</strong></p>
+<p style="color: #FF8800"><strong>如果您觉得本文还不错，欢迎<a href="#share">分享</a>/<a href="#pay">打赏</a>本文。打赏并非要从中获得收益，而是希望知道科学空间获得了多少读者的真心关注。当然，如果你无视它，也不会影响你的阅读。再次表示欢迎和感谢！</strong></p>
+</div>
+<div id="pay" style="padding: 10px 0; margin: 20px auto; width: 100%; font-size:16px; text-align: center;">
+<button disable="enable" id="payButton" onclick="var qr = document.getElementById('QR'); if (qr.style.display === 'none') {qr.style.display = 'block';} else {qr.style.display = 'none'}">
+<span>打赏</span>
+</button>
+<div id="QR" style="display: none;">
+<div id="wechat" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="wechat_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/wx.png"/></a>
+<p>微信打赏</p>
+</div>
+<div id="alipay" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="alipay_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/zfb.png"/></a>
+<p>支付宝打赏</p>
+</div>
+<p><font color="red">因为网站后台对打赏并无记录，因此欢迎在打赏时候备注留言。</font>你还可以<a href="http://mail.qq.com/cgi-bin/qm_share?t=qm_mailme&amp;email=tN7d1drY3drrx8H0xcWa19vZ" target="_blank"><strong>点击这里</strong></a>或在下方评论区留言来告知你的建议或需求。</p>
+</div>
+</div>
+<div id="how_to_cite">
+<p><strong>如果您需要引用本文，请参考：</strong></p>
+<p class="cite_style">苏剑林. (Jan. 27, 2014). 《三个相切圆的公切圆 》[Blog post]. Retrieved from <a href="https://spaces.ac.cn/archives/2320">https://spaces.ac.cn/archives/2320</a></p>
+<p class="cite_style">
+
+                    @online{kexuefm-2320,<br/>
+
+                                title={三个相切圆的公切圆},<br/>
+
+                                author={苏剑林},<br/>
+
+                                year={2014},<br/>
+
+                                month={Jan},<br/>
+
+                                url={\url{https://spaces.ac.cn/archives/2320}},<br/>
+
+                    }
+
+                    </p>
+</div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>高维空间的叉积及其几何意义</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.8 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+ mjx-container { overflow-x: auto; max-width: 100%; }
+</style>
+<script>
+ MathJax = {
+   tex: {
+     inlineMath: [['$', '$'], ['\\(', '\\)']],
+     displayMath: [['$$', '$$'], ['\\[', '\\]']],
+     tags: 'ams'
+   },
+   svg: { fontCache: 'global' }
+ };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+
+<div class="PostContent" id="PostContent">
+<p>向量之间的运算有点积和叉积（Cross Product，向量积、外积），其中点积是比较简单的，而且很容易推广到高维；但是叉积不同，一般来说它只不过是三维空间中的东西。叉积的难以推广在于它的多重含义性，如果将向量及其叉积放到张量里边来看（这属于微分形式的内容），那么三维以上的向量叉积是不存在的；但是如果只是把叉积看成是“由两个向量生成第三个与其正交的向量”的工具的话，那么叉积也是可以高维推广的，而且推广的技巧非常巧妙，与三维空间的叉积也非常相似。</p><h2 id="回顾三维空间">回顾三维空间<a href="#回顾三维空间"> #</a></h2><p>为了推广三维空间的叉积，首先回顾三维空间的叉积来源是有益的。叉积起源于四元数乘法，但是从目的性来讲，我们希望构造一个向量$\boldsymbol{w}=(w_1,w_2,w_3)$，使得它与已知的两个不共线的向量$\boldsymbol{u}=(u_1,u_2,u_3),\boldsymbol{v}=(v_1,v_2,v_3)$垂直（正交）。从普适性的角度来讲，我们还希望构造出来的向量没有任何“奇点”，为此，我们只用乘法构造。至于叉积的几何意义，则是后话，毕竟，先达到基本的目的再说。<!--more--></p><p>这里，为了构造出这样的向量，行列式发挥着巨大作用！我们考虑行列式<br/>
+$$\begin{vmatrix}<br/>
+u_1 &amp; v_1 &amp; w_1 \\<br/>
+u_2 &amp; v_2 &amp; w_2 \\<br/>
+u_3 &amp; v_3 &amp; w_3<br/>
+\end{vmatrix}$$</p><p>由行列式的性质可以知道，如果$(w_1,w_2,w_3)=(u_1,u_2,u_3)$，那么行列式就为0，展开来就是：<br/>
+$$u_1 \begin{vmatrix} u_2 &amp; v_2\\u_3 &amp;v_3\end{vmatrix}-u_2 \begin{vmatrix} u_1 &amp; v_1\\u_3 &amp;v_3\end{vmatrix}+u_3 \begin{vmatrix} u_1 &amp; v_1\\u_2 &amp;v_2\end{vmatrix}=0$$</p><p>同理，如果$(w_1,w_2,w_3)=(v_1,v_2,v_3)$，那么行列式也为0，展开来得到<br/>
+$$v_1 \begin{vmatrix} u_2 &amp; v_2\\u_3 &amp;v_3\end{vmatrix}-v_2 \begin{vmatrix} u_1 &amp; v_1\\u_3 &amp;v_3\end{vmatrix}+v_3 \begin{vmatrix} u_1 &amp; v_1\\u_2 &amp;v_2\end{vmatrix}=0$$</p><p>这样看来，向量<br/>
+$$\left(\begin{vmatrix} u_2 &amp; v_2\\u_3 &amp;v_3\end{vmatrix},-\begin{vmatrix} u_1 &amp; v_1\\u_3 &amp;v_3\end{vmatrix}, \begin{vmatrix} u_1 &amp; v_1\\u_2 &amp;v_2\end{vmatrix}\right)$$<br/>
+自动地与向量$\boldsymbol{u}=(u_1,u_2,u_3),\boldsymbol{v}=(v_1,v_2,v_3)$垂直。而上式就是我们目前定义的向量叉积，因此叉积来源可见一斑。</p><p>在理论分析中，我们一般将叉积写成<br/>
+$$\boldsymbol{u}\times\boldsymbol{v}=\begin{vmatrix}<br/>
+u_1 &amp; v_1 &amp; \boldsymbol{e}_1 \\<br/>
+u_2 &amp; v_2 &amp; \boldsymbol{e}_2 \\<br/>
+u_3 &amp; v_3 &amp; \boldsymbol{e}_3<br/>
+\end{vmatrix}$$</p><p>其中$\boldsymbol{e}_1,\boldsymbol{e}_2,\boldsymbol{e}_3$是三维空间的基。</p><h2 id="高维的叉积">高维的叉积<a href="#高维的叉积"> #</a></h2><p>有了上面的基础后，高维空间的叉积也就不难定义了，比如说四维空间中的三个向量$\boldsymbol{x}=(x_1,x_2,x_3,x_4),\boldsymbol{y}=(y_1,y_2,y_3,y_4),\boldsymbol{z}=(z_1,z_2,z_3,z_4)$，它的叉积可以定义为<br/>
+$$Cross(\boldsymbol{x},\boldsymbol{y},\boldsymbol{z})=\begin{vmatrix}<br/>
+x_1 &amp; y_1 &amp; z_1 &amp;\boldsymbol{e}_1 \\<br/>
+x_2 &amp; y_2 &amp; z_2 &amp;\boldsymbol{e}_2 \\<br/>
+x_3 &amp; y_3 &amp; z_3 &amp;\boldsymbol{e}_3 \\<br/>
+x_4 &amp; y_4 &amp; z_4 &amp;\boldsymbol{e}_4<br/>
+\end{vmatrix}$$<br/>
+高维的空间向量也可以类似定义。</p><p>现在来考虑它的模的几何意义。记$Cross(\boldsymbol{x},\boldsymbol{y},\boldsymbol{z})=\boldsymbol{w}=(\omega_1,\omega_2,\omega_3,\omega_4)$，其中<br/>
+$$\begin{aligned}\omega_1=\begin{vmatrix}<br/>
+x_2 &amp; y_2 &amp; z_2 \\<br/>
+x_3 &amp; y_3 &amp; z_3 \\<br/>
+x_4 &amp; y_4 &amp; z_4<br/>
+\end{vmatrix},\omega_2=-\begin{vmatrix}<br/>
+x_1 &amp; y_1 &amp; z_1 \\<br/>
+x_3 &amp; y_3 &amp; z_3 \\<br/>
+x_4 &amp; y_4 &amp; z_4<br/>
+\end{vmatrix}&amp;,\\<br/>
+\omega_3=\begin{vmatrix}<br/>
+x_1 &amp; y_1 &amp; z_1 \\<br/>
+x_2 &amp; y_2 &amp; z_2 \\<br/>
+x_4 &amp; y_4 &amp; z_4<br/>
+\end{vmatrix},\omega_4=-\begin{vmatrix}<br/>
+x_1 &amp; y_1 &amp; z_1 \\<br/>
+x_2 &amp; y_2 &amp; z_2 \\<br/>
+x_3 &amp; y_3 &amp; z_3<br/>
+\end{vmatrix}&amp;.<br/>
+\end{aligned}$$</p><p>那么行列式<br/>
+$$\begin{vmatrix}<br/>
+x_1 &amp; y_1 &amp; z_1 &amp;\omega_1 \\<br/>
+x_2 &amp; y_2 &amp; z_2 &amp;\omega_2 \\<br/>
+x_3 &amp; y_3 &amp; z_3 &amp;\omega_3 \\<br/>
+x_4 &amp; y_4 &amp; z_4 &amp;\omega_4<br/>
+\end{vmatrix}$$<br/>
+就表示$\boldsymbol{x},\boldsymbol{y},\boldsymbol{z},\boldsymbol{w}$所组成的平行四维体的四维超体积。<font color="red">而且由于$\boldsymbol{w}$垂直于另外三个向量，那么这个平行四维体其实就是四维空间的一个“四维直棱柱”（想像三维的直棱柱），它的“底部”是由$\boldsymbol{x},\boldsymbol{y},\boldsymbol{z}$所组成的三维空间的平行六面体。根据“体积=底面积乘以高”的类比，上述行列式应该等于“平行六面体的体积乘以$\boldsymbol{w}$的模长”。<u>当模长为1时，4维柱体的超体积在数值上就等于三维平行六面体的体积。</u></font>于是行列式<br/>
+$$\begin{vmatrix}<br/>
+x_1 &amp; y_1 &amp; z_1 &amp;\frac{\omega_1}{|\boldsymbol{w}|} \\<br/>
+x_2 &amp; y_2 &amp; z_2 &amp;\frac{\omega_2}{|\boldsymbol{w}|} \\<br/>
+x_3 &amp; y_3 &amp; z_3 &amp;\frac{\omega_3}{|\boldsymbol{w}|} \\<br/>
+x_4 &amp; y_4 &amp; z_4 &amp;\frac{\omega_4}{|\boldsymbol{w}|}<br/>
+\end{vmatrix}$$<br/>
+就等于由$\boldsymbol{x},\boldsymbol{y},\boldsymbol{z}$所组成的三维空间的平行六面体的体积，对最后一列展开它之后就得到$|\boldsymbol{w}|$。这就是模的几何意义，它和三维空间的叉积类似。更高维空间叉积及其模长的几何意义也可以相应类比，n维空间的(n-1)个线性无关的向量可以定义叉积，它的模长就是原来(n-1)个向量所构成的(n-1)维体的超体积。</p><p>回首一看，就可以发现，这个结果甚至对于2维空间都是成立的。由向量$(a,b)$自构造一个叉积，即垂直于它的向量，只需要考虑行列式<br/>
+$$\begin{vmatrix}<br/>
+a &amp;\boldsymbol{e}_1 \\<br/>
+b &amp;\boldsymbol{e}_2 \\<br/>
+\end{vmatrix}=-b \boldsymbol{e}_1+a\boldsymbol{e}_2=(-b,a)$$</p><p>可见，叉积为生成垂直向量提供了最自然的描述。</p>
+<p style="color: #FF8800; margin-top: 30px; margin-bottom: 0px"><em><strong>转载到请包括本文地址：</strong><a href="https://spaces.ac.cn/archives/2219" rel="bookmark" title="高维空间的叉积及其几何意义">https://spaces.ac.cn/archives/2219</a></em></p>
+<p style="color: #FF8800; margin-top: 0px; margin-bottom: 15px"><em><strong>更详细的转载事宜请参考：</strong></em><a href="https://spaces.ac.cn/archives/6508#%E6%96%87%E7%AB%A0%E5%A6%82%E4%BD%95%E8%BD%AC%E8%BD%BD/%E5%BC%95%E7%94%A8" rel="bookmark" title="《科学空间FAQ》">《科学空间FAQ》</a></p>
+<div id="content_tips">
+<p style="border-top: 1px solid #ddd; color: #FF8800; padding-top: 5px"><strong>如果您还有什么疑惑或建议，欢迎在下方评论区继续讨论。</strong></p>
+<p style="color: #FF8800"><strong>如果您觉得本文还不错，欢迎<a href="#share">分享</a>/<a href="#pay">打赏</a>本文。打赏并非要从中获得收益，而是希望知道科学空间获得了多少读者的真心关注。当然，如果你无视它，也不会影响你的阅读。再次表示欢迎和感谢！</strong></p>
+</div>
+<div id="pay" style="padding: 10px 0; margin: 20px auto; width: 100%; font-size:16px; text-align: center;">
+<button disable="enable" id="payButton" onclick="var qr = document.getElementById('QR'); if (qr.style.display === 'none') {qr.style.display = 'block';} else {qr.style.display = 'none'}">
+<span>打赏</span>
+</button>
+<div id="QR" style="display: none;">
+<div id="wechat" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="wechat_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/wx.png"/></a>
+<p>微信打赏</p>
+</div>
+<div id="alipay" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="alipay_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/zfb.png"/></a>
+<p>支付宝打赏</p>
+</div>
+<p><font color="red">因为网站后台对打赏并无记录，因此欢迎在打赏时候备注留言。</font>你还可以<a href="http://mail.qq.com/cgi-bin/qm_share?t=qm_mailme&amp;email=tN7d1drY3drrx8H0xcWa19vZ" target="_blank"><strong>点击这里</strong></a>或在下方评论区留言来告知你的建议或需求。</p>
+</div>
+</div>
+<div id="how_to_cite">
+<p><strong>如果您需要引用本文，请参考：</strong></p>
+<p class="cite_style">苏剑林. (Dec. 26, 2013). 《高维空间的叉积及其几何意义 》[Blog post]. Retrieved from <a href="https://spaces.ac.cn/archives/2219">https://spaces.ac.cn/archives/2219</a></p>
+<p class="cite_style">
+
+                    @online{kexuefm-2219,<br/>
+
+                                title={高维空间的叉积及其几何意义},<br/>
+
+                                author={苏剑林},<br/>
+
+                                year={2013},<br/>
+
+                                month={Dec},<br/>
+
+                                url={\url{https://spaces.ac.cn/archives/2219}},<br/>
+
+                    }
+
+                    </p>
+</div>
+</div>
+
+</body>
+</html>

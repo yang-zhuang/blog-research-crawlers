@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>Cantor-Bernstein 定理（给出双射！）</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.8 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+ mjx-container { overflow-x: auto; max-width: 100%; }
+</style>
+<script>
+ MathJax = {
+   tex: {
+     inlineMath: [['$', '$'], ['\\(', '\\)']],
+     displayMath: [['$$', '$$'], ['\\[', '\\]']],
+     tags: 'ams'
+   },
+   svg: { fontCache: 'global' }
+ };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+
+<div class="PostContent" id="PostContent">
+<p>学过集合论的朋友应该会知道，按照定义，判断两个集合的“势”相同的最直接的方法就是给出这两个集合之间的一个双射。然而，这样的双射往往不容易想到，比如</p><blockquote>请给出一个$[0,+\infty)$到$(0,+\infty)$的双射</blockquote><p>但是，直观地看，这两个集合的势一定是相当的，而且这两个集合之间的双射有无穷多个。然而，大多数的我们却很难想出一个双射来。当我们看到构造出来的双射时，第一反应往往是：这样的证明是怎么想到的！？比如，上述问题的答案之一是：<!--more--></p><blockquote>$$h(x)=\left\{\begin{aligned}&amp;x^2+1,\quad x=0,1,2,5,26,677,\dots\\<br/>
+&amp;x,\quad x\in[0,+\infty)\text{且}x\neq 0,1,5,26,\dots\end{aligned}\right.$$</blockquote><p>其中序列$0,1,2,5,26,677,\dots$的后一项是前一项的平方加1。这样构造出来的双射无疑会让我们惊叹！</p><p><strong>直观分析</strong></p><p>怎么样才能构造出这样的双射来呢？想法是很美妙的。首先，假设集合$A$和$B$的势相当，虽然$A\mapsto B$的双射不容易给出，但是$A\mapsto B$的一个单射$f$通常是很容易给出的，也就是给出$A$到$B$的一个子集的双射；同样地，我们也可以给出$B\mapsto A$的一个单射$g$。一个很“经济”的想法是：能否用$f$和$g^{-1}$“拼凑”出$A\mapsto B$的一个双射来？</p><p>答案是肯定的，这就是被我们称之为“Cantor-Bernstein定理”的内容！下面我们来简单描述一下其中的思想。</p><p><strong>Step One：</strong>先考虑$B\mapsto A$的双射$g$，$g$的值域是$g(B)$，也就是说，$g^{-1}$的定义域最多是$g(B)$，这样一来，$A\mapsto B$的双射中，$A-g(B)$的那部分，只能由$f$来定义，记$C_0=A-g(B)$。</p><p><strong>Step Two：</strong>如果$C_0=\emptyset$，那么双射就可以只由$g^{-1}$定义了。如果$C_0\neq\emptyset$，那么$C_0$部分就得由$f$定义。但是，这不意味着剩下部分就由$g^{-1}$定义了。因为剩下部分（也就是$g(B)$）通过$g^{-1}$可以映射到整个$B$，而且$f$又将$C_0$映射到部分的$B$，这样一来构造出来的就不是双射了。</p><p><strong>Step Three：</strong>为了消除Step Two的困难，唯一的办法就是将$f$的定义域扩大一点，将$g^{-1}$的定义域缩小一点。因为既然$C_0$部分已经必须由$f$定义了，那么要更改的只能是增大$f$的定义域。$C_0$在$B$中的像（值域）就是$f(C_0)$，我们不能让$g^{-1}$的像跟它有交集（$g^{-1}$的像就是$g$的定义域，$g^{-1}$的定义域就是$g$的像），那么就是说从$g^{-1}$的定义域（即$g$的像$g(B)$）中扣除$g(f(C_0))=C_1$这部分即可，扣除了之后，$g^{-1}(x)$不再可能属于$f(C_0)$；</p><p><strong>Step Four：</strong>但是，现在扣除了$C_0$的影响了，却多出了$C_1$出来，我们必须用同样的技巧扣除$C_1$的影响，但这必然会产生$C_2=g(f(C_1))$的影响......直至无穷。扣除了这无穷的影响后，得到的就是合理的双射了。</p><p>用数学的语言表述如下：<br/>
+$$h(x)=\left\{\begin{aligned}&amp;f(x),\quad x\in C\\<br/>
+&amp;g^{-1}(x),\quad x\in A-C\end{aligned}\right.$$<br/>
+其中$C=\bigcup\limits_{n=0}^{\infty} C_n,\quad C_{n+1}=g(f(C_n))$。<br/>
+可以证明，这就是$A\mapsto B$的一个双射。具体证明这里就不写出来了，读者可以参考维基百科的“<a href="http://zh.wikipedia.org/zh/%E5%BA%B7%E6%89%98%E5%B0%94%EF%BC%8D%E4%BC%AF%E6%81%A9%E6%96%AF%E5%9D%A6%EF%BC%8D%E6%96%BD%E7%BD%97%E5%BE%B7%E5%AE%9A%E7%90%86" target="_blank">康托尔－伯恩斯坦－施罗德定理</a>”条目。</p><p><strong>例子演示</strong></p><p>现在我们来看如何给出$[0,+\infty)$到$(0,+\infty)$的一个双射。记<br/>
+$$\left\{\begin{aligned}&amp;f(x)=x^2+1,\quad x\in [0,+\infty)\\<br/>
+&amp;g(x)=x,\quad x\in (0,+\infty)<br/>
+\end{aligned}\right.$$<br/>
+$f,g$分别是$[0,+\infty)\mapsto (0,+\infty)$、$(0,+\infty)\mapsto [0,+\infty)$的单射，$g^{-1}(x)=x$。可以算得：<br/>
+$$\begin{aligned}&amp;C_0=[0,+\infty)-(0,+\infty)=\{0\}\\<br/>
+&amp;C_1=g(f(C_0))=\{1\}\\<br/>
+&amp;C_2=g(g(C_1))=\{2\}\\<br/>
+&amp;\dots<br/>
+\end{aligned}$$<br/>
+所以<br/>
+$$C=\bigcup\limits_{n=0}^{\infty} C_n=\{0,1,2,5,26,677,\dots\}$$<br/>
+于是可以得到双射<br/>
+$$h(x)=\left\{\begin{aligned}&amp;x^2+1,\quad x=0,1,2,5,26,677,\dots\\<br/>
+&amp;x,\quad x\in[0,+\infty)\text{且}x\neq 0,1,5,26,\dots\end{aligned}\right.$$</p>
+<p style="color: #FF8800; margin-top: 30px; margin-bottom: 0px"><em><strong>转载到请包括本文地址：</strong><a href="https://spaces.ac.cn/archives/2951" rel="bookmark" title="Cantor-Bernstein 定理（给出双射！）">https://spaces.ac.cn/archives/2951</a></em></p>
+<p style="color: #FF8800; margin-top: 0px; margin-bottom: 15px"><em><strong>更详细的转载事宜请参考：</strong></em><a href="https://spaces.ac.cn/archives/6508#%E6%96%87%E7%AB%A0%E5%A6%82%E4%BD%95%E8%BD%AC%E8%BD%BD/%E5%BC%95%E7%94%A8" rel="bookmark" title="《科学空间FAQ》">《科学空间FAQ》</a></p>
+<div id="content_tips">
+<p style="border-top: 1px solid #ddd; color: #FF8800; padding-top: 5px"><strong>如果您还有什么疑惑或建议，欢迎在下方评论区继续讨论。</strong></p>
+<p style="color: #FF8800"><strong>如果您觉得本文还不错，欢迎<a href="#share">分享</a>/<a href="#pay">打赏</a>本文。打赏并非要从中获得收益，而是希望知道科学空间获得了多少读者的真心关注。当然，如果你无视它，也不会影响你的阅读。再次表示欢迎和感谢！</strong></p>
+</div>
+<div id="pay" style="padding: 10px 0; margin: 20px auto; width: 100%; font-size:16px; text-align: center;">
+<button disable="enable" id="payButton" onclick="var qr = document.getElementById('QR'); if (qr.style.display === 'none') {qr.style.display = 'block';} else {qr.style.display = 'none'}">
+<span>打赏</span>
+</button>
+<div id="QR" style="display: none;">
+<div id="wechat" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="wechat_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/wx.png"/></a>
+<p>微信打赏</p>
+</div>
+<div id="alipay" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="alipay_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/zfb.png"/></a>
+<p>支付宝打赏</p>
+</div>
+<p><font color="red">因为网站后台对打赏并无记录，因此欢迎在打赏时候备注留言。</font>你还可以<a href="http://mail.qq.com/cgi-bin/qm_share?t=qm_mailme&amp;email=tN7d1drY3drrx8H0xcWa19vZ" target="_blank"><strong>点击这里</strong></a>或在下方评论区留言来告知你的建议或需求。</p>
+</div>
+</div>
+<div id="how_to_cite">
+<p><strong>如果您需要引用本文，请参考：</strong></p>
+<p class="cite_style">苏剑林. (Sep. 19, 2014). 《Cantor-Bernstein 定理（给出双射！） 》[Blog post]. Retrieved from <a href="https://spaces.ac.cn/archives/2951">https://spaces.ac.cn/archives/2951</a></p>
+<p class="cite_style">
+
+                    @online{kexuefm-2951,<br/>
+
+                                title={Cantor-Bernstein 定理（给出双射！）},<br/>
+
+                                author={苏剑林},<br/>
+
+                                year={2014},<br/>
+
+                                month={Sep},<br/>
+
+                                url={\url{https://spaces.ac.cn/archives/2951}},<br/>
+
+                    }
+
+                    </p>
+</div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>势能最小问题的探讨</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.8 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+ mjx-container { overflow-x: auto; max-width: 100%; }
+</style>
+<script>
+ MathJax = {
+   tex: {
+     inlineMath: [['$', '$'], ['\\(', '\\)']],
+     displayMath: [['$$', '$$'], ['\\[', '\\]']],
+     tags: 'ams'
+   },
+   svg: { fontCache: 'global' }
+ };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+
+<div class="PostContent" id="PostContent">
+<p>本文我们来探讨下列积分的极值曲线：<br/>
+$$S=\int f(x,y)\sqrt{dx^2+dy^2}=\int f(x,y)ds$$</p><p>这本质上也是一个短程线问题。但是它形式比较简答，物理含义也更加明显。比如，如果$f(x,y)$是势函数的话，那么这就是一个求势能最小的二维问题；如果$f(x,y)$是摩擦力函数，那么这就是寻找摩擦力最小的路径问题。不管是哪一种，该问题都有相当的实用价值。下面将其变分：</p><p>$$\begin{aligned} \delta S =&amp;\int \delta[f(x,y)\sqrt{dx^2+dy^2}] \\ =&amp;\int [ds\delta f(x,y)+f(x,y)\frac{\delta (dx^2+dy^2)}{2ds}]\\ =&amp;\int ds(\frac{\partial f}{\partial x}\delta x+\frac{\partial}{\partial y}\delta y)+f \frac{dx d(\delta x)+dy d(\delta y)}{ds} \\=&amp;\int ds(\frac{\partial f}{\partial x}\delta x+\frac{\partial}{\partial y}\delta y)+f \frac{dx}{ds} d(\delta x)+\frac{dy}{ds} d(\delta y) \end{aligned}$$<!--more--></p><p>对右边的$d(\delta x)$和$d(\delta y)$项使用分部积分法，即<br/>
+$$\delta S=f \frac{dx}{ds} (\delta x)+\frac{dy}{ds} (\delta y)+\int ds(\frac{\partial f}{\partial x}\delta x+\frac{\partial}{\partial y}\delta y)-d(f \frac{dx}{ds})(\delta x)-\frac{dy}{ds} (\delta y) $$</p><p><strong><font color="red">按照边界条件，我们是从过两定点的所有曲线中挑选出适当的一条</font></strong>，因此$f \frac{dx}{ds} (\delta x)+\frac{dy}{ds} (\delta y)=0$，因为在边界处有$\delta x=0$即$\delta y=0$。让我们再把上式整理一下：<br/>
+$$\delta S=\int [ds(\frac{\partial f}{\partial x})-d(f\frac{dx}{ds})]\delta x+[ds(\frac{\partial f}{\partial y})-d(f\frac{dy}{ds})]\delta y $$</p><p>由于对于任意的$\delta x$和$\delta y$上式都成立，因此有：<br/>
+$$\begin{eqnarray*} ds(\frac{\partial f}{\partial x})-d(f\frac{dx}{ds})=0 \\ ds(\frac{\partial f}{\partial y})-d(f\frac{dy}{ds})=0 \end{eqnarray*}$$</p><p>或者<br/>
+$$\begin{eqnarray*} \frac{d}{ds}(f\frac{dx}{ds})=\frac{\partial f}{\partial x} \\ \frac{d}{ds}(f\frac{dy}{ds})=\frac{\partial f}{\partial y} \end{eqnarray*}$$</p><p>这是看起来比较简洁的方程，其中$ds^2=dx^2+dy^2$，但是这个关系也可以不预先给定，这可以作为上述方程组的积分之一。因为我们有：<br/>
+$$\begin{eqnarray*} (f\frac{dx}{ds})\frac{d}{ds}(f\frac{dx}{ds})=f\frac{\partial f}{\partial x}\frac{dx}{ds} \\ (f\frac{dy}{ds})\frac{d}{ds}(f\frac{dy}{ds})=f\frac{\partial f}{\partial y}\frac{dy}{ds} \end{eqnarray*}$$</p><p>两式相加得到：<br/>
+$$\begin{eqnarray*} (f\frac{dx}{ds})\frac{d}{ds}(f\frac{dx}{ds})+(f\frac{dy}{ds})\frac{d}{ds}(f\frac{dy}{ds})=f\frac{\partial f}{\partial x}\frac{dx}{ds}+f\frac{\partial f}{\partial y}\frac{dy}{ds} \end{eqnarray*}$$</p><p>于是<br/>
+$$\frac{d}{ds}[f^2 (\frac{dx}{ds})^2+f^2 (\frac{dy}{ds})^2]=\frac{d}{ds}(f^2)$$</p><p>即<br/>
+$$f^2 [(\frac{dx}{ds})^2+(\frac{dy}{ds})^2 -1]=C$$</p><p>而$ds^2=dx^2+dy^2$对应于$C=0$，也就是说，在求解过程中我们完全可以把s看成与x,y无关的参数。</p><p>然而，简单的方程不一定意味着简单的解。一个很清楚的事实是：大多数曲线的方程的弧长都没有简单的表达式。也就是说，即使是很简单的曲线（比如抛物线$y=x^2$），它的弧长（周长）跟x,y本身的关系也是很复杂的，原因在于$s=\int \sqrt{1+(y')^2}dx$这里出现了根号，因此使用s作为参数时，我们很难会得到简洁的解析解。因此，求解这部分工作大多数都是计算机完成的，对于计算机来说，这些方程并不困难。事实上也正是如此，能够解析求解的只有非常有限的情况。</p>
+<p style="color: #FF8800; margin-top: 30px; margin-bottom: 0px"><em><strong>转载到请包括本文地址：</strong><a href="https://spaces.ac.cn/archives/2050" rel="bookmark" title="势能最小问题的探讨">https://spaces.ac.cn/archives/2050</a></em></p>
+<p style="color: #FF8800; margin-top: 0px; margin-bottom: 15px"><em><strong>更详细的转载事宜请参考：</strong></em><a href="https://spaces.ac.cn/archives/6508#%E6%96%87%E7%AB%A0%E5%A6%82%E4%BD%95%E8%BD%AC%E8%BD%BD/%E5%BC%95%E7%94%A8" rel="bookmark" title="《科学空间FAQ》">《科学空间FAQ》</a></p>
+<div id="content_tips">
+<p style="border-top: 1px solid #ddd; color: #FF8800; padding-top: 5px"><strong>如果您还有什么疑惑或建议，欢迎在下方评论区继续讨论。</strong></p>
+<p style="color: #FF8800"><strong>如果您觉得本文还不错，欢迎<a href="#share">分享</a>/<a href="#pay">打赏</a>本文。打赏并非要从中获得收益，而是希望知道科学空间获得了多少读者的真心关注。当然，如果你无视它，也不会影响你的阅读。再次表示欢迎和感谢！</strong></p>
+</div>
+<div id="pay" style="padding: 10px 0; margin: 20px auto; width: 100%; font-size:16px; text-align: center;">
+<button disable="enable" id="payButton" onclick="var qr = document.getElementById('QR'); if (qr.style.display === 'none') {qr.style.display = 'block';} else {qr.style.display = 'none'}">
+<span>打赏</span>
+</button>
+<div id="QR" style="display: none;">
+<div id="wechat" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="wechat_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/wx.png"/></a>
+<p>微信打赏</p>
+</div>
+<div id="alipay" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="alipay_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/zfb.png"/></a>
+<p>支付宝打赏</p>
+</div>
+<p><font color="red">因为网站后台对打赏并无记录，因此欢迎在打赏时候备注留言。</font>你还可以<a href="http://mail.qq.com/cgi-bin/qm_share?t=qm_mailme&amp;email=tN7d1drY3drrx8H0xcWa19vZ" target="_blank"><strong>点击这里</strong></a>或在下方评论区留言来告知你的建议或需求。</p>
+</div>
+</div>
+<div id="how_to_cite">
+<p><strong>如果您需要引用本文，请参考：</strong></p>
+<p class="cite_style">苏剑林. (Aug. 19, 2013). 《势能最小问题的探讨 》[Blog post]. Retrieved from <a href="https://spaces.ac.cn/archives/2050">https://spaces.ac.cn/archives/2050</a></p>
+<p class="cite_style">
+
+                    @online{kexuefm-2050,<br/>
+
+                                title={势能最小问题的探讨},<br/>
+
+                                author={苏剑林},<br/>
+
+                                year={2013},<br/>
+
+                                month={Aug},<br/>
+
+                                url={\url{https://spaces.ac.cn/archives/2050}},<br/>
+
+                    }
+
+                    </p>
+</div>
+</div>
+
+</body>
+</html>

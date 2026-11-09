@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Building a Android Twitter Clone with Azure Mobile Services</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.7 -apple-system, "Segoe UI", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+ figure { margin: 16px 0; }
+ figcaption { font-size: 14px; color: #666; text-align: center; }
+</style>
+</head>
+<body>
+<div class="content gh-content" data-date="2015-04-12" data-slug="twitter-clone-azure-mobile-services"><!--kg-card-begin: markdown--><p>The Azure Mobile Services are a toolkit of common cloud tasks for mobile apps with cross-platform SDKs and libraries. In practice, they enable developers to quickly enable usually complex tasks like authentication, data synchronization, push notifications and on-premises connections for a host of platforms, including Android, iOS, and Windows Phone - but also Xamarin, JavaScript/HTML, Sencha, Appcelarator, and Cordova (formerly known as PhoneGap).</p>
+<p><img alt="Screenshot" loading="lazy" src="https://storage.ghost.io/c/89/e0/89e08557-681a-40be-8264-278bf46d6b25/content/images/2016/08/_screenshot.jpg"/></p>
+<p>This tutorial describes one of those tools for Android: We'll build a simple Twitter Clone, using Azure to synchronize tweets. Azure Mobile Services is fairly straightforward: It's a cloud service storing data in Azure SQL, SQL or Mongo. Setting up the service, you can choose between a JavaScript- and a .NET-based backend. The choice is interesting since you can extend and modify how the service handles data - if you prefer JS as a developer, a JS-based back-end will allow you to change the JS method responsible for inserting data, for instance. To connect your clients with the service, you simply choose the right SDK for your platform and glue your data and your brand-new cloud back-end together.</p>
+<p>I'm assuming here that you already set up a back-end service in Azure - if you haven't, please log into the Azure Management Portal and set one up. Simply click on the 'New' button in the lower left, select 'Compute / Mobile Service'. Azure will open up a dialog asking for the name and type of back-end. As far as the database is concerned, feel free to test this thing out with the free 20mb SQL database - if you're more serious, the dialog will guide you through the creation of a new SQL Server.</p>
+<p><img alt="Azure Mobile Services Setup" loading="lazy" src="https://storage.ghost.io/c/89/e0/89e08557-681a-40be-8264-278bf46d6b25/content/images/2016/08/setup.png"/></p>
+<h3 id="letsgatherourtools">Let's Gather our Tools</h3>
+<p>We'll be using Android Studio and the Android SDK 21 with build tools 21.1.2. Create a new project and choose 'Phone &amp; Tablet' with the API level 21. When asked what kind of activity you want to add to the project, choose the 'Blank Activity'. That activity will be our timeline with tweets, so feel free to just call it <code>timeline_activity</code>.</p>
+<p>To connect our app to the Mobile Service, we'll use the Azure Mobile Services Android SDK 2.0.2 (Beta 2), which is directly available from jCenter, meaning that Android Studio will automatically download it for us. In Android Studio, open up <code>app/build.grade</code> and add the following in the dependencies section:</p>
+<pre><code>compile 'com.microsoft.azure:azure-mobile-services-android-sdk:2.0.2-beta2'
+</code></pre>
+<h3 id="servicetableclass">Service, Table, Class</h3>
+<p>Here's what our integration looks like from 10,000 feet: Upon start of the app, we'll connect to our Mobile Service. If that succeeds, we'll create 'smart table' holding our tweets, Which is synchronized with a table in the cloud. Obviously, that table will need to know which class the items it's holding belong to.</p>
+<h5 id="thetweetclass">The Tweet Class</h5>
+<p>Let's start with the class for the tweets. I'm keeping things simple here: Each tweet has an id, an author, a message, and a timestamp. Text, author and timestamp will just be simple Strings, while I'll follow good coding practice and enable the id to be get and set with methods called <code>getId()</code> and <code>setId()</code>.</p>
+<p><img alt="" loading="lazy" src="https://storage.ghost.io/c/89/e0/89e08557-681a-40be-8264-278bf46d6b25/content/images/2016/08/Screen-Shot-2015-04-12-at-1-21-11-PM.png"/></p>
+<p>You can find the <a href="https://github.com/felixrieseberg/AndroidAzureTweets/blob/sync/app/src/main/java/com/microsoft/felixrieseberg/azuretweets/Tweet.java?ref=felixrieseberg.com">full source code for the tweet class here</a>.</p>
+<h5 id="connectingtotheservice">Connecting to the Service</h5>
+<p>Next, let's connect to the Mobile Service and create our 'smart table'. Open up your timeline activity and add the following two properties.</p>
+<pre><code>public static MobileServiceClient mobileServiceClient;
+private MobileServiceTable&lt;Tweet&gt; mobileServiceTable;
+</code></pre>
+<p>We can now use the <code>OnCreate</code> method to connect to the service. Initialize your <code>MobileServiceClient</code> with the URL and the key of your service (and the current context). Once that succeeds, we can initialize our 'smart table' by calling the client.</p>
+<pre><code>@Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_timeline);
+
+        // Setup the client
+        try {
+            mobileServiceClient = new MobileServiceClient(
+                    "YOUR-SERVICE-URL",
+                    "YOUR-SERVICE-KEY",
+                    this
+            );
+            mobileServiceTable = mobileServiceClient.getTable(Tweet.class);
+        } catch (java.net.MalformedURLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+</code></pre>
+<h5 id="addingtheuserinterface">Adding the User Interface</h5>
+<p>Let's summarize the things we'll need: For a new tweet, we'll need the message, the author name, and a button used to submit the message. To display existing tweets, we need a ListView.</p>
+<p>If you want to check out my UI solution, head <a href="https://github.com/felixrieseberg/AndroidAzureTweets/blob/sync/app/src/main/res/layout/activity_timeline.xml?ref=felixrieseberg.com">over to GitHub to see the source code</a>. I used a simple <code>EditText</code> for the message input, an <code>ImageButton</code> for the submit button, and a <code>ListView</code> for the list of tweets. You'll notice that I didn't ask for the users name - I'm doing that in a popup dialog, so that the user has to set it only once.</p>
+<h6 id="thetweetslistview">The Tweets ListView</h6>
+<p>For the individual tweet inside the list, <a href="https://github.com/felixrieseberg/AndroidAzureTweets/blob/sync/app/src/main/res/layout/tweet.xml?ref=felixrieseberg.com">I used three <code>TextViews</code> (Author, Timestamp, Message) as well as an <code>ImageView</code> to display the author's gravatar</a>.</p>
+<p>A ListView needs an adapter, so let's create one. You can find <a href="https://github.com/felixrieseberg/AndroidAzureTweets/blob/sync/app/src/main/java/com/microsoft/felixrieseberg/azuretweets/TweetAdapter.java?ref=felixrieseberg.com">mine on GitHub</a>, but let's look at the individual parts: I'm extending the default <code>ArrayAdapter</code>, using only the <code>GetView</code> method used to decorate the individual tweet.</p>
+<p>In that method, we get all the views for the individual tweet and decorate them with the actual data.</p>
+<pre><code>@Override
+public View getView(int position, View convertView, ViewGroup parent) {
+    Tweet tweet = getItem(position);
+
+    if (convertView == null) {
+        convertView = LayoutInflater.from(getContext()).inflate(R.layout.tweet, parent, false);
+    }
+
+    // Lookup View for Data Population
+    TextView tweetText = (TextView) convertView.findViewById(R.id.tweetText);
+    TextView authorText = (TextView) convertView.findViewById(R.id.authorText);
+    TextView timestampText = (TextView) convertView.findViewById(R.id.timeText);
+    ImageView avatarImage = (ImageView) convertView.findViewById(R.id.avatar);
+
+    // Set Tweet, Author and Timestamp
+    tweetText.setText(tweet.text);
+    authorText.setText(tweet.author);
+    timestampText.setText(tweet.timestamp);
+
+    return convertView;
+}
+</code></pre>
+<p>The only interesting thing happening here is the avatar: If the users has entered an email address as his or her username, we'll go and ask Gravatar for a saved avatar. Feel free to <a href="https://github.com/felixrieseberg/AndroidAzureTweets/blob/sync/app/src/main/java/com/microsoft/felixrieseberg/azuretweets/Gravatar.java?ref=felixrieseberg.com">copy the Gravatar class that makes this possible</a>. To load a found Gravatar into the <code>ImageView</code>, I'm using <a href="http://square.github.io/picasso/?ref=felixrieseberg.com">Square's fantastic image library Picasso</a>.</p>
+<pre><code>// Set Avatar
+String avatarUrl;
+
+if (IsEmail(tweet.author)) {
+    avatarUrl = Gravatar.getAvatarURL(tweet.author);
+} else {
+    avatarUrl = "http://www.gravatar.com/avatar/205e460b479e2e5b48aec07710c08d50?f=y&amp;d=retro";
+}
+try {
+    Picasso.with(avatarImage.getContext()).load(avatarUrl).into(avatarImage);
+} catch (Exception e) {
+
+}
+</code></pre>
+<h4 id="displayingtweets">Displaying Tweets</h4>
+<p>Let's head back to the timeline activity to display existing tweets. First, add properties for our newly created adapter, <code>ListView</code>, and an array the <code>ListView</code> needs to hold its content.</p>
+<pre><code>private ArrayList&lt;Tweet&gt; tweetList = new ArrayList&lt;Tweet&gt;();
+private TweetAdapter tweetAdapter;
+private ListView tweetsListView;
+</code></pre>
+<p>Next, head over to the <code>OnCreate</code> method and glue those pieces together. You can also call <code>GetTweets()</code>, a method we'll create in the next step.</p>
+<pre><code>// Bind the list of tweets to the adapter
+tweetsListView = (ListView) findViewById(R.id.tweetListView);
+tweetAdapter = new TweetAdapter(this, tweetList);
+tweetsListView.setAdapter(tweetAdapter); 
+
+// Get some tweets, yo
+GetTweets();
+</code></pre>
+<p>To actually get tweets, we'll be part of the cool crowd and use <code>AsyncTask</code> and <code>Futures</code>, brand new Android tools to deal with asynchronism. The core piece here is <code>mobileServiceTable.execute().get()</code> - we're calling the 'smart table', asking it to <code>execute()</code> a query and <code>get()</code> the results. Since I'm lazy and this demo is supposed to be simple, we're not doing any kind of smart logic here, which is why we're not providing an actual query, instead asking for all data.</p>
+<pre><code>public void GetTweets() {
+    if (mobileServiceClient == null) {
+        return;
+    }
+
+    new AsyncTask&lt;Void, Void, Void&gt;(){
+        @Override
+        protected Void doInBackground(Void... params) {
+            try {
+                final List&lt;Tweet&gt; results = mobileServiceTable.execute().get();
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        tweetAdapter.clear();
+
+                        for(Tweet tweet : results){
+                            tweetAdapter.add(tweet);
+                        }
+                    }
+                });
+            } catch (Exception e){
+                createAndShowDialog(e, "Error");
+            }
+
+            return null;
+        }
+    }.execute();
+}
+</code></pre>
+<h4 id="addingtweets">Adding Tweets</h4>
+<p>Adding tweets looks a lot like getting tweets. We already created our user interface elements, but the activity isn't aware of them yet. Add properties for the tweet input element as well as a string able to hold the author value:</p>
+<pre><code>private EditText tweetInput;
+private String author;
+</code></pre>
+<p>Next, in <code>OnCreate()</code>, set <code>tweetInput</code> to the actual input element in the layout:</p>
+<pre><code>tweetInput = (EditText) findViewById(R.id.tweetInput);
+</code></pre>
+<p>To make things easy, I gave the <a href="https://github.com/felixrieseberg/AndroidAzureTweets/blob/sync/app/src/main/res/layout/activity_timeline.xml?ref=felixrieseberg.com#L29"><code>ImageButton</code> an <code>onClick</code> property, setting it to a method called <code>AddTweet()</code></a>. Since the layout will call <code>AddTweet()</code> with the current view as a parameter, we need to create two methods in our timeline activity:</p>
+<pre><code>public void AddTweet() {
+    
+}
+
+public void AddTweet(View view) {
+    AddTweet();
+}
+</code></pre>
+<p>Let's look at the logic in <code>AddTweet()</code>: We need to get the tweet input, ensure that the user has set a username value (and ask for one, if he or she hasn't), and send of the tweet. Let's look at ensuring the username first:</p>
+<pre><code>public boolean EnsureAuthor() {
+    if (author == null || author == "") {
+        SetUsername();
+        return false;
+    } else {
+        return true;
+    }
+}
+
+private void SetUsername() {
+    AlertDialog.Builder alert = new AlertDialog.Builder(this);
+
+    alert.setTitle("Login");
+    alert.setMessage("Please enter your e-mail address or name:");
+
+    final EditText input = new EditText(this);
+    alert.setView(input);
+
+    alert.setPositiveButton("Ok", new DialogInterface.OnClickListener() {
+        public void onClick(DialogInterface dialog, int whichButton) {
+            author = input.getText().toString();
+        }
+    });
+
+    alert.show();
+}
+</code></pre>
+<p>Now that we can guarantee that a username value has been set, we can head over to actually creating the tweet. Again, we're using <code>AsyncTask</code> and <code>Final</code>.</p>
+<pre><code>public void AddTweet() {
+    // If the service is null or the author isn't set yet,
+    // return right away and let the user try again.
+    if (mobileServiceClient == null || EnsureAuthor() == false) {
+        return;
+    }
+
+    // Create the Tweet object
+    final Tweet item = new Tweet();
+    item.text = tweetInput.getText().toString();
+    item.author = author;
+
+    // Send the tweet away to the service
+    new AsyncTask&lt;Void, Void, Void&gt;(){
+        @Override
+        protected Void doInBackground(Void... params) {
+            try {
+                final Tweet entity = (Tweet) mobileServiceTable.insert(item).get();
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        tweetAdapter.add(entity);
+                    }
+                });
+            } catch (Exception e){
+                createAndShowDialog(e, "Error");
+            }
+
+            return null;
+        }
+    }.execute();
+
+    // Set the input field back to empty.
+    tweetInput.setText("");
+}
+</code></pre>
+<p>There we go, the tweet is created!</p>
+<h4 id="summary">Summary</h4>
+<p>You can find the full source code for this simple Twitter Clone on GitHub - both <a href="https://github.com/felixrieseberg/AndroidAzureTweets/tree/sync?ref=felixrieseberg.com">with the synchronization feature only</a>, as well as in a version that <a href="https://github.com/felixrieseberg/AndroidAzureTweets/?ref=felixrieseberg.com">also implements push notifications</a>.</p>
+<!--kg-card-end: markdown--></div>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>fashion-mnist的gan玩具</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.8 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+ mjx-container { overflow-x: auto; max-width: 100%; }
+</style>
+<script>
+ MathJax = {
+   tex: {
+     inlineMath: [['$', '$'], ['\\(', '\\)']],
+     displayMath: [['$$', '$$'], ['\\[', '\\]']],
+     tags: 'ams'
+   },
+   svg: { fontCache: 'global' }
+ };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+
+<div class="PostContent" id="PostContent">
+<p><div class="pic-container" style="float:right; margin: 5px auto 2px 1px"><div style="display: inline-block; background-color: #fff"><div class="typecho-caption aligncenter" style="max-width: 300px; margin: 0 0 0 8px"><div style="margin: 5px"><a href="https://spaces.ac.cn/usr/uploads/2017/08/1865825983.png" target="_blank" title="点击查看原图"><img alt="fashion_mnist_demo" src="https://spaces.ac.cn/usr/uploads/2017/08/1865825983.png" style="max-width: 100%"/></a></div><p>fashion_mnist_demo</p></div></div></div></p><p>mnist的手写数字识别数据集一直是各种机器学习算法的试金石之一，最近有个新的数据集要向它叫板，称为fashion-mnist，内容是衣服鞋帽等分类。为了便于用户往fashion-mnist迁移，作者把数据集做成了几乎跟mnist手写数字识别数据集一模一样——同样数量、尺寸的图片，同样是10分类，甚至连数据打包和命名都跟mnist一样。看来fashion mnist为了取代mnist，也是拼了，下足了功夫，一切都做得一模一样，最大限度降低了使用成本～这叫板的心很坚定呀。</p><p>叫板的原因很简单——很多人吐槽，如果一个算法在mnist没用，那就一定没用了，但如果一个算法在mnist上有效，那它也不见得在真实问题中有效～也就是说，这个数据集太简单，没啥代表性。</p><p>fashion-mnist的github：<a href="https://github.com/zalandoresearch/fashion-mnist/" target="_blank">https://github.com/zalandoresearch/fashion-mnist/</a><!--more--><br/>
+公众号的介绍：<a href="https://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw==&amp;mid=2247488402&amp;idx=3&amp;sn=ff4bc5c8666c9d0790dc4dded1f673ca" target="_blank">《取代MNIST？德国时尚圈的科学家们推出基准数据集，全是衣裤鞋包》</a></p><p>fashion-mnist共有10个类，分别是：T-shirt/top、Trouser、Pullover、Dress、Coat、Sandal、Shirt、Sneaker、Bag、Ankle boot。不少人都在跑实验，看把原来在mnist奏效的模型直接搬到这个新的数据集的效果如何～<a href="http://fashion-mnist.s3-website.eu-central-1.amazonaws.com/" target="_blank">这里</a>已经有一些benchmark可以参考了。</p><p>我也来凑了个热闹，把之前在mnist有效的wgan-gp代码（请看<a href="https://spaces.ac.cn/archives/4439/" target="_blank">《互怼的艺术：从零直达WGAN-GP》</a>）在这个数据集跑了一遍，发现还是work的。用法很非常简单，只需要改一下路径即可～</p><p>代码：<a href="https://github.com/bojone/gan/blob/master/fashion_mnist_gangp.py" target="_blank">https://github.com/bojone/gan/blob/master/fashion_mnist_gangp.py</a></p><p>使用方法</p><pre class="line-numbers"><code class="language-bash">git clone https://github.com/zalandoresearch/fashion-mnist.git
+
+cd fashion-mnist
+
+wget https://raw.githubusercontent.com/bojone/gan/master/fashion_mnist_gangp.py
+
+python fashion_mnist_gangp.py
+
+</code></pre><p>对比原来的文件，就只改动了路径。在当前目录下的out目录，可以看到逐渐生成的样本，越来越清晰，并越来越多样化～当然，跟原图差距还是有的，估计是模型容量不足的问题，大家可以自行折腾，笔者仅是抛砖引玉了。</p><p>部分生成样本（顺序：从左往右，从上往下。可以发现，中间有个过程图片会变得比之前更模糊，但可以发现之后图片就更加多样化了。）：<br/>
+<div class="pic-container"><div class="typecho-caption aligncenter" style="max-width: 100%"><div style="margin: 5px"><a href="https://spaces.ac.cn/usr/uploads/2017/08/3437015829.png" target="_blank" title="点击查看原图"><img alt="fashion_mnist_gan_1" src="https://spaces.ac.cn/usr/uploads/2017/08/3437015829.png" style="max-width:100%"/></a></div><p class="typecho-caption-text">fashion_mnist_gan_1</p></div><div class="typecho-caption aligncenter" style="max-width: 100%"><div style="margin: 5px"><a href="https://spaces.ac.cn/usr/uploads/2017/08/1678228052.png" target="_blank" title="点击查看原图"><img alt="fashion_mnist_gan_2" src="https://spaces.ac.cn/usr/uploads/2017/08/1678228052.png" style="max-width:100%"/></a></div><p class="typecho-caption-text">fashion_mnist_gan_2</p></div><div class="typecho-caption aligncenter" style="max-width: 100%"><div style="margin: 5px"><a href="https://spaces.ac.cn/usr/uploads/2017/08/3711757182.png" target="_blank" title="点击查看原图"><img alt="fashion_mnist_gan_3" src="https://spaces.ac.cn/usr/uploads/2017/08/3711757182.png" style="max-width:100%"/></a></div><p class="typecho-caption-text">fashion_mnist_gan_3</p></div><div class="typecho-caption aligncenter" style="max-width: 100%"><div style="margin: 5px"><a href="https://spaces.ac.cn/usr/uploads/2017/08/1184928247.png" target="_blank" title="点击查看原图"><img alt="fashion_mnist_gan_4" src="https://spaces.ac.cn/usr/uploads/2017/08/1184928247.png" style="max-width:100%"/></a></div><p class="typecho-caption-text">fashion_mnist_gan_4</p></div><div class="typecho-caption aligncenter" style="max-width: 100%"><div style="margin: 5px"><a href="https://spaces.ac.cn/usr/uploads/2017/08/1083299594.png" target="_blank" title="点击查看原图"><img alt="fashion_mnist_gan_5" src="https://spaces.ac.cn/usr/uploads/2017/08/1083299594.png" style="max-width:100%"/></a></div><p class="typecho-caption-text">fashion_mnist_gan_5</p></div><div class="typecho-caption aligncenter" style="max-width: 100%"><div style="margin: 5px"><a href="https://spaces.ac.cn/usr/uploads/2017/08/3263927284.png" target="_blank" title="点击查看原图"><img alt="fashion_mnist_gan_6" src="https://spaces.ac.cn/usr/uploads/2017/08/3263927284.png" style="max-width:100%"/></a></div><p class="typecho-caption-text">fashion_mnist_gan_6</p></div></div></p>
+<p style="color: #FF8800; margin-top: 30px; margin-bottom: 0px"><em><strong>转载到请包括本文地址：</strong><a href="https://spaces.ac.cn/archives/4540" rel="bookmark" title="fashion-mnist的gan玩具">https://spaces.ac.cn/archives/4540</a></em></p>
+<p style="color: #FF8800; margin-top: 0px; margin-bottom: 15px"><em><strong>更详细的转载事宜请参考：</strong></em><a href="https://spaces.ac.cn/archives/6508#%E6%96%87%E7%AB%A0%E5%A6%82%E4%BD%95%E8%BD%AC%E8%BD%BD/%E5%BC%95%E7%94%A8" rel="bookmark" title="《科学空间FAQ》">《科学空间FAQ》</a></p>
+<div id="content_tips">
+<p style="border-top: 1px solid #ddd; color: #FF8800; padding-top: 5px"><strong>如果您还有什么疑惑或建议，欢迎在下方评论区继续讨论。</strong></p>
+<p style="color: #FF8800"><strong>如果您觉得本文还不错，欢迎<a href="#share">分享</a>/<a href="#pay">打赏</a>本文。打赏并非要从中获得收益，而是希望知道科学空间获得了多少读者的真心关注。当然，如果你无视它，也不会影响你的阅读。再次表示欢迎和感谢！</strong></p>
+</div>
+<div id="pay" style="padding: 10px 0; margin: 20px auto; width: 100%; font-size:16px; text-align: center;">
+<button disable="enable" id="payButton" onclick="var qr = document.getElementById('QR'); if (qr.style.display === 'none') {qr.style.display = 'block';} else {qr.style.display = 'none'}">
+<span>打赏</span>
+</button>
+<div id="QR" style="display: none;">
+<div id="wechat" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="wechat_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/wx.png"/></a>
+<p>微信打赏</p>
+</div>
+<div id="alipay" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="alipay_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/zfb.png"/></a>
+<p>支付宝打赏</p>
+</div>
+<p><font color="red">因为网站后台对打赏并无记录，因此欢迎在打赏时候备注留言。</font>你还可以<a href="http://mail.qq.com/cgi-bin/qm_share?t=qm_mailme&amp;email=tN7d1drY3drrx8H0xcWa19vZ" target="_blank"><strong>点击这里</strong></a>或在下方评论区留言来告知你的建议或需求。</p>
+</div>
+</div>
+<div id="how_to_cite">
+<p><strong>如果您需要引用本文，请参考：</strong></p>
+<p class="cite_style">苏剑林. (Aug. 26, 2017). 《fashion-mnist的gan玩具 》[Blog post]. Retrieved from <a href="https://spaces.ac.cn/archives/4540">https://spaces.ac.cn/archives/4540</a></p>
+<p class="cite_style">
+
+                    @online{kexuefm-4540,<br/>
+
+                                title={fashion-mnist的gan玩具},<br/>
+
+                                author={苏剑林},<br/>
+
+                                year={2017},<br/>
+
+                                month={Aug},<br/>
+
+                                url={\url{https://spaces.ac.cn/archives/4540}},<br/>
+
+                    }
+
+                    </p>
+</div>
+</div>
+
+</body>
+</html>

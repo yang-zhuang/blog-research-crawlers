@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>基于遗忘假设的平滑公式</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.8 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+ mjx-container { overflow-x: auto; max-width: 100%; }
+</style>
+<script>
+ MathJax = {
+   tex: {
+     inlineMath: [['$', '$'], ['\\(', '\\)']],
+     displayMath: [['$$', '$$'], ['\\[', '\\]']],
+     tags: 'ams'
+   },
+   svg: { fontCache: 'global' }
+ };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+
+<div class="PostContent" id="PostContent">
+<p>统计是通过大量样本来估计真实分布的过程，通常与统计相伴出现的一个词是“平滑”，即对统计结果打折扣的处理过程。平滑的思想来源于：如果样本空间非常大，那么统计的结果是稀疏的，这样由于各种偶然因素的存在，导致了小的统计结果不可靠，如频数为1的结果可能只是偶然的结果，其频率并不一定近似于$1/N$，频数为0的不一定就不会出现。这样我们就需要对统计结果进行平滑，使得结论更为可靠。</p><p>平滑的方法有很多，这里介绍一种基于遗忘假设的平滑公式。假设的任务为：我们要从一批语料中，统计每个字的字频。我们模仿人脑遗忘的过程，假设这个字出现一次，我们脑里的记忆量就增加1，但是如果一个周期内（先不管这个周期多大），这个字都没有出现，那么脑里的记忆量就变为原来的$\beta$比例。假设字是周期性出现的，那么记忆量$A_n$就满足如下递推公式<br/>
+$$A_{n+1} = \beta A_n + 1$$<!--more--><br/>
+这个递推的通解是<br/>
+$$A_n = \frac{1-\beta^n}{1-\beta}$$<br/>
+其极限是<br/>
+$$A = \frac{1}{1-\beta}$$<br/>
+我们认为，这个极限才是我们真正的统计结果，即平滑后的结果。</p><p>如果一个语料的总字数为$N$，而某字出现的频数为$F$，假设字是均匀分布的，那么该字的出现周期就为$N/F$。而我们可以假设，遗忘的规律是按指数下降变化的（由艾宾浩斯曲线猜测，参考：<a href="https://zh.wikipedia.org/wiki/%E9%81%97%E5%BF%98%E6%9B%B2%E7%BA%BF" target="_blank">https://zh.wikipedia.org/wiki/遗忘曲线</a>，或者读者可以自己猜测其他形式的遗忘规律），那么就存在小于1的常数$\alpha$，使得<br/>
+$$\beta = \alpha^{N/F}$$<br/>
+这样，我们得到的数据平滑公式是<br/>
+$$\hat{F} = \frac{1}{1-\alpha^{N/F}}$$</p><p>再仔细分析一下这个公式。不难想到，$\alpha$一定是非常接近于1的，不然一下子就遗忘光了。其次，我们应当期望，当$F$足够大的，平滑后的结果$\hat{F}$应该跟$F$接近才对，因为统计越充分结果越可信嘛。因此，我们假设当$F=N$时，$\hat{F}=F$，这时候应当乘上一个因子<br/>
+$$\hat{F} = \frac{N(1-\alpha)}{1-\alpha^{N/F}}$$<br/>
+这才是最终的平滑公式。</p><p>如果采用<a href="http://blog.csdn.net/gzdmcaoyc/article/details/50001801" target="_blank">憨叔给出的结果</a>，那么可以考虑使用<br/>
+$$\alpha = 0.99999962...$$<br/>
+不过，我们留意到，当$F\to 0$时，有<br/>
+$$\hat{F} = \lim_{F\to 0}\frac{N(1-\alpha)}{1-\alpha^{N/F}}=N(1-\alpha)$$<br/>
+这也意味着这个平滑公式给统计频数为0的字也分配了一个大于0的频数$N(1-\alpha)$。显然，固定$\alpha$在这里显得不大适合。倒不如反过来固定$N(1-\alpha)$？我们给没有出现过的字都赋予频数$\gamma$，那么解得<br/>
+$$\alpha = 1 - \frac{\gamma}{N}$$<br/>
+于是<br/>
+$$\hat{F} = \frac{\gamma}{1-(1 - \gamma/N)^{N/F}}$$<br/>
+这时候，我们从遗忘假设出发，得到了最终的、只带有一个具有清晰含义的参数的平滑公式。最后留意到当$N$足够大时，有<br/>
+$$(1 - \gamma/N)^N \approx e^{-\gamma}$$<br/>
+于是<br/>
+$$\hat{F} \approx \frac{\gamma}{1-e^{-\gamma/F}}$$<br/>
+这也不失为一个可用的平滑公式，最后我们来看它的泰勒展开<br/>
+$$\hat{F} \approx \frac{\gamma}{1-e^{-\gamma/F}} = F + \frac{\gamma}{2} + \frac{\gamma^2}{12F^2}+\dots$$<br/>
+如果只截取前两项，那么可以看到，事实上这种做法的效果，跟加1平滑法类似～这样，我们或许可以说，遗忘假设为加1平滑法提供了更充分的理论依据？</p>
+<p style="color: #FF8800; margin-top: 30px; margin-bottom: 0px"><em><strong>转载到请包括本文地址：</strong><a href="https://spaces.ac.cn/archives/4182" rel="bookmark" title="基于遗忘假设的平滑公式">https://spaces.ac.cn/archives/4182</a></em></p>
+<p style="color: #FF8800; margin-top: 0px; margin-bottom: 15px"><em><strong>更详细的转载事宜请参考：</strong></em><a href="https://spaces.ac.cn/archives/6508#%E6%96%87%E7%AB%A0%E5%A6%82%E4%BD%95%E8%BD%AC%E8%BD%BD/%E5%BC%95%E7%94%A8" rel="bookmark" title="《科学空间FAQ》">《科学空间FAQ》</a></p>
+<div id="content_tips">
+<p style="border-top: 1px solid #ddd; color: #FF8800; padding-top: 5px"><strong>如果您还有什么疑惑或建议，欢迎在下方评论区继续讨论。</strong></p>
+<p style="color: #FF8800"><strong>如果您觉得本文还不错，欢迎<a href="#share">分享</a>/<a href="#pay">打赏</a>本文。打赏并非要从中获得收益，而是希望知道科学空间获得了多少读者的真心关注。当然，如果你无视它，也不会影响你的阅读。再次表示欢迎和感谢！</strong></p>
+</div>
+<div id="pay" style="padding: 10px 0; margin: 20px auto; width: 100%; font-size:16px; text-align: center;">
+<button disable="enable" id="payButton" onclick="var qr = document.getElementById('QR'); if (qr.style.display === 'none') {qr.style.display = 'block';} else {qr.style.display = 'none'}">
+<span>打赏</span>
+</button>
+<div id="QR" style="display: none;">
+<div id="wechat" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="wechat_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/wx.png"/></a>
+<p>微信打赏</p>
+</div>
+<div id="alipay" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="alipay_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/zfb.png"/></a>
+<p>支付宝打赏</p>
+</div>
+<p><font color="red">因为网站后台对打赏并无记录，因此欢迎在打赏时候备注留言。</font>你还可以<a href="http://mail.qq.com/cgi-bin/qm_share?t=qm_mailme&amp;email=tN7d1drY3drrx8H0xcWa19vZ" target="_blank"><strong>点击这里</strong></a>或在下方评论区留言来告知你的建议或需求。</p>
+</div>
+</div>
+<div id="how_to_cite">
+<p><strong>如果您需要引用本文，请参考：</strong></p>
+<p class="cite_style">苏剑林. (Jan. 07, 2017). 《基于遗忘假设的平滑公式 》[Blog post]. Retrieved from <a href="https://spaces.ac.cn/archives/4182">https://spaces.ac.cn/archives/4182</a></p>
+<p class="cite_style">
+
+                    @online{kexuefm-4182,<br/>
+
+                                title={基于遗忘假设的平滑公式},<br/>
+
+                                author={苏剑林},<br/>
+
+                                year={2017},<br/>
+
+                                month={Jan},<br/>
+
+                                url={\url{https://spaces.ac.cn/archives/4182}},<br/>
+
+                    }
+
+                    </p>
+</div>
+</div>
+
+</body>
+</html>

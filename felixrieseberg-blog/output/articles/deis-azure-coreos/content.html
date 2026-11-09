@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Host your own Heroku-style platform with Deis and Azure</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.7 -apple-system, "Segoe UI", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+ figure { margin: 16px 0; }
+ figcaption { font-size: 14px; color: #666; text-align: center; }
+</style>
+</head>
+<body>
+<div class="content gh-content" data-date="2015-02-27" data-slug="deis-azure-coreos"><!--kg-card-begin: markdown--><p>The Heroku workflow is fantastic. If done right, it allows developers to quickly build, release, run and scale applications without having to worry about the environment, rollbacks or releases. It's so fantastic, that the guys from <a href="http://deis.io/?ref=felixrieseberg.com">Deis.io</a> build a powerful open-source Heroku-style platform on top of the slim Linux distro <a href="http://www.coreos.com/?ref=felixrieseberg.com">CoreOS</a> and the application container system <a href="http://www.docker.com/?ref=felixrieseberg.com">Docker</a>. The guys behind Deis <a href="https://twitter.com/chanezon/status/539881866699218945?ref=felixrieseberg.com">flew over from Boulder to San Francisco, joining me and some of my fellow open source Microsofties</a> for a few days to make the deployment of your own Heroku-Style cluster as simple as possible. The result <a href="https://github.com/deis/deis/tree/master/contrib/azure?ref=felixrieseberg.com">are a few scripts that automate large parts of the creation of the cluster</a>. Awesome, eh?</p>
+<p><img alt="" loading="lazy" src="https://storage.ghost.io/c/89/e0/89e08557-681a-40be-8264-278bf46d6b25/content/images/2016/08/deis.jpg"/></p>
+<h2 id="whattheheckisdeis">What the heck is Deis</h2>
+<p>Deis is a lightweight application platform that deploys and scales <a href="http://12factor.net/?ref=felixrieseberg.com">Twelve-Factor apps</a> as Docker containers across a cluster of CoreOS machines. It features an automated Build/Release/Run workflow: Deis takes a <code>git push</code> and creates a new Docker image for the application. It then couples said image with the app's configuration to create a new numbered release. The release numbering is done every single time either code or configuration changes, making rollbacks dead-simple. The run stage then takes the release and rolls it out. The old app containers are only collected after the new containers are live and serving traffic – providing zero-downtime deploys. Oh, and Deis runs anywhere and is open source. In summary, it's delightful to work with.</p>
+<h2 id="creatingadeisclusterinminutes">Creating a Deis Cluster (in minutes)</h2>
+<p>Deis does have a few daunting requirements - ideally, it runs on a CoreOS cluster. Setting up clusters is rarely fun, but we created a small Python Script that does all of the heavy lifting for you. Go ahead and grab the requirements (the Deis repo, Python 2.7 with pip and the Azure SDK for Python):</p>
+<pre><code>$ git clone https://github.com/deis/deis.git &amp;&amp; cd ./deis/contrib/azure
+$ brew install python
+$ sudo pip install azure
+</code></pre>
+<p>The script will automate most of the cluster setup, but we do need to authorize it with a certificate. Enter the folder <code>contrib/azure</code> and run <code>./generate-mgmt-cert.sh</code> - the command will use details in <code>cert.conf</code> to create a management certificate, so feel free to change it to your liking. To let Azure know that this is your certificate, <a href="https://manage.windowsazure.com/?ref=felixrieseberg.com#Workspaces/AdminTasks/ListManagementCertificates">log in to the Azure portal's certificate management</a>. Select upload and select the just created azure-cert.cer file. While in the portal, also save the ids of the subscription and the name of the blob storage container you'd like to create the cluster in. If you don't have one yet, create one.</p>
+<h3 id="clusterconfiguration">Cluster Configuration</h3>
+<p>Ready to create a cluster? You might want to configure a few basic things. The script <code>create-azure-user-data</code> will use defaults in <code>../coreos/user-data.example</code> to create a configuration for you. If you want to stick with the defaults, go and run <code>./create-azure-user-data $(curl -s https://discovery.etcd.io/new)</code> to create a configuration file.</p>
+<h4 id="runningthescript">Running the script</h4>
+<p>Our script is authorized, we have a configurtion file - in short, we're good to go!</p>
+<pre><code>./azure-coreos-cluster [cloud service name]
+     --subscription [subscription id]
+     --azure-cert azure-cert.pem
+     --num-nodes 3
+     --location "[location]"
+     --vm-size Large
+     --pip
+     --deis
+     --blob-container-url https://[blob container].blob.core.windows.net/vhds/
+     --data-disk
+     --custom-data azure-user-data
+</code></pre>
+<p>By default, the script will provision a 3 node cluster but you can increase this with the num-nodes parameter. Note that for scheduling to work properly, clusters <a href="https://github.com/coreos/etcd/blob/master/Documentation/optimal-cluster-size.md?ref=felixrieseberg.com">must consist of at least 3 nodes and always have an odd number of members</a>. The <code>--pip</code> command is only required when you want to <a href="http://docs.deis.io/en/latest/managing_deis/configure-dns/?ref=felixrieseberg.com#configure-dns"> configure DNS</a>.</p>
+<p>Once the script is done, you'll have a running CoreOS cluster with three machines and one Cloud Service (working as a load balancer). To get its public IP, go back to <a href="https://manage.windowsazure.com/?ref=felixrieseberg.com#Workspaces/CloudServicesExtension/CloudService">the Azure Portal</a> and check out your load balancer Cloud Service. We'll also need the public IP of one of its boxes (which you can find under Input Endpoints)</p>
+<h4 id="awildclusterappearsletsconfigureit">A wild cluster appears (let's configure it)</h4>
+<p>Deis has a command line tool that helps finishing the installation of all required parts. Let's install it.</p>
+<pre><code>$ mkdir ~/bin       //Skip if the directory already exists
+$ cd ~/bin &amp;&amp; curl -sSL http://deis.io/deisctl/install.sh | sh -s
+$ sudo ln -fs $PWD/deisctl /usr/local/bin/deisctl
+</code></pre>
+<p>With <code>deisctl</code> installed, go back to the <code>deis/contrib/azure</code> directory to inform the tool about our created cluster - by adding the domain and SSH private key. A quick word about domains and DNS: Ideally, you want a domain with a wildcard DNS record (*.domain.com), being the home to all of your apps that are going to run on that cluster. Being lazy, we'll just go with the Cloud Service's domain here though, but do check out the <a href="http://docs.deis.io/en/latest/managing_deis/configure-dns/?ref=felixrieseberg.com">Deis documentation</a> if you want to be serious with it.</p>
+<pre><code>$ export DEISCTL_TUNNEL=104.40.93.17:22001 // One of the Input Endpoints
+$ ssh-add ./ssh-cert.key
+$ deisctl config platform set domain=mycluster.cloudapp.net
+$ deisctl config platform set sshPrivateKey=ssh-cert.key
+</code></pre>
+<p>We're basically done at this point, but we can now run the heavy-lifting stuff - putting Deis in control of the cluster. Give these commands a bit of time.</p>
+<pre><code>$ deisctl install platform
+$ deisctl start platform
+</code></pre>
+<p>Once you see “Deis started.”, your Deis platform is running on your cluster and you're now ready to go! At this point, you can treat the whole cluster like your own version of DEIS. There's a ton of possebilities from here, so go and <a href="http://docs.deis.io/en/latest/using_deis/?ref=felixrieseberg.com#using-deis">check out the full manual for tutorials on the many things you can do</a>.</p>
+<!--kg-card-end: markdown--></div>
+</body>
+</html>

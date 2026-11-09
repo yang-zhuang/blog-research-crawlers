@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Code-signing Electron Apps in CI</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.7 -apple-system, "Segoe UI", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+ figure { margin: 16px 0; }
+ figcaption { font-size: 14px; color: #666; text-align: center; }
+</style>
+</head>
+<body>
+<div class="content gh-content" data-date="2019-12-01" data-slug="codesigning-electron-apps-in-ci"><figure class="kg-card kg-image-card feature"><img alt="Code-signing Electron Apps in CI" class="kg-image" sizes="(min-width: 1080px) 760px, calc(100vw - 32px)" src="https://storage.ghost.io/c/89/e0/89e08557-681a-40be-8264-278bf46d6b25/content/images/size/w2000/2019/12/photo-1485230405346-71acb9518d9c.jpg" srcset="https://storage.ghost.io/c/89/e0/89e08557-681a-40be-8264-278bf46d6b25/content/images/size/w1000/2019/12/photo-1485230405346-71acb9518d9c.jpg 1000w, https://storage.ghost.io/c/89/e0/89e08557-681a-40be-8264-278bf46d6b25/content/images/size/w1400/2019/12/photo-1485230405346-71acb9518d9c.jpg 1400w, https://storage.ghost.io/c/89/e0/89e08557-681a-40be-8264-278bf46d6b25/content/images/size/w2000/2019/12/photo-1485230405346-71acb9518d9c.jpg 2000w"/></figure><figure class="kg-card kg-image-card kg-card-hascaption"><img alt="" class="kg-image" loading="lazy" src="https://images.unsplash.com/photo-1485230405346-71acb9518d9c?ixlib=rb-1.2.1&amp;q=80&amp;fm=jpg&amp;crop=entropy&amp;cs=tinysrgb&amp;w=2000&amp;fit=max&amp;ixid=eyJhcHBfaWQiOjExNzczfQ"/><figcaption>Photo by <a href="https://unsplash.com/@brazofuerte?utm_source=ghost&amp;utm_medium=referral&amp;utm_campaign=api-credit">Collin Armstrong</a> / <a href="https://unsplash.com/?utm_source=ghost&amp;utm_medium=referral&amp;utm_campaign=api-credit">Unsplash</a></figcaption></figure><p>If you're building desktop apps, you should code-sign them. Code signatures are like <code>https</code> for your applications: They allow both operating systems and users to verify that the application they're running was in fact created by you. Even if both you and your users do not care about security (even though y'all should), you will certainly care that both macOS and Windows will refuse to download and execute your application without warning your users about the scary dangers involved. The warnings are scary enough that non-technical users will likely not be able to run your apps. In fact, tutorials on <a href="https://www.imore.com/how-open-apps-anywhere-macos-catalina-and-mojave?ref=felixrieseberg.com">how to open unsigned apps on macOS Catalina are pretty lengthy</a>.</p><p>In summary: We need to code-sign our apps. Doing so on our local machines where said certificates are already installed is usually fairly straightforward, but how do you do it in CI? Here's how I code-sign my applications in CI providers like AppVeyor, Circle, or Travis.</p><p>If you're wondering what the benefit is: I want to be able to release new versions of my apps without sitting in front of both a Windows and a macOS machine. Building and signing in CI allows me to change a file from my phone and still get fully signed binaries.</p><h1 id="windows">Windows</h1><p>A Windows Authenticode code-signing certificate can be bought from a number of re-sellers and can usually be found at companies also selling certificates for use with <code>https</code>. I prefer <a href="https://www.digicert.com/code-signing/microsoft-authenticode.htm?ref=felixrieseberg.com">DigiCert</a>.</p><p>Once bought, plugging the certificate into your build pipeline should be fairly straightforward - tools like <code>electron-winstaller</code>, <code>electron-forge</code>, or <code>electron-builder</code> all accept the certificate file as <code>pfx</code> and a password as input. Check your build tool's documentation and ensure that code-signing your application works locally. Once it does, we'll move on to doing it in CI.</p><p>The end result we're working towards is that your build tool's configuration uses environment variables. In the case of my little app <a href="https://github.com/felixrieseberg/windows95?ref=felixrieseberg.com">windows95</a>, the <code>electron-forge</code> configuration for the Windows packages looks like this:</p><pre><code class="language-JSON">{
+  name: '@electron-forge/maker-squirrel',
+  platforms: ['win32'],
+  config: (arch) =&gt; {
+    return {
+      name: 'windows95',
+      authors: 'Felix Rieseberg',
+      exe: 'windows95.exe',
+      noMsi: true,
+      remoteReleases: '',
+      setupExe: `windows95-${package.version}-setup-${arch}.exe`,
+      setupIcon: path.resolve(__dirname, 'assets', 'icon.ico'),
+      certificateFile: process.env.WINDOWS_CERTIFICATE_FILE,
+      certificatePassword: process.env.WINDOWS_CERTIFICATE_PASSWORD
+    }
+  }
+}</code></pre><p>You might not want to check your certificate in with the rest of your code, regardless of whether or not it's protected with a password. Instead, we'll encode your whole <code>pfx</code> certificate file as <code>base64</code>, add it as a secure environment variable to our build environment, and create the file on disk at build time.</p><p>Let's start by turning your <code>pfx</code> file into a <code>base64</code> string. As a first step, we need to export our certificate as a password-protected <code>pfx</code> file. To do so on Windows, open the app <code>certmgr</code>, included with all versions of Windows. Then, find your certificate (it'll likely be in the <code>Personal/Certificates</code> folder). Select the certificate and find the <code>Export</code> option in the <code>Action - All Tasks</code> menu. The export wizard will open, guiding you through the task of creating a <code>pfx/p12</code> file. Include the private key, don't include the certificate chain, and do certainly set a password.</p><figure class="kg-card kg-image-card"><img alt="" class="kg-image" loading="lazy" src="https://storage.ghost.io/c/89/e0/89e08557-681a-40be-8264-278bf46d6b25/content/images/2019/12/image-1.png"/></figure><p>Next, we'll need to turn the file into a string. The PowerShell command below will output your certificate as <code>base64</code>.</p><pre><code class="language-PowerShell">$file = ~/my-certificate.pfx
+$b64 = [Convert]::ToBase64String([IO.File]::ReadAllBytes($file))
+Write-Host $b64
+</code></pre><p>Then, copy that whole string and set it as an environment variable called <code>WINDOWS_CERTIFICATE_P12</code> in your build environment. Most CI providers allow you to set secret environment variables - in the case of AppVeyor, ensure that the setting "Enable secure variables in Pull Requests from the same repository only" is enabled. </p><figure class="kg-card kg-image-card"><img alt="" class="kg-image" loading="lazy" src="https://storage.ghost.io/c/89/e0/89e08557-681a-40be-8264-278bf46d6b25/content/images/2019/12/image.png"/></figure><p>In the next step, we need to add some PowerShell magic to our build script to turn our <code>WINDOWS_CERTIFICATE_P12</code> environment variable into a <code>WINDOWS_CERTIFICATE_FILE</code> one. Here's the annotated script I'm using during the "install" phase of my build. </p><pre><code class="language-PowerShell"># Only do this if WINDOWS_CERTIFICATE_P12 is set
+if (Test-Path Env:\WINDOWS_CERTIFICATE_P12) {
+  # Which directory are we in right now?
+  $workingDirectory = Convert-Path (Resolve-Path -path ".")
+  
+  # Absolute path to the certificate file we'll create
+  $filename = "$workingDirectory\cert.p12"
+  
+  # Turn our base64 environment variable into usable bytes
+  $bytes = [Convert]::FromBase64String($env:WINDOWS_CERTIFICATE_P12)
+  
+  # Then, write them to disk
+  [IO.File]::WriteAllBytes($filename, $bytes)
+  
+  # Finally, set the WINDOWS_CERTIFICATE_FILE environment variable
+  $env:WINDOWS_CERTIFICATE_FILE = $filename
+}</code></pre><p>For Windows, that's it! You don't actually need to import the certificate into the build machine's certificate store - and since it's not necessary, I recommend that you do not do it.</p><h1 id="macos">macOS</h1><p>With Apple, code-signing begins with getting an <a href="https://developer.apple.com/programs/?ref=felixrieseberg.com">Apple Developer Account</a>. Then, <a href="https://github.com/electron-userland/electron-osx-sign/wiki/1.-Getting-Started?ref=felixrieseberg.com#certificates">generate, download, and install your personal signing certificates</a>. Just like on Windows, this tutorial assumes that you can already code-sign your app on your local machine.</p><p>Since the macOS signing tools always use the system's certificate store (as opposed to a file), we'll need to install the certificate to your build machine. Scary stuff, but certainly doable.</p><p>First, export your  certificate as a <code>pfx/p12</code> file. For more details on how to do so, <a href="https://www.digicert.com/code-signing/mac-exporting-code-signing-certificate.htm?ref=felixrieseberg.com">consult this helpful tutorial by DigiCert</a>. Then, turn that file into a <code>base64</code> string we can set as a secure environment variable. To do so in <code>bash</code>, run the following command:</p><pre><code class="language-bash">base64 -i my-certificate.pfx -o my-certificate.b64
+</code></pre><p>Now that we have a <code>base64</code> string representation of our certificate, add it to your build environment as a secure environment variable and call it <code>MACOS_CERT_P12</code>. We'll also need Apple's Developer Relations certificates. Since you only have the public versions of those available to you, feel free to just check them into your code. You can find them in your very own Keychain or in the <a href="https://github.com/felixrieseberg/windows95/tree/master/assets/certs?ref=felixrieseberg.com">windows95 repository</a>.</p><p>Next, we'll have to tackle the build environment itself. Simply turning our <code>base64</code> string back into a file isn't enough - we need to create a new macOS keychain, import all required certificates, and finally set it as the default keychain so that the Xcode signing tools know where to find your certificate. Here's an annotated version of the script I'm using on Travis CI:</p><pre><code class="language-Bash"># Set the filename
+export CERTIFICATE_P12=cert.p12;
+
+# Decode the environment variable into our file
+echo $MACOS_CERT_P12 | base64 --decode &gt; $CERTIFICATE_P12;
+
+# Let's invent a new keychain
+export KEYCHAIN=build.keychain;
+
+# Create the keychain with a password (travis)
+security create-keychain -p travis $KEYCHAIN;
+
+# Make the custom keychain default, so xcodebuild will use it for signing
+security default-keychain -s $KEYCHAIN;
+
+# Unlock the keychain
+security unlock-keychain -p travis $KEYCHAIN;
+
+# Add certificates to keychain and allow codesign to access them
+
+# 1) Apple Worldwide Developer Relations Certification Authority
+security import ./assets/certs/apple.cer -k ~/Library/Keychains/$KEYCHAIN -T /usr/bin/codesign
+# 2) Developer Authentication Certification Authority
+security import ./assets/certs/dac.cer -k ~/Library/Keychains/$KEYCHAIN -T /usr/bin/codesign
+# 3) Developer ID (That's you!)
+security import $CERTIFICATE_P12 -k $KEYCHAIN -P $MACOS_CERT_PASSWORD -T /usr/bin/codesign 2&gt;&amp;1 &gt;/dev/null;
+
+# Let's delete the file, we no longer need it
+rm $CERTIFICATE_P12;
+
+# Set the partition list (sort of like an access control list)
+security set-key-partition-list -S apple-tool:,apple: -s -k travis $KEYCHAIN
+
+# Echo the identity, just so that we know it worked.
+# This won't display anything secret.
+security find-identity -v -p codesigning
+</code></pre><p>...and that's it! I mostly wrote this blog post because I need to repeat this process whenever my certificates expire, at which point I usually forgot how to actually do it. </p></div>
+</body>
+</html>

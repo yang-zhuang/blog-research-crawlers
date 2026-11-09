@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Using WebGL Shadertoy Shaders in Three.js</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.7 -apple-system, "Segoe UI", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+ figure { margin: 16px 0; }
+ figcaption { font-size: 14px; color: #666; text-align: center; }
+</style>
+</head>
+<body>
+<div class="content gh-content" data-date="2024-09-21" data-slug="using-webgl-shadertoy-shaders-in-three-js"><p>In this post, I'll explain how to port shaders made with and for Shadertoy to Three.js.</p><p>Shadertoy is an online community and tool for creating and sharing shaders through WebGL, used for both learning and teaching 3D computer graphics in a web browser. Crucially, it's also where I often find inspiration for amazing shaders — being left in awe with the amount of creativity people have. Turning math into pretty images is a skill I admire so much.</p><p>I'm more of a web developer myself - and I sometimes find myself trying to re-use parts of Shadertoy shaders in Three.js scenes in web apps (only where allowed and with proper attribution, of course). Porting Shadertoy shaders over to Three.js is surprisingly straightforward, but it took me a while to figure it out - none of the popular LLMs knew about it, neither could I find anything with Google. If you're trying to do the same thing, let me tell you how.</p><h1 id="scene-setup">Scene Setup</h1><p>There are dozens of ways to setup a Three.js scene - and which one you choose doesn't matter for the steps below. Below, I'm using TypeScript, React, and <a href="https://github.com/pmndrs/react-three-fiber?ref=felixrieseberg.com">react-three-fiber</a>, but don't worry about those choices if you made different ones. The way you'll interact with the shaders below remains the same and the changes I'm making should easily translate to other frameworks and libraries. </p><p>In short, I'm setting up a scene, an orthographic camera, a simple plane mesh, and a shader material. <code>&lt;ShaderMaterial /&gt;</code> is a custom component that we'll cover in the next step. For now, let's call out the only weird thing: We're setting a new <code>key</code> on the <code>&lt;Canvas /&gt;</code> every time the window size changes. That's necessary because shaders tend to break if we try to change the resolution on them dynamically, so we'll likely have to reset the entire renderer. You'll also have to do this whenever you want to swap out the shader dynamically. Whenever your Canvas goes black after some kind of interaction, simply make sure you update your <code>key</code> - or whatever the equivalent is in your framework or web app.</p><figure class="kg-card kg-code-card"><pre><code class="language-TypeScript">import { useEffect, useState } from "react";
+
+import { invalidate, Canvas } from "@react-three/fiber";
+import { OrthographicCamera } from "@react-three/drei";
+
+import { ShaderMaterial } from "./shader-material";
+import { useWindowSize } from "../hooks/use-window-size";
+
+export function ShaderCanvas() {
+  const { innerWidth, innerHeight } = useWindowSize();
+  const [ key, setKey ] = useState(`${innerWidth}-${innerHeight}`);
+
+  // The shaders tend to be brittle and tend to break when we
+  // change the window size or the underlying shader material. 
+  // 
+  // To force rerenders, we use a unique key for the canvas
+  // that changes whenever the window size changes.
+  useEffect(() =&gt; {
+    setKey(`${innerWidth}-${innerHeight}`);
+    invalidate();
+  }, [innerWidth, innerHeight, key]);
+
+  return (
+    &lt;Canvas
+      style={{
+        width: '100%',
+        height: '100%',
+        position: 'absolute',
+        top: 0,
+        left: 0,
+      }}
+      camera={{ position: [0, 0, 1] }}
+      key={key}
+    &gt;
+      &lt;OrthographicCamera
+        makeDefault
+        left={-1}
+        right={1}
+        top={1}
+        bottom={-1}
+        near={0.1}
+        far={1000}
+        position={[0, 0, 1]}
+      /&gt;
+      &lt;mesh scale={[2, 2, 1]}&gt;
+        &lt;planeGeometry /&gt;
+        &lt;ShaderMaterial /&gt;
+      &lt;/mesh&gt;
+    &lt;/Canvas&gt;
+  );
+}
+</code></pre><figcaption><p dir="ltr"><span style="white-space: pre-wrap;">shader-canvas.tsx</span></p></figcaption></figure><p>If you're curious about the <code>useWindowSize()</code> hook, here's the one I tend to use:</p><figure class="kg-card kg-code-card"><pre><code class="language-TypeScript">import { useEffect, useState } from "react";
+import { debounce } from "lodash";
+
+export function useWindowSize() {
+  const [size, setSize] = useState({ 
+    innerWidth: window.innerWidth,
+    innerHeight: window.innerHeight 
+  });
+
+  useEffect(() =&gt; {
+    const handleResize = () =&gt; {
+      setSize({ 
+        innerWidth: window.innerWidth,
+        innerHeight: window.innerHeight 
+      });
+    };
+
+    const debouncedHandleResize = debounce(handleResize, 250);
+    window.addEventListener('resize', debouncedHandleResize);
+    
+    return () =&gt; {
+      window.removeEventListener('resize', debouncedHandleResize);
+    }
+  }, []);
+
+  return size;
+}</code></pre><figcaption><p dir="ltr"><span style="white-space: pre-wrap;">use-window-size.ts</span></p></figcaption></figure><h1 id="shadermaterial">ShaderMaterial</h1><p>Below, I'm setting up a Three.js <a href="https://threejs.org/docs/?ref=felixrieseberg.com#api/en/materials/ShaderMaterial">ShaderMaterial</a> and making important additions to enable Shadertoy shaders.</p><p>First, we're importing two shaders: A <code>FragmentShader</code> and a <code>VertexShader</code>. We'll cover the definitions of both later. Let's cover everything noteworthy here:</p><h2 id="mouse-interaction">Mouse Interaction</h2><p>Mouse interactions: Shadertoy uses a "pixels from the bottom left" coordinate system, so we'll have to re-calculate mouse events. You'll notice that I'm multiplying values by <code>window.devicePixelRatio</code> - this ensures that your shader is dealing with the correct resolution.</p><h2 id="uniforms">Uniforms</h2><p>Uniforms: A <a href="https://www.khronos.org/opengl/wiki/Uniform_(GLSL)?ref=felixrieseberg.com">uniform</a> is a "global shader variable". We'll have to inject the variables that are always available in Shadertoy. Below, I'm covering the most popular ones (<code>iTime</code>, <code>iTimeDelta</code>, <code>iResolution</code>, <code>iMouse</code>). The flow is always the same: We first declare the uniform and its type in our Three.js ShaderMaterial and will then also declare it later in our <code>FragmentShader</code>.</p><p>All uniforms available are below. Search your shader for these values, and if they exist, add them following the same pattern I'm using below.</p><figure class="kg-card kg-code-card"><pre><code>uniform vec3 iResolution;
+uniform float iTime;
+uniform float iTimeDelta;
+uniform float iFrame;
+uniform float iChannelTime[4];
+uniform vec4 iMouse;
+uniform vec4 iDate;
+uniform float iSampleRate;
+uniform vec3 iChannelResolution[4];
+uniform samplerXX iChanneli;</code></pre><figcaption><p dir="ltr"><span style="white-space: pre-wrap;">All the Shadertoy uniforms</span></p></figcaption></figure><p>You'll also notice that I'm manually updating the uniforms on each frame.</p><figure class="kg-card kg-code-card"><pre><code class="language-TypeScript">
+import { useRef, useState, useEffect, useMemo, useContext } from "react";
+
+import { useFrame } from "@react-three/fiber";
+import * as THREE from 'three'
+
+import fragmentShader from './shaders/fragment.glsl'
+import vertexShader from './shaders/vertex.glsl'
+
+export function ShaderMaterial() {
+  const materialRef = useRef&lt;THREE.ShaderMaterial&gt;()
+  const [mouse, setMouse] = useState({ x: 0, y: 0 })
+  const dpr = window.devicePixelRatio
+
+  useEffect(() =&gt; {
+    const handleMouseMove = (event: MouseEvent) =&gt; {
+      // Convert mouse position to Shadertoy's coordinate system
+      // (pixels from bottom-left)
+      setMouse({ 
+        x: event.clientX * dpr, 
+        y: (window.innerHeight - event.clientY) * dpr 
+      });
+    };
+
+    window.addEventListener('mousemove', handleMouseMove);
+    return () =&gt; window.removeEventListener('mousemove', handleMouseMove);
+  }, []);
+
+  const uniforms = useMemo(() =&gt; ({
+    iTime: { value: 0.0 },
+    iTimeDelta: { value: 0.0 },
+    iResolution: { value: new THREE.Vector2(1, 1) },
+    iMouse: { value: new THREE.Vector3(0, 0, 1) }
+  }), [])
+
+  useFrame((state) =&gt; {
+    if (materialRef.current) {
+      const { uniforms } = materialRef.current;
+      const { elapsedTime } = state.clock;
+
+      uniforms.iTime.value = elapsedTime;
+      uniforms.iTimeDelta.value = elapsedTime - uniforms.iTime.value;
+      uniforms.iResolution.value.set(
+        window.innerWidth * dpr,
+        window.innerHeight * dpr,
+        1
+      );
+      uniforms.iMouse.value.set(mouse.x, mouse.y, 1);
+    }
+  })
+
+  return (
+    &lt;shaderMaterial
+      ref={materialRef as React.RefObject&lt;THREE.ShaderMaterial&gt;}
+      vertexShader={vertexShader}
+      fragmentShader={fragmentShader}
+      uniforms={uniforms}
+    /&gt;
+  )
+}
+</code></pre><figcaption><p dir="ltr"><span style="white-space: pre-wrap;">shader-material.tsx</span></p></figcaption></figure><h1 id="fragmentshader">FragmentShader</h1><p>This is where we'll actually "port" the Shadertoy shader. Let's take <a href="https://www.shadertoy.com/view/lllSR2?ref=felixrieseberg.com">this animated Windows 10 "wallpaper" as an example</a>. Credits go to <a href="https://www.shadertoy.com/user/gyabo?ref=felixrieseberg.com">gyabo</a> (and, I assume, Microsoft).</p><figure class="kg-card kg-image-card kg-card-hascaption"><img alt="" class="kg-image" height="984" loading="lazy" sizes="(min-width: 720px) 720px" src="https://storage.ghost.io/c/89/e0/89e08557-681a-40be-8264-278bf46d6b25/content/images/2024/09/Screenshot-2024-09-21-at-8.59.39-AM.png" srcset="https://storage.ghost.io/c/89/e0/89e08557-681a-40be-8264-278bf46d6b25/content/images/size/w600/2024/09/Screenshot-2024-09-21-at-8.59.39-AM.png 600w, https://storage.ghost.io/c/89/e0/89e08557-681a-40be-8264-278bf46d6b25/content/images/size/w1000/2024/09/Screenshot-2024-09-21-at-8.59.39-AM.png 1000w, https://storage.ghost.io/c/89/e0/89e08557-681a-40be-8264-278bf46d6b25/content/images/size/w1600/2024/09/Screenshot-2024-09-21-at-8.59.39-AM.png 1600w, https://storage.ghost.io/c/89/e0/89e08557-681a-40be-8264-278bf46d6b25/content/images/2024/09/Screenshot-2024-09-21-at-8.59.39-AM.png 1638w" width="1638"/><figcaption><span style="white-space: pre-wrap;">Pretty!</span></figcaption></figure><p>The code for that shader is fairly simple:</p><pre><code class="language-GLSL">#define PI     3.1415926535897921284
+#define REP    25
+#define d2r(x) (x * PI / 180.0)
+#define WBCOL  (vec3(0.5, 0.7,  1.7))
+#define WBCOL2 (vec3(0.15, 0.8, 1.7))
+
+float hash( vec2 p ) {
+	float h = dot( p, vec2( 127.1, 311.7 ) );
+	return fract( sin( h ) * 458.325421) * 2.0 - 1.0;
+}
+
+float noise( vec2 p ) {
+	vec2 i = floor( p );
+	vec2 f = fract( p );
+	
+	f = f * f * ( 3.0 - 2.0 * f );
+	
+	return mix(
+		mix( hash( i + vec2( 0.0, 0.0 ) ), hash( i + vec2( 1.0, 0.0 ) ), f.x ),
+		mix( hash( i + vec2( 0.0, 1.0 ) ), hash( i + vec2( 1.0, 1.0 ) ), f.x ),
+		f.y
+	);
+}
+
+vec2 rot(vec2 p, float a) {
+	return vec2(
+		p.x * cos(a) - p.y * sin(a),
+		p.x * sin(a) + p.y * cos(a));
+}
+
+float nac(vec3 p, vec2 F, vec3 o) {
+	const float R = 0.0001;
+	p += o;
+	return length(max(abs(p.xy)-vec2(F),0.0)) - R;	
+}
+
+float by(vec3 p, float F, vec3 o) {
+	const float R = 0.0001;
+	p += o;
+	return length(max(abs(mod(p.xy, 3.0))-F,0.0)) - R;	
+}
+
+
+float recta(vec3 p, vec3 F, vec3 o) {
+	const float R = 0.0001;
+	p += o;
+	return length(max(abs(p)-F,0.0)) - R;	
+}
+
+
+float map1(vec3 p, float scale) {
+	float G = 0.50;
+	float F = 0.50 * scale;
+	float t =  nac(p, vec2(F,F), vec3( G,  G, 0.0));
+	t = min(t, nac(p, vec2(F,F), vec3( G, -G, 0.0)));
+	t = min(t, nac(p, vec2(F,F), vec3(-G,  G, 0.0)));
+	t = min(t, nac(p, vec2(F,F), vec3(-G, -G, 0.0)));
+	return t;
+}
+
+float map2(vec3 p) {
+	float t = map1(p, 0.9);
+	//t = max(t, recta(p, vec3(1.0, 1.0, 0.02), vec3(0.0, 0.0, 0.0)));
+    t = max(t, recta(p, vec3(1.0, 1.0, 0.02), vec3(0.0, 0.0, 0.0)));
+	return t;
+}
+
+// http://glslsandbox.com/e#26840.0
+float gennoise(vec2 p) {
+	float d = 0.5;
+	mat2 h = mat2( 1.6, 1.2, -1.2, 1.6 );
+	
+	float color = 0.0;
+	for( int i = 0; i &lt; 2; i++ ) {
+		color += d * noise( p * 5.0 + iTime);
+		p *= h;
+		d /= 2.0;
+	}
+	return color;
+}
+
+void mainImage( out vec4 fragColor, in vec2 fragCoord ) {
+    fragColor = vec4(0.0);
+    for(int count = 0 ; count &lt; 2; count++) {
+        vec2 uv = -1.0 + 2.0 * ( fragCoord.xy / iResolution.xy );
+        uv *= 1.4;
+        uv.x += hash(uv.xy + iTime + float(count)) / 512.0;
+        uv.y += hash(uv.yx + iTime + float(count)) / 512.0;
+        vec3 dir = normalize(vec3(uv * vec2(iResolution.x / iResolution.y, 1.0), 1.0 + sin(iTime) * 0.01));
+        dir.xz = rot(dir.xz, d2r(70.0));
+        dir.xy = rot(dir.xy, d2r(90.0));
+        vec3 pos    = vec3(-0.1 + sin(iTime * 0.3) * 0.1, 2.0 + cos(iTime * 0.4) * 0.1, -3.5);
+        vec3  col   = vec3(0.0);
+        float t     = 0.0;
+        float M     = 1.002;
+        float bsh   = 0.01;
+        float dens  = 0.0;
+
+        for(int i = 0 ; i &lt; REP * 24; i++) {
+            float temp = map1(pos + dir * t, 0.6);
+            if(temp &lt; 0.2) {
+                col += WBCOL * 0.005 * dens;
+            }
+            t += bsh * M;
+            bsh *= M;
+            dens += 0.025;
+        }
+
+        //windows
+        t = 0.0;
+        float y = 0.0;
+        //for(int i = 0 ; i &lt; REP * 50; i++)
+        for(int i = 0 ; i &lt; REP; i++)
+        {
+            float temp = map2(pos + dir * t);
+            if(temp &lt; 0.1) {
+                //col += WBCOL2 * 0.005;
+                col += WBCOL2 * 0.5;
+            }
+            t += temp;
+            y++;
+        }
+        col += ((2.0 + uv.x) * WBCOL2) + (y / (25.0 * 50.0));
+        col += gennoise(dir.xz) * 0.5;
+        col *= 1.0 - uv.y * 0.5;
+        col *= vec3(0.05);
+        col  = pow(col, vec3(0.717));
+        fragColor += vec4(col, 1.0 / (t));
+    }
+    fragColor /= vec4(2.0);
+}</code></pre><p>To port it over, we'll need to do the following things:</p><h2 id="add-our-uniforms">Add our uniforms</h2><p>At the top, add our uniforms:</p><pre><code class="language-GLSL">uniform float iTime;
+uniform float iTimeDelta;
+uniform vec2 iResolution;
+uniform vec3 iMouse;
+
+// ...rest of the shader</code></pre><h2 id="add-a-main-function">Add a main() function</h2><p>Then, at the bottom, add a <code>main()</code> function that calls the default Shadertoy <code>mainImage()</code> function:</p><pre><code class="language-GLSL">// ...rest of the shader
+
+void main() {
+  mainImage(gl_FragColor, gl_FragCoord.xy);
+}</code></pre><h1 id="vertexshader">VertexShader</h1><p>The VertexShader doesn't have to do a lot of work, we do most of it in the FragmentShader. This default one should work for almost all ShaderToy shaders:</p><pre><code>varying vec2 vUv;
+
+void main() {
+    vUv = uv;
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+}
+</code></pre><h1 id="tweaking-things">Tweaking Things</h1><p>For most shaders, the work done above should be enough. However, some shaders might require a bit of surgery to ensure correct colors. When you run the example above for instance, you'll discover that you see bright shapes but not at all what you expected:</p><figure class="kg-card kg-image-card kg-card-hascaption"><img alt="" class="kg-image" height="1278" loading="lazy" sizes="(min-width: 720px) 720px" src="https://storage.ghost.io/c/89/e0/89e08557-681a-40be-8264-278bf46d6b25/content/images/2024/09/Screenshot-2024-09-21-at-9.43.27-AM.png" srcset="https://storage.ghost.io/c/89/e0/89e08557-681a-40be-8264-278bf46d6b25/content/images/size/w600/2024/09/Screenshot-2024-09-21-at-9.43.27-AM.png 600w, https://storage.ghost.io/c/89/e0/89e08557-681a-40be-8264-278bf46d6b25/content/images/size/w1000/2024/09/Screenshot-2024-09-21-at-9.43.27-AM.png 1000w, https://storage.ghost.io/c/89/e0/89e08557-681a-40be-8264-278bf46d6b25/content/images/size/w1600/2024/09/Screenshot-2024-09-21-at-9.43.27-AM.png 1600w, https://storage.ghost.io/c/89/e0/89e08557-681a-40be-8264-278bf46d6b25/content/images/size/w2400/2024/09/Screenshot-2024-09-21-at-9.43.27-AM.png 2400w" width="2000"/><figcaption><span style="white-space: pre-wrap;">Where's my shader?</span></figcaption></figure><p>The problem: Transparency. Not all shaders write fully opaque pixels, some of them are transparent. Whenever they are transparent, things tend to look bad. To fix this, we'll need to perform surgery on the shader itself and set the "alpha channel" of each pixel to 1. This requires you to understand a bit of the WebGL basics, so bear with me: The <code>mainImage()</code> function in your FragmentShader is given a pixel coordinate and is supposed to change its pixel color. You can see that in the function definition: <code>void mainImage( out vec4 fragColor, in vec2 fragCoord )</code>. At the very bottom of the function, you'll set the "alpha channel" to <code>1.0</code> by calling <code>fragColor.a = 1.0;</code></p><p>In our example above, I'm adding it here:</p><pre><code>// ...rest of the shader
+
+void mainImage( out vec4 fragColor, in vec2 fragCoord ) {
+    // ... rest of the function
+    
+    fragColor.a = 1.0;
+}
+
+void main() {
+  mainImage(gl_FragColor, gl_FragCoord.xy);
+}</code></pre><p>And then, finally, we have a working Shadertoy shader in Three.js:</p><figure class="kg-card kg-image-card"><img alt="" class="kg-image" height="1278" loading="lazy" sizes="(min-width: 720px) 720px" src="https://storage.ghost.io/c/89/e0/89e08557-681a-40be-8264-278bf46d6b25/content/images/2024/09/Screenshot-2024-09-21-at-9.42.20-AM.png" srcset="https://storage.ghost.io/c/89/e0/89e08557-681a-40be-8264-278bf46d6b25/content/images/size/w600/2024/09/Screenshot-2024-09-21-at-9.42.20-AM.png 600w, https://storage.ghost.io/c/89/e0/89e08557-681a-40be-8264-278bf46d6b25/content/images/size/w1000/2024/09/Screenshot-2024-09-21-at-9.42.20-AM.png 1000w, https://storage.ghost.io/c/89/e0/89e08557-681a-40be-8264-278bf46d6b25/content/images/size/w1600/2024/09/Screenshot-2024-09-21-at-9.42.20-AM.png 1600w, https://storage.ghost.io/c/89/e0/89e08557-681a-40be-8264-278bf46d6b25/content/images/size/w2400/2024/09/Screenshot-2024-09-21-at-9.42.20-AM.png 2400w" width="2000"/></figure><h1 id="find-the-code-on-github">Find the code on GitHub</h1><p>You can find the demo code <a href="https://github.com/felixrieseberg/shadertoy-in-threejs?ref=felixrieseberg.com">for this tutorial on GitHub</a> - together with <a href="https://felixrieseberg.github.io/shadertoy-in-threejs/?ref=felixrieseberg.com">a deployed live demo</a>.</p></div>
+</body>
+</html>

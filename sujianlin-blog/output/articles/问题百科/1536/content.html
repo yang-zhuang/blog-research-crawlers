@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>[问题解答]木杆平衡</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.8 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+ mjx-container { overflow-x: auto; max-width: 100%; }
+</style>
+<script>
+ MathJax = {
+   tex: {
+     inlineMath: [['$', '$'], ['\\(', '\\)']],
+     displayMath: [['$$', '$$'], ['\\[', '\\]']],
+     tags: 'ams'
+   },
+   svg: { fontCache: 'global' }
+ };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+
+<div class="PostContent" id="PostContent">
+<p>昨天一个QQ好友让我帮忙解决一道物理题目：</p><blockquote>长为L的均匀木杆重Q，在木杆上离A端L/4处放有一重为Q/2的重物，平衡时，木杆AB与水平面的夹角θ有多大？</blockquote><p><div class="pic-container"><div class="typecho-caption aligncenter" style="max-width: 100%"><div style="margin: 5px"><a href="https://spaces.ac.cn/attachment/1535/" title="木杆平衡.PNG"><img alt="木杆平衡" src="https://spaces.ac.cn/usr/uploads/2012/01/2513587573.png" style="max-width:100%"/></a></div><p class="typecho-caption-text">木杆平衡</p></div></div></p><p>看上去挺有趣的。于是我先记了下来，今天早上思考了一会儿，得出了下面的结果。其中我解答并没有直接受力分析，而是用了我们之前已经谈到过的“最小势能原理”：<font color="red"><u>平衡系统中的势能必取极（小）值</u></font>。<!--more--></p><p>首先如图所示，把问题一般化，记两个细绳长度为b，木杆程度为L，质量为m；木块质量为M，距离A点的距离为a。设中心点处的坐标为(x,y)，不难列出$x^2+y^2=b^2-(\frac{L}{2})^2=r^2$，于是可以设$y=r \cos\theta,x=r \sin\theta$（这里和一般的极坐标有点出入，但这只是为了计算方便），可见，变量只有θ，这是一个一自由度的问题。</p><p>选择O点所在的平面为参考平面，不难得出木杆的势能为$E_{p1}=-mgr \cos\theta$，而木块的势能为$E_{p2}=-Mgr[r \cos\theta+(\frac{L}{2}-a)\sin\theta]$，总势能为<br/>
+$$E_p=-mgr \cos\theta-Mg[r \cos\theta+(\frac{L}{2}-a)\sin\theta]$$</p><p>对其求导并令导数为0，<br/>
+$$\frac{dE_p}{d\theta}=mgr \sin\theta+Mg[r \sin\theta-(\frac{L}{2}-a)\cos\theta]=0$$</p><p>解得$tan\theta=\frac{M(L-2a)}{2r(M+m)}$<br/>
+其中$r=\sqrt{b^2-(\frac{L}{2})^2}$</p><p>对于QQ好友原来提出的问题，得到：$tan\theta=\frac{\sqrt{3}}{18}$</p><p>可以从以下几个定性的角度来对答案进行检验：</p><blockquote>1、检查左右两边的量纲是否相等。本答案两边都无量纲，显然满足；<br/>
+2、当$a=\frac{L}{2}$时，显然不会倾向某一边，该答案满足；<br/>
+3、当$a &gt; \frac{L}{2}$时，显然会倾向另外一边，该答案满足（tanθ变负数）；<br/>
+4、当M为0时，显然偏角为0；当M远远大于m时，偏角与M,m无关。该答案满足。<br/>
+5、当b非常长（趋于无穷）时，显然偏角不会明显，于是θ趋于0。该答案也满足。</blockquote><p><strong><font color="red">很多时候检验并不是要我们重新计算一遍，而是像上面一样找一些特例来验证。因为一个正确的答案必须能满足物理现象的各个方面。这些特例其实就描述了这个物理系统的性质。这是定性的方法。掌握一些定性方法，能让我们在全然不知具体细节的情况下，“摸清”答案具有的各种性质，甚至“猜出”答案！</font>这正是诸多物理大师如费米、费恩曼、惠勒等擅长的。</strong></p>
+<p style="color: #FF8800; margin-top: 30px; margin-bottom: 0px"><em><strong>转载到请包括本文地址：</strong><a href="https://spaces.ac.cn/archives/1536" rel="bookmark" title="[问题解答]木杆平衡">https://spaces.ac.cn/archives/1536</a></em></p>
+<p style="color: #FF8800; margin-top: 0px; margin-bottom: 15px"><em><strong>更详细的转载事宜请参考：</strong></em><a href="https://spaces.ac.cn/archives/6508#%E6%96%87%E7%AB%A0%E5%A6%82%E4%BD%95%E8%BD%AC%E8%BD%BD/%E5%BC%95%E7%94%A8" rel="bookmark" title="《科学空间FAQ》">《科学空间FAQ》</a></p>
+<div id="content_tips">
+<p style="border-top: 1px solid #ddd; color: #FF8800; padding-top: 5px"><strong>如果您还有什么疑惑或建议，欢迎在下方评论区继续讨论。</strong></p>
+<p style="color: #FF8800"><strong>如果您觉得本文还不错，欢迎<a href="#share">分享</a>/<a href="#pay">打赏</a>本文。打赏并非要从中获得收益，而是希望知道科学空间获得了多少读者的真心关注。当然，如果你无视它，也不会影响你的阅读。再次表示欢迎和感谢！</strong></p>
+</div>
+<div id="pay" style="padding: 10px 0; margin: 20px auto; width: 100%; font-size:16px; text-align: center;">
+<button disable="enable" id="payButton" onclick="var qr = document.getElementById('QR'); if (qr.style.display === 'none') {qr.style.display = 'block';} else {qr.style.display = 'none'}">
+<span>打赏</span>
+</button>
+<div id="QR" style="display: none;">
+<div id="wechat" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="wechat_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/wx.png"/></a>
+<p>微信打赏</p>
+</div>
+<div id="alipay" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="alipay_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/zfb.png"/></a>
+<p>支付宝打赏</p>
+</div>
+<p><font color="red">因为网站后台对打赏并无记录，因此欢迎在打赏时候备注留言。</font>你还可以<a href="http://mail.qq.com/cgi-bin/qm_share?t=qm_mailme&amp;email=tN7d1drY3drrx8H0xcWa19vZ" target="_blank"><strong>点击这里</strong></a>或在下方评论区留言来告知你的建议或需求。</p>
+</div>
+</div>
+<div id="how_to_cite">
+<p><strong>如果您需要引用本文，请参考：</strong></p>
+<p class="cite_style">苏剑林. (Jan. 21, 2012). 《[问题解答]木杆平衡 》[Blog post]. Retrieved from <a href="https://spaces.ac.cn/archives/1536">https://spaces.ac.cn/archives/1536</a></p>
+<p class="cite_style">
+
+                    @online{kexuefm-1536,<br/>
+
+                                title={[问题解答]木杆平衡},<br/>
+
+                                author={苏剑林},<br/>
+
+                                year={2012},<br/>
+
+                                month={Jan},<br/>
+
+                                url={\url{https://spaces.ac.cn/archives/1536}},<br/>
+
+                    }
+
+                    </p>
+</div>
+</div>
+
+</body>
+</html>

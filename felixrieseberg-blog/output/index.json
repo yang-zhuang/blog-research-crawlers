@@ -1,0 +1,490 @@
+[
+  {
+    "slug": "how-to-be-more-ambitious-a-tutorial-for-humans-with-models",
+    "url": "https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/",
+    "title": "How to be more ambitious: A tutorial for humans with models",
+    "date": "2026-10-13",
+    "read_time_min": "8",
+    "tags": [
+      "claude"
+    ]
+  },
+  {
+    "slug": "made-by-mechanical-means",
+    "url": "https://felixrieseberg.com/made-by-mechanical-means/",
+    "title": "Made by mechanical means",
+    "date": "2026-09-27",
+    "read_time_min": "13",
+    "tags": [
+      "claude",
+      "Workflow"
+    ]
+  },
+  {
+    "slug": "the-fanciest-ecards",
+    "url": "https://felixrieseberg.com/the-fanciest-ecards/",
+    "title": "The Fanciest eCards",
+    "date": "2025-02-28",
+    "read_time_min": "4",
+    "tags": [
+      "management"
+    ]
+  },
+  {
+    "slug": "things-people-get-wrong-about-electron",
+    "url": "https://felixrieseberg.com/things-people-get-wrong-about-electron/",
+    "title": "Things people get wrong about Electron",
+    "date": "2025-01-21",
+    "read_time_min": "5",
+    "tags": [
+      "Electron",
+      "cyan",
+      "JavaScript"
+    ]
+  },
+  {
+    "slug": "using-webgl-shadertoy-shaders-in-three-js",
+    "url": "https://felixrieseberg.com/using-webgl-shadertoy-shaders-in-three-js/",
+    "title": "Using WebGL Shadertoy Shaders in Three.js",
+    "date": "2024-09-21",
+    "read_time_min": "8",
+    "tags": [
+      "JavaScript"
+    ]
+  },
+  {
+    "slug": "adventures-in-measuring-javascript",
+    "url": "https://felixrieseberg.com/adventures-in-measuring-javascript/",
+    "title": "Adventures in Measuring JavaScript",
+    "date": "2023-11-08",
+    "read_time_min": "7",
+    "tags": [
+      "JavaScript",
+      "purple"
+    ]
+  },
+  {
+    "slug": "debugging-native-node-js-addons-with-electron",
+    "url": "https://felixrieseberg.com/debugging-native-node-js-addons-with-electron/",
+    "title": "Debugging native Node.js addons with Electron on macOS",
+    "date": "2023-08-18",
+    "read_time_min": "4",
+    "tags": []
+  },
+  {
+    "slug": "better-rebasing",
+    "url": "https://felixrieseberg.com/better-rebasing/",
+    "title": "Avoid Git Merge Conflicts During a Big Rebase",
+    "date": "2021-09-01",
+    "read_time_min": "1",
+    "tags": [
+      "github",
+      "git"
+    ]
+  },
+  {
+    "slug": "on-running-an-electron-contributor-training",
+    "url": "https://felixrieseberg.com/on-running-an-electron-contributor-training/",
+    "title": "On Running an Electron Contributor Training",
+    "date": "2020-02-03",
+    "read_time_min": "4",
+    "tags": [
+      "cyan"
+    ]
+  },
+  {
+    "slug": "codesigning-electron-apps-in-ci",
+    "url": "https://felixrieseberg.com/codesigning-electron-apps-in-ci/",
+    "title": "Code-signing Electron Apps in CI",
+    "date": "2019-12-01",
+    "read_time_min": "5",
+    "tags": [
+      "Electron",
+      "security",
+      "Windows",
+      "macOS"
+    ]
+  },
+  {
+    "slug": "debugging-electron-apps-on-windows",
+    "url": "https://felixrieseberg.com/debugging-electron-apps-on-windows/",
+    "title": "Debugging Native Crashes in Electron Apps on Windows",
+    "date": "2019-05-29",
+    "read_time_min": "6",
+    "tags": [
+      "Electron",
+      "Desktop",
+      "Windows"
+    ]
+  },
+  {
+    "slug": "managing-node_modules-and-branches",
+    "url": "https://felixrieseberg.com/managing-node_modules-and-branches/",
+    "title": "Dependencies and Git branches",
+    "date": "2019-04-17",
+    "read_time_min": "1",
+    "tags": [
+      "green",
+      "github",
+      "git"
+    ]
+  },
+  {
+    "slug": "progressive-web-apps-electron",
+    "url": "https://felixrieseberg.com/progressive-web-apps-electron/",
+    "title": "Progressive Web Apps & Electron",
+    "date": "2019-04-08",
+    "read_time_min": "6",
+    "tags": [
+      "Electron",
+      "JavaScript",
+      "Desktop",
+      "PWA"
+    ]
+  },
+  {
+    "slug": "introducing-electron-fiddle",
+    "url": "https://felixrieseberg.com/introducing-electron-fiddle/",
+    "title": "Introducing Electron Fiddle",
+    "date": "2018-08-10",
+    "read_time_min": "3",
+    "tags": [
+      "Electron",
+      "JavaScript",
+      "purple"
+    ]
+  },
+  {
+    "slug": "defeating-electron",
+    "url": "https://felixrieseberg.com/defeating-electron/",
+    "title": "Defeating Electron",
+    "date": "2018-07-12",
+    "read_time_min": "5",
+    "tags": [
+      "Electron",
+      "JavaScript"
+    ]
+  },
+  {
+    "slug": "introducing-electron",
+    "url": "https://felixrieseberg.com/introducing-electron/",
+    "title": "A Guide to Electron",
+    "date": "2017-12-18",
+    "read_time_min": "1",
+    "tags": [
+      "blue",
+      "JavaScript",
+      "Electron",
+      "Desktop"
+    ]
+  },
+  {
+    "slug": "ember-electron-2",
+    "url": "https://felixrieseberg.com/ember-electron-2/",
+    "title": "Ember-Electron 2: Building Desktop Apps with Ember and Electron",
+    "date": "2017-04-10",
+    "read_time_min": "1",
+    "tags": [
+      "JavaScript",
+      "Ember.js",
+      "Ember-Cli",
+      "cyan"
+    ]
+  },
+  {
+    "slug": "using-native-windows-features-from-electron",
+    "url": "https://felixrieseberg.com/using-native-windows-features-from-electron/",
+    "title": "Using Native Windows Features from Electron",
+    "date": "2017-01-09",
+    "read_time_min": "4",
+    "tags": []
+  },
+  {
+    "slug": "running-your-own-parse-with-azure-and-docker",
+    "url": "https://felixrieseberg.com/running-your-own-parse-with-azure-and-docker/",
+    "title": "Running your own Parse with Azure and Docker",
+    "date": "2016-01-29",
+    "read_time_min": "3",
+    "tags": [
+      "azure",
+      "blue",
+      "docker",
+      "parse"
+    ]
+  },
+  {
+    "slug": "using-travis-to-deploy-apps-to-azure",
+    "url": "https://felixrieseberg.com/using-travis-to-deploy-apps-to-azure/",
+    "title": "Using Travis to Deploy Apps to Azure",
+    "date": "2015-09-02",
+    "read_time_min": "4",
+    "tags": [
+      "azure",
+      "purple",
+      "travis",
+      "ci"
+    ]
+  },
+  {
+    "slug": "flynn-azure",
+    "url": "https://felixrieseberg.com/flynn-azure/",
+    "title": "Deploying Flynn Clusters on Azure",
+    "date": "2015-08-18",
+    "read_time_min": "4",
+    "tags": [
+      "azure",
+      "devops",
+      "flynn"
+    ]
+  },
+  {
+    "slug": "deploy-jekyll-pages-using-git-and-travis-ci",
+    "url": "https://felixrieseberg.com/deploy-jekyll-pages-using-git-and-travis-ci/",
+    "title": "Deploy Jekyll Pages using Git and Travis CI",
+    "date": "2015-08-14",
+    "read_time_min": "1",
+    "tags": [
+      "green",
+      "devops",
+      "travis",
+      "jekyll"
+    ]
+  },
+  {
+    "slug": "a-peer-review-bot-for-github",
+    "url": "https://felixrieseberg.com/a-peer-review-bot-for-github/",
+    "title": "A Peer Review Bot for GitHub",
+    "date": "2015-07-23",
+    "read_time_min": "4",
+    "tags": [
+      "cyan",
+      "node",
+      "github",
+      "automation"
+    ]
+  },
+  {
+    "slug": "npm-v3-is-out-and-its-a-really-big-deal-for-windows",
+    "url": "https://felixrieseberg.com/npm-v3-is-out-and-its-a-really-big-deal-for-windows/",
+    "title": "npm@3 is here and it's a huge deal for Windows",
+    "date": "2015-06-26",
+    "read_time_min": "2",
+    "tags": [
+      "Windows",
+      "node",
+      "npm"
+    ]
+  },
+  {
+    "slug": "wicked-cool-excel-functions-with-blockspring",
+    "url": "https://felixrieseberg.com/wicked-cool-excel-functions-with-blockspring/",
+    "title": "Wicked Cool Excel Functions with Blockspring",
+    "date": "2015-06-17",
+    "read_time_min": "2",
+    "tags": [
+      "green",
+      "JavaScript",
+      "officejs"
+    ]
+  },
+  {
+    "slug": "twitter-clone-azure-mobile-services",
+    "url": "https://felixrieseberg.com/twitter-clone-azure-mobile-services/",
+    "title": "Building a Android Twitter Clone with Azure Mobile Services",
+    "date": "2015-04-12",
+    "read_time_min": "7",
+    "tags": [
+      "azure",
+      "android",
+      "mobile services",
+      "purple"
+    ]
+  },
+  {
+    "slug": "installing-ghost-on-azure",
+    "url": "https://felixrieseberg.com/installing-ghost-on-azure/",
+    "title": "Installing Ghost on Azure",
+    "date": "2015-04-08",
+    "read_time_min": "1",
+    "tags": [
+      "ghost",
+      "azure",
+      "blue"
+    ]
+  },
+  {
+    "slug": "improved-ember-cli-performance-with-windows",
+    "url": "https://felixrieseberg.com/improved-ember-cli-performance-with-windows/",
+    "title": "Improved Ember Cli Performance with Windows",
+    "date": "2015-03-11",
+    "read_time_min": "1",
+    "tags": [
+      "Ember.js",
+      "Ember-Cli",
+      "Windows"
+    ]
+  },
+  {
+    "slug": "open-source-newcomers",
+    "url": "https://felixrieseberg.com/open-source-newcomers/",
+    "title": "Open Source: A Small Guide for Newcomers",
+    "date": "2015-03-09",
+    "read_time_min": "6",
+    "tags": [
+      "cyan",
+      "Open Source",
+      "Workflow"
+    ]
+  },
+  {
+    "slug": "deis-azure-coreos",
+    "url": "https://felixrieseberg.com/deis-azure-coreos/",
+    "title": "Host your own Heroku-style platform with Deis and Azure",
+    "date": "2015-02-27",
+    "read_time_min": "4",
+    "tags": [
+      "green",
+      "azure",
+      "deis",
+      "coreos"
+    ]
+  },
+  {
+    "slug": "deploying-ember-cli-to-azure-websites",
+    "url": "https://felixrieseberg.com/deploying-ember-cli-to-azure-websites/",
+    "title": "Deploying Ember Cli to Azure Websites",
+    "date": "2015-02-21",
+    "read_time_min": "1",
+    "tags": [
+      "azure",
+      "Node.js",
+      "Ember.js",
+      "Ember-Cli"
+    ]
+  },
+  {
+    "slug": "deploying-sailsjs-apps-in-seconds",
+    "url": "https://felixrieseberg.com/deploying-sailsjs-apps-in-seconds/",
+    "title": "Deploying SailsJS Apps in Seconds",
+    "date": "2015-02-17",
+    "read_time_min": "2",
+    "tags": [
+      "marine",
+      "azure",
+      "Node.js",
+      "JavaScript"
+    ]
+  },
+  {
+    "slug": "node-0-12-stable-and-azure-websites",
+    "url": "https://felixrieseberg.com/node-0-12-stable-and-azure-websites/",
+    "title": "Node 0.12 (Stable) and Azure Websites",
+    "date": "2015-02-06",
+    "read_time_min": "1",
+    "tags": [
+      "azure",
+      "Node.js",
+      "blue"
+    ]
+  },
+  {
+    "slug": "open-source-engineer-microsoft",
+    "url": "https://felixrieseberg.com/open-source-engineer-microsoft/",
+    "title": "What is a Microsoft Open Source Engineer, anyway?",
+    "date": "2015-02-05",
+    "read_time_min": "3",
+    "tags": [
+      "Microsoft"
+    ]
+  },
+  {
+    "slug": "iojs-on-azure-websites",
+    "url": "https://felixrieseberg.com/iojs-on-azure-websites/",
+    "title": "Azure Websites and io.js",
+    "date": "2015-01-19",
+    "read_time_min": "1",
+    "tags": [
+      "azure",
+      "Node.js",
+      "JavaScript",
+      "io.js"
+    ]
+  },
+  {
+    "slug": "ecmascript6-introduction",
+    "url": "https://felixrieseberg.com/ecmascript6-introduction/",
+    "title": "ECMAScript 6: A Quick Intro to the Future of JavaScript",
+    "date": "2015-01-15",
+    "read_time_min": "7",
+    "tags": [
+      "green",
+      "Node.js",
+      "JavaScript",
+      "ECMAScript 6"
+    ]
+  },
+  {
+    "slug": "building-standalone-node-js-apps",
+    "url": "https://felixrieseberg.com/building-standalone-node-js-apps/",
+    "title": "Building Standalone Node.js Apps with Node Webkit",
+    "date": "2014-11-19",
+    "read_time_min": "4",
+    "tags": [
+      "Node.js",
+      "JavaScript",
+      "node-webkit",
+      "grunt"
+    ]
+  },
+  {
+    "slug": "the-ghost-updater-for-azure-websites",
+    "url": "https://felixrieseberg.com/the-ghost-updater-for-azure-websites/",
+    "title": "The Ghost Updater for Azure Websites",
+    "date": "2014-10-21",
+    "read_time_min": "1",
+    "tags": [
+      "marine",
+      "ghost",
+      "ghost-updater",
+      "azure"
+    ]
+  },
+  {
+    "slug": "the-windows-dev-environment",
+    "url": "https://felixrieseberg.com/the-windows-dev-environment/",
+    "title": "The Small Windows Dev Environment",
+    "date": "2014-07-17",
+    "read_time_min": "2",
+    "tags": []
+  },
+  {
+    "slug": "node-mayhem-an-open-source-node-js-html5-multiplayer-shooter",
+    "url": "https://felixrieseberg.com/node-mayhem-an-open-source-node-js-html5-multiplayer-shooter/",
+    "title": "Node Mayhem: An Open-Source Node.js HTML5 Multiplayer Shooter",
+    "date": "2013-11-11",
+    "read_time_min": "1",
+    "tags": [
+      "marine"
+    ]
+  },
+  {
+    "slug": "mapping-skydrive-as-a-folder-on-windows-rt",
+    "url": "https://felixrieseberg.com/mapping-skydrive-as-a-folder-on-windows-rt/",
+    "title": "Mapping SkyDrive as a folder on Windows RT",
+    "date": "2012-12-23",
+    "read_time_min": "2",
+    "tags": [
+      "green"
+    ]
+  },
+  {
+    "slug": "windows-8-displaying-a-clock-on-live-tiles",
+    "url": "https://felixrieseberg.com/windows-8-displaying-a-clock-on-live-tiles/",
+    "title": "Windows 8: Displaying a clock on Live Tiles",
+    "date": "2012-12-22",
+    "read_time_min": "3",
+    "tags": [
+      "yellow"
+    ]
+  }
+]

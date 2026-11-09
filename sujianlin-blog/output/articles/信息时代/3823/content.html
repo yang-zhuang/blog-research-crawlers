@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>OCR技术浅探：5. 文本切割</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.8 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+ mjx-container { overflow-x: auto; max-width: 100%; }
+</style>
+<script>
+ MathJax = {
+   tex: {
+     inlineMath: [['$', '$'], ['\\(', '\\)']],
+     displayMath: [['$$', '$$'], ['\\[', '\\]']],
+     tags: 'ams'
+   },
+   svg: { fontCache: 'global' }
+ };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+
+<div class="PostContent" id="PostContent">
+<p>经过上一步，得到单行的文本区域之后，我们就可以想办法将单行的文本切割为单个的字符了. 因为第三步的模型师针对单个的字符建立的，因此这一步也是必须的.</p><h3 id="均匀切割">均匀切割<a href="#均匀切割"> #</a></h3><p>基于方块汉字的假设，事实上最简单的切割方法是均匀切割，也就是说不加任何判断，直接按照高度来将单行文本切割为一个个的正方形图片. 这种思路可以应对大部分的单行文本，如下图上.</p><p><div class="pic-container"><div class="typecho-caption aligncenter"><div style="margin: 5px"><a href="https://spaces.ac.cn/usr/uploads/2016/06/3139953537.png" target="_blank" title="点击查看原图"><img alt="均匀切割成功" src="https://spaces.ac.cn/usr/uploads/2016/06/3139953537.png" style="max-height: 50px"/></a></div><p class="typecho-caption-text">均匀切割成功</p></div></div></p><p><div class="pic-container"><div class="typecho-caption aligncenter"><div style="margin: 5px"><a href="https://spaces.ac.cn/usr/uploads/2016/06/2115936242.png" target="_blank" title="点击查看原图"><img alt="均匀切割失效" src="https://spaces.ac.cn/usr/uploads/2016/06/2115936242.png" style="max-height: 50px"/></a></div><p class="typecho-caption-text">均匀切割失效</p></div></div></p><p>当然，均匀切割的弊端也是很明显的. 大多数汉字都是方块汉字，但多数英语和数字都不是，因此如果出现中英文混排的时候，均匀切割就失效了，如上图下. <!--more--></p><h3 id="统计切割">统计切割<a href="#统计切割"> #</a></h3><p>从图15中可以看出，经过前面的操作，字与字都被很好地分离开了. 因此，另外一种比较简单的思路是对单行的文字图片进行垂直方向的求和，和为0的所在的列就是被切割的的列.</p><p>用这种统计的思路可以很好地解决中英文混排的单行文字图片分割的问题，但是它也存在一定的弊端. 最明显的就是诸如“小”、“的”等字就被切割开为两部分了.</p><h3 id="前后比较">前后比较<a href="#前后比较"> #</a></h3><p>一个更好的思路是结合前面两部分结果，通过比较前后两部分区域是否组成方形来确定是否切割. 具体步骤是：</p><blockquote><p>1. 通过统计求和的思路，得出候选的切割线；</p><p>2. 如果该候选切割线到左右两条候选切割线的距离之和超过<del>（宽）</del>高长度的1.2倍，那么该候选切割线确定为切割线；</p><p>3. 如果得到的区域是一个明显的长条矩形，并且没办法按照上面两个步骤切割，那个就均匀切割.</p></blockquote><p>这三个步骤比较简单，基于两个假设：<font color="blue">1、数字、英文字符的底与高之比大于60%；2、汉字的底与高之比低于1.2. 经过测试，该算法可以很好地用于前面步骤所提取的图片文本特征的分割.</font></p>
+<p style="color: #FF8800; margin-top: 30px; margin-bottom: 0px"><em><strong>转载到请包括本文地址：</strong><a href="https://spaces.ac.cn/archives/3823" rel="bookmark" title="OCR技术浅探：5. 文本切割">https://spaces.ac.cn/archives/3823</a></em></p>
+<p style="color: #FF8800; margin-top: 0px; margin-bottom: 15px"><em><strong>更详细的转载事宜请参考：</strong></em><a href="https://spaces.ac.cn/archives/6508#%E6%96%87%E7%AB%A0%E5%A6%82%E4%BD%95%E8%BD%AC%E8%BD%BD/%E5%BC%95%E7%94%A8" rel="bookmark" title="《科学空间FAQ》">《科学空间FAQ》</a></p>
+<div id="content_tips">
+<p style="border-top: 1px solid #ddd; color: #FF8800; padding-top: 5px"><strong>如果您还有什么疑惑或建议，欢迎在下方评论区继续讨论。</strong></p>
+<p style="color: #FF8800"><strong>如果您觉得本文还不错，欢迎<a href="#share">分享</a>/<a href="#pay">打赏</a>本文。打赏并非要从中获得收益，而是希望知道科学空间获得了多少读者的真心关注。当然，如果你无视它，也不会影响你的阅读。再次表示欢迎和感谢！</strong></p>
+</div>
+<div id="pay" style="padding: 10px 0; margin: 20px auto; width: 100%; font-size:16px; text-align: center;">
+<button disable="enable" id="payButton" onclick="var qr = document.getElementById('QR'); if (qr.style.display === 'none') {qr.style.display = 'block';} else {qr.style.display = 'none'}">
+<span>打赏</span>
+</button>
+<div id="QR" style="display: none;">
+<div id="wechat" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="wechat_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/wx.png"/></a>
+<p>微信打赏</p>
+</div>
+<div id="alipay" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="alipay_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/zfb.png"/></a>
+<p>支付宝打赏</p>
+</div>
+<p><font color="red">因为网站后台对打赏并无记录，因此欢迎在打赏时候备注留言。</font>你还可以<a href="http://mail.qq.com/cgi-bin/qm_share?t=qm_mailme&amp;email=tN7d1drY3drrx8H0xcWa19vZ" target="_blank"><strong>点击这里</strong></a>或在下方评论区留言来告知你的建议或需求。</p>
+</div>
+</div>
+<div id="how_to_cite">
+<p><strong>如果您需要引用本文，请参考：</strong></p>
+<p class="cite_style">苏剑林. (Jun. 24, 2016). 《OCR技术浅探：5. 文本切割 》[Blog post]. Retrieved from <a href="https://spaces.ac.cn/archives/3823">https://spaces.ac.cn/archives/3823</a></p>
+<p class="cite_style">
+
+                    @online{kexuefm-3823,<br/>
+
+                                title={OCR技术浅探：5. 文本切割},<br/>
+
+                                author={苏剑林},<br/>
+
+                                year={2016},<br/>
+
+                                month={Jun},<br/>
+
+                                url={\url{https://spaces.ac.cn/archives/3823}},<br/>
+
+                    }
+
+                    </p>
+</div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Open Source: A Small Guide for Newcomers</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.7 -apple-system, "Segoe UI", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+ figure { margin: 16px 0; }
+ figcaption { font-size: 14px; color: #666; text-align: center; }
+</style>
+</head>
+<body>
+<div class="content gh-content" data-date="2015-03-09" data-slug="open-source-newcomers"><!--kg-card-begin: markdown--><p>Contributing to the open source community is one of the best ways to learn from amazing developers, get into good coding habits and work on great projects. Getting started can be difficult though: Open Source is not just about code being in the open though - set conventions and well-established "rules of engagement" guide the development of most projects. I gave an short talk and this post summarizes the 101 of "Contributing to Open Source".</p>
+<p>If you've been around the Open Source block before, be warned that this post does not contain any new ideas, it's just a collection of the best practices observed out there.</p>
+<p><img alt="" loading="lazy" src="https://storage.ghost.io/c/89/e0/89e08557-681a-40be-8264-278bf46d6b25/content/images/2016/08/oss-1.jpg"/></p>
+<h2 id="theorganizationofdevelopment">The Organization of Development</h2>
+<p>All good open source projects have strong leadership and a clear hierarchy. People involved with a project usually fall in one of four groups: The <strong>Owner</strong> is the user or organization that created the project has the project on their account. <strong>Maintainers</strong> and <strong>Collaborators</strong> are the users primarily doing the work on a project and driving the direction. Oftentimes the owner and the maintainer are the same. <strong>Contributors</strong> is everyone who has had a pull request merged into a project. <strong>Community Members</strong> are the users who often use and care deeply about the project and are active in discussions for features and pull requests.</p>
+<p>Most projects have owners and maintainers who guide the development by breaking a complex road map down into small workable items, accepting proposed code changes into the code base and laying out detailed rules about the organization of the project. The convention is to lay out those rules in a <code>Contributing.md</code> file in the root of the project's Git repository.</p>
+<p><img alt="" loading="lazy" src="https://storage.ghost.io/c/89/e0/89e08557-681a-40be-8264-278bf46d6b25/content/images/2016/08/Screen-Shot-2015-03-09-at-3-38-07-PM.png"/></p>
+<p>There are two ways to contribute: Fixing a bug or developing a feature. If the bug is already known or the feature already on the road map, it'll be documented with requirements. On GitHub, those work items are collected and discussed as issues. If you're just getting started with a project, it's a good idea to work on something that has already been put on the "to be developed" list. Don't just work on a feature you'd like to see without discussing it with the project maintainers, it's a good way to work on something that will just get shot down and never touch the main code base. If you found a bug, creating an issue and commenting that you're also willing to fix it is usually greeted with open arms.</p>
+<h2 id="managingcodebaseswithgitandgithubflow">Managing Code Bases with Git and GitHub Flow</h2>
+<p>Even if you used Git before, it's pretty likely that you don't know all of Gits features. Before you dig any deeper, make sure that you're comfortable forking and cloning a repository, staging and committing changes, and creating and merging branches. You'll also need to have no trouble fetching, pulling and pushing changes from multiple remotes. Using a visual interface like the GitHub Apps, SourceTree or Visual Studio is okay, but you should be comfortable doing all these things from the command line - especially if you want to leverage the full power of Git, including stashing, rebasing and cherry-picking. If those things are new to you, check out some of the amazing Git tutorials - both <a href="http://try.github.io/?ref=felixrieseberg.com">GitHub</a> and <a href="https://www.atlassian.com/git?ref=felixrieseberg.com">Atlassian</a> provide excellent tutorials.</p>
+<p>Git is just a tool, so there are multiple ways to organize the work around it. A few popular workflows have established themselves, with 'git-flow' being the most popular one in managed projects centered around the concept of "releases". The trouble with Open Source is that it's released <em>all the time</em>. GitHub releases and deploys to production daily - sometimes multiple times a day. They developed and documented their own workflow, which has in the meantime been adopted as "GitHub Flow" by the majority of open source projects. One of it's qualities is that it's very simple, so it's easy to pick up.</p>
+<p><img alt="" loading="lazy" src="https://storage.ghost.io/c/89/e0/89e08557-681a-40be-8264-278bf46d6b25/content/images/2016/08/Screen-Shot-2015-03-09-at-3-46-59-PM.png"/></p>
+<h4 id="githubflow">GitHub Flow</h4>
+<ol>
+<li>Anything in the master branch is deployable. It might not be part of a versioned release, but it is clean, reviewed and accepted code.</li>
+<li>To get started, you fork the repository into your own account. Right after you forked, the repository will be identical. Any work you want to code is done in a new and descriptively named branch off of <code>master</code> (for instance <code>feature-signup</code>).</li>
+<li>Commit to that branch locally and regularly push your work to the same named branch on the server. In the case of GitHub, you simply <code>push</code>.</li>
+<li>When you need feedback or help, or you think the branch is ready for merging, you open a pull request using the GitHub website. At this point, everybody gets to see and discuss your code.</li>
+<li>It's pretty likely that you'll want to address concerns or ideas by other coders, so you push code changes to the same branch, which will automatically update the pull request.</li>
+<li>Once a contributer has reviewed and signed off on the code, it is merged into the <code>master</code> branch.</li>
+</ol>
+<p>If you'd like to know more about GitHub Flow and the reasoning behind it, check out <a href="http://scottchacon.com/2011/08/31/github-flow.html?ref=felixrieseberg.com">Scott Gathons post on issues with git-flow</a>.</p>
+<h2 id="makingagoodpullrequest">Making a Good Pull Request</h2>
+<p>The pull request is the essence of open source development. It's where your code actually becomes a contribution, so it's important to get it right.</p>
+<h5 id="tests">Tests</h5>
+<p>Good software is tested, so many projects contain extensive test suites. Before even making a Pull Request, make sure that your code passes all tests. If you developed something that is not properly tested, write new tests.</p>
+<h5 id="codestyle">Code Style</h5>
+<p>Contribute in the style of the project to the best of your abilities. This may mean using indents, semi colons or comments differently than you would in your own repository, but makes it easier for the maintainer to merge, others to understand and maintain in the future. Many projects provide tools to check this (like JSCS), but make sure to also observe untested conventions.</p>
+<h5 id="squashunnecessarycommits">Squash Unnecessary Commits</h5>
+<p>In many cases with small (less tha 500 lines of code) changes, you should consider squashing down to a single commit. This keeps the list of commits in <code>master</code> clean.</p>
+<h5 id="screenshots">Screenshots</h5>
+<p>If you made any changes to the User Interface or the User Experience, consider adding a screenshot or even a small GIF Screencast to your PR. This allows other contributors to give input on your changes without running the new code.</p>
+<h5 id="descriptiveinfo">Descriptive Info</h5>
+<p>It's a good idea to have a clear audit trail. In the case of GitHub, every commit, issue, and pull request is assigned an ID, allowing you to provide additional information and automate the workflow. If your pull request begins with <code>Closes #34</code>, issue #34 will be automatically closed once your PR is merged. As an added bonus, GitHub will also offer a link to the issue, making it easier for others to understand what you just did. You can mention other people with an @, resulting in a notification for those users. If you mention <code>@felixrieseberg</code> in your code, GitHub will send me a mail to let me know that my attention might be required.</p>
+<h5 id="takefeedbackwell">Take Feedback Well</h5>
+<p>Be explicit about what feedback you want. Usually, another set of eyes on the code or a discussion on the technical approach won't hurt. If feedback is offered to you, understand that somebody took time to read through your code and offer suggestions, so try to not take it personal - even if you disagree.</p>
+<h5 id="dontstaystrangers">Don't Stay Strangers</h5>
+<p>If there's a growing discussion or debate, be open to the idea of a different kind of communication. In fact, once you hit a road block, a small face to face chat might be the best idea.</p>
+<p>Many smart people have written equally smart posts on the topic of a good pull request - if you want to think about this more, consider <a href="https://github.com/jbrennan?ref=felixrieseberg.com">Jason Brenhan's</a> or<a href="https://github.com/blog/1943-how-to-write-the-perfect-pull-request?ref=felixrieseberg.com">GitHub's</a> thoughts.</p>
+<h2 id="contributingwithoutcode">Contributing Without Code</h2>
+<p>Open Source and software development isn't just about code. There are more ways to contribute - projects are always looking for people that report bugs as an issue, translators, documentation writers, testers or designers.</p>
+<p>There's a bunch of projects out there - you should just try to contribute to one of them. If you just want to browse around, check out GitHub's <a href="https://github.com/explore?ref=felixrieseberg.com">Explore</a> feature, which let's you browse projects. Just pick an issue and code away!</p>
+<!--kg-card-end: markdown--></div>
+</body>
+</html>

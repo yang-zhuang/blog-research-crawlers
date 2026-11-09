@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>分享：用LaTeX+MathJax画一个三维三阶环方</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.8 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+ mjx-container { overflow-x: auto; max-width: 100%; }
+</style>
+<script>
+ MathJax = {
+   tex: {
+     inlineMath: [['$', '$'], ['\\(', '\\)']],
+     displayMath: [['$$', '$$'], ['\\[', '\\]']],
+     tags: 'ams'
+   },
+   svg: { fontCache: 'global' }
+ };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+
+<div class="PostContent" id="PostContent">
+<p>昨天看到数学研发论坛在讨论<a href="https://bbs.emath.ac.cn/thread-16090-1-1.html" target="_blank">三维三阶幻方</a>，论坛里的各大牛都已经讨论得差不多了，我也没什么好插话的。然后突发奇想，能不能用纯LaTeX画出一个这样的立体幻方出来？</p><p>昨天下午折腾了好一会儿，最后只抛出了个半成品，然后经过论坛的mathe大佬继续完善后，终于成功地画出来了：<br/>
+$$\begin{array}{ccccccccccc}<br/>
+&amp; &amp; &amp; &amp; 4 &amp; —&amp; —&amp; — &amp; — &amp; 25 &amp; —&amp; —&amp; — &amp; — &amp; 11<br/>
+\\<br/>
+&amp; &amp; &amp; \require{HTML} \style{display: inline-block; transform: rotate(45deg)}{|} &amp;\require{HTML} \style{display: inline-block; opacity:0.5;}{\color{red}{\vdots}} &amp; &amp;&amp; &amp;\require{HTML} \style{display: inline-block; transform: rotate(45deg)}{|} &amp;\require{HTML} \style{display: inline-block; opacity:0.5;}{\color{red}{\vdots}} &amp;&amp; &amp;&amp;\require{HTML} \style{display: inline-block; transform: rotate(45deg)}{|} &amp;|<br/>
+\\<br/>
+&amp; &amp; 14 &amp; — &amp; — &amp; —&amp; — &amp; 22 &amp; — &amp; — &amp; — &amp; —&amp; 7 &amp; &amp; |<br/>
+\\<br/>
+&amp; \require{HTML} \style{display: inline-block; transform: rotate(45deg)}{|} &amp; \require{HTML} \style{display: inline-block; opacity:0.5;}{\color{red}{\vdots}}&amp; &amp;\require{HTML} \style{display: inline-block; opacity:0.5;}{\color{red}{\vdots}} &amp; &amp;\require{HTML} \style{display: inline-block; transform: rotate(45deg)}{|} &amp; \require{HTML} \style{display: inline-block; opacity:0.5;}{\color{red}{\vdots}}&amp; &amp;  \require{HTML} \style{display: inline-block; opacity:0.5;}{\color{red}{\vdots}}&amp;&amp;\require{HTML} \style{display: inline-block; transform: rotate(45deg)}{|} &amp; | &amp; &amp; | \\<br/>
+24 &amp; — &amp; —&amp; —&amp; — &amp; 1 &amp;  —&amp; —&amp; — &amp; — &amp; 18 &amp; &amp; | &amp;  &amp; |\\<br/>
+|&amp; &amp; \require{HTML} \style{display: inline-block; opacity:0.5;}{\color{red}{\vdots}} &amp; &amp;\color{red}{13} &amp;| &amp;  \require{HTML} \style{display: inline-block; opacity:0.5;}{\color{red}{\cdots}} &amp; \require{HTML} \style{display: inline-block; opacity:0.5;}{\color{red}{\vdots}} &amp;\require{HTML} \style{display: inline-block; opacity:0.5;}{\color{red}{\cdots}} &amp;\color{red}{27} &amp; |  &amp; \require{HTML} \style{display: inline-block; opacity:0.5;}{\color{red}{\cdots}} &amp; | &amp;\require{HTML} \style{display: inline-block; opacity:0.5;}{\color{red}{\cdots}}&amp;5\\<br/>
+|&amp; &amp; \require{HTML} \style{display: inline-block; opacity:0.5;}{\color{red}{\vdots}} &amp; \require{HTML} \style{display: inline-block; transform: rotate(45deg); opacity:0.5;}{\color{red}{\vdots}} &amp;\require{HTML} \style{display: inline-block; opacity:0.5;}{\color{red}{\vdots}} &amp; | &amp;  &amp; \require{HTML} \style{display: inline-block; opacity:0.5;}{\color{red}{\vdots}}  &amp;\require{HTML} \style{display: inline-block; transform: rotate(45deg); opacity:0.5;}{\color{red}{\vdots}} &amp;\require{HTML} \style{display: inline-block; opacity:0.5;}{\color{red}{\vdots}} &amp;| &amp; &amp; |&amp;\require{HTML} \style{display: inline-block; transform: rotate(45deg)}{|} &amp;|\\<br/>
+|&amp; &amp; \color{red}{8} &amp; \require{HTML} \style{display: inline-block; opacity:0.5;}{\color{red}{\cdots}} &amp; \require{HTML} \style{display: inline-block; opacity:0.5;}{\color{red}{\cdots}}&amp; | &amp;\require{HTML} \style{display: inline-block; opacity:0.5;}{\color{red}{\cdots}} &amp; \color{red}{12} &amp; \require{HTML} \style{display: inline-block; opacity:0.5;}{\color{red}{\cdots}} &amp;\require{HTML} \style{display: inline-block; opacity:0.5;}{\color{red}{\cdots}}&amp; | &amp;\require{HTML} \style{display: inline-block; opacity:0.5;}{\color{red}{\cdots}}&amp;22&amp;&amp;|\\<br/>
+|&amp;\require{HTML} \style{display: inline-block; transform: rotate(45deg); opacity:0.5;}{\color{red}{\vdots}} &amp; \require{HTML} \style{display: inline-block; opacity:0.5;}{\color{red}{\vdots}} &amp; &amp; \require{HTML} \style{display: inline-block; opacity:0.5;}{\color{red}{\vdots}} &amp; | &amp;\require{HTML} \style{display: inline-block; transform: rotate(45deg); opacity:0.5;}{\color{red}{\vdots}} &amp;\require{HTML} \style{display: inline-block; opacity:0.5;}{\color{red}{\vdots}} &amp; &amp; \require{HTML} \style{display: inline-block; opacity:0.5;}{\color{red}{\vdots}}&amp; | &amp;\require{HTML} \style{display: inline-block; transform: rotate(45deg)}{|}  &amp; | &amp;&amp;|\\<br/>
+15  &amp; — &amp; —&amp; —&amp; — &amp; 3 &amp; — &amp; — &amp; —&amp; —&amp; 21 &amp;  &amp; | &amp; &amp;|\\<br/>
+|&amp; &amp; \require{HTML} \style{display: inline-block; opacity:0.5;}{\color{red}{\vdots}} &amp;  &amp; \color{red}{9}  &amp;| &amp;\require{HTML} \style{display: inline-block; opacity:0.5;}{\color{red}{\cdots}} &amp;  \require{HTML} \style{display: inline-block; opacity:0.5;}{\color{red}{\vdots}} &amp; \require{HTML} \style{display: inline-block; opacity:0.5;}{\color{red}{\cdots}} &amp; \color{red}{26} &amp;|&amp;\require{HTML} \style{display: inline-block; opacity:0.5;}{\color{red}{\cdots}}&amp;|&amp;\require{HTML} \style{display: inline-block; opacity:0.5;}{\color{red}{\cdots}}&amp;6\\<br/>
+|&amp; &amp; \require{HTML} \style{display: inline-block; opacity:0.5;}{\color{red}{\vdots}}&amp;\require{HTML} \style{display: inline-block; transform: rotate(45deg); opacity:0.5;}{\color{red}{\vdots}}  &amp;  &amp;|  &amp;  &amp;\require{HTML} \style{display: inline-block; opacity:0.5;}{\color{red}{\vdots}} &amp;\require{HTML} \style{display: inline-block; transform: rotate(45deg); opacity:0.5;}{\color{red}{\vdots}}  &amp;&amp;|&amp;&amp;|&amp;\style{display: inline-block; transform: rotate(45deg)}{|}\\<br/>
+|&amp; &amp;\color{red}{16} &amp; \require{HTML} \style{display: inline-block; opacity:0.5;}{\color{red}{\cdots}}  &amp; \require{HTML} \style{display: inline-block; opacity:0.5;}{\color{red}{\cdots}} &amp;|&amp;\require{HTML} \style{display: inline-block; opacity:0.5;}{\color{red}{\cdots}}&amp; \color{red}{8} &amp;\require{HTML} \style{display: inline-block; opacity:0.5;}{\color{red}{\cdots}}&amp;\require{HTML} \style{display: inline-block; opacity:0.5;}{\color{red}{\cdots}}&amp; | &amp;  \require{HTML} \style{display: inline-block; opacity:0.5;}{\color{red}{\cdots}}&amp;17\\<br/>
+|&amp; \require{HTML} \style{display: inline-block; transform: rotate(45deg); opacity:0.5;}{\color{red}{\vdots}}&amp; &amp; &amp;  &amp;|&amp;  \require{HTML} \style{display: inline-block; transform: rotate(45deg); opacity:0.5;}{\color{red}{\vdots}} &amp;&amp;&amp;&amp; | &amp; \require{HTML} \style{display: inline-block; transform: rotate(45deg)}{|}\\<br/>
+23 &amp; — &amp; — &amp; — &amp; — &amp; 2  &amp; — &amp; — &amp; — &amp; — &amp; 19\\<br/>
+\end{array}$$</p><p>事实上代码里边还内嵌了一些HTML代码，所以不算是严格的纯LaTeX代码，应该说是LaTeX+MathJax的结合。</p>
+<p style="color: #FF8800; margin-top: 30px; margin-bottom: 0px"><em><strong>转载到请包括本文地址：</strong><a href="https://spaces.ac.cn/archives/6534" rel="bookmark" title="分享：用LaTeX+MathJax画一个三维三阶环方">https://spaces.ac.cn/archives/6534</a></em></p>
+<p style="color: #FF8800; margin-top: 0px; margin-bottom: 15px"><em><strong>更详细的转载事宜请参考：</strong></em><a href="https://spaces.ac.cn/archives/6508#%E6%96%87%E7%AB%A0%E5%A6%82%E4%BD%95%E8%BD%AC%E8%BD%BD/%E5%BC%95%E7%94%A8" rel="bookmark" title="《科学空间FAQ》">《科学空间FAQ》</a></p>
+<div id="content_tips">
+<p style="border-top: 1px solid #ddd; color: #FF8800; padding-top: 5px"><strong>如果您还有什么疑惑或建议，欢迎在下方评论区继续讨论。</strong></p>
+<p style="color: #FF8800"><strong>如果您觉得本文还不错，欢迎<a href="#share">分享</a>/<a href="#pay">打赏</a>本文。打赏并非要从中获得收益，而是希望知道科学空间获得了多少读者的真心关注。当然，如果你无视它，也不会影响你的阅读。再次表示欢迎和感谢！</strong></p>
+</div>
+<div id="pay" style="padding: 10px 0; margin: 20px auto; width: 100%; font-size:16px; text-align: center;">
+<button disable="enable" id="payButton" onclick="var qr = document.getElementById('QR'); if (qr.style.display === 'none') {qr.style.display = 'block';} else {qr.style.display = 'none'}">
+<span>打赏</span>
+</button>
+<div id="QR" style="display: none;">
+<div id="wechat" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="wechat_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/wx.png"/></a>
+<p>微信打赏</p>
+</div>
+<div id="alipay" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="alipay_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/zfb.png"/></a>
+<p>支付宝打赏</p>
+</div>
+<p><font color="red">因为网站后台对打赏并无记录，因此欢迎在打赏时候备注留言。</font>你还可以<a href="http://mail.qq.com/cgi-bin/qm_share?t=qm_mailme&amp;email=tN7d1drY3drrx8H0xcWa19vZ" target="_blank"><strong>点击这里</strong></a>或在下方评论区留言来告知你的建议或需求。</p>
+</div>
+</div>
+<div id="how_to_cite">
+<p><strong>如果您需要引用本文，请参考：</strong></p>
+<p class="cite_style">苏剑林. (Mar. 28, 2019). 《分享：用LaTeX+MathJax画一个三维三阶环方 》[Blog post]. Retrieved from <a href="https://spaces.ac.cn/archives/6534">https://spaces.ac.cn/archives/6534</a></p>
+<p class="cite_style">
+
+                    @online{kexuefm-6534,<br/>
+
+                                title={分享：用LaTeX+MathJax画一个三维三阶环方},<br/>
+
+                                author={苏剑林},<br/>
+
+                                year={2019},<br/>
+
+                                month={Mar},<br/>
+
+                                url={\url{https://spaces.ac.cn/archives/6534}},<br/>
+
+                    }
+
+                    </p>
+</div>
+</div>
+
+</body>
+</html>

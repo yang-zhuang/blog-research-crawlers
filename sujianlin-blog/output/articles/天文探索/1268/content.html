@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>《方程与宇宙》:一种有趣的三体问题坐标</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.8 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+ mjx-container { overflow-x: auto; max-width: 100%; }
+</style>
+<script>
+ MathJax = {
+   tex: {
+     inlineMath: [['$', '$'], ['\\(', '\\)']],
+     displayMath: [['$$', '$$'], ['\\[', '\\]']],
+     tags: 'ams'
+   },
+   svg: { fontCache: 'global' }
+ };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+
+<div class="PostContent" id="PostContent">
+<p>通常来说，选取惯性系为参考系，列出的三体问题方程为<br/>
+$$\ddot{\vec{r}}_k=\sum_{i=1,i != k}^{n} Gm_i\frac{\vec{r}_i-\vec{r}_k}{|\vec{r}_i-\vec{r}_k|^3}$$</p><p>历史上出现过很多不同形式的变换，使得三体问题的运动方程有了各样的形式，如Lagrange形式、Jacobi形式、Hamilton形式等。这些变换形式都各有特点，都能够在一定程度上化简三体问题。BoJone在研究摆弄等质量型三体问题的运动方程时，也发现了一种很有趣的变换，在此贴出与大家分享。</p><p>设$\vec{R}_1=\vec{r}_1-\vec{r}_2,\vec{R}_2=\vec{r}_2-\vec{r}_3,\vec{R}_3=\vec{r}_3-\vec{r}_1$，则三体问题的运动方程变为<!--more--></p><p>$$\ddot{\vec{r}}_1=-Gm_2\frac{\vec{R}_1}{R_1^3}+Gm_3\frac{\vec{R}_3}{R_1^3}\tag{35}$$$$\ddot{\vec{r}}_2=-Gm_3\frac{\vec{R}_2}{R_2^3}+Gm_1\frac{\vec{R}_1}{R_1^3}\tag{36}$$$$\ddot{\vec{r}}_3=-Gm_1\frac{\vec{R}_3}{R_3^3}+Gm_2\frac{\vec{R}_2}{R_2^3}\tag{37}$$<br/>
+其中$R_1,R_2,R_3$是对应向量的模。让(35)-(36)、(36)-(37)、(37)-(35)得</p><p>$$\begin{aligned}\ddot{\vec{R}}_1=-G(m_1+m_2)\frac{\vec{R}_1}{R_1^3}+Gm_3(\frac{\vec{R}_3}{R_1^3}+\frac{\vec{R}_2}{R_2^3})\tag{38} \\ \ddot{\vec{R}}_2=-G(m_2+m_3)\frac{\vec{R}_2}{R_2^3}+Gm_1(\frac{\vec{R}_1}{R_1^3}+\frac{\vec{R}_3}{R_3^3})\tag{39} \\ \ddot{\vec{R}}_3=-G(m_1+m_3)\frac{\vec{R}_3}{R_3^3}+Gm_2(\frac{\vec{R}_1}{R_1^3}+\frac{\vec{R}_2}{R_2^3})\end{aligned}\tag{40}$$<br/>
+很明显这就是<u><font color="red">“摄动形式”的三体运动方程</font></u>。当然这还体现不出有什么“有趣的地方”，不过换到等质量质量的情况就不一样了。选取适当的单位使得$G,m_1,m_2,m_3=1$，让(38)-(39)、(39)-(40)、(40)-(38)得<br/>
+$$\ddot{\vec{R}}_1-\ddot{\vec{R}}_2=-\frac{3\vec{R}_1}{R_1^3}+\frac{3\vec{R}_2}{R_2^3}\tag{41}$$$$\ddot{\vec{R}}_2-\ddot{\vec{R}}_3=-\frac{3\vec{R}_2}{R_2^3}+\frac{3\vec{R}_3}{R_3^3}\tag{42}$$$$\ddot{\vec{R}}_3-\ddot{\vec{R}}_1=-\frac{3\vec{R}_3}{R_3^3}+\frac{3\vec{R}_1}{R_1^3}\tag{43}$$<br/>
+<strong><font color="red">(41)~(43)具有高度的对称性！不过，化成这样的形式究竟是把问题化简了还是化繁了，BoJone不得而知，因为每个式子左端都出现了两个二阶导数项，从一般的解微分方程的思路来讲，这是化繁的。我只知道，这是一种相当有趣的形式，因为它去掉了分母分子中两个向量相减的项，而用一个新向量来表示。并在等质量型的情况下是如此对称，这至少给了我们一种“美感”。</font></strong></p><p>这样变换以后，三体问题原有的十个积分都可以相应地变换过来。如动量守恒变为$\vec{R}_1+\vec{R}_2+\vec{R}_3=\vec{0}$等。还有动量矩积分和能量守恒都可以变换，有兴趣的读者不妨自己尝试下。</p><p>仅此记录！</p>
+<p style="color: #FF8800; margin-top: 30px; margin-bottom: 0px"><em><strong>转载到请包括本文地址：</strong><a href="https://spaces.ac.cn/archives/1268" rel="bookmark" title="《方程与宇宙》:一种有趣的三体问题坐标">https://spaces.ac.cn/archives/1268</a></em></p>
+<p style="color: #FF8800; margin-top: 0px; margin-bottom: 15px"><em><strong>更详细的转载事宜请参考：</strong></em><a href="https://spaces.ac.cn/archives/6508#%E6%96%87%E7%AB%A0%E5%A6%82%E4%BD%95%E8%BD%AC%E8%BD%BD/%E5%BC%95%E7%94%A8" rel="bookmark" title="《科学空间FAQ》">《科学空间FAQ》</a></p>
+<div id="content_tips">
+<p style="border-top: 1px solid #ddd; color: #FF8800; padding-top: 5px"><strong>如果您还有什么疑惑或建议，欢迎在下方评论区继续讨论。</strong></p>
+<p style="color: #FF8800"><strong>如果您觉得本文还不错，欢迎<a href="#share">分享</a>/<a href="#pay">打赏</a>本文。打赏并非要从中获得收益，而是希望知道科学空间获得了多少读者的真心关注。当然，如果你无视它，也不会影响你的阅读。再次表示欢迎和感谢！</strong></p>
+</div>
+<div id="pay" style="padding: 10px 0; margin: 20px auto; width: 100%; font-size:16px; text-align: center;">
+<button disable="enable" id="payButton" onclick="var qr = document.getElementById('QR'); if (qr.style.display === 'none') {qr.style.display = 'block';} else {qr.style.display = 'none'}">
+<span>打赏</span>
+</button>
+<div id="QR" style="display: none;">
+<div id="wechat" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="wechat_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/wx.png"/></a>
+<p>微信打赏</p>
+</div>
+<div id="alipay" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="alipay_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/zfb.png"/></a>
+<p>支付宝打赏</p>
+</div>
+<p><font color="red">因为网站后台对打赏并无记录，因此欢迎在打赏时候备注留言。</font>你还可以<a href="http://mail.qq.com/cgi-bin/qm_share?t=qm_mailme&amp;email=tN7d1drY3drrx8H0xcWa19vZ" target="_blank"><strong>点击这里</strong></a>或在下方评论区留言来告知你的建议或需求。</p>
+</div>
+</div>
+<div id="how_to_cite">
+<p><strong>如果您需要引用本文，请参考：</strong></p>
+<p class="cite_style">苏剑林. (Feb. 19, 2011). 《《方程与宇宙》:一种有趣的三体问题坐标 》[Blog post]. Retrieved from <a href="https://spaces.ac.cn/archives/1268">https://spaces.ac.cn/archives/1268</a></p>
+<p class="cite_style">
+
+                    @online{kexuefm-1268,<br/>
+
+                                title={《方程与宇宙》:一种有趣的三体问题坐标},<br/>
+
+                                author={苏剑林},<br/>
+
+                                year={2011},<br/>
+
+                                month={Feb},<br/>
+
+                                url={\url{https://spaces.ac.cn/archives/1268}},<br/>
+
+                    }
+
+                    </p>
+</div>
+</div>
+
+</body>
+</html>

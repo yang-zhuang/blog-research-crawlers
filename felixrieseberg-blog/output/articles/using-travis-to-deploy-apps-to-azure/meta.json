@@ -1,0 +1,13 @@
+{
+  "slug": "using-travis-to-deploy-apps-to-azure",
+  "url": "https://felixrieseberg.com/using-travis-to-deploy-apps-to-azure/",
+  "title": "Using Travis to Deploy Apps to Azure",
+  "date": "2015-09-02",
+  "read_time_min": "4",
+  "tags": [
+    "azure",
+    "purple",
+    "travis",
+    "ci"
+  ]
+}

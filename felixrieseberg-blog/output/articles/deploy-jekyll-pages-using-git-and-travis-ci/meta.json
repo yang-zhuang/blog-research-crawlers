@@ -1,0 +1,13 @@
+{
+  "slug": "deploy-jekyll-pages-using-git-and-travis-ci",
+  "url": "https://felixrieseberg.com/deploy-jekyll-pages-using-git-and-travis-ci/",
+  "title": "Deploy Jekyll Pages using Git and Travis CI",
+  "date": "2015-08-14",
+  "read_time_min": "1",
+  "tags": [
+    "green",
+    "devops",
+    "travis",
+    "jekyll"
+  ]
+}

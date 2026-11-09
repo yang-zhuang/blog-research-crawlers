@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>当概率遇上复变：随机游走与路径积分</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.8 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+ mjx-container { overflow-x: auto; max-width: 100%; }
+</style>
+<script>
+ MathJax = {
+   tex: {
+     inlineMath: [['$', '$'], ['\\(', '\\)']],
+     displayMath: [['$$', '$$'], ['\\[', '\\]']],
+     tags: 'ams'
+   },
+   svg: { fontCache: 'global' }
+ };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+
+<div class="PostContent" id="PostContent">
+<p>我们在上一篇文章中已经看到，随机游走的概率分布是正态的，而在概率论中可以了解到正态分布（几乎）是最重要的一种分布了。随机游走模型和正态分布的应用都很广，我们或许可以思考一个问题，究竟是随机游走造就了正态分布，还是正态分布造就了随机游走？换句话说，哪个更本质些？个人就自己目前所阅读到的内容来看，随机游走更本质些，随机游走正好对应着普遍存在的随机不确定性（比如每次测量的误差），它的分布正好就是正态分布，所以正态分布才应用得如此广泛——因为随机不确定性无处不在。</p><p>下面我们来考虑随机游走的另外一种描述方式，原则上来说，它更广泛，更深刻，其大名曰“路径积分”。<!--more--></p><p><strong>路径积分简介</strong></p><p>谈到路径积分，就不能不谈到费曼了。路径积分的首创者就是我所推崇的天才物理学家费曼了。当时，路径积分是作为量子力学的第三种等价描述方式出现的。相对于海森堡的矩阵力学和薛定谔的波动力学，费曼的路径积分在数学上是最繁琐的，但是它的思想却是最容易理解的，而且具有普遍性，以至于成为了现在的量子场论的主流形式。这进一步说明，数学上的繁琐不是问题的难度所在，如果思想简明了、逻辑清晰了，再繁琐的计算，也是很简单的。用物理学家的话说，那就是没有数学细节，我们还能干很多事情，但是没有物理思想，我们就什么也干不了。</p><p>路径积分的思想真的很简单，我们平时考虑的是概率密度，即一件事情发生在某个小区域内的概率。路径积分考虑的是事情沿着某条路径发生的概率（在量子力学中就是概率幅），然后采取某种积分测度，把所有路径的概率都加起来，得到总概率。</p><p>路径积分的思想就是这么简单，但是要在数学上清晰地处理它，还需要做很多工作，以后科学空间还会有专题介绍它。在此之前，费曼的《量子力学与路径积分》是一本非常好的参考书（似乎没有之一）。</p><p><strong>随机游走的路径积分</strong></p><p>根据上文的结果，我们知道在随机游走中，从$x_0$出发，$t$时间后，走到$x_n$处的概率密度为<br/>
+$$\frac{1}{\sqrt{2\pi \alpha t}}\exp\left(-\frac{(x_n-x_0)^2}{2\alpha t}\right)$$</p><p>我们把时间等分为$n$分，每份长度为$\Delta t=\frac{t}{n}$，在$i\Delta t$时刻，粒子的位置位于$x_i$。粒子从$x_i$到达$x_{i+1}$的概率密度为<br/>
+$$\frac{1}{\sqrt{2\pi \alpha \Delta t}}\exp\left(-\frac{(x_{i+1}-x_i)^2}{2\alpha \Delta t}\right)$$<br/>
+所以粒子依次经过$x_1,x_2,\dots,x_{n-1},x_n$的概率密度为<br/>
+$$\left(\frac{1}{\sqrt{2\pi \alpha \Delta t}}\right)^n\exp\left(-\frac{(x_1-x_0)^2+(x_2-x_1)^2+\dots+(x_n-x_{n-1})^2}{2\alpha \Delta t}\right)$$<br/>
+省略前面的因子，然后取$\Delta t\to 0$的极限，得到粒子沿着路径$x=x(t)$走过的概率正比于<br/>
+$$\exp\left(-\int\frac{\dot{x}^2}{2\alpha}dt\right)$$<br/>
+这就得到了某条路径的概率。利用量子力学的路径积分方法，可以以此出发，反过来求得概率密度<br/>
+$$\frac{1}{\sqrt{2\pi \alpha t}}\exp\left(-\frac{(x_n-x_0)^2}{2\alpha t}\right)=\int \exp\left(-\int\frac{\dot{x}^2}{2\alpha}dt\right)\mathcal{D}x(t)$$<br/>
+这就是随机游走的路径积分思想。至于具体的数学细节，我们以后再谈。</p>
+<p style="color: #FF8800; margin-top: 30px; margin-bottom: 0px"><em><strong>转载到请包括本文地址：</strong><a href="https://spaces.ac.cn/archives/2609" rel="bookmark" title="当概率遇上复变：随机游走与路径积分">https://spaces.ac.cn/archives/2609</a></em></p>
+<p style="color: #FF8800; margin-top: 0px; margin-bottom: 15px"><em><strong>更详细的转载事宜请参考：</strong></em><a href="https://spaces.ac.cn/archives/6508#%E6%96%87%E7%AB%A0%E5%A6%82%E4%BD%95%E8%BD%AC%E8%BD%BD/%E5%BC%95%E7%94%A8" rel="bookmark" title="《科学空间FAQ》">《科学空间FAQ》</a></p>
+<div id="content_tips">
+<p style="border-top: 1px solid #ddd; color: #FF8800; padding-top: 5px"><strong>如果您还有什么疑惑或建议，欢迎在下方评论区继续讨论。</strong></p>
+<p style="color: #FF8800"><strong>如果您觉得本文还不错，欢迎<a href="#share">分享</a>/<a href="#pay">打赏</a>本文。打赏并非要从中获得收益，而是希望知道科学空间获得了多少读者的真心关注。当然，如果你无视它，也不会影响你的阅读。再次表示欢迎和感谢！</strong></p>
+</div>
+<div id="pay" style="padding: 10px 0; margin: 20px auto; width: 100%; font-size:16px; text-align: center;">
+<button disable="enable" id="payButton" onclick="var qr = document.getElementById('QR'); if (qr.style.display === 'none') {qr.style.display = 'block';} else {qr.style.display = 'none'}">
+<span>打赏</span>
+</button>
+<div id="QR" style="display: none;">
+<div id="wechat" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="wechat_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/wx.png"/></a>
+<p>微信打赏</p>
+</div>
+<div id="alipay" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="alipay_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/zfb.png"/></a>
+<p>支付宝打赏</p>
+</div>
+<p><font color="red">因为网站后台对打赏并无记录，因此欢迎在打赏时候备注留言。</font>你还可以<a href="http://mail.qq.com/cgi-bin/qm_share?t=qm_mailme&amp;email=tN7d1drY3drrx8H0xcWa19vZ" target="_blank"><strong>点击这里</strong></a>或在下方评论区留言来告知你的建议或需求。</p>
+</div>
+</div>
+<div id="how_to_cite">
+<p><strong>如果您需要引用本文，请参考：</strong></p>
+<p class="cite_style">苏剑林. (Jun. 04, 2014). 《当概率遇上复变：随机游走与路径积分 》[Blog post]. Retrieved from <a href="https://spaces.ac.cn/archives/2609">https://spaces.ac.cn/archives/2609</a></p>
+<p class="cite_style">
+
+                    @online{kexuefm-2609,<br/>
+
+                                title={当概率遇上复变：随机游走与路径积分},<br/>
+
+                                author={苏剑林},<br/>
+
+                                year={2014},<br/>
+
+                                month={Jun},<br/>
+
+                                url={\url{https://spaces.ac.cn/archives/2609}},<br/>
+
+                    }
+
+                    </p>
+</div>
+</div>
+
+</body>
+</html>

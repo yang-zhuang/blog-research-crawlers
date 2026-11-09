@@ -1,0 +1,12 @@
+{
+  "slug": "flynn-azure",
+  "url": "https://felixrieseberg.com/flynn-azure/",
+  "title": "Deploying Flynn Clusters on Azure",
+  "date": "2015-08-18",
+  "read_time_min": "4",
+  "tags": [
+    "azure",
+    "devops",
+    "flynn"
+  ]
+}

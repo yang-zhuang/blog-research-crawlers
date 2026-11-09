@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>班门弄斧：Python的代码能有多简洁？</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.8 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+ mjx-container { overflow-x: auto; max-width: 100%; }
+</style>
+<script>
+ MathJax = {
+   tex: {
+     inlineMath: [['$', '$'], ['\\(', '\\)']],
+     displayMath: [['$$', '$$'], ['\\[', '\\]']],
+     tags: 'ams'
+   },
+   svg: { fontCache: 'global' }
+ };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+
+<div class="PostContent" id="PostContent">
+<p>此文很水，高手略过...</p><p>Python以它的开发效率而闻名，优秀的开发效率自然意味着它能够用更少的代码实现更多的功能。那么，对于同一个问题，Python的代码能有多简洁？而我们怎么平衡开发效率和运行效率？笔者学了几个月Python，略懂一点，在此班门弄斧一翻。</p><p>在此，我们来编程计算<br/>
+$$\sum_{n=0}^{10} n^2$$<br/>
+这当然是一道非常简单的习题。按照一般思路，写出来的最自然的代码就是：</p><pre class="line-numbers"><code class="language-python">s=0
+
+for i in range(11):
+
+    s = s + i**2
+
+
+
+print(s)
+
+</code></pre><p><!--more--><br/>
+不过，如果追求代码的简洁性，我们只需要写</p><pre class="line-numbers"><code class="language-python">print(sum([i**2 for i in range(11)]))
+
+</code></pre><p>只需要一行就搞定了！这是Python以及其他脚本语言精简代码和提高效率的思路之一：利用数组以及现成的函数，尽量避免自己写循环。</p><p>不过，后面的代码虽然简洁，但是效率不算高。原因在于Python中的列表是一个很方便的对象，它的每个元素不一定要同一类型，比如a=[1,[2,3]]这样的代码是成立的，这样子第一个元素a[0]=1是一个整数，第二个元素a[1]=[2,3]是一个列表。这样子的弊端是每次调用列表中的元素时都要检测数据类型，导致效率下降。</p><p>解决的办法是用numpy中真正的数组来代替列表：</p><pre class="line-numbers"><code class="language-python">import numpy as np
+
+print((np.arange(0,11)**2).sum())
+
+</code></pre><p>这样子便兼顾了运行效率和开发效率。</p><p>当然，更多的技巧需要在实践中不断总结。望读者赐教。</p>
+<p style="color: #FF8800; margin-top: 30px; margin-bottom: 0px"><em><strong>转载到请包括本文地址：</strong><a href="https://spaces.ac.cn/archives/2971" rel="bookmark" title="班门弄斧：Python的代码能有多简洁？">https://spaces.ac.cn/archives/2971</a></em></p>
+<p style="color: #FF8800; margin-top: 0px; margin-bottom: 15px"><em><strong>更详细的转载事宜请参考：</strong></em><a href="https://spaces.ac.cn/archives/6508#%E6%96%87%E7%AB%A0%E5%A6%82%E4%BD%95%E8%BD%AC%E8%BD%BD/%E5%BC%95%E7%94%A8" rel="bookmark" title="《科学空间FAQ》">《科学空间FAQ》</a></p>
+<div id="content_tips">
+<p style="border-top: 1px solid #ddd; color: #FF8800; padding-top: 5px"><strong>如果您还有什么疑惑或建议，欢迎在下方评论区继续讨论。</strong></p>
+<p style="color: #FF8800"><strong>如果您觉得本文还不错，欢迎<a href="#share">分享</a>/<a href="#pay">打赏</a>本文。打赏并非要从中获得收益，而是希望知道科学空间获得了多少读者的真心关注。当然，如果你无视它，也不会影响你的阅读。再次表示欢迎和感谢！</strong></p>
+</div>
+<div id="pay" style="padding: 10px 0; margin: 20px auto; width: 100%; font-size:16px; text-align: center;">
+<button disable="enable" id="payButton" onclick="var qr = document.getElementById('QR'); if (qr.style.display === 'none') {qr.style.display = 'block';} else {qr.style.display = 'none'}">
+<span>打赏</span>
+</button>
+<div id="QR" style="display: none;">
+<div id="wechat" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="wechat_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/wx.png"/></a>
+<p>微信打赏</p>
+</div>
+<div id="alipay" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="alipay_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/zfb.png"/></a>
+<p>支付宝打赏</p>
+</div>
+<p><font color="red">因为网站后台对打赏并无记录，因此欢迎在打赏时候备注留言。</font>你还可以<a href="http://mail.qq.com/cgi-bin/qm_share?t=qm_mailme&amp;email=tN7d1drY3drrx8H0xcWa19vZ" target="_blank"><strong>点击这里</strong></a>或在下方评论区留言来告知你的建议或需求。</p>
+</div>
+</div>
+<div id="how_to_cite">
+<p><strong>如果您需要引用本文，请参考：</strong></p>
+<p class="cite_style">苏剑林. (Oct. 07, 2014). 《班门弄斧：Python的代码能有多简洁？ 》[Blog post]. Retrieved from <a href="https://spaces.ac.cn/archives/2971">https://spaces.ac.cn/archives/2971</a></p>
+<p class="cite_style">
+
+                    @online{kexuefm-2971,<br/>
+
+                                title={班门弄斧：Python的代码能有多简洁？},<br/>
+
+                                author={苏剑林},<br/>
+
+                                year={2014},<br/>
+
+                                month={Oct},<br/>
+
+                                url={\url{https://spaces.ac.cn/archives/2971}},<br/>
+
+                    }
+
+                    </p>
+</div>
+</div>
+
+</body>
+</html>

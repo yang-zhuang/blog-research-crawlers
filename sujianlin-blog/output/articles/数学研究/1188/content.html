@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>[更新]将向量乘法“退化”到复数</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.8 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+ mjx-container { overflow-x: auto; max-width: 100%; }
+</style>
+<script>
+ MathJax = {
+   tex: {
+     inlineMath: [['$', '$'], ['\\(', '\\)']],
+     displayMath: [['$$', '$$'], ['\\[', '\\]']],
+     tags: 'ams'
+   },
+   svg: { fontCache: 'global' }
+ };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+
+<div class="PostContent" id="PostContent">
+<p>向量有两个乘法：点乘和叉乘，其结果又分别叫做数量积和向量积。在很多情况下，用这两个定义的乘法运算都能够给我们带来很大的方便（其实它就是在实际问题中抽象出来的）。不过，也有相当一部分的二维问题用复数来描述更为简洁。于是，为了整合两者的巧妙之处，有必要把向量的两个乘法运算“退化”到复数中去（为什么用“退化”？因为向量是多维的，可以是3维、4维等，而复数运算只是二维的，很明显这是一种“退化”而不是“拓展”^_^）</p><p><strong>运算法则：</strong></p><p><strong>点乘：</strong><br/>
+总法则：$Z_1 \cdot Z_2=|Z_1||Z_2|\cos(arg\frac{Z_2}{Z_1})$<br/>
+$$\begin{aligned}1\cdot i=0 \\ i\cdot i=1 \\ \exp(i\theta)\cdot \exp(i\varphi)=\cos(\varphi -\theta) \\ iexp(i\theta)\cdot \exp(i\varphi)=-\sin(\theta-\varphi ) \\ Z_1 \cdot Z_2=Z_1 \bar{Z}_2+Z_2 \bar{Z}_1\end{aligned}$$<!--more--></p><p><strong>叉乘：</strong><br/>
+由于二维向量的叉积都指向第三维，所以可以认为复数的叉积结果都是一个数。<br/>
+总法则：$Z_1 \times Z_2=|Z_1| |Z_2| sin(arg\frac{Z_2}{Z_1})$<br/>
+$$\begin{aligned}1\times i=1 \\ i\times i=0 \\ \exp(i\theta) \times \exp(i\varphi)=\sin(\varphi-\theta ) \\ iexp(i\theta) \times \exp(i\varphi)=-\cos(\theta-\varphi ) \\ Z_1 \times Z_2=(Z_1 \bar{Z}_2-Z_2 \bar{Z}_1)i\end{aligned}$$</p><p><strong>变换关系：</strong><br/>
+$$\begin{aligned}Z_1 \times Z_2=-Z_2 \times Z_1 \\ Z_1 \times (i Z_2)=Z_1\cdot Z_2 \\ Z_1 \cdot (i Z_2)=-Z_1 \times Z_2\end{aligned}$$</p><p><strong>微分恒等关系：</strong><br/>
+$$Z\cdot dZ=|Z| d|Z|$$<br/>
+$Z*(i dZ)=-(iZ)*dZ=+-|Z|\sqrt{dZ*dZ-(d|Z|)^2}$（正负待定）</p><p>于是，复数便有了三种乘法了。它们代表的意义都不一样！复数原来的乘法是一种旋转和伸长，而点积和叉积分别是有关两个复数的夹角的余弦和正弦。</p><p>这是用复数研究三体问题周期轨道时所悟到的思想，特此记录！</p>
+<p style="color: #FF8800; margin-top: 30px; margin-bottom: 0px"><em><strong>转载到请包括本文地址：</strong><a href="https://spaces.ac.cn/archives/1188" rel="bookmark" title="[更新]将向量乘法“退化”到复数">https://spaces.ac.cn/archives/1188</a></em></p>
+<p style="color: #FF8800; margin-top: 0px; margin-bottom: 15px"><em><strong>更详细的转载事宜请参考：</strong></em><a href="https://spaces.ac.cn/archives/6508#%E6%96%87%E7%AB%A0%E5%A6%82%E4%BD%95%E8%BD%AC%E8%BD%BD/%E5%BC%95%E7%94%A8" rel="bookmark" title="《科学空间FAQ》">《科学空间FAQ》</a></p>
+<div id="content_tips">
+<p style="border-top: 1px solid #ddd; color: #FF8800; padding-top: 5px"><strong>如果您还有什么疑惑或建议，欢迎在下方评论区继续讨论。</strong></p>
+<p style="color: #FF8800"><strong>如果您觉得本文还不错，欢迎<a href="#share">分享</a>/<a href="#pay">打赏</a>本文。打赏并非要从中获得收益，而是希望知道科学空间获得了多少读者的真心关注。当然，如果你无视它，也不会影响你的阅读。再次表示欢迎和感谢！</strong></p>
+</div>
+<div id="pay" style="padding: 10px 0; margin: 20px auto; width: 100%; font-size:16px; text-align: center;">
+<button disable="enable" id="payButton" onclick="var qr = document.getElementById('QR'); if (qr.style.display === 'none') {qr.style.display = 'block';} else {qr.style.display = 'none'}">
+<span>打赏</span>
+</button>
+<div id="QR" style="display: none;">
+<div id="wechat" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="wechat_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/wx.png"/></a>
+<p>微信打赏</p>
+</div>
+<div id="alipay" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="alipay_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/zfb.png"/></a>
+<p>支付宝打赏</p>
+</div>
+<p><font color="red">因为网站后台对打赏并无记录，因此欢迎在打赏时候备注留言。</font>你还可以<a href="http://mail.qq.com/cgi-bin/qm_share?t=qm_mailme&amp;email=tN7d1drY3drrx8H0xcWa19vZ" target="_blank"><strong>点击这里</strong></a>或在下方评论区留言来告知你的建议或需求。</p>
+</div>
+</div>
+<div id="how_to_cite">
+<p><strong>如果您需要引用本文，请参考：</strong></p>
+<p class="cite_style">苏剑林. (Feb. 04, 2011). 《[更新]将向量乘法“退化”到复数 》[Blog post]. Retrieved from <a href="https://spaces.ac.cn/archives/1188">https://spaces.ac.cn/archives/1188</a></p>
+<p class="cite_style">
+
+                    @online{kexuefm-1188,<br/>
+
+                                title={[更新]将向量乘法“退化”到复数},<br/>
+
+                                author={苏剑林},<br/>
+
+                                year={2011},<br/>
+
+                                month={Feb},<br/>
+
+                                url={\url{https://spaces.ac.cn/archives/1188}},<br/>
+
+                    }
+
+                    </p>
+</div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>威力巨大的“有向线段”</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.8 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+ mjx-container { overflow-x: auto; max-width: 100%; }
+</style>
+<script>
+ MathJax = {
+   tex: {
+     inlineMath: [['$', '$'], ['\\(', '\\)']],
+     displayMath: [['$$', '$$'], ['\\[', '\\]']],
+     tags: 'ams'
+   },
+   svg: { fontCache: 'global' }
+ };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+
+<div class="PostContent" id="PostContent">
+<p><div class="pic-container"><div class="typecho-caption aligncenter" style="max-width: 100%"><div style="margin: 5px"><a href="https://spaces.ac.cn/attachment/691/" title="向量.png"><img alt="向量" src="https://spaces.ac.cn/usr/uploads/2010/06/3068795838.png" style="max-width:100%"/></a></div><p class="typecho-caption-text">向量</p></div></div></p><p>向量，又称矢量，定义为线性空间中需要大小和方向才能完整表示的一个量。而对于我们来说，还是使用最简单的概念比较合适：向量就是“有向线段”。向量这一概念，来源于物理，而又不仅仅应用于物理。向量的出现，使得几何学和物理学的发展又多了一个强有力的工具，记得有一句这样的话：“对数的出现，延长了天文学家的寿命。”而我可以毫不夸张地说，向量的发展，也在不断地延长着数学家和物理学家的寿命！<!--more--></p><p>为什么向量有这么大的威力？其实，在我们学习数学的时候，我们总会自觉或者不自觉地倾向于只有计算的代数，往往会对需要“画图”的几何产生一点点“排斥感”，久而久之，我们更愿意接触的是代数而不是几何。因为我们认为，代数是定性地计算，而几何需要抽象的思维和想象能力。正是因为如此，向量被赋予了生命力。我们喜欢计算，我们就把几何的变为计算的；我们不仅仅要算代数，而且要“算几何”！</p><p>几何要怎么才能化为可“算”的问题？解析几何为了这个目的而诞生的。它把所有的几何问题放到了坐标系中，并将某些数学等式（比如两直线的斜率相等）与某些几何关系（比如说两直线平行）等价起来，这样我们这样通过计算证明了这个数学等式，也就证明了几何关系。</p><blockquote><p><div class="pic-container"><div class="typecho-caption aligncenter" style="max-width: 100%"><div style="margin: 5px"><a href="https://spaces.ac.cn/attachment/690/" title="笛卡尔.jpg"><img alt="笛卡尔" src="https://spaces.ac.cn/usr/uploads/2010/06/2731870489.jpg" style="max-width:100%"/></a></div><p class="typecho-caption-text">笛卡尔</p></div></div></p><p>当时笛卡尔站在方法论的自然哲学的高度，认为希腊人的几何学过于依赖于图形，束缚了人的想象力。对于当时流行的代数学，他觉得它完全从属于法则和公式，不能成为一门改进智力的科学。因此他提出必须把几何与代数的优点结合起来，建立一种“真正的数学”。笛卡尔的思想核心是：把几何学的问题归结成代数形式的问题，用代数学的方法进行计算、证明，从而达到最终解决几何问题的目的。依照这种思想他创立了我们现在称之为的“解析几何学”。</p></blockquote><p>然而这种坐标系的方法毕竟有一定局限（但是威力十分大），它仅仅表达了“数量”，没有表达方向，也就是说，必须通过两个数据才能够确定一个量。而物理的东西大多数都带有了一个“方向”（比如力、速度、加速度），也不仅仅是物理，就连数学，某些数学的量，连同方向考虑，会变得简单很多。向量基于一些定义性的运算（这些运算在物理学上都可以找到对应的意义），并通过分析的方法，来得出令人惊讶的结果！</p><p>我常常对周围的同学说：“向量是给空间思维能力不好的人用的，我这么笨，所以一定要把向量学精。”这句话带有一定的玩笑之意，然后所说的能够反映一个事实：使用向量，能够减少对几何的抽象思考，从而加快我们研究的步伐，这也就是延长寿命的原因！因此，我们可以说，“代数学家不一定精通几何；但是几何学家一定精通代数——因为他们精通向量！”</p><p>以上是我刚开始接触向量的一点点感触。至于向量的作用的例子，则不在本文章之内。在以后的文章中，我会多写一些关于使用向量来解决几何、物理、天文问题的实例，让大家更加深刻地体验到向量的威力。</p>
+<p style="color: #FF8800; margin-top: 30px; margin-bottom: 0px"><em><strong>转载到请包括本文地址：</strong><a href="https://spaces.ac.cn/archives/689" rel="bookmark" title="威力巨大的“有向线段”">https://spaces.ac.cn/archives/689</a></em></p>
+<p style="color: #FF8800; margin-top: 0px; margin-bottom: 15px"><em><strong>更详细的转载事宜请参考：</strong></em><a href="https://spaces.ac.cn/archives/6508#%E6%96%87%E7%AB%A0%E5%A6%82%E4%BD%95%E8%BD%AC%E8%BD%BD/%E5%BC%95%E7%94%A8" rel="bookmark" title="《科学空间FAQ》">《科学空间FAQ》</a></p>
+<div id="content_tips">
+<p style="border-top: 1px solid #ddd; color: #FF8800; padding-top: 5px"><strong>如果您还有什么疑惑或建议，欢迎在下方评论区继续讨论。</strong></p>
+<p style="color: #FF8800"><strong>如果您觉得本文还不错，欢迎<a href="#share">分享</a>/<a href="#pay">打赏</a>本文。打赏并非要从中获得收益，而是希望知道科学空间获得了多少读者的真心关注。当然，如果你无视它，也不会影响你的阅读。再次表示欢迎和感谢！</strong></p>
+</div>
+<div id="pay" style="padding: 10px 0; margin: 20px auto; width: 100%; font-size:16px; text-align: center;">
+<button disable="enable" id="payButton" onclick="var qr = document.getElementById('QR'); if (qr.style.display === 'none') {qr.style.display = 'block';} else {qr.style.display = 'none'}">
+<span>打赏</span>
+</button>
+<div id="QR" style="display: none;">
+<div id="wechat" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="wechat_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/wx.png"/></a>
+<p>微信打赏</p>
+</div>
+<div id="alipay" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="alipay_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/zfb.png"/></a>
+<p>支付宝打赏</p>
+</div>
+<p><font color="red">因为网站后台对打赏并无记录，因此欢迎在打赏时候备注留言。</font>你还可以<a href="http://mail.qq.com/cgi-bin/qm_share?t=qm_mailme&amp;email=tN7d1drY3drrx8H0xcWa19vZ" target="_blank"><strong>点击这里</strong></a>或在下方评论区留言来告知你的建议或需求。</p>
+</div>
+</div>
+<div id="how_to_cite">
+<p><strong>如果您需要引用本文，请参考：</strong></p>
+<p class="cite_style">苏剑林. (Jun. 27, 2010). 《威力巨大的“有向线段” 》[Blog post]. Retrieved from <a href="https://spaces.ac.cn/archives/689">https://spaces.ac.cn/archives/689</a></p>
+<p class="cite_style">
+
+                    @online{kexuefm-689,<br/>
+
+                                title={威力巨大的“有向线段”},<br/>
+
+                                author={苏剑林},<br/>
+
+                                year={2010},<br/>
+
+                                month={Jun},<br/>
+
+                                url={\url{https://spaces.ac.cn/archives/689}},<br/>
+
+                    }
+
+                    </p>
+</div>
+</div>
+
+</body>
+</html>

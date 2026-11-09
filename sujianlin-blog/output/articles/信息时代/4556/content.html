@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>fashion mnist的一个baseline (MobileNet 95%)</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.8 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+ mjx-container { overflow-x: auto; max-width: 100%; }
+</style>
+<script>
+ MathJax = {
+   tex: {
+     inlineMath: [['$', '$'], ['\\(', '\\)']],
+     displayMath: [['$$', '$$'], ['\\[', '\\]']],
+     tags: 'ams'
+   },
+   svg: { fontCache: 'global' }
+ };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+
+<div class="PostContent" id="PostContent">
+<h2 id="浅尝">浅尝<a href="#浅尝"> #</a></h2><p>昨天简单试了一下在fashion mnist的gan模型，发现还能work，当然那个尝试也没什么技术水平，就是把原来的脚本改一下路径跑了就完事。今天回到fashion mnist本身的主要任务——10分类，用Keras测了一下一些模型在上面的分类效果，最后得到了94.5%左右的准确率，加上随机翻转的数据扩增能做到95%。</p><p>首先随便手写了一些模型的组合，测试发现准确率都不大好，看来对于这个数据集来说，自己构思模型是比较困难的了，于是想着用现成的模型结构。一说到现成的cnn模型，基本上我们都会想到VGG、ResNet、inception、Xception等，但这些模型为解决imagenet的1000分类问题而设计，用到这个入门级别的数据集上似乎过于庞大了，而且也容易过拟合。后来突然想起，Keras好像自带了个叫MobileNet的模型，查看了一下模型权重，发现参数量不大，但是容量应该还是可以的，故选用MobileNet做实验。</p><h2 id="深究">深究<a href="#深究"> #</a></h2><p><!--more--></p><p>对于MobileNet就不多做介绍了，网上有不少文章讲解。简单来讲，它跟Xception的思想是一样的，在把大部分的卷积换成了depthwise卷积，而这个depthwise卷积有点类似矩阵的SVD分解，它把本来很大的卷积核矩阵分解为两个小矩阵，最后参数变少了，效果还更好了。更新的类似的工作还有ShuffleNet，不过目前还没有Keras版，作罢～</p><p>实验很简单，加载MobileNet模型，默认加载imagenet的预训练权重（不见得imagenet的权重会对这个数据集有啥帮助，但这确实有助于加快收敛并提高精度，看来不少视觉特征都是通用型的），然后接一个10分类器进行分类，放开所有权重进行训练。要注意的是：</p><blockquote><p>1、MobileNet的原始设计是224*224的输入，而fashion mnist的图像只有28*28，差别比较大。虽然说直接输入也不会报错，这里还是把图像放大了两倍，变成了56*56，以免丢失细节信息，当然可以放得更大，但效果没有明显提升，浪费计算量；</p><p>2、MobileNet必须要三通道图像输入，为了迎合这一点，把图像复制三次即可。</p></blockquote><p>整个代码如下：</p><pre class="line-numbers"><code class="language-python">import numpy as np
+
+import mnist_reader
+
+from tqdm import tqdm
+
+from scipy import misc
+
+import tensorflow as tf
+
+
+
+np.random.seed(2017)
+
+tf.set_random_seed(2017)
+
+
+
+X_train, y_train = mnist_reader.load_mnist('../data/fashion', kind='train')
+
+X_test, y_test = mnist_reader.load_mnist('../data/fashion', kind='t10k')
+
+
+
+height,width = 56,56
+
+
+
+from keras.applications.mobilenet import MobileNet
+
+from keras.layers import Input,Dense,Dropout,Lambda
+
+from keras.models import Model
+
+from keras import backend as K
+
+
+
+input_image = Input(shape=(height,width))
+
+input_image_ = Lambda(lambda x: K.repeat_elements(K.expand_dims(x,3),3,3))(input_image)
+
+base_model = MobileNet(input_tensor=input_image_, include_top=False, pooling='avg')
+
+output = Dropout(0.5)(base_model.output)
+
+predict = Dense(10, activation='softmax')(output)
+
+
+
+model = Model(inputs=input_image, outputs=predict)
+
+model.compile(optimizer='adam', loss='sparse_categorical_crossentropy', metrics=['accuracy'])
+
+model.summary()
+
+
+
+X_train = X_train.reshape((-1,28,28))
+
+X_train = np.array([misc.imresize(x, (height,width)).astype(float) for x in tqdm(iter(X_train))])/255.
+
+
+
+X_test = X_test.reshape((-1,28,28))
+
+X_test = np.array([misc.imresize(x, (height,width)).astype(float) for x in tqdm(iter(X_test))])/255.
+
+
+
+model.fit(X_train, y_train, batch_size=64, epochs=50, validation_data=(X_test, y_test))
+
+</code></pre><p>代码很简单很清晰，就不注释了～</p><p>经过多次测试，基本上在20个epoch内能达到94.5%以上的准确率（尽管我们设置了random seed，但由于cudnn的存在，依然不能保证重复运行的结果都一样）。后面的epoch不稳定，有过拟合嫌疑。</p><h2 id="细抠">细抠<a href="#细抠"> #</a></h2><p>感觉不做数据扩增的前提下，94.5%以上的准确率应该是可以满意了。再测了一下做数据扩增的，但想了一下，对于这个数据集，似乎没有什么适合的数据扩增手段，唯一想到的就是随机左右翻转了，加上去，看效果：</p><pre class="line-numbers"><code class="language-python">import numpy as np
+
+import mnist_reader
+
+from tqdm import tqdm
+
+from scipy import misc
+
+import tensorflow as tf
+
+
+
+np.random.seed(2017)
+
+tf.set_random_seed(2017)
+
+
+
+X_train, y_train = mnist_reader.load_mnist('../data/fashion', kind='train')
+
+X_test, y_test = mnist_reader.load_mnist('../data/fashion', kind='t10k')
+
+
+
+height,width = 56,56
+
+
+
+from keras.applications.mobilenet import MobileNet
+
+from keras.layers import Input,Dense,Dropout,Lambda
+
+from keras.models import Model
+
+from keras import backend as K
+
+
+
+input_image = Input(shape=(height,width))
+
+input_image_ = Lambda(lambda x: K.repeat_elements(K.expand_dims(x,3),3,3))(input_image)
+
+base_model = MobileNet(input_tensor=input_image_, include_top=False, pooling='avg')
+
+output = Dropout(0.5)(base_model.output)
+
+predict = Dense(10, activation='softmax')(output)
+
+
+
+model = Model(inputs=input_image, outputs=predict)
+
+model.compile(optimizer='adam', loss='sparse_categorical_crossentropy', metrics=['accuracy'])
+
+model.summary()
+
+
+
+X_train = X_train.reshape((-1,28,28))
+
+X_train = np.array([misc.imresize(x, (height,width)).astype(float) for x in tqdm(iter(X_train))])/255.
+
+
+
+X_test = X_test.reshape((-1,28,28))
+
+X_test = np.array([misc.imresize(x, (height,width)).astype(float) for x in tqdm(iter(X_test))])/255.
+
+
+
+def random_reverse(x):
+
+	if np.random.random() &gt; 0.5:
+
+		return x[:,::-1]
+
+	else:
+
+		return x
+
+
+
+def data_generator(X,Y,batch_size=100):
+
+	while True:
+
+		idxs = np.random.permutation(len(X))
+
+		X = X[idxs]
+
+		Y = Y[idxs]
+
+		p,q = [],[]
+
+		for i in range(len(X)):
+
+			p.append(random_reverse(X[i]))
+
+			q.append(Y[i])
+
+			if len(p) == batch_size:
+
+				yield np.array(p),np.array(q)
+
+				p,q = [],[]
+
+		if p:
+
+			yield np.array(p),np.array(q)
+
+			p,q = [],[]		
+
+
+
+model.fit_generator(data_generator(X_train,y_train), steps_per_epoch=600, epochs=50, validation_data=data_generator(X_test,y_test), validation_steps=100)
+
+</code></pre><p>果然，数据扩增还是有一定帮助的，我跑了两次，一次有95.04%，一次是94.91%，也就是说50个epoch内可以达到了95%左右的准确率。要注意不是所有数据扩增都能提升，我尝试多加了random mask，发现效果还下降了。所以说数据扩增必须适应数据集，尤其是适应测试集，说白了，我觉得虽然数据扩增是对训练集做的，但其本质就是引入测试集的先验知识。</p><h2 id="道远">道远<a href="#道远"> #</a></h2><p>看来fashion mnist还真的挺有难度，不像mnist随便写单个Dense层就可以得到90%多的准确率，因此用它来作为CNN算法基准确实有相当的代表性了。mnist的测试准确率普遍可以达到99%以上了，而就目前我所能浏览到的数据来看，在fashion mnist上最多也只有96%左右（还是没公开源代码的），离99%还有很大距离，看来哪怕是对于这个数据集，还是任重而道远呀。</p><p>不知道哪个模型能率先到达99%的准确率呢～</p>
+<p style="color: #FF8800; margin-top: 30px; margin-bottom: 0px"><em><strong>转载到请包括本文地址：</strong><a href="https://spaces.ac.cn/archives/4556" rel="bookmark" title="fashion mnist的一个baseline (MobileNet 95%)">https://spaces.ac.cn/archives/4556</a></em></p>
+<p style="color: #FF8800; margin-top: 0px; margin-bottom: 15px"><em><strong>更详细的转载事宜请参考：</strong></em><a href="https://spaces.ac.cn/archives/6508#%E6%96%87%E7%AB%A0%E5%A6%82%E4%BD%95%E8%BD%AC%E8%BD%BD/%E5%BC%95%E7%94%A8" rel="bookmark" title="《科学空间FAQ》">《科学空间FAQ》</a></p>
+<div id="content_tips">
+<p style="border-top: 1px solid #ddd; color: #FF8800; padding-top: 5px"><strong>如果您还有什么疑惑或建议，欢迎在下方评论区继续讨论。</strong></p>
+<p style="color: #FF8800"><strong>如果您觉得本文还不错，欢迎<a href="#share">分享</a>/<a href="#pay">打赏</a>本文。打赏并非要从中获得收益，而是希望知道科学空间获得了多少读者的真心关注。当然，如果你无视它，也不会影响你的阅读。再次表示欢迎和感谢！</strong></p>
+</div>
+<div id="pay" style="padding: 10px 0; margin: 20px auto; width: 100%; font-size:16px; text-align: center;">
+<button disable="enable" id="payButton" onclick="var qr = document.getElementById('QR'); if (qr.style.display === 'none') {qr.style.display = 'block';} else {qr.style.display = 'none'}">
+<span>打赏</span>
+</button>
+<div id="QR" style="display: none;">
+<div id="wechat" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="wechat_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/wx.png"/></a>
+<p>微信打赏</p>
+</div>
+<div id="alipay" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="alipay_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/zfb.png"/></a>
+<p>支付宝打赏</p>
+</div>
+<p><font color="red">因为网站后台对打赏并无记录，因此欢迎在打赏时候备注留言。</font>你还可以<a href="http://mail.qq.com/cgi-bin/qm_share?t=qm_mailme&amp;email=tN7d1drY3drrx8H0xcWa19vZ" target="_blank"><strong>点击这里</strong></a>或在下方评论区留言来告知你的建议或需求。</p>
+</div>
+</div>
+<div id="how_to_cite">
+<p><strong>如果您需要引用本文，请参考：</strong></p>
+<p class="cite_style">苏剑林. (Aug. 27, 2017). 《fashion mnist的一个baseline (MobileNet 95%) 》[Blog post]. Retrieved from <a href="https://spaces.ac.cn/archives/4556">https://spaces.ac.cn/archives/4556</a></p>
+<p class="cite_style">
+
+                    @online{kexuefm-4556,<br/>
+
+                                title={fashion mnist的一个baseline (MobileNet 95%)},<br/>
+
+                                author={苏剑林},<br/>
+
+                                year={2017},<br/>
+
+                                month={Aug},<br/>
+
+                                url={\url{https://spaces.ac.cn/archives/4556}},<br/>
+
+                    }
+
+                    </p>
+</div>
+</div>
+
+</body>
+</html>

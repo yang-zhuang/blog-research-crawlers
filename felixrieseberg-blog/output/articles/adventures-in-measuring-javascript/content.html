@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Adventures in Measuring JavaScript</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.7 -apple-system, "Segoe UI", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+ figure { margin: 16px 0; }
+ figcaption { font-size: 14px; color: #666; text-align: center; }
+</style>
+</head>
+<body>
+<div class="content gh-content" data-date="2023-11-08" data-slug="adventures-in-measuring-javascript"><p>This is a post about my attempts to measure the CPU cost of JavaScript in a large codebase using thread instruction counters within Chrome's tracing tools. If you came here for a solution, I'll have to disappoint: While I managed to get <em>something </em>working, I have not implemented it in my organization and cannot recommend that you do either. This post explains the progress I've made, what options I've encountered on my journey, and offers some actual code you can use, too.</p><h1 id="performance-is-hard">Performance is hard</h1><p>Let's begin with the problem statement: Helping an entire organization to write performant code is tricky. Too frequently, you die a death of a thousand cuts - and while each Pull Request seems innocent, you end up with a slow and heavy application in aggregate. Ideally, you want to create a team goal, report progress against it, and allow developers to quickly see whether or not a single code change is making things better or worse.</p><p>That's fairly straightforward for dimensions like bundle size. For every PR, you have bots run <code>webpack</code>, analyze the bundle, and report back to the developer whether or not they made it bigger or smaller. As an organization, you can gamify the numbers and race towards the bottom together. </p><p>We had dreams about doing the same with the CPU cost of JavaScript. Specifically, we wanted to measure and improve the total work required for our application to load and for content to be visible. Our app is mostly CPU-bound, so optimizing individual algorithms can have an outsized impact on how snappy the application feels and actually operates. On the flip side, little changes to an <code>Array.map()</code> or a state layer can make the entire app slower – often without the developer ever noticing. </p><p>The problem: Measuring the CPU cost of JavaScript is something that we, as an industry, have seemingly not figured out.</p><h2 id="you-cant-just-time-it">You can't just time it</h2><p>You might want to reach for time: If you have two functions, the one that's faster is the one that's better. That method works well for benchmarking a single function and tools like <a href="https://github.com/rd13/jsperf.app?ref=felixrieseberg.com">jsperf</a> support developers curious enough to try out different implementations. Sadly, the time-based approach breaks down completely once you're changing a complex, large application: Due to countless browser and system optimizations, two runs of JavaScript are rarely the same. Here's what we tried: </p><ol><li>Use <code>performance.mark()</code> calls to measure the time it takes from navigating to our-app.com until content is visible.</li><li>Do that <code>n</code> times to create some statistical significance.</li></ol><p>In our testing, even on local hardware, the coefficient of variation between runs for a total of ~15 MB of uncompressed, unminified JavaScript was around 30%. In other words, any changes below 30% in either direction could simply hide in the noise of highly optimized execution. That variance increases in the cloud, where "noisy neighbor" problems exist. Once you do anything involving the network, all timing results become quickly worthless.</p><h2 id="you-cant-just-tell-developers-to-write-better-code">You can't just tell developers to "write better code"</h2><p>In an engineering interview, we might sit down and stare at every single line in detail, discussing O(n) notations, carefully thinking through the performance of the code we're discussing. In a complex web app in 2023, the implications of code changes are often opaque. As a simple example, back in 2017 Visual Studio Code battled with a performance issue that had the editor use up to 20% of available CPU resources – <a href="https://github.com/microsoft/vscode/issues/22900?ref=felixrieseberg.com#issuecomment-288529120">all because the blinking text editor cursor was being animated with CSS</a>, which was an <a href="https://bugs.chromium.org/p/chromium/issues/detail?id=361587&amp;ref=felixrieseberg.com">unoptimized path deep inside Chromium</a>. I am confident in saying that most developers would have not caught this problem in a code review. I also believe that many of us would have told a junior developer to not animate the cursor in JavaScript and to use CSS instead. I would have been surprised to discover that manually flipping visibility with JavaScript was, in fact, the more performant choice. </p><p>Surprises like these are everywhere: <code>document.querySelectorAll('.test-class')</code> was, for a long time, 99% slower (!!!) than the modern <code>document.getElementsByClassName('test-class')</code>. </p><p>Now, throw in a thick layer of React, state management, and server-driven reactivity and I am confident in saying that developers are not equipped to detect small performance regressions or improvements on a per-PR-level.</p><h1 id="lets-count-the-instructions">Let's count the instructions</h1><p>So, if you can't simply measure the time and you cannot trust developers to intuitively know which code creates more work, what do you? You measure the number of <em>instructions</em>. Instead of measuring the <em>time</em> it takes to reach our <code>performance.mark()</code>, we count the number of instructions sent to the CPU it took to reach it. In other words, we ask the CPU how hard it had to work to execute the JavaScript we're testing. Below: An explanation of how you measure instruction counts for JavaScript with Chrome's own tracing.</p><h3 id="requirements">Requirements</h3><p><strong>Computer: </strong>A Linux or Windows on Linux environment that supports CPU instruction counters. Due to the nature of virtual CPUs, you will need an <em>actual physical</em> machine <em>and</em> a CPU that includes a Performance Monitor Unit (PMU). <br/><br/>A virtual machine, including one offered by the cloud providers, will not work. I used WSL2 with Ubuntu on Windows 11 on a Lenovo X1 Thinkpad with an Intel i7-1165G7 processor. </p><pre><code>WSL version: 1.2.5.0
+Kernel version: 5.15.90.1
+WSLg version: 1.0.51
+MSRDC version: 1.2.3770
+Direct3D version: 1.608.2-61064218
+DXCore version: 10.0.25131.1002-220531-1700.rs-onecore-base2-hyp
+Windows version: 10.0.22621.2283</code></pre><p>Once you have your Linux environment running, you can confirm whether or not you have support enabled by running <code>dmesg</code> and checking for a running PMU driver:</p><pre><code>root@Notion-26823:~# dmesg | grep PMU
+[    0.097297] Performance Events:  AnyThread deprecated, Icelake events, 32-deep LBR, full-width counters, Intel PMU driver.</code></pre><p>See how it says <code>full-width counters</code> and <code>Intel PMU driver</code>? That means we're in business!</p><p><strong>Linux Perf Tools: </strong>To actually measure the instruction counters, we'll need the Linux Perf Tools.</p><pre><code>apt install linux-perf</code></pre><p><strong>Chrome</strong>: In order to measure the cost of JavaScript for a single execution, you'll need the browser's help to embed instruction counters into performance profiles and traces recorded with <code>performance.mark()</code>.</p><p>Let's start with the bad news: This feature no longer exists in Chrome. It <a href="https://chromium-review.googlesource.com/c/chromium/src/+/1436079?ref=felixrieseberg.com">was initially added to Chromium</a> by Facebook performance engineer <a href="https://github.com/acomminos?ref=felixrieseberg.com">Andrew Comminos</a> in 2019. In 2022, <a href="https://chromium.googlesource.com/chromium/src/+/736be85b0d7c4fbfaacc7fcd8571828f8ad4dee1?ref=felixrieseberg.com">it was removed</a> due to its niche nature and a lack of a maintainer. </p><p>In practice, that means that we'll be using Chrome 101, a version I confirmed to still have working instruction counters. </p><p>If you're using WSL, first make sure that you can run Chrome Stable:</p><pre><code class="language-shell">sudo dpkg -i google-chrome-stable_current_amd64.deb
+sudo apt install --fix-broken -y
+sudo dpkg -i google-chrome-stable_current_amd64.deb
+# and confirm that stable Chrome launches fine
+google-chrome --no-sandbox </code></pre><p>Then, install Chrome 101:</p><pre><code>wget https://www.googleapis.com/download/storage/v1/b/chromium-browser-snapshots/o/Linux_x64%2F982481%2Fchrome-linux.zip?alt=media</code></pre><p>Unzip and save this browser to a location of your choice.</p><h2 id="lets-measure-some-instruction-counters">Let's measure some instruction counters</h2><p>For my testing script, I'm using <code>puppeteer</code>. Let's highlight a few things of note here:</p><ul><li>You'll need to pass in your own version of Chrome 101, otherwise <code>puppeteer</code> will use a recent version without instruction counters.</li><li>You'll need to run Chrome with the <code>--no-sandbox</code> and <code>--enable-thread-instruction-count</code> flags.</li><li>You do not need to specify specific tracing categories, but I've done so to keep my traces small. You can find the full list of available <a href="https://chromium.googlesource.com/chromium/src/+/main/base/trace_event/builtin_categories.h?ref=felixrieseberg.com">categories directly in Chromium's source code</a>.</li></ul><pre><code class="language-typescript">export async function run(options: CommonOptions): Promise&lt;string&gt; {
+  const browser = await puppeteer.launch({
+    executablePath: options.chrome,
+    headless: "new",
+    userDataDir: options.userDataDir,
+    args: ["--no-sandbox", "--enable-thread-instruction-count"],
+  });
+
+  const page = await browser.newPage();
+  const tracePath = getOutPath("profile.json");
+
+  const categories = [
+    "blink.console",
+    "blink.user_timing",
+  ];
+
+  await page.tracing.start({ path: tracePath, categories });
+  await page.goto(options.url);
+
+  await page.tracing.stop();
+  await browser.close();
+
+  return tracePath;
+}</code></pre><p>Lets' create a profile for a simple example file, like this website diligently finding prime numbers:</p><pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;body&gt;
+  &lt;script&gt;
+    function findPrimesInRange(start, end) {
+      const primes = [];
+
+      for (let num = start; num &lt;= end; num++) {
+        if (isPrime(num)) {
+          primes.push(num);
+        }
+      }
+
+      return primes;
+    }
+
+    function isPrime(n) {
+      if (n &lt;= 1) return false;
+      if (n &lt;= 3) return true;
+
+      if (n % 2 === 0 || n % 3 === 0) return false;
+
+      for (let i = 5; i * i &lt;= n; i += 6) {
+        if (n % i === 0 || n % (i + 2) === 0) return false;
+      }
+
+      return true;
+    }
+
+    performance.mark("start_prime");
+
+    const start = 1;
+    const end = 10000000;
+    const primeNumbers = findPrimesInRange(start, end);
+
+    performance.mark("end_prime");
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre><p>Once you've created a profile, you'll end up with a giant JSON array filled with various events. Here's what some of those might look like:</p><pre><code class="language-js">{"args":{"data":{"navigationId":"D3ED92BAC05F7C827C0F2CCE164715FE"}},"cat":"blink.user_timing","name":"start_prime","ph":"R","pid":3799,"s":"t","ticount":18319665,"tid":3799,"ts":2394712721,"tts":36115},
+{"args":{"data":{"navigationId":"D3ED92BAC05F7C827C0F2CCE164715FE"}},"cat":"blink.user_timing","name":"end_prime","ph":"R","pid":3799,"s":"t","ticount":12527374052,"tid":3799,"ts":2395524528,"tts":847868},
+</code></pre><p>Let's de-code that a little bit. You can find a detailed explanation for the Trace Event Format <a href="https://docs.google.com/document/d/1CvAClvFfyA5R-PhYUmn5OOQtYMH4h6I0nSsKchNAySU/preview?ref=felixrieseberg.com">directly from the Chromium project</a>, but for our purposes, the key we care about is <code>ticount</code>. At the beginning of our code, that count was at 18319665 - at the end, it's at 12527374052. After running this code five times, I come up with the following numbers:</p><pre><code>  Thread Instructions Avg 12508261752, Min 12507860881, Max 12508649256
+                      Standard Deviation: 276496.79, ± 0.0022%)
+  Milliseconds        Avg 888, Min 829.074, Max 968.957
+                      Standard Deviation: 45.28, ± 5.0980%)</code></pre><p>See that coefficient of variation right there? For time, it was a whopping 5% - but for thread instructions, it was 0.0022%. That's amazing - we could tell a developer very quickly and reliably whether or not their code got more or less efficient with regards to the CPU!</p><h1 id="where-it-breaks-down">Where it breaks down</h1><p>So, why didn't I end up implementing it? Here's a list of problems:</p><ul><li><strong>Async uncounted: </strong>As I quickly discovered when running my own tool against our entire application, any asynchronous work is not counted. <code>fetch()</code> or <code>setTimeout()</code> operate without being counted. Naturally, any modern web app contains heaps of scheduled asynchronous work.</li><li><strong>Growing coefficient of variation: </strong>We're measuring right at the CPU here, which doesn't know why it's being told to do work. If Garbage Collection happens during your measurement, the counters will be off. In practice: The more code you measure, the larger your coefficient of variation. I wanted to measure our entire application's boot, which lead me down a &gt;15% CV path. At that point, all the same troubles encountered with simply measuring time are back in the picture.</li><li><strong>Unmaintainable</strong>: We will not always be compatible with Chrome 101. Once that happens, we cannot use the thread instruction counters.</li><li><strong>Undeployable</strong>: Since this approach only works on a physical machine, you'll need to hook a physical machine into your CI workflow. Many modern companies are entirely in the cloud and have completely lost that ability. </li></ul><h1 id="fun-experiment-though">Fun Experiment Though</h1><p>In conclusion: We still don't know how to tell developers when their JavaScript got a <em>little</em> better or worse. </p><p>Further reading: </p><ul><li><a href="https://calendar.perfplanet.com/2019/javascript-component-level-cpu-costs/?ref=felixrieseberg.com" rel="bookmark">JavaScript component-level CPU costs</a> by <a href="https://www.phpied.com/?ref=felixrieseberg.com">Stoyan Stefanov</a></li><li><a href="https://docs.google.com/presentation/d/1DutTpZ8p8K6JytEvNK1bJuvEIU3uMdhswwuZawdpuH0/edit?ref=felixrieseberg.com#slide=id.g56184bbff6_0_307">Perf Testing with Puppeteer, Chrome Tracing and PMUs</a> by Benoit Girard</li><li><a href="https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/manage/performance-monitoring-hardware?ref=felixrieseberg.com">Enable Intel Performance Monitoring Hardware in a Hyper-V virtual machine</a> by Microsoft</li></ul></div>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>求多边形外角和的绝妙方法！</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.8 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+ mjx-container { overflow-x: auto; max-width: 100%; }
+</style>
+<script>
+ MathJax = {
+   tex: {
+     inlineMath: [['$', '$'], ['\\(', '\\)']],
+     displayMath: [['$$', '$$'], ['\\[', '\\]']],
+     tags: 'ams'
+   },
+   svg: { fontCache: 'global' }
+ };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+
+<div class="PostContent" id="PostContent">
+<p>如图是一个三角形，要求三角形的外角和。外角和定义为“多边形每一个内角的补角之和”，比如这里的∠DAC+∠FCB+∠EBA。当然，这里一般指的是凸多边形。</p><p><div class="pic-container"><div class="typecho-caption aligncenter" style="max-width: 100%"><div style="margin: 5px"><a href="https://spaces.ac.cn/attachment/1651/" title="三角形的外角和 (1).PNG"><img alt="三角形的外角和 (1)" src="https://spaces.ac.cn/usr/uploads/2012/07/869736781.png" style="max-width:100%"/></a></div><p class="typecho-caption-text">三角形的外角和 (1)</p></div></div></p><p>显然，这并不是一个什么大难题，答案是360度，方法有很多，直接用内角和公式计算、想象成旋转一周甚至你亲自去测量一下都行。但我觉得最妙的方法无疑是下面的方法。<!--more--></p><p>看着上图，是很难得出外角之和为360度的结论的，不过那只是<font color="red">因为我们距离它太近了</font>，所以“<u>不识庐山真面目，只缘身在此山中</u>”。让我们把直线加粗一点点（使我们不至于看不清线段），然后离它远一些再观察。</p><p><div class="pic-container"><div class="typecho-caption aligncenter" style="max-width: 100%"><div style="margin: 5px"><a href="https://spaces.ac.cn/attachment/1650/" title="三角形的外角和 (2).PNG"><img alt="三角形的外角和 (2)" src="https://spaces.ac.cn/usr/uploads/2012/07/1546662833.png" style="max-width:100%"/></a></div><p class="typecho-caption-text">三角形的外角和 (2)</p></div></div></p><p>还是不能看出真相？那我们再加粗，再离它远一些</p><p><div class="pic-container"><div class="typecho-caption aligncenter" style="max-width: 100%"><div style="margin: 5px"><a href="https://spaces.ac.cn/attachment/1649/" title="三角形的外角和 (3).PNG"><img alt="三角形的外角和 (3)" src="https://spaces.ac.cn/usr/uploads/2012/07/269978592.png" style="max-width:100%"/></a></div><p class="typecho-caption-text">三角形的外角和 (3)</p></div></div></p><p>重复下去...最后，我们“<font color="red">一不做，二不休</font>”，干脆站到连三角形都看不清的无穷远的地方，得到</p><p><div class="pic-container"><div class="typecho-caption aligncenter" style="max-width: 100%"><div style="margin: 5px"><a href="https://spaces.ac.cn/attachment/1648/" title="三角形的外角和 (4).PNG"><img alt="三角形的外角和 (4)" src="https://spaces.ac.cn/usr/uploads/2012/07/765929506.png" style="max-width:100%"/></a></div><p class="typecho-caption-text">三角形的外角和 (4)</p></div></div></p><p><strong><font color="red">玩放大镜的知识告诉我们，放大镜能够改变长度、面积、体积，却无法改变角度的大小。所以不论我们站在多远，看到的景物缩小了，但是角度不会有变化。现在三角形已经缩小为一个点了，我们得到了什么？三个角！<u>其大小就是那三个外角</u>，它们拼合成了一个圆周！显然，它们的和为360度！所以，三角形的外角和为360度！</font></strong></p><p>妙哉！这是一种极限思想，也是一种聪明、玩闹的体现：<font color="green"><u>他要我求三角形的外角和，却没有说要我求多大的三角形的外角和，我求一个很小很小的三角形的外角和就行了，这容易多了</u></font>......</p><p>一般的多边形也可以类比这样的证明....它使数学变得有趣而美丽了。</p><p>（该思想来自“<a href="http://songshuhui.net/archives/69554" target="_blank">科学松鼠会</a>”）</p>
+<p style="color: #FF8800; margin-top: 30px; margin-bottom: 0px"><em><strong>转载到请包括本文地址：</strong><a href="https://spaces.ac.cn/archives/1652" rel="bookmark" title="求多边形外角和的绝妙方法！">https://spaces.ac.cn/archives/1652</a></em></p>
+<p style="color: #FF8800; margin-top: 0px; margin-bottom: 15px"><em><strong>更详细的转载事宜请参考：</strong></em><a href="https://spaces.ac.cn/archives/6508#%E6%96%87%E7%AB%A0%E5%A6%82%E4%BD%95%E8%BD%AC%E8%BD%BD/%E5%BC%95%E7%94%A8" rel="bookmark" title="《科学空间FAQ》">《科学空间FAQ》</a></p>
+<div id="content_tips">
+<p style="border-top: 1px solid #ddd; color: #FF8800; padding-top: 5px"><strong>如果您还有什么疑惑或建议，欢迎在下方评论区继续讨论。</strong></p>
+<p style="color: #FF8800"><strong>如果您觉得本文还不错，欢迎<a href="#share">分享</a>/<a href="#pay">打赏</a>本文。打赏并非要从中获得收益，而是希望知道科学空间获得了多少读者的真心关注。当然，如果你无视它，也不会影响你的阅读。再次表示欢迎和感谢！</strong></p>
+</div>
+<div id="pay" style="padding: 10px 0; margin: 20px auto; width: 100%; font-size:16px; text-align: center;">
+<button disable="enable" id="payButton" onclick="var qr = document.getElementById('QR'); if (qr.style.display === 'none') {qr.style.display = 'block';} else {qr.style.display = 'none'}">
+<span>打赏</span>
+</button>
+<div id="QR" style="display: none;">
+<div id="wechat" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="wechat_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/wx.png"/></a>
+<p>微信打赏</p>
+</div>
+<div id="alipay" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="alipay_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/zfb.png"/></a>
+<p>支付宝打赏</p>
+</div>
+<p><font color="red">因为网站后台对打赏并无记录，因此欢迎在打赏时候备注留言。</font>你还可以<a href="http://mail.qq.com/cgi-bin/qm_share?t=qm_mailme&amp;email=tN7d1drY3drrx8H0xcWa19vZ" target="_blank"><strong>点击这里</strong></a>或在下方评论区留言来告知你的建议或需求。</p>
+</div>
+</div>
+<div id="how_to_cite">
+<p><strong>如果您需要引用本文，请参考：</strong></p>
+<p class="cite_style">苏剑林. (Jul. 03, 2012). 《求多边形外角和的绝妙方法！ 》[Blog post]. Retrieved from <a href="https://spaces.ac.cn/archives/1652">https://spaces.ac.cn/archives/1652</a></p>
+<p class="cite_style">
+
+                    @online{kexuefm-1652,<br/>
+
+                                title={求多边形外角和的绝妙方法！},<br/>
+
+                                author={苏剑林},<br/>
+
+                                year={2012},<br/>
+
+                                month={Jul},<br/>
+
+                                url={\url{https://spaces.ac.cn/archives/1652}},<br/>
+
+                    }
+
+                    </p>
+</div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>又折腾数学公式插件了</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.8 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+ mjx-container { overflow-x: auto; max-width: 100%; }
+</style>
+<script>
+ MathJax = {
+   tex: {
+     inlineMath: [['$', '$'], ['\\(', '\\)']],
+     displayMath: [['$$', '$$'], ['\\[', '\\]']],
+     tags: 'ams'
+   },
+   svg: { fontCache: 'global' }
+ };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+
+<div class="PostContent" id="PostContent">
+<p>从2013.11.15开始，使用MathJax插件。主要原因是MathJax在兼容性方面比ASCIIMath Image Fallback Scripts做得好很多。而且从长远考虑，用MathJax也是应该的。<br/>
+官方网站：<a href="http://www.mathjax.org/" target="_blank">http://www.mathjax.org/</a></p><p>复制数学公式：<a href="http://www.mathjax.org/demos/copy-and-paste/" target="_blank">http://www.mathjax.org/demos/copy-and-paste/</a></p><p><strong>-------以下内容已经过时（写于2013.01.05）--------</strong></p><p>原来一直是使用“数学研发论坛”完善的数学公式插件来显示数学公式的，使用很简单，载入速度很快，这样一下子就用了三年了。</p><p>不过进入大学后，学习的东西越来越多，数学符号也越来越多，郭大哥的插件的不足也暴露出来了。最要命的是它居然无法显示$\hbar$，这叫我这个学习量子力学的孩子情何以堪...（不过郭大哥新版的插件已经加入了这个符号）。还有另外一个不足的地方，就是郭大哥的插件进行了大量的化简，使得数学公式的输入简单了不少，但是反而对标准的Latex代码支持不足了。久而久之，会带来一个弊端，就是迁移性不强。万一哪天这个插件无法使用了，就难以找到替代品了。考虑到这些，我写latex代码的时候总是用标准的语法而不用简化语法，后来$\hbar$的问题出来后，一下子用上了MathJax这个强大的插件（考虑过JsMath，但是发现它的行内公式显示效果不大好）。<!--more--></p><p>MathJax使用很标准的Latex语法，效果也很多样化，显示的数学公式也很漂亮。但是我还是感到一点点不足，就是它是利用自身的功能显示数学公式的，所以数学公式并不支持复制，因此不利于知识的传播（虽然我这里也没有什么知识）。另外一个就是载入速度有点慢。郭大哥改好他的插件后我也考虑换回他的插件，但又顾及到标准语法问题，一直犹豫不决......</p><p>今天我重新找回郭大哥的tex.js的原型——<a href="http://dlippman.imathas.com/asciimathtex/AMT.html" target="_blank">ASCIIMath Image Fallback Scripts</a>，发现它原来是支持标准语法的，所以眼睛一亮，立马决定修改为这个版本。期间发现了不少不兼容的地方，所以我不断修改、调试、修改、调试...其实就是一些很简单的修改，却折腾了我四五个钟，不懂代码的孩子真的伤不起...到今天下午四点，终于得出了自己一个比较满意的ASCIIMath Image Fallback Scripts了。其中特点如下：</p><p>1、使用相对标准的Latex语法显示数学公式，数学公式用蓝色突出。把Latex代码放进两个美元符号之间（行内公式）、两个双美元符号之间（独立一行显示公式）都行。<br/>
+2、支持MathML的时候（比如火狐浏览器）使用MathML显示数学公式，这时显示效果相当不错；不支持的时候调用图片，图片来自<a href="http://www.forkosh.com/mathtex.html" target="_blank">MathTex</a>，是MineTex的“大哥”，图片质量还过得去，不过比MathML差。<br/>
+3、IE本身不支持MathML，可以通过安装MathPlayer来支持MathML。不过我是在Windows 8下使用IE 10，IE装上MathPlayer后无法正常显示公式（兼容模式也不行）。其他版本IE还没有机会测试。</p><p><strong>以下是一些公式展示：</strong><br/>
+分数：<br/>
+$$\sum_{i=1}^{\infty} (\frac{1}{2})^i,\sum_{n=1}^{\infty}\frac{1}{n^2}=\frac{\pi^2}{6}$$<br/>
+根式：<br/>
+$$c=\sqrt{a^2+b^2},p= \sqrt[3]{x^2+y^2}$$（这个立方根在MathML下不能正常显示，努力修复中...）<br/>
+矩阵：<br/>
+$$\left[ \begin{array}{c c} 1&amp;2 \\ 3&amp;4 \end{array}\right],\left[ \begin{array}{c c c} a&amp;b&amp;c \\ d&amp;e&amp;f \\ g&amp;h&amp;i \end{array}\right]$$<br/>
+多行公式：<br/>
+$$\begin{eqnarray*}\nabla \times \vec{\boldsymbol{B}} - \frac{1}{c} \frac{\partial\vec{\boldsymbol{E}}}{\partial t} = \frac{4 \pi}{c} \vec{\boldsymbol{j}} \\ \nabla \cdot \vec{\boldsymbol{E}} = 4 \pi \rho \\ \nabla \times \vec{\boldsymbol{E}} + \frac{1}{c} \frac{\partial\vec{\boldsymbol{B}}}{\partial t} = \vec{\boldsymbol{0}} \\ \nabla \cdot \vec{\boldsymbol{B}} = 0 \end{eqnarray*}$$</p><p>其中MathTex官网有更多例子以及一个公式编辑器：<br/>
+<a href="http://www.forkosh.com/source_mathtex.html#examples" target="_blank">http://www.forkosh.com/source_mathtex.html#examples</a></p><p><strong>注：旧版已经失效</strong><br/>
+<a href="https://spaces.ac.cn/archives/83/" target="_blank">http://kexue.fm/archives/83/</a></p>
+<p style="color: #FF8800; margin-top: 30px; margin-bottom: 0px"><em><strong>转载到请包括本文地址：</strong><a href="https://spaces.ac.cn/archives/1866" rel="bookmark" title="又折腾数学公式插件了">https://spaces.ac.cn/archives/1866</a></em></p>
+<p style="color: #FF8800; margin-top: 0px; margin-bottom: 15px"><em><strong>更详细的转载事宜请参考：</strong></em><a href="https://spaces.ac.cn/archives/6508#%E6%96%87%E7%AB%A0%E5%A6%82%E4%BD%95%E8%BD%AC%E8%BD%BD/%E5%BC%95%E7%94%A8" rel="bookmark" title="《科学空间FAQ》">《科学空间FAQ》</a></p>
+<div id="content_tips">
+<p style="border-top: 1px solid #ddd; color: #FF8800; padding-top: 5px"><strong>如果您还有什么疑惑或建议，欢迎在下方评论区继续讨论。</strong></p>
+<p style="color: #FF8800"><strong>如果您觉得本文还不错，欢迎<a href="#share">分享</a>/<a href="#pay">打赏</a>本文。打赏并非要从中获得收益，而是希望知道科学空间获得了多少读者的真心关注。当然，如果你无视它，也不会影响你的阅读。再次表示欢迎和感谢！</strong></p>
+</div>
+<div id="pay" style="padding: 10px 0; margin: 20px auto; width: 100%; font-size:16px; text-align: center;">
+<button disable="enable" id="payButton" onclick="var qr = document.getElementById('QR'); if (qr.style.display === 'none') {qr.style.display = 'block';} else {qr.style.display = 'none'}">
+<span>打赏</span>
+</button>
+<div id="QR" style="display: none;">
+<div id="wechat" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="wechat_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/wx.png"/></a>
+<p>微信打赏</p>
+</div>
+<div id="alipay" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="alipay_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/zfb.png"/></a>
+<p>支付宝打赏</p>
+</div>
+<p><font color="red">因为网站后台对打赏并无记录，因此欢迎在打赏时候备注留言。</font>你还可以<a href="http://mail.qq.com/cgi-bin/qm_share?t=qm_mailme&amp;email=tN7d1drY3drrx8H0xcWa19vZ" target="_blank"><strong>点击这里</strong></a>或在下方评论区留言来告知你的建议或需求。</p>
+</div>
+</div>
+<div id="how_to_cite">
+<p><strong>如果您需要引用本文，请参考：</strong></p>
+<p class="cite_style">苏剑林. (Jan. 05, 2013). 《又折腾数学公式插件了 》[Blog post]. Retrieved from <a href="https://spaces.ac.cn/archives/1866">https://spaces.ac.cn/archives/1866</a></p>
+<p class="cite_style">
+
+                    @online{kexuefm-1866,<br/>
+
+                                title={又折腾数学公式插件了},<br/>
+
+                                author={苏剑林},<br/>
+
+                                year={2013},<br/>
+
+                                month={Jan},<br/>
+
+                                url={\url{https://spaces.ac.cn/archives/1866}},<br/>
+
+                    }
+
+                    </p>
+</div>
+</div>
+
+</body>
+</html>

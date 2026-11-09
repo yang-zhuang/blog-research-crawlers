@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>[欧拉数学]找出严谨的答案</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.8 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+ mjx-container { overflow-x: auto; max-width: 100%; }
+</style>
+<script>
+ MathJax = {
+   tex: {
+     inlineMath: [['$', '$'], ['\\(', '\\)']],
+     displayMath: [['$$', '$$'], ['\\[', '\\]']],
+     tags: 'ams'
+   },
+   svg: { fontCache: 'global' }
+ };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+
+<div class="PostContent" id="PostContent">
+<p>在之前的一些文章中，我们已经谈到过欧拉数学。总体上来讲，欧拉数学就是具有创造性的、直觉性的技巧和方法，这些方法能够推导出一些漂亮的结果，而方法本身却并不严密。然而，在很多情况下，严密与直觉只是一步之遥。接下来要介绍的是我上学期《数学分析》期末考的一道试题，而我解答这道题的灵感来源便是“欧拉数学”。</p><blockquote>数列${a_n}$是递增的正数列，求证：$\sum\limits_{n=1}^{\infty}\left(1-\frac{a_n}{a_{n+1}}\right)$收敛等价于${a_n}$收敛。</blockquote><p>据说参考答案给出的方法是利用数列的柯西收敛准则，我也没有仔细去看，我在探索自己的更富有直觉型的方法。这就是所谓的“I do not understand what I can not create.”。下面是我的思路。<!--more--></p><h2 id="思考">思考<a href="#思考"> #</a></h2><p>判断级数和是否收敛的一个相当有力的方法是<font color="red">积分判别法</font>，我通常会先想到这个。虽然这里没有给出具体的函数，没有办法进行积分，但是还是能够得到一些灵感的。</p><p>记$a_n \equiv a(n)$，在$a(n)$平缓变化的情况下，下列近似是相当好的：$a'(x) \sim a(x+1)-a(x)$以及$a(x)\sim a(x+1)$，因此$1-\frac{a(x)}{a(x+1)}\sim \frac{a'(x)}{a(x)}$，根据积分判别法，则有<br/>
+$$S=\sum_{n=1}^{\infty}\left(1-\frac{a_n}{a_{n+1}}\right) \sim \int_1^{+\infty} \frac{a'(x)}{a(x)}dx = \ln a(x)\big|_1^{+\infty}$$</p><p>值得注意的是，这里每一步都是不严格的，甚至有可能不成立的，但是它从另外一个角度让我们认识到了这个问题，从方法上来讲，每一步又是具有代表性的，比如<font color="red">将差分近似为导数，将求和近似为积分</font>等。最后的结果也隐约跟题目联系了以来，即$a(\infty)$存在的话，这个积分就存在了，级数和也就收敛了。</p><p><strong><font color="red">暂时撇开严谨性不谈，这个思考给我们带来的最重要的东西是：$\ln a(x)$！</font></strong></p><h2 id="充分">充分<a href="#充分"> #</a></h2><p>这即意味着$S_n \sim \ln[a(n)]$。于是我们可以考虑<br/>
+$$\ln a_{n+1} - \ln a_n = -\ln \frac{a_n}{a_{n+1}} = - \ln \left[1-\left(1-\frac{a_n}{a_{n+1}}\right)\right]$$<br/>
+并且有$-\ln(1-x)=x+\frac{x^2}{2}+\frac{x^3}{3}+...$，因此$-\ln(1-x) &gt; x$，于是可以写出<br/>
+$$\ln a_{n+1} - \ln a_n &gt; 1-\frac{a_n}{a_{n+1}}$$</p><p>利用这条不等式，就可以得到<br/>
+$$\ln a_{n+1} - \ln a_1 &gt;\sum_{i=1}^{n}(1-\frac{a_i}{a_{i+1}})$$<br/>
+这样子就证明了${a_n}$收敛就意味着级数和收敛，这就证明了<strong>充分性</strong>。</p><p>（在得到结果之前，我们并不知道我们将会证明充分性还是必要性，只有经过分析才会得出，但是不管怎样，只要有这样的一条不等式，我们就可以证明充分性或必要性之一，这就是我们的自信之一。而下面我们只要构建相反的不等式就行）</p><h2 id="必要">必要<a href="#必要"> #</a></h2><p>为了证明<strong>必要性</strong>，我们需要找出一条类似的，但是反号的不等式。从$-\ln(1-x)=x+\frac{x^2}{2}+\frac{x^3}{3}+...$可以看出，不管截断到哪里，都不会产生反号的不等式。于是我们考虑$-\ln(1-x) &lt; 2x$，这不是总是成立的，但是至少对于$x \in\left[0,\frac{1}{2}\right]$是成立的。而在$\sum\limits_{n=1}^{\infty}\left(1-\frac{a_n}{a_{n+1}}\right)$收敛的前提下，$1-\frac{a_n}{a_{n+1}}$只有有限项是大于$\frac{1}{2}$的，不然就会有矛盾。于是存在一个$N$，使得$n &gt; N$时都有$1-\frac{a_n}{a_{n+1}} \in \left(0,\frac{1}{2}\right]$，这保证了$-\ln(1-x) &lt; 2x$的适用性。即对于足够大的$n$，有<br/>
+$$\ln a_{n+1} - \ln a_n &lt; 2\left(1-\frac{a_n}{a_{n+1}}\right)$$<br/>
+接着我们就可以写出<br/>
+$$\ln a_{n+1} - \ln a_{N+1} &lt; 2 \sum_{i=N+1}^{n}\left(1-\frac{a_i}{a_{i+1}}\right)$$<br/>
+于是后者收敛也意味着前者收敛，这就证明了<strong>必要性</strong>。</p><h2 id="总结">总结<a href="#总结"> #</a></h2><p>不论如何，往多个方向多思考总是有好处的。能够想到和参考答案一样的方法是很不错的，但是我们不能局限于某种特定的方法，而是应该以自己为中心，寻找到一套属于自己的思路体系，这才算是create了答案。另外就是关于欧拉数学的，老师不会管你在草稿本上写了什么，因此在演算的时候，尽量地头脑风暴吧，尽可能联想各种方法。正所谓“他山之石，可以攻玉”。值得注意的是，这个过程不仅仅是在考试中，而是一直贯穿在我们的学习之中，这时候，“马后炮”的作用是相当大的！</p>
+<p style="color: #FF8800; margin-top: 30px; margin-bottom: 0px"><em><strong>转载到请包括本文地址：</strong><a href="https://spaces.ac.cn/archives/2059" rel="bookmark" title="[欧拉数学]找出严谨的答案">https://spaces.ac.cn/archives/2059</a></em></p>
+<p style="color: #FF8800; margin-top: 0px; margin-bottom: 15px"><em><strong>更详细的转载事宜请参考：</strong></em><a href="https://spaces.ac.cn/archives/6508#%E6%96%87%E7%AB%A0%E5%A6%82%E4%BD%95%E8%BD%AC%E8%BD%BD/%E5%BC%95%E7%94%A8" rel="bookmark" title="《科学空间FAQ》">《科学空间FAQ》</a></p>
+<div id="content_tips">
+<p style="border-top: 1px solid #ddd; color: #FF8800; padding-top: 5px"><strong>如果您还有什么疑惑或建议，欢迎在下方评论区继续讨论。</strong></p>
+<p style="color: #FF8800"><strong>如果您觉得本文还不错，欢迎<a href="#share">分享</a>/<a href="#pay">打赏</a>本文。打赏并非要从中获得收益，而是希望知道科学空间获得了多少读者的真心关注。当然，如果你无视它，也不会影响你的阅读。再次表示欢迎和感谢！</strong></p>
+</div>
+<div id="pay" style="padding: 10px 0; margin: 20px auto; width: 100%; font-size:16px; text-align: center;">
+<button disable="enable" id="payButton" onclick="var qr = document.getElementById('QR'); if (qr.style.display === 'none') {qr.style.display = 'block';} else {qr.style.display = 'none'}">
+<span>打赏</span>
+</button>
+<div id="QR" style="display: none;">
+<div id="wechat" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="wechat_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/wx.png"/></a>
+<p>微信打赏</p>
+</div>
+<div id="alipay" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="alipay_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/zfb.png"/></a>
+<p>支付宝打赏</p>
+</div>
+<p><font color="red">因为网站后台对打赏并无记录，因此欢迎在打赏时候备注留言。</font>你还可以<a href="http://mail.qq.com/cgi-bin/qm_share?t=qm_mailme&amp;email=tN7d1drY3drrx8H0xcWa19vZ" target="_blank"><strong>点击这里</strong></a>或在下方评论区留言来告知你的建议或需求。</p>
+</div>
+</div>
+<div id="how_to_cite">
+<p><strong>如果您需要引用本文，请参考：</strong></p>
+<p class="cite_style">苏剑林. (Sep. 09, 2013). 《[欧拉数学]找出严谨的答案 》[Blog post]. Retrieved from <a href="https://spaces.ac.cn/archives/2059">https://spaces.ac.cn/archives/2059</a></p>
+<p class="cite_style">
+
+                    @online{kexuefm-2059,<br/>
+
+                                title={[欧拉数学]找出严谨的答案},<br/>
+
+                                author={苏剑林},<br/>
+
+                                year={2013},<br/>
+
+                                month={Sep},<br/>
+
+                                url={\url{https://spaces.ac.cn/archives/2059}},<br/>
+
+                    }
+
+                    </p>
+</div>
+</div>
+
+</body>
+</html>

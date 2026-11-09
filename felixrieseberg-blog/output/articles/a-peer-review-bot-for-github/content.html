@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A Peer Review Bot for GitHub</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.7 -apple-system, "Segoe UI", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+ figure { margin: 16px 0; }
+ figcaption { font-size: 14px; color: #666; text-align: center; }
+</style>
+</head>
+<body>
+<div class="content gh-content" data-date="2015-07-23" data-slug="a-peer-review-bot-for-github"><!--kg-card-begin: markdown--><p>We, in Microsoft's Open Source team, occasionally write case studies to explain our work with a bit more technical depth for both external engineers as well as our fellow internal Microsoft engineers. Naturally, we don't want to embarrass ourselves. So before any case study is released, we have to get some peer reviews.</p>
+<p>Our blog is basically just a GitHub page, which means that every additional post is added to the site in the form of a pull request. Keeping track of which pull request is ready to be merged is quite tedious work, which is why we wrote a <a href="http://github.com/felixrieseberg/peer-review-bot?ref=felixrieseberg.com">Node.js-driven bot that automates the whole flow</a>.</p>
+<h2 id="maintainingaworkflowishard">Maintaining a Workflow is Hard</h2>
+<p>Managing the review workflow isn't fun. Depending on the size of your team, you probably have a bunch of pull requests in flight. If the engineering culture happens to be good, people are likely interested in collecting feedback early and often, meaning that your pull request list is a wild mix of various stages.</p>
+<p>One would assume that self-management is a good solution - and it often is. Many teams just mark unfinished pull requests with a 'WIP' in the title or a 'wip' label, which is being updated by whomever opened the pull request. Without dwelling on the reasons, let's just say that our team is highly creative and very productive, but not exactly great at being a synchronized body, so the poor souls in charge of our website and case studies had to manually check and track the status of case studies, where they are in terms of reviews, and whether or not they're ready for release.</p>
+<h2 id="automationiseasy">Automation is Easy</h2>
+<p>Instead of paying someone to constantly check all pull requests, we decided to use automation. GitHub comes with web hooks for all repositories - whenever a certain action is performed on a repository, GitHub can automatically post a JSON representation of the action to a given URL.</p>
+<p>We registered a small Node.js bot that would respond to those events with a simple checklist:</p>
+<ul>
+<li>Let's check if a new pull request was opened or a new comment was made on an existing pull request.</li>
+<li>If that's the case, the bot pulls the latest information about said pull request from GitHub.</li>
+<li>Once we got the info, we're checking if the pull request is already labeled. If it's labeled as 'no-review' or as 'peer-reviewed', we stop right away - there's nothing left to do.</li>
+<li>If we didn't already do so, we post a comment explaining the process.</li>
+<li>If other people have commented, we're checking if we received enough 'LGTM' or 'Looks good to me!' comments. If we have, we update the labels.</li>
+<li>If the bot is configured to automatically merge 'approved' pull requests, we go and ask GitHub to merge it. If the pull request isn't mergable, GitHub will naturally refuse.</li>
+</ul>
+<h4 id="letscheckoutsomecode">Let's Check Out Some Code</h4>
+<p>Under the hood, the bot is just a small Express-driven app with one endpoint: <a href="http://botaddress.com/pullrequests?ref=felixrieseberg.com">http://botaddress.com/pullrequests</a>. A GET HTTP request will check the configured repo for open pull requests, while POST HTTP requests expects a GitHub-style JSON payload and handles only pull requests mentioned in it.</p>
+<p>Using Mike de Boer's excellent GitHub Node module, we just had to <a href="https://github.com/felixrieseberg/peer-review-bot/blob/master/bot.js?ref=felixrieseberg.com">describe all the individual interactions with GitHub</a> as well as a <a href="https://github.com/felixrieseberg/peer-review-bot/blob/master/routes/pullrequest.js?ref=felixrieseberg.com">small router module describing the review flow mentioned above</a>.</p>
+<h2 id="setupyourownbot">Setup Your Own Bot!</h2>
+<p>If you too would like to require peer reviews of pull requests in your repo, you're in luck:  Before we get started, let's do some required housekeeping:</p>
+<h4 id="1creatingagithubuserforthebot">1) Creating a GitHub User for the Bot</h4>
+<p>The bot will need a GitHub user to interact with GitHub. You can just use your own account, but no good bot was ever written without a good robot pun. Head over to GitHub and create a new user, choosing from the many robots out there - Terminator, Tinman, Bender - choose wisely.</p>
+<p>While the bot works fine with a username/password combination, we recommend setting up an OAuth2 token. GitHub has API rate limits which are a little bit higher for OAuth-authenticated calls.</p>
+<h4 id="2deployingthebot">2) Deploying the Bot</h4>
+<p>If you're using Azure, setting up a bot takes about a minute. Simply head over to the <a href="http://github.com/felixrieseberg/peer-review-bot?ref=felixrieseberg.com">Peer Review Bot's repository</a> and click the 'Deploy to Azure' button. The Azure deployment wizard will automatically create a website for you; but also setup environment variables configuring the bot itself.</p>
+<p>If you're anywhere else, make sure you're running Node (at least on 0.10.x). Then, setup configuration by either directly editing <code>config.js</code> or by setting environment variables. Here are your options:</p>
+<ul>
+<li><code>user</code> User/organization owning the repository</li>
+<li><code>repo</code> Repository to watch (case-studies)</li>
+<li><code>botUser</code> Bot's GitHub username</li>
+<li><code>botPassword</code> Bot's Github password</li>
+<li><code>labelReviewed</code> Name of the label indicating enough peer reviews</li>
+<li><code>labelNeedsreview</code> Name of the label indicating missing peer reviews</li>
+<li><code>reviewsNeeded</code> Number of reviews needed</li>
+<li><code>instructionsComment</code> Comment posted by the bot when a new PR is opened - if you use <code>{reviewsNeeded}</code> in your comment, it'll automatically be replaced with the number of reviews needed</li>
+<li><code>mergeOnReview</code> (default: false) If set to true, the bot will automatically merge a PR as soon as it consideres it revieweed</li>
+<li><code>pullRequestsStatus</code> (default: open) Status of the pull requests to consider. Options are: all|open|closed</li>
+<li><code>oauth2token</code> If set, we'll use an <a href="https://help.github.com/articles/creating-an-access-token-for-command-line-use/?ref=felixrieseberg.com">OAuth token</a> instead of the username/password combination to authenticate the bot.</li>
+<li><code>excludeLabels</code> If set, the bot will automatically ignore PRs with those labels (format: <code>no-review i-hate-reviews</code>)</li>
+</ul>
+<p>If you add configuration directly to the <code>config.js</code>, please make sure to not check it into GitHub.</p>
+<p>Once configured, start the bot with <code>npm start</code> or <code>node ./bin/www</code>. Now that a robot is taking care of your peer review workflow, the humans can do something more fun!</p>
+<!--kg-card-end: markdown--></div>
+</body>
+</html>

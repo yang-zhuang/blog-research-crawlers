@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>勒贝格(Lebesgue)控制收敛定理</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.8 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+ mjx-container { overflow-x: auto; max-width: 100%; }
+</style>
+<script>
+ MathJax = {
+   tex: {
+     inlineMath: [['$', '$'], ['\\(', '\\)']],
+     displayMath: [['$$', '$$'], ['\\[', '\\]']],
+     tags: 'ams'
+   },
+   svg: { fontCache: 'global' }
+ };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+
+<div class="PostContent" id="PostContent">
+<p>实变函数中有一个勒贝格控制收敛定理，一般认为它是判断积分和取极限可交换的很好用的方法。勒贝格控制收敛定理是说，如果定义在集合$E$上的函数列$\left\{f_n(x)\right\}$满足$|f_n(x)|\leq F(x)$，而$F(x)$在$E$上可积，那么积分和取极限就可以交换，即<br/>
+$$\lim_{n\to\infty}\left(\int_E f_n (x)dx\right)=\int_E \left(\lim_{n\to\infty}f_n (x)\right)dx$$<br/>
+本文不打算谈该定理的证明，只是谈谈该定理的应用相关的话题。首先，请有兴趣的读者，做做以下题目：<br/>
+$$\lim_{n\to\infty}\left(\int_0^1 \frac{n^2 x}{1+n^4 x^4}dx\right)$$<!--more--><br/>
+前两天我把题目发在QQ上面，以及问了问我身边的同学，回应的人比较少，但还是有几位朋友尝试了一下，得到的结果是：<font color="red"><u>学了实变的同学基本上不会做这道题，没学实变、只学了基本的微积分的同学，基本上都做出来了。</u></font></p><p>这道题的做法很简单，直接把积分求出来，得到$\frac{1}{2}\arctan(n^2)$，然后取极限得到$\frac{\pi}{4}$。如果学了实变的同学，拼命去想控制函数，那么必然碰了一鼻子灰。<font color="red">任何想要交换极限和积分的尝试都是失败的，因为这个积分和取极限不可交换！</font>因此我们是否要反思一下，为什么多学了实变的朋友（尤其是刚学的），反而做不出来？因为他们就只想着控制收敛定理（或者其他相关的定理），就不会尝试最原始的方法——把算出来。学多了东西，但又太拘泥于形式，拘泥于教科书，这岂不是多学无益？</p><p>由这个控制收敛定理引伸出来的，还有一个话题，那就是<font color="red">控制函数究竟好不好找</font>（当然，这个问题是在控制函数存在的前提下讨论的）。首先，就一般的函数而言，控制函数肯定是相当难找的。但是，就我们书本或者考试上遇到的题目，如果都觉得控制函数难找，那么我觉得最有可能是学艺不精。我们上实变时，老师说过控制函数难找，但是他举的例子都太弱，根本就不能说明这一点。如果有同学听了老师这句话，就把这句话传播出来了，我觉得就不大好了。下面是一个是老师认为比较难找控制函数的例子（需要猜测，然后分段证明），而事实上这类情况都可以用直接统一的方法得到控制函数。<br/>
+$$\lim_{n\to\infty}\left(\int_0^1 \frac{n^3 x}{1+n^4 x^2}dx\right)$$</p><p>书本上是用分段讨论的，事实上，只需要利用算术-几何平均不等式，就可以找出构造函数：<br/>
+$$\begin{aligned}1+n^4 x^2&amp;=1+\frac{1}{3}n^4 x^2+\frac{1}{3}n^4 x^2+\frac{1}{3}n^4 x^2\\<br/>
+&amp;\geq 4\sqrt[4]{1\times\frac{1}{3}n^4 x^2\times\frac{1}{3}n^4 x^2\times\frac{1}{3}n^4 x^2}\\<br/>
+&amp;=4\sqrt[4]{\frac{1}{27}}n^3 x^{3/2}\geq n^3 x^{3/2}\end{aligned}$$<br/>
+所以<br/>
+$$\frac{n^3 x}{1+n^4 x^2}\leq \frac{n^3 x}{n^3 x^{3/2}} = x^{-1/2}$$<br/>
+而$x^{-1/2}$在$(0,1)$上可积。从而找到控制函数了。</p><p>该方法就是把分母拆分，然后可以用算术-几何平均不等式做成我们想要的形式了。至于怎么拆，为什么要这样拆，其实很容易发现规律，读者应该自己去发现它。而在我们遇到的一些练习题中，比较“难”的，都属于这个类型的，都可以用统一的方法处理。而如果是文章开始的题目<br/>
+$$\lim_{n\to\infty}\left(\int_0^1 \frac{n^2 x}{1+n^4 x^4}dx\right)$$<br/>
+用算术-几何平均不等式的技巧，是无法成功的。也就是说，好像这类题目，无法用均值不等式做出来，就等价于找不到控制函数？（指的是分母是多项式这个类型的~）这当然是无法普遍成立的，但好像有很微妙的关系，需要读者自己感悟了。</p><p>读者不妨利用同样的技巧，尝试一下<br/>
+$$\lim_{n\to\infty}\left(\int_0^1 \frac{(n x)^s}{1+(nx)^{s+1}}dx\right),\quad s &gt; 0$$</p><p><strong><font color="red">总的来说，本文就是想指出：将学到的东西融汇贯通，形成自己的理解方式，才算是真正学到了东西。不然拘泥于形式、拘泥于老师，那就真的应了那句本不该成立的话：多学无益。</font></strong></p>
+<p style="color: #FF8800; margin-top: 30px; margin-bottom: 0px"><em><strong>转载到请包括本文地址：</strong><a href="https://spaces.ac.cn/archives/3194" rel="bookmark" title="勒贝格(Lebesgue)控制收敛定理">https://spaces.ac.cn/archives/3194</a></em></p>
+<p style="color: #FF8800; margin-top: 0px; margin-bottom: 15px"><em><strong>更详细的转载事宜请参考：</strong></em><a href="https://spaces.ac.cn/archives/6508#%E6%96%87%E7%AB%A0%E5%A6%82%E4%BD%95%E8%BD%AC%E8%BD%BD/%E5%BC%95%E7%94%A8" rel="bookmark" title="《科学空间FAQ》">《科学空间FAQ》</a></p>
+<div id="content_tips">
+<p style="border-top: 1px solid #ddd; color: #FF8800; padding-top: 5px"><strong>如果您还有什么疑惑或建议，欢迎在下方评论区继续讨论。</strong></p>
+<p style="color: #FF8800"><strong>如果您觉得本文还不错，欢迎<a href="#share">分享</a>/<a href="#pay">打赏</a>本文。打赏并非要从中获得收益，而是希望知道科学空间获得了多少读者的真心关注。当然，如果你无视它，也不会影响你的阅读。再次表示欢迎和感谢！</strong></p>
+</div>
+<div id="pay" style="padding: 10px 0; margin: 20px auto; width: 100%; font-size:16px; text-align: center;">
+<button disable="enable" id="payButton" onclick="var qr = document.getElementById('QR'); if (qr.style.display === 'none') {qr.style.display = 'block';} else {qr.style.display = 'none'}">
+<span>打赏</span>
+</button>
+<div id="QR" style="display: none;">
+<div id="wechat" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="wechat_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/wx.png"/></a>
+<p>微信打赏</p>
+</div>
+<div id="alipay" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="alipay_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/zfb.png"/></a>
+<p>支付宝打赏</p>
+</div>
+<p><font color="red">因为网站后台对打赏并无记录，因此欢迎在打赏时候备注留言。</font>你还可以<a href="http://mail.qq.com/cgi-bin/qm_share?t=qm_mailme&amp;email=tN7d1drY3drrx8H0xcWa19vZ" target="_blank"><strong>点击这里</strong></a>或在下方评论区留言来告知你的建议或需求。</p>
+</div>
+</div>
+<div id="how_to_cite">
+<p><strong>如果您需要引用本文，请参考：</strong></p>
+<p class="cite_style">苏剑林. (Jan. 16, 2015). 《勒贝格(Lebesgue)控制收敛定理 》[Blog post]. Retrieved from <a href="https://spaces.ac.cn/archives/3194">https://spaces.ac.cn/archives/3194</a></p>
+<p class="cite_style">
+
+                    @online{kexuefm-3194,<br/>
+
+                                title={勒贝格(Lebesgue)控制收敛定理},<br/>
+
+                                author={苏剑林},<br/>
+
+                                year={2015},<br/>
+
+                                month={Jan},<br/>
+
+                                url={\url{https://spaces.ac.cn/archives/3194}},<br/>
+
+                    }
+
+                    </p>
+</div>
+</div>
+
+</body>
+</html>

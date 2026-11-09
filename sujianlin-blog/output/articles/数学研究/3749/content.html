@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>路径积分系列：1.我的毕业论文</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.8 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+ mjx-container { overflow-x: auto; max-width: 100%; }
+</style>
+<script>
+ MathJax = {
+   tex: {
+     inlineMath: [['$', '$'], ['\\(', '\\)']],
+     displayMath: [['$$', '$$'], ['\\[', '\\]']],
+     tags: 'ams'
+   },
+   svg: { fontCache: 'global' }
+ };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+
+<div class="PostContent" id="PostContent">
+<p>之前承诺过会把毕业论文共享出来，让大家批评指正，却一直偷懒没动。事实上，毕业论文的主要内容就是路径积分的一些入门级别的内容，标题为<font color="red">《随机游走、随机微分方程与偏微分方程的路径积分方法》</font>。我的摘要是这样写的：</p><blockquote><p>本文从随机游走模型出发，得到了关于随机游走模型的一般结果；然后基于随机游走模型引入了路径积分，并且通过路径积分方法，实现了随机游走、随机微分方程与抛物型微分方程的相互转化，并给出了一些计算案例.</p><p>路径积分方法是量子理论的一种形式，但实际上它可以抽象为一个有用的数学工具，本文的主要方法正是抽象后的路径积分；其次，量子力学中有一个相当典型的抛物型偏微分方程——薛定谔方程，物理学家已经对它进行了大量的研究，有众多的成果；而随机微分方程是一个微分方程的拓展，在物理、工程、金融等很多方面都有重要应用，这个领域中也有很多研究方法；最后，随机游走是一个简单而重要的模型，它是很多扩散模型的基础，而且具有容易使用计算机模拟的特性. 因此，实现三者的转化是很有意义的.</p><p>本文有一些新的内容，比如现有文献比较少研究的不对称随机游走方面、以及现有文献比较含糊的对路径积分的介绍等，可以供同好参考，希望借此方式，能够让一些读者以更简洁明了的方式理解路径积分. 但是本文主要是陈述性的，旨在在国内推广路径积分方法. 在国外，路径积分方法得到了相当的重视，它源于量子力学，但应用已经不仅仅限于量子力学，如著作[1]，因此，推广路径积分方法、增加路径积分的中文资料，是很有意义和很有必要的事情.</p><p>本文所有推导和例子均以一维为例，相应的多维问题可以类似地计算。</p></blockquote><p><!--more--></p><p>大体的内容如目录：</p><blockquote>1 随机游走<br/>
+1.1 模型简介 ................................................ 1<br/>
+1.2 非对称随机游走............................................. 2<br/>
+1.3 简化形式 ................................................ 3<br/>
+1.4 计算机模拟............................................... 3<br/>
+2 路径积分 4<br/>
+2.1 从点的概率到路径的概率 ....................................... 4<br/>
+2.2 对路径进行求和............................................. 5<br/>
+2.3 抛物方程的路径积分.......................................... 5<br/>
+2.4 从路径积分到偏微分方程 ....................................... 7<br/>
+2.5 一些算例 ................................................ 7<br/>
+2.5.1 最可能路径........................................... 7<br/>
+2.5.2 二次型作用量.......................................... 8<br/>
+2.5.3 微扰展开 ............................................ 8<br/>
+3 随机微分方程 9<br/>
+3.1 概念................................................... 9<br/>
+3.2 线性随机微分方程 ........................................... 9<br/>
+3.3 计算雅可比行列式 ........................................... 10<br/>
+3.4 路径积分方法.............................................. 12<br/>
+4 一些例子 13<br/>
+4.1 股票价格模型.............................................. 13<br/>
+5 论文综述 14<br/>
+参考文献 15</blockquote><p>不打算直接发布PDF，而是略微修改地发布在博客之中。由于博客的排版与原始的LaTeX有一定出入，因此需要花上一定的时间修改。本系列定位为<font color="blue">路径积分入门教程</font>，因此对原论文中一些不详细部分会多加说明，因此会比原论文还要详细些。但由于论文写作的时候要求比较完整，因此有些内容可能会跟博客中已有的文章重复，请读者谅解。</p><p>参考文献：</p><blockquote>[1] Hagen Kleinert;《Pah Integrals in Quantum Mechanics,Statistics,Plymer Physics,and Financial Markets》 第五版 [M]; 世界图书出版公司<br/>
+[2] Papoulis A., Pillai S.U.;《概率、随机变量与随机过程》(第 4 版)[M]; 西安交通大学出版社<br/>
+[3] Gregory F. Lawler; Random Walk and the Heat Equation[J]<br/>
+[4] Sheldon M. Ross(作者), 龚光鲁 (译者); 《随机过程》[M]; 机械工业出版社<br/>
+[5] Feynman;《量子力学与路径积分》[M]; 高等教育出版社<br/>
+[6] 侯伯元, 云国宏, 杨战营;《路径积分与量子物理导引:现代高等量子力学初步》[M]; 科学出版社<br/>
+[7] M Chaichian, A Demichev; Path Integrals in Physics: Volume I Stochastic Processes and Quantum Me-<br/>
+chanics<br/>
+[8] Carson C. Chow,Michael A. Buice; Path Integral Methods for Stochastic Di erential Equations[J]<br/>
+[9] Horacio S.Wio; APPLICATION OF PATH INTEGRATION TO STOCHASTIC PROCESSES: AN IN- TRODUCTION[J]<br/>
+[10] Belal E.Baaquie; Quantum Finance: Path Integrals and Hamiltonians for Options and Interest Rates[M];<br/>
+世界图书出版公司</blockquote>
+<p style="color: #FF8800; margin-top: 30px; margin-bottom: 0px"><em><strong>转载到请包括本文地址：</strong><a href="https://spaces.ac.cn/archives/3749" rel="bookmark" title="路径积分系列：1.我的毕业论文">https://spaces.ac.cn/archives/3749</a></em></p>
+<p style="color: #FF8800; margin-top: 0px; margin-bottom: 15px"><em><strong>更详细的转载事宜请参考：</strong></em><a href="https://spaces.ac.cn/archives/6508#%E6%96%87%E7%AB%A0%E5%A6%82%E4%BD%95%E8%BD%AC%E8%BD%BD/%E5%BC%95%E7%94%A8" rel="bookmark" title="《科学空间FAQ》">《科学空间FAQ》</a></p>
+<div id="content_tips">
+<p style="border-top: 1px solid #ddd; color: #FF8800; padding-top: 5px"><strong>如果您还有什么疑惑或建议，欢迎在下方评论区继续讨论。</strong></p>
+<p style="color: #FF8800"><strong>如果您觉得本文还不错，欢迎<a href="#share">分享</a>/<a href="#pay">打赏</a>本文。打赏并非要从中获得收益，而是希望知道科学空间获得了多少读者的真心关注。当然，如果你无视它，也不会影响你的阅读。再次表示欢迎和感谢！</strong></p>
+</div>
+<div id="pay" style="padding: 10px 0; margin: 20px auto; width: 100%; font-size:16px; text-align: center;">
+<button disable="enable" id="payButton" onclick="var qr = document.getElementById('QR'); if (qr.style.display === 'none') {qr.style.display = 'block';} else {qr.style.display = 'none'}">
+<span>打赏</span>
+</button>
+<div id="QR" style="display: none;">
+<div id="wechat" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="wechat_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/wx.png"/></a>
+<p>微信打赏</p>
+</div>
+<div id="alipay" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="alipay_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/zfb.png"/></a>
+<p>支付宝打赏</p>
+</div>
+<p><font color="red">因为网站后台对打赏并无记录，因此欢迎在打赏时候备注留言。</font>你还可以<a href="http://mail.qq.com/cgi-bin/qm_share?t=qm_mailme&amp;email=tN7d1drY3drrx8H0xcWa19vZ" target="_blank"><strong>点击这里</strong></a>或在下方评论区留言来告知你的建议或需求。</p>
+</div>
+</div>
+<div id="how_to_cite">
+<p><strong>如果您需要引用本文，请参考：</strong></p>
+<p class="cite_style">苏剑林. (May. 30, 2016). 《路径积分系列：1.我的毕业论文 》[Blog post]. Retrieved from <a href="https://spaces.ac.cn/archives/3749">https://spaces.ac.cn/archives/3749</a></p>
+<p class="cite_style">
+
+                    @online{kexuefm-3749,<br/>
+
+                                title={路径积分系列：1.我的毕业论文},<br/>
+
+                                author={苏剑林},<br/>
+
+                                year={2016},<br/>
+
+                                month={May},<br/>
+
+                                url={\url{https://spaces.ac.cn/archives/3749}},<br/>
+
+                    }
+
+                    </p>
+</div>
+</div>
+
+</body>
+</html>

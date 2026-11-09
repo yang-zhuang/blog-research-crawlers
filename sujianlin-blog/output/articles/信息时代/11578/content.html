@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>一行代码将arXiv论文翻译成中文版</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.8 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+ mjx-container { overflow-x: auto; max-width: 100%; }
+</style>
+<script>
+ MathJax = {
+   tex: {
+     inlineMath: [['$', '$'], ['\\(', '\\)']],
+     displayMath: [['$$', '$$'], ['\\[', '\\]']],
+     tags: 'ams'
+   },
+   svg: { fontCache: 'global' }
+ };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+
+<div class="PostContent" id="PostContent">
+<p>认识比较久的老读者或许都知道，笔者算是一个比较坚定的“古法编程爱好者”——至今仍不用IDE、不用代码补全、编辑器只需语法高亮即可。就连科学空间的博文，都是笔者一个个字敲的HTML源码（当然这有些历史原因），还有 <a href="https://papers.cool/" target="_blank">Cool Papers</a> 的从前端到后端的整站代码，也都是笔者手敲的。</p><p>但即便是笔者这样的“老顽固”，也不得不承认：AI Agent对某些任务来说具有无与伦比的优势——有些任务你想手写，都有种无从下手的感觉。这篇文章就介绍一个经典例子，用一行代码翻译arXiv论文。</p><h2 id="先说方法">先说方法<a href="#先说方法"> #</a></h2><p>首先在本地部署好 <a href="https://github.com/MoonshotAI/kimi-cli" target="_blank">kimi-cli</a> ，配置好使用 <a href="https://www.kimi.com/blog/kimi-k2-5.html" target="_blank">kimi-k2.5</a> ，然后还要装一个LaTeX编译环境（笔者用的是<a href="https://www.tug.org/mactex/" target="_blank">MacTeX</a>），最后从arXiv下载论文源码，解压并进入到源码，执行<!--more--></p><blockquote>kimi --print --prompt "你所在目录是一篇英文论文的latex源码，你需要做的是将论文翻译成中文版本，要求所有英文文字内容都翻译成中文，公式不变，表格、图片等只翻译必要的caption，代码框、算法框也只需翻译必要的注释，而人名不必翻译；将翻译后的新源码保存到当前目录下名为“paper_cn”的新目录中，要注意保持源码的可编译性；翻译完后要仔细检查一遍，看有没有漏翻译的章节和文件；最后，用xelatex将翻译结果重新编译成pdf，返回生成的pdf路径。如果翻译内容较多，应当开启多个subagent来并行翻译。"</blockquote><p>然后就可以等待论文翻译完成了。期间，kimi会自动分析目录结构，找到要翻译的文件，翻译完成后会尝试编译，根据编译的错误信息进一步调整翻译结果，直到编译成功得到pdf。如果你连下载源码都想省了，那么可以尝试</p><blockquote>kimi --print --prompt "从arXiv上下载id为2502.16982的论文源码，然后解压并将它翻译成中文版本，要求所有英文文字内容都翻译成中文，公式不变，表格、图片等只翻译必要的caption，代码框、算法框也只需翻译必要的注释，而人名不必翻译；将翻译后的新源码保存到解压目录下名为“paper_cn”的新目录中，要注意保持源码的可编译性；翻译完后要仔细检查一遍，看有没有漏翻译的章节和文件；最后，用xelatex将翻译结果重新编译成pdf，返回生成的pdf路径。如果翻译内容较多，应当开启多个subagent来并行翻译。"</blockquote><p>以 kimi-cli 为例，并不全是为了打广告，而是笔者就只用过 kimi-cli ，这还是因为工作的原因“顺手”测试了一下，而不是主动去寻求的AI Agent辅助，足见笔者“老古董”之本质。大家如果有其他用得顺手的AI agent，也可以自行尝试。</p><h2 id="效果对比">效果对比<a href="#效果对比"> #</a></h2><p>市面上已有的论文翻译网站，笔者认为做得最好的是“<a href="https://hjfy.top/" target="_blank">幻觉翻译（hjfy.top）</a>”，以下是kimi和hjfy分别对两篇论文进行翻译的结果：</p><blockquote><p>1、<a href="https://spaces.ac.cn/usr/uploads/2026/01/1142758176.pdf">kda_中文版_kimi.pdf</a>；</p><p>2、<a href="https://spaces.ac.cn/usr/uploads/2026/01/469767516.pdf">kda_中文版_hjfy.pdf</a>；</p><p>3、<a href="https://spaces.ac.cn/usr/uploads/2026/01/1110926489.pdf">moonlight_中文版_kimi.pdf</a>；</p><p>4、<a href="https://spaces.ac.cn/usr/uploads/2026/01/3343438015.pdf">moonlight_中文版_hjfy.pdf</a>。</p></blockquote><p>大家可以自行对比一下：<br/>
+<div class="pic-container"><div class="typecho-caption aligncenter" style="max-width: 280px"><div style="margin: 5px"><a href="https://spaces.ac.cn/usr/uploads/2026/01/2011213152.png" target="_blank" title="点击查看原图"><img alt="kda_中文版_kimi" src="https://spaces.ac.cn/usr/uploads/2026/01/2011213152.png" style="max-width: 100%"/></a></div><p class="typecho-caption-text">kda_中文版_kimi</p></div><div class="typecho-caption aligncenter" style="max-width: 280px"><div style="margin: 5px"><a href="https://spaces.ac.cn/usr/uploads/2026/01/4289780933.png" target="_blank" title="点击查看原图"><img alt="kda_中文版_hjfy" src="https://spaces.ac.cn/usr/uploads/2026/01/4289780933.png" style="max-width: 100%"/></a></div><p class="typecho-caption-text">kda_中文版_hjfy</p></div></div></p><p><div class="pic-container"><div class="typecho-caption aligncenter" style="max-width: 280px"><div style="margin: 5px"><a href="https://spaces.ac.cn/usr/uploads/2026/01/3732346381.png" target="_blank" title="点击查看原图"><img alt="moonlight_中文版_kimi" src="https://spaces.ac.cn/usr/uploads/2026/01/3732346381.png" style="max-width: 100%"/></a></div><p class="typecho-caption-text">moonlight_中文版_kimi</p></div><div class="typecho-caption aligncenter" style="max-width: 280px"><div style="margin: 5px"><a href="https://spaces.ac.cn/usr/uploads/2026/01/1916182708.png" target="_blank" title="点击查看原图"><img alt="moonlight_中文版_hjfy" src="https://spaces.ac.cn/usr/uploads/2026/01/1916182708.png" style="max-width: 100%"/></a></div><p class="typecho-caption-text">moonlight_中文版_hjfy</p></div></div></p><h2 id="多扯几句">多扯几句<a href="#多扯几句"> #</a></h2><p>关于幻觉翻译的原理，作者曾在他的知乎文章<a href="https://zhuanlan.zhihu.com/p/1905569596599169419" target="_blank">《消耗 3 亿 token，我用大模型翻译了 1 万篇 arXiv 论文》</a>上做过分享，其实朴素的想法估计大家都能想到，就是从论文的LaTeX源码出发（arXiv论文基本都有提供），抽取需要翻译的段落，逐段进行翻译。</p><p>然而，真要去实践的话，我们就会体验到那种“无从下手”的感觉，因为LaTeX是一个自由度非常高的语法，甚至于它都不只是一个文档语法，而是隐隐已经成为了一个编程工具，在这个背景下，你要想将“抽取-翻译”人工拆解为有限个步骤，是一件非常困难的事情。如作者所言，他每天仍然针对翻译出错的bad case进行修复，这是一个长期的、繁琐的、没完没了的工作。</p><p>而这些“不容易人工拆解成可枚举的步骤”的工作，正是AI Agent所擅长的！AI会自动查找和判断要翻译的文件，然后逐一进行翻译，更妙的是，它还会自动去编译，根据错误信息自行调整文档，直到编译通过为止。如果人工写规则，单就处理编译错误信息这一步就有无休止的工作，其本质难度可能不亚于重写一个LaTeX编译器，其中艰辛可想而知。</p><p>除了自动化外，用 kimi-cli 的另一个好处是翻译质量，相比逐段甚至逐句进行翻译，带有全局的上下文信息 kimi-cli 整体的翻译质量会好上不少。当然，问题也有，那就是大模型的通病——幻觉，具体表现是可能存在漏翻、错翻，如果在交互式环境下，是可以反复要求kimi检查遗漏之处，直到满意为止，但如果是错翻，那可能就没什么好办法了。此外还有速度，all in kimi-cli 会慢一些。</p><h2 id="文章小结">文章小结<a href="#文章小结"> #</a></h2><p>本文给出了用 kimi-cli 翻译arXiv论文的一个基本用法，也欢迎大家提供更完善的使用案例。</p>
+<p style="color: #FF8800; margin-top: 30px; margin-bottom: 0px"><em><strong>转载到请包括本文地址：</strong><a href="https://spaces.ac.cn/archives/11578" rel="bookmark" title="一行代码将arXiv论文翻译成中文版">https://spaces.ac.cn/archives/11578</a></em></p>
+<p style="color: #FF8800; margin-top: 0px; margin-bottom: 15px"><em><strong>更详细的转载事宜请参考：</strong></em><a href="https://spaces.ac.cn/archives/6508#%E6%96%87%E7%AB%A0%E5%A6%82%E4%BD%95%E8%BD%AC%E8%BD%BD/%E5%BC%95%E7%94%A8" rel="bookmark" title="《科学空间FAQ》">《科学空间FAQ》</a></p>
+<div id="content_tips">
+<p style="border-top: 1px solid #ddd; color: #FF8800; padding-top: 5px"><strong>如果您还有什么疑惑或建议，欢迎在下方评论区继续讨论。</strong></p>
+<p style="color: #FF8800"><strong>如果您觉得本文还不错，欢迎<a href="#share">分享</a>/<a href="#pay">打赏</a>本文。打赏并非要从中获得收益，而是希望知道科学空间获得了多少读者的真心关注。当然，如果你无视它，也不会影响你的阅读。再次表示欢迎和感谢！</strong></p>
+</div>
+<div id="pay" style="padding: 10px 0; margin: 20px auto; width: 100%; font-size:16px; text-align: center;">
+<button disable="enable" id="payButton" onclick="var qr = document.getElementById('QR'); if (qr.style.display === 'none') {qr.style.display = 'block';} else {qr.style.display = 'none'}">
+<span>打赏</span>
+</button>
+<div id="QR" style="display: none;">
+<div id="wechat" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="wechat_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/wx.png"/></a>
+<p>微信打赏</p>
+</div>
+<div id="alipay" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="alipay_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/zfb.png"/></a>
+<p>支付宝打赏</p>
+</div>
+<p><font color="red">因为网站后台对打赏并无记录，因此欢迎在打赏时候备注留言。</font>你还可以<a href="http://mail.qq.com/cgi-bin/qm_share?t=qm_mailme&amp;email=tN7d1drY3drrx8H0xcWa19vZ" target="_blank"><strong>点击这里</strong></a>或在下方评论区留言来告知你的建议或需求。</p>
+</div>
+</div>
+<div id="how_to_cite">
+<p><strong>如果您需要引用本文，请参考：</strong></p>
+<p class="cite_style">苏剑林. (Jan. 28, 2026). 《一行代码将arXiv论文翻译成中文版 》[Blog post]. Retrieved from <a href="https://spaces.ac.cn/archives/11578">https://spaces.ac.cn/archives/11578</a></p>
+<p class="cite_style">
+
+                    @online{kexuefm-11578,<br/>
+
+                                title={一行代码将arXiv论文翻译成中文版},<br/>
+
+                                author={苏剑林},<br/>
+
+                                year={2026},<br/>
+
+                                month={Jan},<br/>
+
+                                url={\url{https://spaces.ac.cn/archives/11578}},<br/>
+
+                    }
+
+                    </p>
+</div>
+</div>
+
+</body>
+</html>

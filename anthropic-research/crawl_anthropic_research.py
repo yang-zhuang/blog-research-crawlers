@@ -283,6 +283,15 @@ def main():
             for k in ("title", "date", "category"):
                 if not art.get(k) and m.get(k):
                     art[k] = m[k]
+    # 站点撤下/改版后不再出现在列表里的历史文章仍留在磁盘上，
+    # 补进 index，保证索引与 articles/ 全量一致；同时统一 slug 大小写。
+    listed = {a["slug"].lower(): a for a in articles}
+    for mp in sorted(ARTICLES_DIR.glob("*/meta.json")):
+        key = mp.parent.name.lower()
+        if key in listed:
+            listed[key]["slug"] = mp.parent.name
+        else:
+            articles.append(json.loads(mp.read_text(encoding="utf-8")))
     INDEX_PATH.write_text(
         json.dumps(articles, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"总文章数: {len(articles)} | 本次新增列表条目: {len(new_slugs)}")

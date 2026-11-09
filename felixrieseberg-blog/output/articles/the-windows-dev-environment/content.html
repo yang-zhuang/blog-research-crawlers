@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Small Windows Dev Environment</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.7 -apple-system, "Segoe UI", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+ figure { margin: 16px 0; }
+ figcaption { font-size: 14px; color: #666; text-align: center; }
+</style>
+</head>
+<body>
+<div class="content gh-content" data-date="2014-07-17" data-slug="the-windows-dev-environment"><!--kg-card-begin: markdown--><p>This is be a tremendously subjective list of tools I consider necessary for a good Windows development environment. I personally spend most of my time working with younger companies and this list includes a whole bunch of tools targeted towards developers with a Unix background.</p>
+<p>Whatever you do, keep in mind that the PowerShell is your friend. It's CMD on steroids and quite powerful - I heavily recommend it for everything.</p>
+<h2 id="basics">Basics</h2>
+<h4 id="chocolatey"><a href="http://chocolatey.org/?ref=felixrieseberg.com">Chocolatey</a></h4>
+<p>Chocolatey NuGet is a Machine Package Manager, somewhat like apt-get, but built with Windows in mind. Need to install Git? <code>cinst git</code>. Ruby? <code>cinst ruby</code>. You get the idea.</p>
+<h4 id="gowgnu"><a href="https://github.com/bmatzelle/gow?ref=felixrieseberg.com">Gow GNU</a></h4>
+<p>If you're coming from a Unix machine, you might miss commands like <code>curl</code>, <code>diff</code>, <code>grep</code> and many other. If <a href="http://www.cygwin.com/?ref=felixrieseberg.com">Cygwin</a> sounds like overkill, Gow is your friend - it's a collection of a 100+ famous Unix tools recompiled for Windows. <code>cinst Gow</code></p>
+<h4 id="sublime"><a href="http://www.sublimetext.com/?ref=felixrieseberg.com">Sublime</a></h4>
+<p>Sublime Text shouldn't need a description, but if you don't know it, it's probable the best small code editor out there. <code>cinst SublimeText3</code></p>
+<h2 id="visualstudio">Visual Studio</h2>
+<h4 id="visualstudio"><a href="http://www.visualstudio.com/?ref=felixrieseberg.com">Visual Studio</a></h4>
+<p>Visual Studio is an amazing IDE - if you spent most of your past in Eclipse or VIM, you're in for a treat. If you're a member of BizSpark, the Microsoft startup program, you can get the [Ultimate Edition of Visual Studio for free](<a href="https://msdn.microsoft.com/en-US/subscriptions/securedownloads/hh442898?ref=felixrieseberg.com#searchTerm=visual">https://msdn.microsoft.com/en-US/subscriptions/securedownloads/hh442898#searchTerm=visual</a> studio&amp;ProductFamilyId=0&amp;Languages=en&amp;PageSize=10&amp;PageIndex=0).</p>
+<h4 id="nugetpackagemanager"><a href="http://www.nuget.org/?ref=felixrieseberg.com">NuGet Package Manager</a></h4>
+<p>NuGet is the package manager for the Microsoft development platform including .NET and is the central repository for nearly all libraries, frameworks and extensions in the Windows world.</p>
+<h4 id="vsvim"><a href="http://visualstudiogallery.msdn.microsoft.com/59ca71b3-a4a3-46ca-8fe1-0e90e3f79329?ref=felixrieseberg.com">VsVIM</a></h4>
+<p>Really into VIM? This extension is a Vim Emulation layer for Visual Studio 2010 and above.  It integrates the familiar key binding experience of Vim directly into Visual Studio's editor.</p>
+<h4 id="scriptcs"><a href="http://scriptcs.net/?ref=felixrieseberg.com">ScriptCS</a></h4>
+<p>Run <code>cins scriptcs</code> and C# is suddenly a scripting language that you don't need to compile.</p>
+<h2 id="buildingforwindowswindowsphone">Building for Windows &amp; Windows Phone</h2>
+<h4 id="windows81sdk"><a href="http://msdn.microsoft.com/en-us/windows/desktop/bg162891.aspx?ref=felixrieseberg.com">Windows 8.1 SDK</a></h4>
+<p>The Windows 8.1 SDK contains headers, libraries, and tools you can use when you create apps that run on Windows operating systems, ie Windows Store and desktop apps for Windows 8.1 as well as Windows 8, Windows 7, Windows Vista, Windows Server 2012, Windows Server 2008 R2, and Windows Server 2008. Also includes is the Windows App Certification Kit 3.3 (Windows ACK) to test your app for the Windows 7, Windows 8, Windows 8.1, and Windows 8.1 Phone certification program (required for store apps).</p>
+<h4 id="windowsphone81developertools"><a href="https://dev.windows.com/en-us/develop/download-phone-sdk?ref=felixrieseberg.com">Windows Phone 8.1 Developer Tools</a></h4>
+<p>Since the main SDK for Windows Phone is part of Visual Studio, you'll be most interested in the 8.1 emulators package. The Windows Phone 8.1 Emulators package adds six emulator images to an existing installation of Visual Studio.</p>
+<h2 id="buildingforthewebthecloud">Building for the Web &amp; the Cloud</h2>
+<h4 id="webplatforminstaller"><a href="http://www.microsoft.com/web/?ref=felixrieseberg.com">Web Platform Installer</a></h4>
+<p>The Web Platform Installer is a simple portal allowing the quick &amp; dirty installation of famous open-source web stuff, most notably Node.js, PHP, MySQL (and many other). <code>cinst webpi</code></p>
+<h4 id="node"><a href="http://www.node.js.org/?ref=felixrieseberg.com">Node</a></h4>
+<p>You know Node, right? <code>cinst nodejs.install</code></p>
+<h4 id="bower"><a href="http://bower.io/?ref=felixrieseberg.com">Bower</a></h4>
+<p>Bower is a package manager for front end projects and works by fetching and installing packages from all over, taking care of hunting, finding, downloading, and saving the stuff you’re looking for. Bower keeps track of these packages in a manifest file, bower.json. It requires Node and NPM. <code>npm install bower</code></p>
+<h4 id="grunt"><a href="http://gruntjs.com/?ref=felixrieseberg.com">Grunt</a></h4>
+<p>The JavaScript Task Runner does run on Windows and requires Node and NPM.</p>
+<h4 id="yo"><a href="http://yeoman.io/?ref=felixrieseberg.com">Yo</a></h4>
+<p>Yo offers web application scaffolding, utilizing scaffolding templates we refer to as generators. You typically install yo and any generators you think you might use via npm.</p>
+<!--kg-card-end: markdown--></div>
+</body>
+</html>

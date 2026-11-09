@@ -1,0 +1,13 @@
+{
+  "slug": "codesigning-electron-apps-in-ci",
+  "url": "https://felixrieseberg.com/codesigning-electron-apps-in-ci/",
+  "title": "Code-signing Electron Apps in CI",
+  "date": "2019-12-01",
+  "read_time_min": "5",
+  "tags": [
+    "Electron",
+    "security",
+    "Windows",
+    "macOS"
+  ]
+}

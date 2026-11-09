@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>备忘：椭圆坐标与复三角函数</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.8 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+ mjx-container { overflow-x: auto; max-width: 100%; }
+</style>
+<script>
+ MathJax = {
+   tex: {
+     inlineMath: [['$', '$'], ['\\(', '\\)']],
+     displayMath: [['$$', '$$'], ['\\[', '\\]']],
+     tags: 'ams'
+   },
+   svg: { fontCache: 'global' }
+ };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+
+<div class="PostContent" id="PostContent">
+<p>椭圆坐标系是一种二维正交坐标系。与直角坐标的转换关系为<br/>
+$$\begin{aligned}x = a \cos h \mu \cos \nu \\ y = a \sin h \mu \sin \nu\end{aligned}$$</p><p>其中$(-a,0)$和$(a,0)$是两个焦点。</p><p>参看：<a href="http://zh.wikipedia.org/wiki/%E6%A9%A2%E5%9C%93%E5%9D%90%E6%A8%99%E7%B3%BB" target="_blank">http://zh.wikipedia.org/wiki/椭圆坐标系</a></p><p><div class="pic-container"><div class="typecho-caption aligncenter" style="max-width: 360px"><div style="margin: 5px"><a href="https://spaces.ac.cn/usr/uploads/2011/04/2023863032.svg" target="_blank" title="点击打开原图"><img alt="Elliptical_coordinates_grid" src="https://spaces.ac.cn/usr/uploads/2011/04/2023863032.svg" style="max-width: 100%"/></a></div><p class="typecho-caption-text">Elliptical_coordinates_grid</p></div></div><!--more--></p><p>另外，考虑$sin z$，其中$z=x +iy$，有<br/>
+$$\sin z= i \cos x \sin h y + \sin x \cos h y$$</p><p><strong>证明：</strong></p><blockquote><p>$2i sinz = e^{iz}-e^{-iz}= e^{ix-y} - e^{-ix+y}$<br/>
+$$\begin{aligned}= e^(ix-y) - e^(ix+y) + e^(ix+y) - e^(-ix+y) \\ = e^{ix} (e^{-y} - e^y) + e^y (e^{ix} - e^{-ix}) \\ = -2 e^{ix} \sin h y + 2i e^y \sin x \\ = -2 (\cos x + i \sin x) \sin h y + 2i (e^y) \sin x\end{aligned}$$</p><p>然后再乘上$-\frac{1}{2}i$：<br/>
+$$\begin{aligned}\sin z = i (\cos x + i \sin x) \sin h y + (e^y) \sin x \\ = i \cos x \sin h y - \sin x \sin h y + e^y \sin x \\ = i \cos x \sin h y - \sin x( \sin h y - e^y) \\ = i \cos x \sin h y - (\frac{e^y - e^{-y} - 2e^y}{2}) \sin x \\ = i \cos x \sin h y + (\frac{e^y + e^{-y}}{2})\sin x \\ = i \cos x \sin h y + \sin x \cos h y\end{aligned}$$</p><p>证明来源：<a href="http://au.answers.yahoo.com/question/index?qid=20100418003726AAyRTR8" target="_blank">http://au.answers.yahoo.com/question/index?qid=20100418003726AAyRTR8</a></p></blockquote><p>类似的还有<br/>
+$$\begin{aligned}\cos z= -i \sin x \sin h y + \cos x \cos h y \\ \sin h z=i \sin y \cos h x + \cos y \sin h x\end{aligned}$$<br/>
+$cosh z=i sin y sinh x + cos y cosh x$（这完全和椭圆坐标系对应起来了）</p><p>惊叹它们与椭圆坐标的相似性！</p><p>还有一点有趣的东西<br/>
+$$\begin{aligned}\sin iz=i \sin h z \\ \sin h iz=i \sin z \\ \cos iz=i \cos h z \\ \cos h iz= i \cos z \\ |\sin z|=\sqrt{\sin^2 x+\sin h^2 y} \\ |\cos z|=\sqrt{\cos^2 x+\sin h^2 y} \\ |\sin h z|=\sqrt{\sin h^2 x+\sin^2 y} \\ |\cos h z|=\sqrt{\cos h^2 x-\sin^2 y}\end{aligned}$$</p><p>参考书籍：<strong>Applied complex variables for scientists and engineers</strong></p>
+<p style="color: #FF8800; margin-top: 30px; margin-bottom: 0px"><em><strong>转载到请包括本文地址：</strong><a href="https://spaces.ac.cn/archives/1314" rel="bookmark" title="备忘：椭圆坐标与复三角函数">https://spaces.ac.cn/archives/1314</a></em></p>
+<p style="color: #FF8800; margin-top: 0px; margin-bottom: 15px"><em><strong>更详细的转载事宜请参考：</strong></em><a href="https://spaces.ac.cn/archives/6508#%E6%96%87%E7%AB%A0%E5%A6%82%E4%BD%95%E8%BD%AC%E8%BD%BD/%E5%BC%95%E7%94%A8" rel="bookmark" title="《科学空间FAQ》">《科学空间FAQ》</a></p>
+<div id="content_tips">
+<p style="border-top: 1px solid #ddd; color: #FF8800; padding-top: 5px"><strong>如果您还有什么疑惑或建议，欢迎在下方评论区继续讨论。</strong></p>
+<p style="color: #FF8800"><strong>如果您觉得本文还不错，欢迎<a href="#share">分享</a>/<a href="#pay">打赏</a>本文。打赏并非要从中获得收益，而是希望知道科学空间获得了多少读者的真心关注。当然，如果你无视它，也不会影响你的阅读。再次表示欢迎和感谢！</strong></p>
+</div>
+<div id="pay" style="padding: 10px 0; margin: 20px auto; width: 100%; font-size:16px; text-align: center;">
+<button disable="enable" id="payButton" onclick="var qr = document.getElementById('QR'); if (qr.style.display === 'none') {qr.style.display = 'block';} else {qr.style.display = 'none'}">
+<span>打赏</span>
+</button>
+<div id="QR" style="display: none;">
+<div id="wechat" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="wechat_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/wx.png"/></a>
+<p>微信打赏</p>
+</div>
+<div id="alipay" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="alipay_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/zfb.png"/></a>
+<p>支付宝打赏</p>
+</div>
+<p><font color="red">因为网站后台对打赏并无记录，因此欢迎在打赏时候备注留言。</font>你还可以<a href="http://mail.qq.com/cgi-bin/qm_share?t=qm_mailme&amp;email=tN7d1drY3drrx8H0xcWa19vZ" target="_blank"><strong>点击这里</strong></a>或在下方评论区留言来告知你的建议或需求。</p>
+</div>
+</div>
+<div id="how_to_cite">
+<p><strong>如果您需要引用本文，请参考：</strong></p>
+<p class="cite_style">苏剑林. (Apr. 10, 2011). 《备忘：椭圆坐标与复三角函数 》[Blog post]. Retrieved from <a href="https://spaces.ac.cn/archives/1314">https://spaces.ac.cn/archives/1314</a></p>
+<p class="cite_style">
+
+                    @online{kexuefm-1314,<br/>
+
+                                title={备忘：椭圆坐标与复三角函数},<br/>
+
+                                author={苏剑林},<br/>
+
+                                year={2011},<br/>
+
+                                month={Apr},<br/>
+
+                                url={\url{https://spaces.ac.cn/archives/1314}},<br/>
+
+                    }
+
+                    </p>
+</div>
+</div>
+
+</body>
+</html>

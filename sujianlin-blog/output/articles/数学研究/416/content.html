@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>函数图像旋转公式（“想当然”的教训）</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.8 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+ mjx-container { overflow-x: auto; max-width: 100%; }
+</style>
+<script>
+ MathJax = {
+   tex: {
+     inlineMath: [['$', '$'], ['\\(', '\\)']],
+     displayMath: [['$$', '$$'], ['\\[', '\\]']],
+     tags: 'ams'
+   },
+   svg: { fontCache: 'global' }
+ };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+
+<div class="PostContent" id="PostContent">
+<p><font color="red"><strong>阅读小提示：</strong>亲爱的读者，你可以选择不读这篇文章，但如果你选择了阅读，请一定要阅读完。BoJone对“半途而废”所造成的后果一概不负责任^_^。</font></p><p><div class="pic-container"><div class="typecho-caption aligncenter" style="max-width: 100%"><div style="margin: 5px"><a href="https://spaces.ac.cn/attachment/412/" title="函数图像旋转.PNG"><img alt="函数图像旋转" src="https://spaces.ac.cn/usr/uploads/2010/02/2096919062.png" style="max-width:100%"/></a></div><p class="typecho-caption-text">函数图像旋转</p></div></div></p><p><font color="blue">我们来考虑下一个旋转问题：将某一函数图像y=f(x)，绕点(p,q)逆时针旋转了θ角之后，得到的图象的解析式。</font><!--more--></p><p><font color="blue"><u><strong>首先，由于仅仅是通过了旋转，所以函数的整体图像并没有变化，因此一定也是原来的函数f</strong></u></font>，我们在原来的函数图像上随便选取一点(x,y)，对应在旋转后的图像为(x’,y’)，那么新的图像解析式应该是y’=f(x’).而且由于图像是绕(p,q)旋转的，所以(x,y)和(x’,y’) 两个点到(p,q)的距离应该相等，设这个距离为r，即$\sqrt{(x-p)^2+(y-q)^2}=r$；令(x,y)-(p,q)（这是指两个点之间的连线，下同）与<font color="blue"><u>x轴的“过(p,q)的平行线</u>”</font>所成的角为α，于是我们有：<br/>
+$\sin\alpha=\frac{y-q}{r}$，$\cos\alpha=\frac{x-p}{r}$</p><p>继而：<br/>
+$$\begin{aligned}\sin(\alpha +\theta)=\sin\alpha \cos\theta+\sin\theta \cos\alpha= \frac{y-q}{r} \cos\theta+\frac{x-p}{r}\sin\theta \\ \cos(\alpha +\theta)=\cos\alpha \cos\theta-\sin\theta \sin\alpha= \frac{x-p}{r} \cos\theta-\frac{y-q}{r}\sin\theta\end{aligned}$$</p><p>于是很显然：<br/>
+$$\begin{aligned}y' =(\frac{y-q}{r} \cos\theta+\frac{x-p}{r}\sin\theta)r+q=(y-q)\cos\theta+(x-p)\sin\theta+q \\ x' =(\frac{x-p}{r} \cos\theta-\frac{y-q}{r}\sin\theta)r+p=(x-p)\cos\theta-(y-q)\sin\theta+p\end{aligned}$$</p><p>到此，问题解决了，新函数的解析式为：<br/>
+$$(y-q)\cos\theta+(x-p)\sin\theta+q=f[(x-p)\cos\theta-(y-q)\sin\theta+p]$$</p><p>特别地，绕<u>原点</u>旋转的方程为：<br/>
+$$y \cos\theta+x \sin\theta=f(x \cos\theta-y \sin\theta)$$</p><p>例如：y=6-x，绕(0,0)逆时针旋转45°后，结果为<br/>
+$$\begin{aligned}\frac{\sqrt{2}}{2}(x+y)=6-[\frac{\sqrt{2}}{2}(x-y)] \\ x=3\sqrt{2}\end{aligned}$$</p><p><font color="red">注意，问题来了！明明是$y=3\sqrt{2}$，怎么变成了…？哈哈，大家和我一样，掉进了“陷阱”了！再仔细推敲，发现似乎有点问题；再推一下，又好像没有呀。难道…？<u>其实，问题在一开始的时候就出现了！</u></font></p><p><strong>一开始我们就设新图像的函数是f（注意划线），这是毫无根据的、而且是错误的。</strong><u><font color="green"><strong>我们已经知道了原来图像中的函数为y=f(x)，然后可以确定(x,y)与(x’,y’)之间的关系，求的是x’与y’之间的关系。正确的做法是：分别求出x、y关于x’、y’的表达式，然后代入y=f(x)，结果就是x’与y’的关系了！</strong></font></u>原来的思考过程是没有错误的，只要修改一下原来的过程，就可以得出答案了：</p><p>设β=α+θ，有<br/>
+$$\begin{aligned}\sin(\beta-\theta)=\sin\beta \cos\theta-\sin\theta \cos\beta= \frac{y'-q}{r} \cos\theta-\frac{x'-p}{r}\sin\theta \\ \cos(\beta -\theta)=\cos\beta \cos\theta+\sin\theta \sin\beta= \frac{x'-p}{r} \cos\theta+\frac{y'-q}{r}\sin\theta\end{aligned}$$</p><p>于是很显然：<br/>
+$$\begin{aligned}y =(\frac{y'-q}{r} \cos\theta-\frac{x'-p}{r}\sin\theta)r+q=(y'-q)\cos\theta-(x'-p)\sin\theta+q \\ x =(\frac{x'-p}{r} \cos\theta+\frac{y'-q}{r}\sin\theta)r+p=(x'-p)\cos\theta+(y'-q)\sin\theta+p\end{aligned}$$</p><p>代入y=f(x)，就有</p><p>到此，我们终于得出了新函数的解析式<u><font color="blue">（逆时针）</font></u>：<br/>
+$$(y-q)\cos\theta-(x-p)\sin\theta+q=f[(x-p)\cos\theta+(y-q)\sin\theta+p]$$<br/>
+要是<u><font color="blue">顺时针</font></u>旋转的话：<br/>
+$$(y-q)\cos\theta+(x-p)\sin\theta+q=f[(x-p)\cos\theta-(y-q)\sin\theta+p]$$</p><p>特别地，绕<u>原点</u>旋转的方程为：<br/>
+$y cos\theta-x sin\theta=f(x cos\theta+y sin\theta)$（逆时针）<br/>
+$y cos\theta+x sin\theta=f(x cos\theta-y sin\theta)$（顺时针）</p><p>这一次没有错误了吧？y=6-x，绕(0,0)逆时针旋转45°后，结果为<br/>
+$$\begin{aligned}\frac{\sqrt{2}}{2}(y-x)=6-[\frac{\sqrt{2}}{2}(x+y)] \\ y=3\sqrt{2}\end{aligned}$$<br/>
+费了一番周折，答案终于出来……</p><p><strong>感悟：</strong></p><p><font color="red">这时候读者明白我为什么要强调读完这篇文章的缘故了吧？并不是这篇文章特别地重要，只是如果一旦读到一半，就把公式或者方法抄了去，以后用的时候发现总是出错，那时候就不好了^_^。</font></p><p><font color="red">为什么我一开始要把读者们都引入一个“陷阱”呢？其实我相信这样的错误很多人都犯过，这篇文章描述了BoJone对这个问题的整个思考过程，从思考、错误到修正错误，错误的根源在于“想当然”、“应该是”之类的想法。要是无法冲破这个牢笼，就难以在数学、物理领域前进。这篇文章既是让自己引以为鉴，也希望读者们不要“覆前人之车”。记住：数理没有想当然！</font></p>
+<p style="color: #FF8800; margin-top: 30px; margin-bottom: 0px"><em><strong>转载到请包括本文地址：</strong><a href="https://spaces.ac.cn/archives/416" rel="bookmark" title="函数图像旋转公式（“想当然”的教训）">https://spaces.ac.cn/archives/416</a></em></p>
+<p style="color: #FF8800; margin-top: 0px; margin-bottom: 15px"><em><strong>更详细的转载事宜请参考：</strong></em><a href="https://spaces.ac.cn/archives/6508#%E6%96%87%E7%AB%A0%E5%A6%82%E4%BD%95%E8%BD%AC%E8%BD%BD/%E5%BC%95%E7%94%A8" rel="bookmark" title="《科学空间FAQ》">《科学空间FAQ》</a></p>
+<div id="content_tips">
+<p style="border-top: 1px solid #ddd; color: #FF8800; padding-top: 5px"><strong>如果您还有什么疑惑或建议，欢迎在下方评论区继续讨论。</strong></p>
+<p style="color: #FF8800"><strong>如果您觉得本文还不错，欢迎<a href="#share">分享</a>/<a href="#pay">打赏</a>本文。打赏并非要从中获得收益，而是希望知道科学空间获得了多少读者的真心关注。当然，如果你无视它，也不会影响你的阅读。再次表示欢迎和感谢！</strong></p>
+</div>
+<div id="pay" style="padding: 10px 0; margin: 20px auto; width: 100%; font-size:16px; text-align: center;">
+<button disable="enable" id="payButton" onclick="var qr = document.getElementById('QR'); if (qr.style.display === 'none') {qr.style.display = 'block';} else {qr.style.display = 'none'}">
+<span>打赏</span>
+</button>
+<div id="QR" style="display: none;">
+<div id="wechat" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="wechat_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/wx.png"/></a>
+<p>微信打赏</p>
+</div>
+<div id="alipay" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="alipay_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/zfb.png"/></a>
+<p>支付宝打赏</p>
+</div>
+<p><font color="red">因为网站后台对打赏并无记录，因此欢迎在打赏时候备注留言。</font>你还可以<a href="http://mail.qq.com/cgi-bin/qm_share?t=qm_mailme&amp;email=tN7d1drY3drrx8H0xcWa19vZ" target="_blank"><strong>点击这里</strong></a>或在下方评论区留言来告知你的建议或需求。</p>
+</div>
+</div>
+<div id="how_to_cite">
+<p><strong>如果您需要引用本文，请参考：</strong></p>
+<p class="cite_style">苏剑林. (Feb. 09, 2010). 《函数图像旋转公式（“想当然”的教训） 》[Blog post]. Retrieved from <a href="https://spaces.ac.cn/archives/416">https://spaces.ac.cn/archives/416</a></p>
+<p class="cite_style">
+
+                    @online{kexuefm-416,<br/>
+
+                                title={函数图像旋转公式（“想当然”的教训）},<br/>
+
+                                author={苏剑林},<br/>
+
+                                year={2010},<br/>
+
+                                month={Feb},<br/>
+
+                                url={\url{https://spaces.ac.cn/archives/416}},<br/>
+
+                    }
+
+                    </p>
+</div>
+</div>
+
+</body>
+</html>

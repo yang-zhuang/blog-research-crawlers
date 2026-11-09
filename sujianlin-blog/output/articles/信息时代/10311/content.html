@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>“Cool Papers + 站内搜索”的一些新尝试</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.8 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+ mjx-container { overflow-x: auto; max-width: 100%; }
+</style>
+<script>
+ MathJax = {
+   tex: {
+     inlineMath: [['$', '$'], ['\\(', '\\)']],
+     displayMath: [['$$', '$$'], ['\\[', '\\]']],
+     tags: 'ams'
+   },
+   svg: { fontCache: 'global' }
+ };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+
+<div class="PostContent" id="PostContent">
+<p>在<a href="https://spaces.ac.cn/archives/10088" target="_blank">《Cool Papers更新：简单搭建了一个站内检索系统》</a>这篇文章中，我们介绍了<a href="https://papers.cool/" target="_blank">Cool Papers</a>新增的站内搜索系统。搜索系统的目的，自然希望能够帮助用户快速找到他们需要的论文。然而，如何高效地检索到对自己有价值的结果，并不是一件简单的事情，这里边往往需要一些技巧，比如精准提炼关键词。</p><p>这时候算法的价值就体现出来了，有些步骤人工来做会比较繁琐，但用算法来却很简单。所以接下来，我们将介绍几点通过算法来提高Cool Papers的搜索和筛选论文效率的新尝试。</p><h2 id="相关论文">相关论文<a href="#相关论文"> #</a></h2><p>站内搜索背后的技术是全文检索引擎（Full-text Search Engine），简单来说，这就是一个基于关键词匹配的搜索算法，其相似度指标是<a href="https://en.wikipedia.org/wiki/Okapi_BM25" target="_blank">BM25</a>。<!--more--></p><p>既然核心是关键词，那么我们可以在关键词方面下点功夫。于是，我们根据论文的标题和摘要抽取了每篇论文的10个关键词，作为这篇论文的一个压缩表征。这些关键词的第一个用途，就是传入到站内搜索中，用来搜索该论文的相关论文，这就是每篇论文新增的“[REL]”按钮的原理。</p><p><div class="pic-container"><div class="typecho-caption aligncenter" style="max-width: 600px"><div style="margin: 5px"><a href="https://spaces.ac.cn/usr/uploads/2024/08/4271789345.jpeg" target="_blank" title="点击查看原图"><img alt="新增的[REL]按钮" src="https://spaces.ac.cn/usr/uploads/2024/08/4271789345.jpeg" style="max-width: 100%"/></a></div><p class="typecho-caption-text">新增的[REL]按钮</p></div></div></p><p>简单的测试表明，该思路确实能召回一定的相关文献的，不过由于目前抽取关键词的算法只是TF-IDF，所以效果并不是很完美。先就这样凑合用着吧，权当是给后面留下优化空间了。</p><h2 id="历史词云">历史词云<a href="#历史词云"> #</a></h2><p>论文关键的第二个用途，是将用户点击过的所有论文关键词都聚合起来，形成一个词云，可以作为用户论文偏好的一个描述。如果读者近来有用Cool Papers刷论文，那么这个词云应该已经小有规模了，因为词云的统计在前段时间已经悄悄上线了，现在可以在首页点击下方的“More”看到（Track一栏）：<br/>
+<div class="pic-container"><div class="typecho-caption aligncenter" style="max-width: 560px"><div style="margin: 5px"><a href="https://spaces.ac.cn/usr/uploads/2024/08/1695934903.png" target="_blank" title="点击查看原图"><img alt="笔者的阅读词云" src="https://spaces.ac.cn/usr/uploads/2024/08/1695934903.png" style="max-width: 100%"/></a></div><p class="typecho-caption-text">笔者的阅读词云</p></div></div></p><p>除了用户偏好描述外，词云统计未来可能还有可能用于相关论文推荐等定制化服务，这些就取决于后续的开发了，敬请大家期待，也欢迎大家多提建议。</p><h2 id="偏好排序">偏好排序<a href="#偏好排序"> #</a></h2><p>之前我们已经多次强调过，Cool Papers主要聚焦于“刷论文”，但每天新增的论文数对某些读者来说还是有点多的，他们并没有时间精力将整个列表过一遍。所以之前我们提供了按星标数排序的一个选择，读者可以只选择星标数比较多也就是相对来说比较热门的论文来阅读。</p><p>然而，星标数只能代表全体读者的一个整体偏好，它并不一定符合读者的个人偏好。所以，这次我们增加了个人偏好排序。同样在首页点击“More”按钮我们就可以看到“Prefer”栏目，在里边我们可以设置自己要关注的关键词。当然留空也可以，留空的话网站会默认从历史词云中选前20个关键词作为偏好。</p><p><div class="pic-container"><div class="typecho-caption aligncenter" style="max-width: 560px"><div style="margin: 5px"><a href="https://spaces.ac.cn/usr/uploads/2024/08/634295477.png" target="_blank" title="点击查看原图"><img alt="可以设置偏好关键词" src="https://spaces.ac.cn/usr/uploads/2024/08/634295477.png" style="max-width: 100%"/></a></div><p class="typecho-caption-text">可以设置偏好关键词</p></div></div></p><p>设置偏好关键词后，在列表页头部，我们可以看到现在多了“★”和“❤”两个符号，它们分别代表了“按星标数排序”以及“按用户偏好”排序，点击即可触发排序：<br/>
+<div class="pic-container"><div class="typecho-caption aligncenter" style="max-width: 600px"><div style="margin: 5px"><a href="https://spaces.ac.cn/usr/uploads/2024/08/1544527221.png" target="_blank" title="点击查看原图"><img alt="两种排序方式" src="https://spaces.ac.cn/usr/uploads/2024/08/1544527221.png" style="max-width: 100%"/></a></div><p class="typecho-caption-text">两种排序方式</p></div></div></p><p>这个排序的原理，还是基于站内搜索实现的，将用户偏好关键词作为query，并限定搜索范围，然后返回搜索排序结果。</p><h2 id="文章小结">文章小结<a href="#文章小结"> #</a></h2><p>本文介绍了Cool Papers新引入的若干特性，包括相关论文搜索、词云统计、用户偏好排序等，希望能提高大家刷论文的效率。特别要声明的是，以上用户偏好等数据，都是储存在用户的浏览器本地，Cool Papers并没有收集这些数据。</p>
+<p style="color: #FF8800; margin-top: 30px; margin-bottom: 0px"><em><strong>转载到请包括本文地址：</strong><a href="https://spaces.ac.cn/archives/10311" rel="bookmark" title="“Cool Papers + 站内搜索”的一些新尝试">https://spaces.ac.cn/archives/10311</a></em></p>
+<p style="color: #FF8800; margin-top: 0px; margin-bottom: 15px"><em><strong>更详细的转载事宜请参考：</strong></em><a href="https://spaces.ac.cn/archives/6508#%E6%96%87%E7%AB%A0%E5%A6%82%E4%BD%95%E8%BD%AC%E8%BD%BD/%E5%BC%95%E7%94%A8" rel="bookmark" title="《科学空间FAQ》">《科学空间FAQ》</a></p>
+<div id="content_tips">
+<p style="border-top: 1px solid #ddd; color: #FF8800; padding-top: 5px"><strong>如果您还有什么疑惑或建议，欢迎在下方评论区继续讨论。</strong></p>
+<p style="color: #FF8800"><strong>如果您觉得本文还不错，欢迎<a href="#share">分享</a>/<a href="#pay">打赏</a>本文。打赏并非要从中获得收益，而是希望知道科学空间获得了多少读者的真心关注。当然，如果你无视它，也不会影响你的阅读。再次表示欢迎和感谢！</strong></p>
+</div>
+<div id="pay" style="padding: 10px 0; margin: 20px auto; width: 100%; font-size:16px; text-align: center;">
+<button disable="enable" id="payButton" onclick="var qr = document.getElementById('QR'); if (qr.style.display === 'none') {qr.style.display = 'block';} else {qr.style.display = 'none'}">
+<span>打赏</span>
+</button>
+<div id="QR" style="display: none;">
+<div id="wechat" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="wechat_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/wx.png"/></a>
+<p>微信打赏</p>
+</div>
+<div id="alipay" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="alipay_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/zfb.png"/></a>
+<p>支付宝打赏</p>
+</div>
+<p><font color="red">因为网站后台对打赏并无记录，因此欢迎在打赏时候备注留言。</font>你还可以<a href="http://mail.qq.com/cgi-bin/qm_share?t=qm_mailme&amp;email=tN7d1drY3drrx8H0xcWa19vZ" target="_blank"><strong>点击这里</strong></a>或在下方评论区留言来告知你的建议或需求。</p>
+</div>
+</div>
+<div id="how_to_cite">
+<p><strong>如果您需要引用本文，请参考：</strong></p>
+<p class="cite_style">苏剑林. (Aug. 12, 2024). 《“Cool Papers + 站内搜索”的一些新尝试 》[Blog post]. Retrieved from <a href="https://spaces.ac.cn/archives/10311">https://spaces.ac.cn/archives/10311</a></p>
+<p class="cite_style">
+
+                    @online{kexuefm-10311,<br/>
+
+                                title={“Cool Papers + 站内搜索”的一些新尝试},<br/>
+
+                                author={苏剑林},<br/>
+
+                                year={2024},<br/>
+
+                                month={Aug},<br/>
+
+                                url={\url{https://spaces.ac.cn/archives/10311}},<br/>
+
+                    }
+
+                    </p>
+</div>
+</div>
+
+</body>
+</html>

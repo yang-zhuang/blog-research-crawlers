@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>几何的数与数的几何：超复数的浅探究</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.8 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+ mjx-container { overflow-x: auto; max-width: 100%; }
+</style>
+<script>
+ MathJax = {
+   tex: {
+     inlineMath: [['$', '$'], ['\\(', '\\)']],
+     displayMath: [['$$', '$$'], ['\\[', '\\]']],
+     tags: 'ams'
+   },
+   svg: { fontCache: 'global' }
+ };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+
+<div class="PostContent" id="PostContent">
+<p><font color="red">这也是我的期末论文之一...全文共17页，包括了四元数的构造方法，初等应用等。附录包括行列式与体积、三维旋转的描述等。使用LaTex进行写作（LaTex会让你爱上数学写作的）</font></p><p><strong>几何的数与数的几何</strong><br/>
+――超复数的浅探究</p><p><strong>摘要</strong><br/>
+今天，不论是数学还是物理的高维问题，都采用向量分析为基本工具，数学物理中难觅四元数的影子。然而在历史上，四元数的发展有着重要的意义。四元数（Quaternion）运算实际上是向量分析的“鼻祖”，向量点积和叉积的概念也首先出现在四元数的运算中，四元数的诞生还标记着非交换代数的开端。即使是现在，四元数还是计算机描述三维空间旋转问题最简单的工具。另外，作为复数的推广，四元数还为某些复数问题的一般化提供了思路。</p><p>本文把矩阵与几何适当地结合起来，利用矩阵行列式$\det (AB) =(\det A)(\det B)$这一性质得出了四元数以及更高维的超复数的生成规律，并讨论了它的一些性质以及它在描述旋转方面的应用。部分证明细节和不完善的思想放到了附录之中。<!--more--></p><p><strong>目录</strong></p><blockquote>1 背景2<br/>
+2 行列式3<br/>
+3 四元数3<br/>
+3.1 复数的定义. . . . . . . . . . . . . . . . . . . . . . . . . . . . 3<br/>
+3.2 复数与矩阵. . . . . . . . . . . . . . . . . . . . . . . . . . . . 4<br/>
+3.3 三元数. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5<br/>
+3.4 四元数. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6<br/>
+1<br/>
+1 背景2<br/>
+3.4.1 几何方法. . . . . . . . . . . . . . . . . . . . . . . . . 6<br/>
+3.4.2 代数方法. . . . . . . . . . . . . . . . . . . . . . . . . 8<br/>
+3.5 一些性质. . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9<br/>
+3.5.1 基本运算. . . . . . . . . . . . . . . . . . . . . . . . . 9<br/>
+3.5.2 空间旋转. . . . . . . . . . . . . . . . . . . . . . . . . 10<br/>
+3.5.3 非交换加法. . . . . . . . . . . . . . . . . . . . . . . . 11<br/>
+4 八元数11<br/>
+5 结束语12<br/>
+A 附录12<br/>
+A.1 行列式与体积的等价性. . . . . . . . . . . . . . . . . . . . . . 12<br/>
+A.2 矩阵描述旋转. . . . . . . . . . . . . . . . . . . . . . . . . . . 13<br/>
+A.3 改变模的定义. . . . . . . . . . . . . . . . . . . . . . . . . . . 15<br/>
+A.4 四元数微积分. . . . . . . . . . . . . . . . . . . . . . . . . . . 16<br/>
+参考文献17</blockquote><p><a href="https://spaces.ac.cn/usr/uploads/2014/01/882751415.pdf">《几何的数与数的几何：超复数的浅探究》.pdf</a></p>
+<p style="color: #FF8800; margin-top: 30px; margin-bottom: 0px"><em><strong>转载到请包括本文地址：</strong><a href="https://spaces.ac.cn/archives/2291" rel="bookmark" title="几何的数与数的几何：超复数的浅探究">https://spaces.ac.cn/archives/2291</a></em></p>
+<p style="color: #FF8800; margin-top: 0px; margin-bottom: 15px"><em><strong>更详细的转载事宜请参考：</strong></em><a href="https://spaces.ac.cn/archives/6508#%E6%96%87%E7%AB%A0%E5%A6%82%E4%BD%95%E8%BD%AC%E8%BD%BD/%E5%BC%95%E7%94%A8" rel="bookmark" title="《科学空间FAQ》">《科学空间FAQ》</a></p>
+<div id="content_tips">
+<p style="border-top: 1px solid #ddd; color: #FF8800; padding-top: 5px"><strong>如果您还有什么疑惑或建议，欢迎在下方评论区继续讨论。</strong></p>
+<p style="color: #FF8800"><strong>如果您觉得本文还不错，欢迎<a href="#share">分享</a>/<a href="#pay">打赏</a>本文。打赏并非要从中获得收益，而是希望知道科学空间获得了多少读者的真心关注。当然，如果你无视它，也不会影响你的阅读。再次表示欢迎和感谢！</strong></p>
+</div>
+<div id="pay" style="padding: 10px 0; margin: 20px auto; width: 100%; font-size:16px; text-align: center;">
+<button disable="enable" id="payButton" onclick="var qr = document.getElementById('QR'); if (qr.style.display === 'none') {qr.style.display = 'block';} else {qr.style.display = 'none'}">
+<span>打赏</span>
+</button>
+<div id="QR" style="display: none;">
+<div id="wechat" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="wechat_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/wx.png"/></a>
+<p>微信打赏</p>
+</div>
+<div id="alipay" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="alipay_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/zfb.png"/></a>
+<p>支付宝打赏</p>
+</div>
+<p><font color="red">因为网站后台对打赏并无记录，因此欢迎在打赏时候备注留言。</font>你还可以<a href="http://mail.qq.com/cgi-bin/qm_share?t=qm_mailme&amp;email=tN7d1drY3drrx8H0xcWa19vZ" target="_blank"><strong>点击这里</strong></a>或在下方评论区留言来告知你的建议或需求。</p>
+</div>
+</div>
+<div id="how_to_cite">
+<p><strong>如果您需要引用本文，请参考：</strong></p>
+<p class="cite_style">苏剑林. (Jan. 11, 2014). 《几何的数与数的几何：超复数的浅探究 》[Blog post]. Retrieved from <a href="https://spaces.ac.cn/archives/2291">https://spaces.ac.cn/archives/2291</a></p>
+<p class="cite_style">
+
+                    @online{kexuefm-2291,<br/>
+
+                                title={几何的数与数的几何：超复数的浅探究},<br/>
+
+                                author={苏剑林},<br/>
+
+                                year={2014},<br/>
+
+                                month={Jan},<br/>
+
+                                url={\url{https://spaces.ac.cn/archives/2291}},<br/>
+
+                    }
+
+                    </p>
+</div>
+</div>
+
+</body>
+</html>

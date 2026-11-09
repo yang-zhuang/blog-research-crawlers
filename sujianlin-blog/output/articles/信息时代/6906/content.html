@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>开源一版DGCNN阅读理解问答模型（Keras版）</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.8 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+ mjx-container { overflow-x: auto; max-width: 100%; }
+</style>
+<script>
+ MathJax = {
+   tex: {
+     inlineMath: [['$', '$'], ['\\(', '\\)']],
+     displayMath: [['$$', '$$'], ['\\[', '\\]']],
+     tags: 'ams'
+   },
+   svg: { fontCache: 'global' }
+ };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+
+<div class="PostContent" id="PostContent">
+<p>去年写过<a href="https://spaces.ac.cn/archives/5409" target="_blank">《基于CNN的阅读理解式问答模型：DGCNN》</a>，介绍了一个纯卷积的简单的问答模型。当时是用Tensorflow实现的，而且没有开源，这几天抽空用Keras复现了一下，决定开源。</p><h2 id="模型综述">模型综述<a href="#模型综述"> #</a></h2><p>关于DGCNN的基本介绍，这里不再赘述。本文的模型并不是之前模型的重复实现，而是有所改动，这里只介绍一下被改动的地方。</p><blockquote><p>1、这里放出的模型，线下验证集的分数大概是0.72（之前大约是0.75）；</p><p>2、本次模型以字为单位，使用笔者之前探索出来的“<a href="https://spaces.ac.cn/archives/6671#%E5%AD%97%E8%AF%8D%E6%B7%B7%E5%90%88Embedding" target="_blank">字词混合Embedding</a>”（之前是以词为单位）；</p><p>3、本次模型完全去掉了人工特征（之前用了8个人工特征）；</p><p>4、本次模型去掉了位置Embedding（之前将位置Embedding拼接到输入上）；</p><p>5、模型架构和训练细节有所微调。</p></blockquote><p><!--more--></p><p>其中，以字为单位是为了让模型的标注更灵活（避免分词错误）；去掉人工特征也增强了模型的灵活性，并且提高了预测速度；至于去掉位置Embedding，是因为测了几次发现位置Embedding并没有明显提升；其它调整，比如用了最新的<a href="https://github.com/bojone/keras_radam" target="_blank">RAdam优化器</a>进行训练，等等。</p><p>这次开放模型并没有精细追求分数的提高，只是纯粹引入一个Keras版本供大家参考，笔者相信提升空间还有不少，有兴趣的朋友自行调试即可（代码和数据集均已开放）。</p><h2 id="开源地址">开源地址<a href="#开源地址"> #</a></h2><p>Github地址：<a href="https://github.com/bojone/dgcnn_for_reading_comprehension" target="_blank">https://github.com/bojone/dgcnn_for_reading_comprehension</a><br/>
+（运行环境：Python 2.7 + Tensorflow 1.8 + Keras 2.2.4。运行环境问题勿扰，谢谢！）</p><p>词向量：<a href="https://pan.baidu.com/s/1YYE2T3f-lPyLBrJuUowAsA" target="_blank">https://pan.baidu.com/s/1YYE2T3f-lPyLBrJuUowAsA</a>，密码:5p0h</p><p>数据集：<a href="https://pan.baidu.com/s/11C21BAupOpiYWoOx23J7Mg" target="_blank">https://pan.baidu.com/s/11C21BAupOpiYWoOx23J7Mg</a>，密码:dh9w</p><p><font color="red">（数据集的开源如有不当之处，敬请来信告知，笔者会尽快删除。）</font></p><h2 id="最后的话">最后的话<a href="#最后的话"> #</a></h2><p>祝大家试用愉快，欢迎多多交流～</p>
+<p style="color: #FF8800; margin-top: 30px; margin-bottom: 0px"><em><strong>转载到请包括本文地址：</strong><a href="https://spaces.ac.cn/archives/6906" rel="bookmark" title="开源一版DGCNN阅读理解问答模型（Keras版）">https://spaces.ac.cn/archives/6906</a></em></p>
+<p style="color: #FF8800; margin-top: 0px; margin-bottom: 15px"><em><strong>更详细的转载事宜请参考：</strong></em><a href="https://spaces.ac.cn/archives/6508#%E6%96%87%E7%AB%A0%E5%A6%82%E4%BD%95%E8%BD%AC%E8%BD%BD/%E5%BC%95%E7%94%A8" rel="bookmark" title="《科学空间FAQ》">《科学空间FAQ》</a></p>
+<div id="content_tips">
+<p style="border-top: 1px solid #ddd; color: #FF8800; padding-top: 5px"><strong>如果您还有什么疑惑或建议，欢迎在下方评论区继续讨论。</strong></p>
+<p style="color: #FF8800"><strong>如果您觉得本文还不错，欢迎<a href="#share">分享</a>/<a href="#pay">打赏</a>本文。打赏并非要从中获得收益，而是希望知道科学空间获得了多少读者的真心关注。当然，如果你无视它，也不会影响你的阅读。再次表示欢迎和感谢！</strong></p>
+</div>
+<div id="pay" style="padding: 10px 0; margin: 20px auto; width: 100%; font-size:16px; text-align: center;">
+<button disable="enable" id="payButton" onclick="var qr = document.getElementById('QR'); if (qr.style.display === 'none') {qr.style.display = 'block';} else {qr.style.display = 'none'}">
+<span>打赏</span>
+</button>
+<div id="QR" style="display: none;">
+<div id="wechat" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="wechat_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/wx.png"/></a>
+<p>微信打赏</p>
+</div>
+<div id="alipay" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="alipay_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/zfb.png"/></a>
+<p>支付宝打赏</p>
+</div>
+<p><font color="red">因为网站后台对打赏并无记录，因此欢迎在打赏时候备注留言。</font>你还可以<a href="http://mail.qq.com/cgi-bin/qm_share?t=qm_mailme&amp;email=tN7d1drY3drrx8H0xcWa19vZ" target="_blank"><strong>点击这里</strong></a>或在下方评论区留言来告知你的建议或需求。</p>
+</div>
+</div>
+<div id="how_to_cite">
+<p><strong>如果您需要引用本文，请参考：</strong></p>
+<p class="cite_style">苏剑林. (Aug. 20, 2019). 《开源一版DGCNN阅读理解问答模型（Keras版） 》[Blog post]. Retrieved from <a href="https://spaces.ac.cn/archives/6906">https://spaces.ac.cn/archives/6906</a></p>
+<p class="cite_style">
+
+                    @online{kexuefm-6906,<br/>
+
+                                title={开源一版DGCNN阅读理解问答模型（Keras版）},<br/>
+
+                                author={苏剑林},<br/>
+
+                                year={2019},<br/>
+
+                                month={Aug},<br/>
+
+                                url={\url{https://spaces.ac.cn/archives/6906}},<br/>
+
+                    }
+
+                    </p>
+</div>
+</div>
+
+</body>
+</html>

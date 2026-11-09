@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>球壳内部的均匀力场</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.8 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+ mjx-container { overflow-x: auto; max-width: 100%; }
+</style>
+<script>
+ MathJax = {
+   tex: {
+     inlineMath: [['$', '$'], ['\\(', '\\)']],
+     displayMath: [['$$', '$$'], ['\\[', '\\]']],
+     tags: 'ams'
+   },
+   svg: { fontCache: 'global' }
+ };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+
+<div class="PostContent" id="PostContent">
+<p>也许不少同好已经在一些书籍上看到过这样的论述：</p><blockquote>各向同性的薄球壳，其内部任意一点所受到来自球壳的引力为0。</blockquote><p>这是一个很神奇的事情，因为这意味着这是一个均匀引力场，虽然我们在很多问题上都假设了引力场均匀，但是我们却很难知道如何构造一个真正的均匀引力场（而构造一个真正的均匀力场都分析某些问题是很有用的，例如推导一些比例系数），现在眼前就摆着一个均匀引力场了。并且利用它我们就可以计算均匀实心球内部一点所受到的引力（等于它与一个球体的引力）。而关于它的证明，当然也可以利用微积分的知识，可是我们在这里介绍一个初等的方法，相信它会使我们更加感受到物理的神奇和有趣。<!--more--></p><p><div class="pic-container"><div class="typecho-caption aligncenter" style="max-width: 100%"><div style="margin: 5px"><a href="https://spaces.ac.cn/attachment/987/" title="均匀薄球壳.PNG"><img alt="均匀薄球壳" src="https://spaces.ac.cn/usr/uploads/2010/10/405213244.png" style="max-width:100%"/></a></div><p class="typecho-caption-text">均匀薄球壳</p></div></div></p><p>如图，我们要证明A点所受到的引力之和为0。过A点可以作两个立体角很小的对顶的圆锥，化成平面图就是图中“ΔABC和ΔADE”或“ΔAGF和ΔAHI”。以前者为例，当对顶角很小时，我们可以把DE和BC部分都其视为质点处理，并且将DE和BC看成直线（注意，它们本不是一条线，而是一个凸起的圆；看成直线后他们就是一个平面上的圆）。分别计算它们对A点的引力<br/>
+$$\begin{aligned}F_{ABC}=\frac{GM_{BC}M_A}{AB^2} \\ F_{ADE}=\frac{GM_{DE}M_A}{AD^2}\end{aligned}$$<br/>
+由于密度均匀<br/>
+$$\frac{M_{BC}}{M_{DE}}=\frac{S_{BC}}{S_{DE}}=\frac{AB^2}{AD^2}$$<br/>
+代入后，我们发现<br/>
+$$F_{ABC}=F_{ADE}$$<br/>
+也就是说，这两个部分的引力抵消了。一个球壳可以做无限次这种分割，而它们的引力都相互抵消，换句话说球壳的每个点对A的引力都会有另外一个点与之抵消，于是A点所受的引力为0。</p><p>由于静电力场具有和万有引力场类似的性质（和距离平方成反比），因而不难类比到，当球壳上<strong>均匀布满同种电荷</strong>时，球壳内任意点电荷所受的静电力合力为零。这时，我们不禁产生一个疑问：电荷有正负之分，要是球壳被平均分成两半，各自都均匀地分布着等量的<strong>异种</strong>电荷，那么内部的电场是怎样的呢？</p><p>也许有朋友猜测也是匀强的，不过这样想的朋友错了。请看下图<br/>
+<div class="pic-container"><div class="typecho-caption aligncenter" style="max-width: 100%"><div style="margin: 5px"><a href="https://spaces.ac.cn/attachment/991/" title="均匀带电薄球壳.PNG"><img alt="均匀带电薄球壳" src="https://spaces.ac.cn/usr/uploads/2010/10/2755409015.png" style="max-width:100%"/></a></div><p class="typecho-caption-text">均匀带电薄球壳</p></div></div></p><p>蓝色弧和红色弧分别代表带等量的异种电荷，分析点A的受力情况，根据上面的推导方法，<font color="red">由于BC与DE两段弧（实际是两个凸圆）的静电力相互抵消，红色弧与BD弧的静电力相等，而且方向相同</font>，因此可以看成：<u><strong>A点的受力等于半球壳CE（红色弧）对A点的合力的两倍。</strong></u>要是受力均匀，那就是说半球壳CE对任意点的静电力相等，这显然不符合事实。</p>
+<p style="color: #FF8800; margin-top: 30px; margin-bottom: 0px"><em><strong>转载到请包括本文地址：</strong><a href="https://spaces.ac.cn/archives/988" rel="bookmark" title="球壳内部的均匀力场">https://spaces.ac.cn/archives/988</a></em></p>
+<p style="color: #FF8800; margin-top: 0px; margin-bottom: 15px"><em><strong>更详细的转载事宜请参考：</strong></em><a href="https://spaces.ac.cn/archives/6508#%E6%96%87%E7%AB%A0%E5%A6%82%E4%BD%95%E8%BD%AC%E8%BD%BD/%E5%BC%95%E7%94%A8" rel="bookmark" title="《科学空间FAQ》">《科学空间FAQ》</a></p>
+<div id="content_tips">
+<p style="border-top: 1px solid #ddd; color: #FF8800; padding-top: 5px"><strong>如果您还有什么疑惑或建议，欢迎在下方评论区继续讨论。</strong></p>
+<p style="color: #FF8800"><strong>如果您觉得本文还不错，欢迎<a href="#share">分享</a>/<a href="#pay">打赏</a>本文。打赏并非要从中获得收益，而是希望知道科学空间获得了多少读者的真心关注。当然，如果你无视它，也不会影响你的阅读。再次表示欢迎和感谢！</strong></p>
+</div>
+<div id="pay" style="padding: 10px 0; margin: 20px auto; width: 100%; font-size:16px; text-align: center;">
+<button disable="enable" id="payButton" onclick="var qr = document.getElementById('QR'); if (qr.style.display === 'none') {qr.style.display = 'block';} else {qr.style.display = 'none'}">
+<span>打赏</span>
+</button>
+<div id="QR" style="display: none;">
+<div id="wechat" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="wechat_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/wx.png"/></a>
+<p>微信打赏</p>
+</div>
+<div id="alipay" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="alipay_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/zfb.png"/></a>
+<p>支付宝打赏</p>
+</div>
+<p><font color="red">因为网站后台对打赏并无记录，因此欢迎在打赏时候备注留言。</font>你还可以<a href="http://mail.qq.com/cgi-bin/qm_share?t=qm_mailme&amp;email=tN7d1drY3drrx8H0xcWa19vZ" target="_blank"><strong>点击这里</strong></a>或在下方评论区留言来告知你的建议或需求。</p>
+</div>
+</div>
+<div id="how_to_cite">
+<p><strong>如果您需要引用本文，请参考：</strong></p>
+<p class="cite_style">苏剑林. (Oct. 16, 2010). 《球壳内部的均匀力场 》[Blog post]. Retrieved from <a href="https://spaces.ac.cn/archives/988">https://spaces.ac.cn/archives/988</a></p>
+<p class="cite_style">
+
+                    @online{kexuefm-988,<br/>
+
+                                title={球壳内部的均匀力场},<br/>
+
+                                author={苏剑林},<br/>
+
+                                year={2010},<br/>
+
+                                month={Oct},<br/>
+
+                                url={\url{https://spaces.ac.cn/archives/988}},<br/>
+
+                    }
+
+                    </p>
+</div>
+</div>
+
+</body>
+</html>

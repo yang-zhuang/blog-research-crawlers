@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>柯西命题：盯着它到显然成立为止！</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.8 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+ mjx-container { overflow-x: auto; max-width: 100%; }
+</style>
+<script>
+ MathJax = {
+   tex: {
+     inlineMath: [['$', '$'], ['\\(', '\\)']],
+     displayMath: [['$$', '$$'], ['\\[', '\\]']],
+     tags: 'ams'
+   },
+   svg: { fontCache: 'global' }
+ };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+
+<div class="PostContent" id="PostContent">
+<p>数学分析中数列极限部分，有一个很基本的“柯西命题”：</p><blockquote>如果$\lim_{n\to\infty} x_n=a$，则<br/>
+$$\lim_{n\to\infty}\frac{x_1+x_2+\dots+x_n}{n}=a$$</blockquote><p>本文所要谈的便是这个命题，当然还包括类似的一些题目。</p><h3 id="柯西命题的证明">柯西命题的证明<a href="#柯西命题的证明"> #</a></h3><p>柯西命题的证明并不难，只需要根据极限收敛的定义，由于$\lim_{n\to\infty} x_n=a$，所以任意给定$\varepsilon &gt; 0$，存在足够大的$N$，使得对于任意的$n &gt; N$，都有<br/>
+$$\left|x_n - a\right| &lt; \varepsilon/2\quad(\forall n &gt; N)$$<!--more--></p><p>那么，对于足够大的$n$，就有<br/>
+$$\begin{aligned}&amp;\left|\frac{x_1+x_2+\dots+x_n}{n}-a\right|\\<br/>
+=&amp;\left|\frac{(x_1-a)+(x_2-a)+\dots+(x_n-a)}{n}\right|\\<br/>
+\leq &amp;\left|\frac{(x_1-a)+(x_2-a)+\dots+(x_N-a)}{n}\right|\\<br/>
+&amp;\quad+\left|\frac{(x_{N+1}-a)}{n}\right|+\left|\frac{(x_{N+2}-a)}{n}\right|+\dots+\left|\frac{(x_{n}-a)}{n}\right|\\<br/>
+&lt; &amp; \left|\frac{(x_1-a)+(x_2-a)+\dots+(x_N-a)}{n}\right|+\frac{n-N}{n}\frac{\varepsilon}{2}\\<br/>
+&lt; &amp; \left|\frac{(x_1-a)+(x_2-a)+\dots+(x_N-a)}{n}\right|+\frac{\varepsilon}{2}\\<br/>
+\end{aligned}$$<br/>
+取足够大的$M &gt; N &gt;0$，只要$n &gt; M$，就有<br/>
+$$\left|\frac{(x_1-a)+(x_2-a)+\dots+(x_N-a)}{n}\right| &lt; \frac{\varepsilon}{2}$$<br/>
+从而<br/>
+$$\left|\frac{x_1+x_2+\dots+x_n}{n}-a\right| &lt; \varepsilon$$<br/>
+由$\varepsilon$的任意性知<br/>
+$$\lim_{n\to\infty}\frac{x_1+x_2+\dots+x_n}{n}=a$$</p><p>其实柯西命题的直观意义也很明显，它只不过告诉我们，如果一个数列是收敛的，那么它是越来越平缓的，取平均的话，就算一开始起伏很大，也可以用足够大的$n$来抹平它。</p><h3 id="一个变形">一个变形<a href="#一个变形"> #</a></h3><p>下面请读者来做一下这道题目。</p><blockquote>已知$\lim_{n\to\infty} x_n=a$，求证<br/>
+$$\lim_{n\to\infty}\frac{x_1+2 x_2+\dots+n x_n}{n^2}=\frac{1}{2}a$$</blockquote><p>请读者别那么着急动笔，盯着它，死盯着它，直到题目害怕你了而把自己把答案交出来！！</p><p>========华丽的分割线========</p><p>事实上，有了柯西命题，这道题目根本就不用证，它就是显然成立的！为什么？我们干嘛要去考虑数列$\{x_n\}$呢，我们为什么不考虑下面的数列呢？<br/>
+$$\{y_n\}={x_1, x_2, x_2, x_3, x_3, x_3, x_4, x_4, x_4, x_4, x_5,\dots}$$<br/>
+显然也有<br/>
+$$\lim_{n\to\infty} y_n =a$$<br/>
+而且<br/>
+$$\frac{1}{n^2}\sum_{k=1}^n k a_k=\frac{1}{n^2}\sum_{k=1}^{\frac{1}{2}n(n+1)} y_n=\frac{\frac{1}{2}n(n+1)}{n^2}\frac{\sum_{k=1}^{\frac{1}{2}n(n+1)}y_n}{\frac{1}{2}n(n+1)}$$<br/>
+由柯西命题立马知道最右边求和项的极限为$a$，而$\frac{\frac{1}{2}n(n+1)}{n^2}$的极限显然为$\frac{1}{2}$，所以<br/>
+$$\lim_{n\to\infty}\frac{1}{n^2}\sum_{k=1}^n k a_k=\lim_{n\to\infty}\frac{1}{n^2}\sum_{k=1}^{\frac{1}{2}n(n+1)} y_n=\frac{1}{2}a$$<br/>
+所以说，凡事换个角度看看，就可能看到意想不到的东西，有时候只要一直盯着它，就觉得显然成立了。我想，能够从不同角度认识同一个问题，才算是把问题看透吧。</p>
+<p style="color: #FF8800; margin-top: 30px; margin-bottom: 0px"><em><strong>转载到请包括本文地址：</strong><a href="https://spaces.ac.cn/archives/3272" rel="bookmark" title="柯西命题：盯着它到显然成立为止！">https://spaces.ac.cn/archives/3272</a></em></p>
+<p style="color: #FF8800; margin-top: 0px; margin-bottom: 15px"><em><strong>更详细的转载事宜请参考：</strong></em><a href="https://spaces.ac.cn/archives/6508#%E6%96%87%E7%AB%A0%E5%A6%82%E4%BD%95%E8%BD%AC%E8%BD%BD/%E5%BC%95%E7%94%A8" rel="bookmark" title="《科学空间FAQ》">《科学空间FAQ》</a></p>
+<div id="content_tips">
+<p style="border-top: 1px solid #ddd; color: #FF8800; padding-top: 5px"><strong>如果您还有什么疑惑或建议，欢迎在下方评论区继续讨论。</strong></p>
+<p style="color: #FF8800"><strong>如果您觉得本文还不错，欢迎<a href="#share">分享</a>/<a href="#pay">打赏</a>本文。打赏并非要从中获得收益，而是希望知道科学空间获得了多少读者的真心关注。当然，如果你无视它，也不会影响你的阅读。再次表示欢迎和感谢！</strong></p>
+</div>
+<div id="pay" style="padding: 10px 0; margin: 20px auto; width: 100%; font-size:16px; text-align: center;">
+<button disable="enable" id="payButton" onclick="var qr = document.getElementById('QR'); if (qr.style.display === 'none') {qr.style.display = 'block';} else {qr.style.display = 'none'}">
+<span>打赏</span>
+</button>
+<div id="QR" style="display: none;">
+<div id="wechat" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="wechat_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/wx.png"/></a>
+<p>微信打赏</p>
+</div>
+<div id="alipay" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="alipay_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/zfb.png"/></a>
+<p>支付宝打赏</p>
+</div>
+<p><font color="red">因为网站后台对打赏并无记录，因此欢迎在打赏时候备注留言。</font>你还可以<a href="http://mail.qq.com/cgi-bin/qm_share?t=qm_mailme&amp;email=tN7d1drY3drrx8H0xcWa19vZ" target="_blank"><strong>点击这里</strong></a>或在下方评论区留言来告知你的建议或需求。</p>
+</div>
+</div>
+<div id="how_to_cite">
+<p><strong>如果您需要引用本文，请参考：</strong></p>
+<p class="cite_style">苏剑林. (Apr. 19, 2015). 《柯西命题：盯着它到显然成立为止！ 》[Blog post]. Retrieved from <a href="https://spaces.ac.cn/archives/3272">https://spaces.ac.cn/archives/3272</a></p>
+<p class="cite_style">
+
+                    @online{kexuefm-3272,<br/>
+
+                                title={柯西命题：盯着它到显然成立为止！},<br/>
+
+                                author={苏剑林},<br/>
+
+                                year={2015},<br/>
+
+                                month={Apr},<br/>
+
+                                url={\url{https://spaces.ac.cn/archives/3272}},<br/>
+
+                    }
+
+                    </p>
+</div>
+</div>
+
+</body>
+</html>

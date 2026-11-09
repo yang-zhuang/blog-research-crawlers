@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>线性微分方程组：已知特解求通解</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.8 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+ mjx-container { overflow-x: auto; max-width: 100%; }
+</style>
+<script>
+ MathJax = {
+   tex: {
+     inlineMath: [['$', '$'], ['\\(', '\\)']],
+     displayMath: [['$$', '$$'], ['\\[', '\\]']],
+     tags: 'ams'
+   },
+   svg: { fontCache: 'global' }
+ };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+
+<div class="PostContent" id="PostContent">
+<blockquote>含有$n$个一阶常微分方程的一阶常微分方程组<br/>
+$$\dot{\boldsymbol{x}}=\boldsymbol{A}\boldsymbol{x}$$<br/>
+其中$\boldsymbol{x}=(x_1(t),\dots,x_n(t))^{T}$为待求函数，而$\boldsymbol{A}=(a_{ij}(t))_{n\times n}$为已知的函数矩阵。现在已知该方程组的$n-1$个线性无关的特解$\boldsymbol{x}_1,\boldsymbol{x}_2,\dots,\boldsymbol{x}_{n-1}$（解的列向量），求方程的通解。</blockquote><p>这是我的一位同学在6月5号问我的一道题目，我当时看了一下，感觉可以通过李对称的方法很容易把解构造出来，当晚就简单分析了一下，发现根据李对称的思想，由上面已知的信息确实足以把通解构造出来。但是我尝试了好几天，尝试了几何、代数等思想，都没有很好地构造出相应的正则变量出来，从而也没有写出它的显式解，于是就搁置下来了。今天再分析这道题目时，竟在无意之间构造出了让我比较满意的解来~<!--more--></p><p><strong>可行性分析</strong></p><p><strong><font color="red">（没有了解李对称的读者可以直接跳过这部分）</font></strong></p><p>我们来分析该方程组所拥有的对称，首先，这是一道线性方程组，一个最基本的无穷小生成元是<br/>
+$$X=\boldsymbol{x}\frac{\partial}{\partial \boldsymbol{x}}$$<br/>
+由于已经知道$n-1$个特解，根据叠加原理，该方程组还有对称<br/>
+$$X_i=\boldsymbol{x}_i\frac{\partial}{\partial \boldsymbol{x}}$$<br/>
+这样我们已经拥有了这个常微分方程组的$n$个对称，并且检验发现这$n$个无穷小生成元正好构成了$n$维可解李代数，从而从这些条件出发，求解这个方程组的通解在理论上是可行的。但是适当的变换却不好找。</p><p><strong>求解过程</strong></p><p>什么样的变换才适合呢？笔者今天发现下面的过程有助于化简原问题。设$\boldsymbol{\xi}$是任意一个与$\boldsymbol{x}_1,\dots,\boldsymbol{x}_{n-1}$线性无关的列向量（它可以是常向量，也可以是$t$的函数），考虑变换<br/>
+$$\boldsymbol{x}=[\boldsymbol{x}_1,\dots,\boldsymbol{x}_{n-1},\boldsymbol{\xi}]\boldsymbol{u}$$<br/>
+代入原方程<br/>
+$$\begin{aligned}<br/>
+\dot{\boldsymbol{x}}&amp; =[\dot{\boldsymbol{x}}_1,\dots,\dot{\boldsymbol{x}}_{n-1},\dot{\boldsymbol{\xi}}]\boldsymbol{u}+[\boldsymbol{x}_1,\dots,\boldsymbol{x}_{n-1},\boldsymbol{\xi}]\dot{\boldsymbol{u}} \\<br/>
+&amp;=\boldsymbol{A}[\boldsymbol{x}_1,\dots,\boldsymbol{x}_{n-1},\boldsymbol{\xi}]\boldsymbol{u}\\<br/>
+&amp;=[\boldsymbol{A}\boldsymbol{x}_1,\dots,\boldsymbol{A}\boldsymbol{x}_{n-1},\boldsymbol{A}\boldsymbol{\xi}]\boldsymbol{u}\\<br/>
+&amp;=[\dot{\boldsymbol{x}}_1,\dots,\dot{\boldsymbol{x}}_{n-1},\boldsymbol{A}\boldsymbol{\xi}]\boldsymbol{u}\end{aligned}$$<br/>
+所以<br/>
+$$\begin{aligned}\dot{\boldsymbol{u}} &amp;=[\boldsymbol{x}_1,\dots,\boldsymbol{x}_{n-1},\boldsymbol{\xi}]^{-1}[\boldsymbol{0},\dots,\boldsymbol{0},\boldsymbol{A}\boldsymbol{\xi}-\dot{\boldsymbol{\xi}}]\boldsymbol{u}\\<br/>
+&amp;=[\boldsymbol{x}_1,\dots,\boldsymbol{x}_{n-1},\boldsymbol{\xi}]^{-1}\left(\boldsymbol{A}\boldsymbol{\xi}-\dot{\boldsymbol{\xi}}\right)u_n<br/>
+\end{aligned}$$<br/>
+注意到右边只含有$u_n$和$t$，若记<br/>
+$$[\boldsymbol{x}_1,\dots,\boldsymbol{x}_{n-1},\boldsymbol{\xi}]^{-1}\left(\boldsymbol{A}\boldsymbol{\xi}-\dot{\boldsymbol{\xi}}\right)=\boldsymbol{\eta}=(\eta_1,\eta_2,\dots,\eta_n)^T$$<br/>
+那么<br/>
+$$\begin{aligned}<br/>
+\dot{u}_n&amp;=\eta_n u_n\\<br/>
+\dot{u}_{n-1}&amp;=\eta_{n-1} u_n\\<br/>
+\dot{u}_{n-2}&amp;=\eta_{n-2} u_n\\<br/>
+&amp;\dots\\<br/>
+\dot{u}_1&amp;=\eta_1 u_n<br/>
+\end{aligned}$$<br/>
+积分之，即得原方程的通解。这分两种情况，第一种是易知$u_n\equiv 0$是上述方程组的一个解，继而解得$u_i=c_i,\quad i=1,2,\dots,n-1$，这将得到原来的$n-1$个特解。第二种情况是直接积分得<br/>
+$$u_n=\exp\left(\int \eta_n(t)dt\right)$$<br/>
+从而可以逐步积分<br/>
+$$u_i=\int \eta_i(t)\exp\left(\int \eta_n(t)dt\right)dt,\quad i=1,2,\dots,n-1$$<br/>
+这将导致与前$n-1$个特解线性无关的新解。（为什么一定线性无关？或者这样理解吧，我每求一个$u_i$，都需要积分一次，每次积分都带有一个独立常数，于是各$u_i$共带有$n$个独立常数！因此我这样求出来的是通解！！通解自然包含部分特解以及新的线性无关的解。）</p><p><strong>结果分析</strong></p><p>由于$\boldsymbol{\xi}$向量的选取是任意的，我们可以根据易知特解的情况选择使得求解尽可能简单的$\boldsymbol{\xi}$。当然，在大多数情况下，我们可以选取<br/>
+$$\boldsymbol{\xi}=(\underbrace {0, \cdots ,0}_{n - 1\text{个}},1)^T$$<br/>
+此时，我们发现<br/>
+$$\boldsymbol{A}\boldsymbol{\xi}=(a_{1n},a_{2n},\dots,a_{nn})^T$$<br/>
+也就是只有最后一列保留了下来，于是从$\dot{\boldsymbol{u}} =[\boldsymbol{x}_1,\dots,\boldsymbol{x}_{n-1},\boldsymbol{\xi}]^{-1}[\boldsymbol{0},\dots,\boldsymbol{0},\boldsymbol{A}\boldsymbol{\xi}-\dot{\boldsymbol{\xi}}]\boldsymbol{u}$可以看出，在已知$n-1$个特解的前提下，矩阵$\boldsymbol{A}$的大部分信息是多余的。同时，这也表明$\boldsymbol{A}$中每一列所含的信息都是相等的。</p><p><strong>简单例子</strong></p><p>假设已知微分方程<br/>
+$$\ddot{x}+a(t)\dot{x}+b(t)x=0$$<br/>
+的一个非零特解$x=\phi(t)$，求该方程的通解。我们将上述方程改写成一阶方程组<br/>
+$$\frac{d}{{dt}}\left( {\begin{array}{\cdot {20}{c}}<br/>
+x_1\\<br/>
+x_2<br/>
+\end{array}} \right) = \left[ {\begin{array}{\cdot {20}{c}}<br/>
+0&amp;1\\<br/>
+{ - b}&amp;{ - a}<br/>
+\end{array}} \right]\left( {\begin{array}{\cdot {20}{c}}<br/>
+x_1\\<br/>
+x_2<br/>
+\end{array}} \right)$$<br/>
+特解是$[x_1,x_2]=[\phi(t),\phi'(t)]$，作变换<br/>
+$$\left( {\begin{array}{\cdot {20}{c}}<br/>
+x_1\\<br/>
+x_2<br/>
+\end{array}} \right) = \left[ {\begin{array}{\cdot {20}{c}}<br/>
+\phi &amp;0\\<br/>
+\phi' &amp;1<br/>
+\end{array}} \right]\left( {\begin{array}{\cdot {20}{c}}<br/>
+u_1\\<br/>
+u_2<br/>
+\end{array}} \right)$$<br/>
+因为$\dot{\boldsymbol{u}} =[\boldsymbol{x}_1,\dots,\boldsymbol{x}_{n-1},\boldsymbol{\xi}]^{-1}[\boldsymbol{0},\dots,\boldsymbol{0},\boldsymbol{A}\boldsymbol{\xi}-\dot{\boldsymbol{\xi}}]\boldsymbol{u}$，所以<br/>
+$$\frac{d}{dt}\left( {\begin{array}{\cdot {20}{c}}<br/>
+u_1\\<br/>
+u_2<br/>
+\end{array}} \right)=\left[ {\begin{array}{\cdot {20}{c}}<br/>
+\phi &amp;0\\<br/>
+\phi' &amp;1<br/>
+\end{array}} \right]^{-1}\left[ {\begin{array}{\cdot {20}{c}}<br/>
+0 &amp;1\\<br/>
+0 &amp;-a<br/>
+\end{array}} \right]\left( {\begin{array}{\cdot {20}{c}}<br/>
+u_1\\<br/>
+u_2<br/>
+\end{array}} \right)$$<br/>
+即<br/>
+$$\frac{d}{dt}\left( {\begin{array}{\cdot {20}{c}}<br/>
+u_1\\<br/>
+u_2<br/>
+\end{array}} \right)=\left[ {\begin{array}{\cdot {20}{c}}<br/>
+0 &amp;1/\phi\\<br/>
+0 &amp;-a-\phi'/\phi<br/>
+\end{array}} \right]\left( {\begin{array}{\cdot {20}{c}}<br/>
+u_1\\<br/>
+u_2<br/>
+\end{array}} \right)$$<br/>
+解得<br/>
+$$\begin{aligned}<br/>
+u_2&amp;=\frac{\exp\left(-\int a dt\right)}{\phi}\\<br/>
+u_1&amp;=\int\frac{u_2}{\phi} dt=\int\frac{\exp\left(-\int a dt\right)}{\phi^2}dt\\<br/>
+x=x_1&amp;=\phi u_1=\phi\int\frac{\exp\left(-\int a dt\right)}{\phi^2}dt<br/>
+\end{aligned}$$</p>
+<p style="color: #FF8800; margin-top: 30px; margin-bottom: 0px"><em><strong>转载到请包括本文地址：</strong><a href="https://spaces.ac.cn/archives/2644" rel="bookmark" title="线性微分方程组：已知特解求通解">https://spaces.ac.cn/archives/2644</a></em></p>
+<p style="color: #FF8800; margin-top: 0px; margin-bottom: 15px"><em><strong>更详细的转载事宜请参考：</strong></em><a href="https://spaces.ac.cn/archives/6508#%E6%96%87%E7%AB%A0%E5%A6%82%E4%BD%95%E8%BD%AC%E8%BD%BD/%E5%BC%95%E7%94%A8" rel="bookmark" title="《科学空间FAQ》">《科学空间FAQ》</a></p>
+<div id="content_tips">
+<p style="border-top: 1px solid #ddd; color: #FF8800; padding-top: 5px"><strong>如果您还有什么疑惑或建议，欢迎在下方评论区继续讨论。</strong></p>
+<p style="color: #FF8800"><strong>如果您觉得本文还不错，欢迎<a href="#share">分享</a>/<a href="#pay">打赏</a>本文。打赏并非要从中获得收益，而是希望知道科学空间获得了多少读者的真心关注。当然，如果你无视它，也不会影响你的阅读。再次表示欢迎和感谢！</strong></p>
+</div>
+<div id="pay" style="padding: 10px 0; margin: 20px auto; width: 100%; font-size:16px; text-align: center;">
+<button disable="enable" id="payButton" onclick="var qr = document.getElementById('QR'); if (qr.style.display === 'none') {qr.style.display = 'block';} else {qr.style.display = 'none'}">
+<span>打赏</span>
+</button>
+<div id="QR" style="display: none;">
+<div id="wechat" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="wechat_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/wx.png"/></a>
+<p>微信打赏</p>
+</div>
+<div id="alipay" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="alipay_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/zfb.png"/></a>
+<p>支付宝打赏</p>
+</div>
+<p><font color="red">因为网站后台对打赏并无记录，因此欢迎在打赏时候备注留言。</font>你还可以<a href="http://mail.qq.com/cgi-bin/qm_share?t=qm_mailme&amp;email=tN7d1drY3drrx8H0xcWa19vZ" target="_blank"><strong>点击这里</strong></a>或在下方评论区留言来告知你的建议或需求。</p>
+</div>
+</div>
+<div id="how_to_cite">
+<p><strong>如果您需要引用本文，请参考：</strong></p>
+<p class="cite_style">苏剑林. (Jun. 18, 2014). 《线性微分方程组：已知特解求通解 》[Blog post]. Retrieved from <a href="https://spaces.ac.cn/archives/2644">https://spaces.ac.cn/archives/2644</a></p>
+<p class="cite_style">
+
+                    @online{kexuefm-2644,<br/>
+
+                                title={线性微分方程组：已知特解求通解},<br/>
+
+                                author={苏剑林},<br/>
+
+                                year={2014},<br/>
+
+                                month={Jun},<br/>
+
+                                url={\url{https://spaces.ac.cn/archives/2644}},<br/>
+
+                    }
+
+                    </p>
+</div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Windows 8: Displaying a clock on Live Tiles</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.7 -apple-system, "Segoe UI", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+ figure { margin: 16px 0; }
+ figcaption { font-size: 14px; color: #666; text-align: center; }
+</style>
+</head>
+<body>
+<div class="content gh-content" data-date="2012-12-22" data-slug="windows-8-displaying-a-clock-on-live-tiles"><!--kg-card-begin: markdown--><p>The application life cycle imposed upon developers by Windows 8 can be tricky. An app can only execute code while being in the visible foreground, with background tasks being the only exception. Those tasks have extremely limited resources, but are in addition to that not allowed to run at the developers discretion. A task has to be registered using one of the available triggers – for instance when Internet becomes available, an SMS message has been received or when a time zone change happens on the device used. A scenario that requires a background task to run in a timed and repeating manner is quite tricky: If the app is not put on the lock screen, a background task is only allowed to run every two hours. In addition, the only available timed trigger is the MaintenanceTrigger, which is only executed when the device is connected to AC power. Should the user put your app on the lock screen, the TimeTrigger can be used, which is probably exactly what you are looking for – could the trigger execute more frequently than every 15 minutes. Since it cannot, how can one do something as outlandish as putting a clock on a live tile?</p>
+<p>While the solution to this problem might seem like a hack, it is merely a crafty best practice solution. While we have a quite rigid constraints for the frequency of our code execution, we can schedule notifications that are delivered whenever we deem it appropriate – and we can schedule a whopping 4096 of them.</p>
+<h2 id="thecode">The Code</h2>
+<p>The solution is thus quite simple. My app “<a href="http://apps.microsoft.com/windows/en-us/app/awesome-world-time/c8e6b293-84e5-48c8-915a-4b5518c7ebb7?ref=felixrieseberg.com">Awesome World Time</a>” first asks the user whether it can be added to the lock screen. This dialog is completely managed by Windows and simply has to be called. Windows will also make sure that the user is not asked too often should he choose to decline my request.</p>
+<pre><code>function manageBackgroundTile() {
+	Windows.ApplicationModel.Background.BackgroundExecutionManager.requestAccessAsync().done(
+			function (e) {
+				if (e == 2) {
+					globalSettings.backgroundTask = BackgroundTasks.RegisterBackgroundTask("TileUpdater");
+				} else {
+					console.log("Background Lock Screen access denied")
+				}
+			});
+	}
+</code></pre>
+<p>If the user accepts, I ask my controller for background tasks to register a timed background task, set to run at every 45 minutes under the condition that a user is present. Of course, before registering this task, one should check whether a task has already been registered and act accordingly.</p>
+<pre><code>function RegisterBackgroundTask(name) {
+
+	// Check for existing registrations of this background task.
+	var background = Windows.ApplicationModel.Background;
+
+	if (background.BackgroundTaskRegistration.allTasks.size &amp;gt; 0) {
+
+		var iter = background.BackgroundTaskRegistration.allTasks.first();
+		var hascur = iter.hasCurrent;
+
+		while (hascur) {
+			var cur = iter.current.value;
+			if (cur.name === name) {
+				cur.unregister(true);
+				console.log("Task unregistered");
+			};
+			hascur = iter.moveNext();
+		}
+	}
+
+	// Register the background task.
+	var builder = new Windows.ApplicationModel.Background.BackgroundTaskBuilder();
+
+	builder.name = name;
+	builder.taskEntryPoint = "js\backgroundTileUpdater.js";
+
+	var hourlyTrigger = new Windows.ApplicationModel.Background.TimeTrigger(45, false);
+	var userCondition = new Windows.ApplicationModel.Background.SystemCondition(Windows.ApplicationModel.Background.SystemConditionType.userPresent);
+
+	builder.setTrigger(hourlyTrigger);
+	builder.addCondition(userCondition)
+
+	var accessStatus = Windows.ApplicationModel.Background.BackgroundExecutionManager.getAccessStatus();
+	var task = builder.register();
+	console.log("Task registered");
+
+	return task;
+
+}
+</code></pre>
+<p>The task itself consists of a simple iteration: It asks for every secondary tile pinned to the start screen, deletes all already scheduled notifications and creates two hours of notifications in advance – with each notification being active for exactly one minute. To keep this code clean and not too specific to its task, I removed all code used to do time zone magic.</p>
+<pre><code>(function () {
+    "use strict";
+
+    var cancel = false,
+        progress = 0,
+        backgroundTaskInstance = Windows.UI.WebUI.WebUIBackgroundTaskInstance.current,
+        notifications = Windows.UI.Notifications;
+
+    console.log("Background " + backgroundTaskInstance.task.name + " Starting...");
+
+    // Associate a cancellation handler with the background task.
+    function onCanceled(cancelSender, cancelReason) {
+        cancel = true;
+    }
+    backgroundTaskInstance.addEventListener("canceled", onCanceled);
+
+    function displayTileNotification() {
+
+        Windows.UI.StartScreen.SecondaryTile.findAllAsync().done(
+            function (secondaryTiles) {
+
+                console.log("Secondary Tiles fetched");
+
+                if (secondaryTiles.size &amp;gt; 0) {
+                    for (var n = 0; n &amp;lt; secondaryTiles.size; n++) {
+                        var tileUpdater = Windows.UI.Notifications.TileUpdateManager.createTileUpdaterForSecondaryTile(secondaryTiles[n].tileId);
+                        tileUpdater.clear();
+
+                        var plannedUpdate = tileUpdater.getScheduledTileNotifications();
+                        var Notifications = Windows.UI.Notifications;
+
+                        for (var addMinutes = 1; addMinutes &amp;lt; 120; addMinutes++) {
+
+                            var dueTime = new Date(currentTime.getTime() + 60000 * addMinutes);
+                            var expTime = new Date(dueTime.getTime() + 60000)
+                            var idNumber = Math.floor(Math.random() * 100000000);  // Generates a unique ID number for the notification.
+
+                            // Setup tile
+                            var template = notifications.TileTemplateType.tileSquareText02;
+                            var tileXml = notifications.TileUpdateManager.getTemplateContent(template);
+
+                            var timeToSet = {}
+                            timeToSet.minutes = displayTime.getMinutes();
+                            timeToSet.hours = displayTime.getHours();
+
+                            var tileTextAttributes = tileXml.getElementsByTagName("text");
+                            tileTextAttributes[0].appendChild(tileXml.createTextNode(timeToSet.hours() + ":" + timeToSet.minutes));
+                            tileTextAttributes[1].appendChild(tileXml.createTextNode(secondaryTiles[n].displayName));
+
+                            // Create the notification object.
+                            var futureTile = new Notifications.ScheduledTileNotification(tileXml, dueTime);
+                            futureTile.id = "Tile" + idNumber;
+                            futureTile.expirationTime = expTime;
+
+                            // Add to the schedule.
+                            tileUpdater.addToSchedule(futureTile);
+                        }
+
+                    };
+                }
+
+            });
+    }
+
+    displayTileNotification();
+})();
+</code></pre>
+<!--kg-card-end: markdown--></div>
+</body>
+</html>

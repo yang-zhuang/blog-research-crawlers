@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>正项级数敛散性最有力的判别法？</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.8 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+ mjx-container { overflow-x: auto; max-width: 100%; }
+</style>
+<script>
+ MathJax = {
+   tex: {
+     inlineMath: [['$', '$'], ['\\(', '\\)']],
+     displayMath: [['$$', '$$'], ['\\[', '\\]']],
+     tags: 'ams'
+   },
+   svg: { fontCache: 'global' }
+ };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+
+<div class="PostContent" id="PostContent">
+<p>在学习正项级数的时候，我们的数学分析教材提供了各种判别法，比如积分判别法、比较判别法，并由此衍生出了根植法、比值法等，在最后提供了一个比较精细的“Raabe判别法”。这些方法的精度（强度）各不相同，一般认为“Raabe判别法”的应用范围最广的。但是在我看来，<u>基于p级数的比较判别法</u>已经可以用于所有题目了，它才是最强的方法。</p><p>p级数就是我们熟悉的<br/>
+$$\sum_{n=1}^{\infty} \frac{1}{n^p}$$</p><p>通过积分判别法可以得到当p&gt;1时该级数收敛，反之发散。虽然我不能证明，但是我觉得以下结论是成立的：</p><blockquote>若正项级数$\sum_{n=1}^{\infty} a_n$收敛，则总可以找到一个常数A以及一个大于1的常数p，使每项都有$a_n &lt; \frac{A}{n^p}$。</blockquote><p><!--more--></p><p>而p级数是通过积分判别法证明其敛散性的，因此最最本质的应该是积分判别法，但是它不便于应用，因此我们只谈“基于p级数的比较判别法”。</p><p>下面举一个例子来说明怎么找到A和p。</p><p>$$\sum_{n=1}^{\infty} \frac{(2n-1)!!}{(2n)!!} \frac{1}{2n+1}$$</p><p>其中!!是双阶乘，即$n!! =n(n-2)(n-4)...$。上述级数是收敛的，但是上述级数条件很强，一般的判别法都不适用了，书本上是用Raabe判别法判断的，说明它是一个收敛速度比较慢的级数。下面用比较判别法证明其收敛性。</p><p>设<br/>
+$$\frac{(2n-1)!!}{(2n)!!} \frac{1}{2n+1} &lt; \frac{A}{n^p}$$</p><p>主要考虑数学归纳法，即n+1时有：<br/>
+$$\frac{(2n+1)!!}{(2n+2)!!} \frac{1}{2n+3} &lt; \frac{A}{(n+1)^p}$$</p><p>两边相除，<u><font color="red">得出由前者推出后者的一个充分条件</font></u>是：<br/>
+$$(\frac{2n+1}{2n+2})(\frac{2n+1}{2n+3}) &lt; (\frac{n}{n+1})^p$$</p><p>总可以选择充分小但是大于1的p使上式恒成立的，我们先来估计一下p。我们将其改成：<br/>
+$$(\frac{2+\frac{1}{n} }{2+\frac{2}{n}})(\frac{2+\frac{1}{n}}{2+\frac{3}{n}}) &lt; (\frac{1}{1+\frac{1}{n}})^p$$</p><p>两边都以$\frac{1}{n}$展开（注意我们现在是<strong><u>估计</u></strong>，还不是<strong><u>证明</u></strong>）<br/>
+$$1-\frac{1.5}{n} &lt; 1-\frac{p}{n}$$</p><p>初步的估计是p=1.5即可，当然保险起见也可以取p=1.4、1.3等。但是事实是p=1.5时不等式<br/>
+$$(\frac{2n+1}{2n+2})(\frac{2n+1}{2n+3}) &lt; (\frac{n}{n+1})^p$$</p><p>已经恒成立了（证明不详写了，挺简单的证明）。怎么选取A呢？事实上，选好了p之后，我们只要选择足够大的A使$\frac{A}{n^p}$的第一项大于原级数的第一项即可，这里比较简单，取1即可。于是我们的证明就完成了，即通过构造<br/>
+$$\frac{(2n+1)!!}{(2n+2)!!} \frac{1}{2n+3} &lt; \frac{1}{(n+1)^{1.5}}$$<br/>
+完成了证明。</p><p>另一方面，证明发散就更容易了，因为我们并不需要选择合适的p（p=1），只需要挑选适当的A即可！</p><p><strong>结论</strong></p><p><strong><font color="red">当然，本文指出p级数比较判别法最强只是一个猜测，是不是存在一个正项级数不能用该方法判别，我无法得知。但是从我的做题经验来看，还没有遇到过不能用该方法判别的例子。如果读者能够找到这样一个反例，那就更加完美了。</font></strong></p>
+<p style="color: #FF8800; margin-top: 30px; margin-bottom: 0px"><em><strong>转载到请包括本文地址：</strong><a href="https://spaces.ac.cn/archives/1990" rel="bookmark" title="正项级数敛散性最有力的判别法？">https://spaces.ac.cn/archives/1990</a></em></p>
+<p style="color: #FF8800; margin-top: 0px; margin-bottom: 15px"><em><strong>更详细的转载事宜请参考：</strong></em><a href="https://spaces.ac.cn/archives/6508#%E6%96%87%E7%AB%A0%E5%A6%82%E4%BD%95%E8%BD%AC%E8%BD%BD/%E5%BC%95%E7%94%A8" rel="bookmark" title="《科学空间FAQ》">《科学空间FAQ》</a></p>
+<div id="content_tips">
+<p style="border-top: 1px solid #ddd; color: #FF8800; padding-top: 5px"><strong>如果您还有什么疑惑或建议，欢迎在下方评论区继续讨论。</strong></p>
+<p style="color: #FF8800"><strong>如果您觉得本文还不错，欢迎<a href="#share">分享</a>/<a href="#pay">打赏</a>本文。打赏并非要从中获得收益，而是希望知道科学空间获得了多少读者的真心关注。当然，如果你无视它，也不会影响你的阅读。再次表示欢迎和感谢！</strong></p>
+</div>
+<div id="pay" style="padding: 10px 0; margin: 20px auto; width: 100%; font-size:16px; text-align: center;">
+<button disable="enable" id="payButton" onclick="var qr = document.getElementById('QR'); if (qr.style.display === 'none') {qr.style.display = 'block';} else {qr.style.display = 'none'}">
+<span>打赏</span>
+</button>
+<div id="QR" style="display: none;">
+<div id="wechat" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="wechat_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/wx.png"/></a>
+<p>微信打赏</p>
+</div>
+<div id="alipay" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="alipay_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/zfb.png"/></a>
+<p>支付宝打赏</p>
+</div>
+<p><font color="red">因为网站后台对打赏并无记录，因此欢迎在打赏时候备注留言。</font>你还可以<a href="http://mail.qq.com/cgi-bin/qm_share?t=qm_mailme&amp;email=tN7d1drY3drrx8H0xcWa19vZ" target="_blank"><strong>点击这里</strong></a>或在下方评论区留言来告知你的建议或需求。</p>
+</div>
+</div>
+<div id="how_to_cite">
+<p><strong>如果您需要引用本文，请参考：</strong></p>
+<p class="cite_style">苏剑林. (May. 17, 2013). 《正项级数敛散性最有力的判别法？ 》[Blog post]. Retrieved from <a href="https://spaces.ac.cn/archives/1990">https://spaces.ac.cn/archives/1990</a></p>
+<p class="cite_style">
+
+                    @online{kexuefm-1990,<br/>
+
+                                title={正项级数敛散性最有力的判别法？},<br/>
+
+                                author={苏剑林},<br/>
+
+                                year={2013},<br/>
+
+                                month={May},<br/>
+
+                                url={\url{https://spaces.ac.cn/archives/1990}},<br/>
+
+                    }
+
+                    </p>
+</div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>校外通过VPN通道访问华师资源</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.8 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+ mjx-container { overflow-x: auto; max-width: 100%; }
+</style>
+<script>
+ MathJax = {
+   tex: {
+     inlineMath: [['$', '$'], ['\\(', '\\)']],
+     displayMath: [['$$', '$$'], ['\\[', '\\]']],
+     tags: 'ams'
+   },
+   svg: { fontCache: 'global' }
+ };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+
+<div class="PostContent" id="PostContent">
+<p>在学校使用校园网时，是很容易访问到华师内部的各个网站的，比如教务系统、图书馆电子资源等，但是如果使用校外网或者是在家时就不那么容易了。另外一种情况是，期末同学回家了，很想早点知道成绩，一般我们会上<a href="http://jwc.scnu.edu.cn" target="_blank">http://jwc.scnu.edu.cn</a>查询，这个网站在校内校外都可以登陆，但是通常来说为了成绩的录入，会把成绩查询功能关闭掉一段时间，事实上，大部分的成绩都已经录入了。在校园网时，心急的朋友可以访问<a href="http://222.201.93.5:211" target="_blank">http://222.201.93.5:211</a>来查询，可是这个网址在校外是不能用的。<strong>VPN通道</strong>就是为这些校外需求而开通的。</p><p><strong>使用方法</strong>很简单，打开<br/>
+<a href="https://121.8.171.37/" target="_blank">https://121.8.171.37/</a></p><p>输入校园卡的账号密码登陆就行了。登录后就会出现校内网的各种链接，包括图书馆资源、教务系统等等。<!--more--></p><p>如果心急查成绩的同学，前面已经提到了，校内网可以通过<br/>
+<a href="http://222.201.93.5:211" target="_blank">http://222.201.93.5:211</a></p><p>来查询，具体地址是：<br/>
+<a href="http://222.201.93.5:211/(cfvpajnqzzqpu445o4igou55)/default.aspx" target="_blank">http://222.201.93.5:211/(cfvpajnqzzqpu445o4igou55)/default.aspx</a></p><p>登录了VPN之后，校外网就可以通过：<br/>
+<a href="https://121.8.171.37/(cfvpajnqzzqpu445o4igou55)/,DanaInfo=222.201.93.5,Port=211+Default.aspx" target="_blank">https://121.8.171.37/(cfvpajnqzzqpu445o4igou55)/,DanaInfo=222.201.93.5,Port=211+Default.aspx</a></p><p>来访问了。注意字段<font color="red">(cfvpajnqzzqpu445o4igou55)</font>有可能会变化，要看我们在校内访问http://222.201.93.5:211的时候显示的实际字段。</p><p><strong><font color="red">其实华南师范大学只要把222.201.93.5查分服务器的端口号改为80，校外的同学就可以用校园网账号登陆学校VPN通道（https://121.8.171.37）进入校内网再访问这个服务器查成绩了，但因为这个服务器的端口号是211，即使输入222.201.93.5:211还是会照样访问80端口的，所以打开就出错了。</font></strong></p>
+<p style="color: #FF8800; margin-top: 30px; margin-bottom: 0px"><em><strong>转载到请包括本文地址：</strong><a href="https://spaces.ac.cn/archives/1886" rel="bookmark" title="校外通过VPN通道访问华师资源">https://spaces.ac.cn/archives/1886</a></em></p>
+<p style="color: #FF8800; margin-top: 0px; margin-bottom: 15px"><em><strong>更详细的转载事宜请参考：</strong></em><a href="https://spaces.ac.cn/archives/6508#%E6%96%87%E7%AB%A0%E5%A6%82%E4%BD%95%E8%BD%AC%E8%BD%BD/%E5%BC%95%E7%94%A8" rel="bookmark" title="《科学空间FAQ》">《科学空间FAQ》</a></p>
+<div id="content_tips">
+<p style="border-top: 1px solid #ddd; color: #FF8800; padding-top: 5px"><strong>如果您还有什么疑惑或建议，欢迎在下方评论区继续讨论。</strong></p>
+<p style="color: #FF8800"><strong>如果您觉得本文还不错，欢迎<a href="#share">分享</a>/<a href="#pay">打赏</a>本文。打赏并非要从中获得收益，而是希望知道科学空间获得了多少读者的真心关注。当然，如果你无视它，也不会影响你的阅读。再次表示欢迎和感谢！</strong></p>
+</div>
+<div id="pay" style="padding: 10px 0; margin: 20px auto; width: 100%; font-size:16px; text-align: center;">
+<button disable="enable" id="payButton" onclick="var qr = document.getElementById('QR'); if (qr.style.display === 'none') {qr.style.display = 'block';} else {qr.style.display = 'none'}">
+<span>打赏</span>
+</button>
+<div id="QR" style="display: none;">
+<div id="wechat" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="wechat_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/wx.png"/></a>
+<p>微信打赏</p>
+</div>
+<div id="alipay" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="alipay_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/zfb.png"/></a>
+<p>支付宝打赏</p>
+</div>
+<p><font color="red">因为网站后台对打赏并无记录，因此欢迎在打赏时候备注留言。</font>你还可以<a href="http://mail.qq.com/cgi-bin/qm_share?t=qm_mailme&amp;email=tN7d1drY3drrx8H0xcWa19vZ" target="_blank"><strong>点击这里</strong></a>或在下方评论区留言来告知你的建议或需求。</p>
+</div>
+</div>
+<div id="how_to_cite">
+<p><strong>如果您需要引用本文，请参考：</strong></p>
+<p class="cite_style">苏剑林. (Jan. 23, 2013). 《校外通过VPN通道访问华师资源 》[Blog post]. Retrieved from <a href="https://spaces.ac.cn/archives/1886">https://spaces.ac.cn/archives/1886</a></p>
+<p class="cite_style">
+
+                    @online{kexuefm-1886,<br/>
+
+                                title={校外通过VPN通道访问华师资源},<br/>
+
+                                author={苏剑林},<br/>
+
+                                year={2013},<br/>
+
+                                month={Jan},<br/>
+
+                                url={\url{https://spaces.ac.cn/archives/1886}},<br/>
+
+                    }
+
+                    </p>
+</div>
+</div>
+
+</body>
+</html>

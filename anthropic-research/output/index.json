@@ -1,115 +1,19 @@
 [
   {
-    "slug": "claude-discovers-novel-enzyme-system",
-    "url": "https://www.anthropic.com/news/claude-discovers-novel-enzyme-system",
-    "title": "Claude discovers a novel enzyme system with CRISPR-like repeats",
-    "date": "Sep 23, 2026",
-    "category": "Science",
-    "section": "featured"
-  },
-  {
     "slug": "measuring-pace-of-ai-development",
     "url": "https://www.anthropic.com/institute/measuring-pace-of-ai-development",
-    "title": "Measurements for understanding the pace of AI development inside frontier labs",
+    "title": "Illuminating the frontier",
     "date": "Sep 17, 2026",
     "category": "",
     "section": "featured"
-  },
-  {
-    "slug": "formalizing-fermats-last-theorem",
-    "url": "https://www.anthropic.com/research/formalizing-fermats-last-theorem",
-    "title": "Formalizing Fermat's Last Theorem",
-    "date": "Sep 4, 2026",
-    "category": "Science",
-    "section": "publication"
-  },
-  {
-    "slug": "alignment-assessment-cybersecurity-incidents",
-    "url": "https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents",
-    "title": "An alignment assessment of recent cybersecurity incidents",
-    "date": "Sep 9, 2026",
-    "category": "Alignment",
-    "section": "publication"
-  },
-  {
-    "slug": "your-thoughts-on-ai",
-    "url": "https://www.anthropic.com/research/your-thoughts-on-ai",
-    "title": "Sep 29, 2026 Societal Impacts What do you want from AI?",
-    "date": "Sep 29, 2026",
-    "category": "Societal Impacts",
-    "section": "publication"
-  },
-  {
-    "slug": "glm-5-3-and-the-spread-of-advanced-cyber-capabilities",
-    "url": "https://www.anthropic.com/research/glm-5-3-and-the-spread-of-advanced-cyber-capabilities",
-    "title": "Sep 29, 2026 Frontier Red Team GLM-5.3 and the spread of advanced cyber capabilities",
-    "date": "Sep 29, 2026",
-    "category": "Frontier Red Team",
-    "section": "publication"
-  },
-  {
-    "slug": "yes-claude-can-do-nine-loops",
-    "url": "https://www.anthropic.com/research/yes-claude-can-do-nine-loops",
-    "title": "Sep 25, 2026 Science Yes, Claude can do Nine Loops",
-    "date": "Sep 25, 2026",
-    "category": "Science",
-    "section": "publication"
-  },
-  {
-    "slug": "project-swap",
-    "url": "https://www.anthropic.com/research/project-swap",
-    "title": "Sep 24, 2026 Economics Project Swap: What happens when agents trade for us?",
-    "date": "Sep 24, 2026",
-    "category": "Economics",
-    "section": "publication"
-  },
-  {
-    "slug": "claude-uplifts-biomolecular-modeling",
-    "url": "https://www.anthropic.com/research/claude-uplifts-biomolecular-modeling",
-    "title": "Sep 17, 2026 Science How Claude is uplifting biomolecular modeling",
-    "date": "Sep 17, 2026",
-    "category": "Science",
-    "section": "publication"
-  },
-  {
-    "slug": "intelligence-targeting-conventional-weapons-capabilities",
-    "url": "https://www.anthropic.com/research/intelligence-targeting-conventional-weapons-capabilities",
-    "title": "Sep 10, 2026 Frontier Red Team Measuring tactical intelligence targeting and conventional weapons capabilities of AI models",
-    "date": "Sep 10, 2026",
-    "category": "Frontier Red Team",
-    "section": "publication"
-  },
-  {
-    "slug": "automated-researchers-mitigate-alignment-failures",
-    "url": "https://www.anthropic.com/research/automated-researchers-mitigate-alignment-failures",
-    "title": "Aug 28, 2026 Alignment Automated researchers can reliably mitigate alignment failures",
-    "date": "Aug 28, 2026",
-    "category": "Alignment",
-    "section": "publication"
-  },
-  {
-    "slug": "enabling-independent-research",
-    "url": "https://www.anthropic.com/research/enabling-independent-research",
-    "title": "Aug 26, 2026 Societal Impacts Enabling independent research on how people use Claude",
-    "date": "Aug 26, 2026",
-    "category": "Societal Impacts",
-    "section": "publication"
   },
   {
     "slug": "econ-scenarios",
     "url": "https://www.anthropic.com/institute/econ-scenarios",
-    "title": "Scenarios for our Economic Future",
+    "title": "Scenarios for our economic future",
     "date": "",
     "category": "",
     "section": "featured"
-  },
-  {
-    "slug": "2028-ai-leadership",
-    "url": "https://www.anthropic.com/research/2028-ai-leadership",
-    "title": "2028 ai leadership",
-    "date": "May 14, 2026",
-    "category": "",
-    "section": "publication"
   },
   {
     "slug": "81k-economics",
@@ -136,6 +40,30 @@
     "section": "publication"
   },
   {
+    "slug": "a-postmortem-of-three-recent-issues",
+    "url": "https://www.anthropic.com/research/a-postmortem-of-three-recent-issues",
+    "title": "a postmortem of three recent issues",
+    "date": "Sep 17, 2025",
+    "category": "",
+    "section": "publication"
+  },
+  {
+    "slug": "accelerating-scientific-research",
+    "url": "https://www.anthropic.com/research/accelerating-scientific-research",
+    "title": "accelerating scientific research",
+    "date": "Jan 15, 2026",
+    "category": "",
+    "section": "publication"
+  },
+  {
+    "slug": "advanced-tool-use",
+    "url": "https://www.anthropic.com/research/advanced-tool-use",
+    "title": "advanced tool use",
+    "date": "Nov 24, 2025",
+    "category": "",
+    "section": "publication"
+  },
+  {
     "slug": "agentic-misalignment",
     "url": "https://www.anthropic.com/research/agentic-misalignment",
     "title": "agentic misalignment",
@@ -152,6 +80,14 @@
     "section": "publication"
   },
   {
+    "slug": "agents-judgment-calls",
+    "url": "https://www.anthropic.com/research/agents-judgment-calls",
+    "title": "agents judgment calls",
+    "date": "Oct 27, 2026",
+    "category": "",
+    "section": "publication"
+  },
+  {
     "slug": "AI-assistance-coding-skills",
     "url": "https://www.anthropic.com/research/AI-assistance-coding-skills",
     "title": "AI assistance coding skills",
@@ -160,10 +96,34 @@
     "section": "publication"
   },
   {
-    "slug": "AI-fluency-index",
-    "url": "https://www.anthropic.com/research/AI-fluency-index",
-    "title": "AI fluency index",
-    "date": "",
+    "slug": "ai-expectations-gap",
+    "url": "https://www.anthropic.com/research/ai-expectations-gap",
+    "title": "ai expectations gap",
+    "date": "Oct 16, 2026",
+    "category": "Economics",
+    "section": "publication"
+  },
+  {
+    "slug": "AI-resistant-technical-evaluations",
+    "url": "https://www.anthropic.com/research/AI-resistant-technical-evaluations",
+    "title": "AI resistant technical evaluations",
+    "date": "Jan 21, 2026",
+    "category": "",
+    "section": "publication"
+  },
+  {
+    "slug": "alignment-assessment-cybersecurity-incidents",
+    "url": "https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents",
+    "title": "alignment assessment cybersecurity incidents",
+    "date": "Sep 9, 2026",
+    "category": "Alignment",
+    "section": "publication"
+  },
+  {
+    "slug": "alignment-assessment-ukaisi",
+    "url": "https://www.anthropic.com/research/alignment-assessment-ukaisi",
+    "title": "alignment assessment ukaisi",
+    "date": "Oct 23, 2026",
     "category": "",
     "section": "publication"
   },
@@ -208,11 +168,11 @@
     "section": "publication"
   },
   {
-    "slug": "anthropic-institute-agenda",
-    "url": "https://www.anthropic.com/research/anthropic-institute-agenda",
-    "title": "anthropic institute agenda",
-    "date": "May 7, 2026",
-    "category": "Policy",
+    "slug": "anthropic-education-report-how-university-students-use-claude",
+    "url": "https://www.anthropic.com/research/anthropic-education-report-how-university-students-use-claude",
+    "title": "anthropic education report how university students use claude",
+    "date": "Apr 8, 2025",
+    "category": "",
     "section": "publication"
   },
   {
@@ -220,6 +180,22 @@
     "url": "https://www.anthropic.com/research/anthropic-interviewer",
     "title": "anthropic interviewer",
     "date": "Dec 4, 2025",
+    "category": "",
+    "section": "publication"
+  },
+  {
+    "slug": "anthropic-public-record",
+    "url": "https://www.anthropic.com/research/anthropic-public-record",
+    "title": "anthropic public record",
+    "date": "Jun 12, 2026",
+    "category": "",
+    "section": "publication"
+  },
+  {
+    "slug": "april-23-postmortem",
+    "url": "https://www.anthropic.com/research/april-23-postmortem",
+    "title": "april 23 postmortem",
+    "date": "Apr 23, 2026",
     "category": "",
     "section": "publication"
   },
@@ -240,6 +216,14 @@
     "section": "publication"
   },
   {
+    "slug": "attack-surface-reduction",
+    "url": "https://www.anthropic.com/research/attack-surface-reduction",
+    "title": "attack surface reduction",
+    "date": "Oct 20, 2026",
+    "category": "",
+    "section": "publication"
+  },
+  {
     "slug": "auditing-hidden-objectives",
     "url": "https://www.anthropic.com/research/auditing-hidden-objectives",
     "title": "auditing hidden objectives",
@@ -252,6 +236,14 @@
     "url": "https://www.anthropic.com/research/automated-alignment-researchers",
     "title": "automated alignment researchers",
     "date": "Apr 14, 2026",
+    "category": "Alignment",
+    "section": "publication"
+  },
+  {
+    "slug": "automated-researchers-mitigate-alignment-failures",
+    "url": "https://www.anthropic.com/research/automated-researchers-mitigate-alignment-failures",
+    "title": "automated researchers mitigate alignment failures",
+    "date": "Aug 28, 2026",
     "category": "Alignment",
     "section": "publication"
   },
@@ -277,6 +269,14 @@
     "title": "building ai cyber defenders",
     "date": "Oct 3, 2025",
     "category": "Policy, Frontier Red Team",
+    "section": "publication"
+  },
+  {
+    "slug": "building-c-compiler",
+    "url": "https://www.anthropic.com/research/building-c-compiler",
+    "title": "building c compiler",
+    "date": "Feb 5, 2026",
+    "category": "",
     "section": "publication"
   },
   {
@@ -360,11 +360,43 @@
     "section": "publication"
   },
   {
+    "slug": "claude-code-auto-mode",
+    "url": "https://www.anthropic.com/research/claude-code-auto-mode",
+    "title": "claude code auto mode",
+    "date": "Mar 25, 2026",
+    "category": "",
+    "section": "publication"
+  },
+  {
+    "slug": "claude-code-best-practices",
+    "url": "https://www.anthropic.com/research/claude-code-best-practices",
+    "title": "claude code best practices",
+    "date": "Apr 18, 2025",
+    "category": "",
+    "section": "publication"
+  },
+  {
     "slug": "claude-code-expertise",
     "url": "https://www.anthropic.com/research/claude-code-expertise",
     "title": "claude code expertise",
     "date": "Jun 16, 2026",
     "category": "Economics",
+    "section": "publication"
+  },
+  {
+    "slug": "claude-code-sandboxing",
+    "url": "https://www.anthropic.com/research/claude-code-sandboxing",
+    "title": "claude code sandboxing",
+    "date": "Oct 20, 2025",
+    "category": "",
+    "section": "publication"
+  },
+  {
+    "slug": "claude-discovers-novel-enzyme-system",
+    "url": "https://www.anthropic.com/research/claude-discovers-novel-enzyme-system",
+    "title": "claude discovers novel enzyme system",
+    "date": "Sep 23, 2026",
+    "category": "Science",
     "section": "publication"
   },
   {
@@ -384,6 +416,38 @@
     "section": "publication"
   },
   {
+    "slug": "claude-scorpion-toxin-binder-design",
+    "url": "https://www.anthropic.com/research/claude-scorpion-toxin-binder-design",
+    "title": "claude scorpion toxin binder design",
+    "date": "Oct 20, 2026",
+    "category": "",
+    "section": "publication"
+  },
+  {
+    "slug": "claude-shaped-science",
+    "url": "https://www.anthropic.com/research/claude-shaped-science",
+    "title": "claude shaped science",
+    "date": "Oct 1, 2026",
+    "category": "Science",
+    "section": "publication"
+  },
+  {
+    "slug": "claude-think-tool",
+    "url": "https://www.anthropic.com/research/claude-think-tool",
+    "title": "claude think tool",
+    "date": "Mar 20, 2025",
+    "category": "",
+    "section": "publication"
+  },
+  {
+    "slug": "claude-uplifts-biomolecular-modeling",
+    "url": "https://www.anthropic.com/research/claude-uplifts-biomolecular-modeling",
+    "title": "claude uplifts biomolecular modeling",
+    "date": "Sep 17, 2026",
+    "category": "Science",
+    "section": "publication"
+  },
+  {
     "slug": "claude-values-models-languages",
     "url": "https://www.anthropic.com/research/claude-values-models-languages",
     "title": "claude values models languages",
@@ -400,6 +464,14 @@
     "section": "publication"
   },
   {
+    "slug": "code-execution-with-mcp",
+    "url": "https://www.anthropic.com/research/code-execution-with-mcp",
+    "title": "code execution with mcp",
+    "date": "Nov 4, 2025",
+    "category": "",
+    "section": "publication"
+  },
+  {
     "slug": "coding-agents-social-sciences",
     "url": "https://www.anthropic.com/research/coding-agents-social-sciences",
     "title": "coding agents social sciences",
@@ -413,6 +485,14 @@
     "title": "collective constitutional ai aligning a language model with public input",
     "date": "Oct 17, 2023",
     "category": "Policy, Societal Impacts",
+    "section": "publication"
+  },
+  {
+    "slug": "components-of-agent-memory",
+    "url": "https://www.anthropic.com/research/components-of-agent-memory",
+    "title": "components of agent memory",
+    "date": "Nov 6, 2026",
+    "category": "",
     "section": "publication"
   },
   {
@@ -437,6 +517,14 @@
     "title": "constitutional classifiers",
     "date": "Feb 3, 2025",
     "category": "Alignment",
+    "section": "publication"
+  },
+  {
+    "slug": "contextual-retrieval",
+    "url": "https://www.anthropic.com/research/contextual-retrieval",
+    "title": "contextual retrieval",
+    "date": "Sep 19, 2024",
+    "category": "",
     "section": "publication"
   },
   {
@@ -488,19 +576,27 @@
     "section": "publication"
   },
   {
-    "slug": "deprecation-commitments",
-    "url": "https://www.anthropic.com/research/deprecation-commitments",
-    "title": "deprecation commitments",
-    "date": "Nov 4, 2025",
-    "category": "Alignment",
+    "slug": "demystifying-evals-for-ai-agents",
+    "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+    "title": "demystifying evals for ai agents",
+    "date": "Jan 9, 2026",
+    "category": "",
     "section": "publication"
   },
   {
-    "slug": "deprecation-updates-opus-3",
-    "url": "https://www.anthropic.com/research/deprecation-updates-opus-3",
-    "title": "deprecation updates opus 3",
-    "date": "Feb 25, 2026",
-    "category": "Alignment",
+    "slug": "designing-efficient-quantum-circuits",
+    "url": "https://www.anthropic.com/research/designing-efficient-quantum-circuits",
+    "title": "designing efficient quantum circuits",
+    "date": "Oct 16, 2026",
+    "category": "Science",
+    "section": "publication"
+  },
+  {
+    "slug": "desktop-extensions",
+    "url": "https://www.anthropic.com/research/desktop-extensions",
+    "title": "desktop extensions",
+    "date": "Jun 26, 2025",
+    "category": "",
     "section": "publication"
   },
   {
@@ -528,6 +624,14 @@
     "section": "publication"
   },
   {
+    "slug": "discovering-vulnerabilities-with-claude",
+    "url": "https://www.anthropic.com/research/discovering-vulnerabilities-with-claude",
+    "title": "discovering vulnerabilities with claude",
+    "date": "Oct 27, 2026",
+    "category": "",
+    "section": "publication"
+  },
+  {
     "slug": "disempowerment-patterns",
     "url": "https://www.anthropic.com/research/disempowerment-patterns",
     "title": "disempowerment patterns",
@@ -549,6 +653,22 @@
     "title": "donating open source petri",
     "date": "May 7, 2026",
     "category": "Alignment",
+    "section": "publication"
+  },
+  {
+    "slug": "early-progress-drug-development",
+    "url": "https://www.anthropic.com/research/early-progress-drug-development",
+    "title": "early progress drug development",
+    "date": "Oct 27, 2026",
+    "category": "",
+    "section": "publication"
+  },
+  {
+    "slug": "ecdsa-curve-origins",
+    "url": "https://www.anthropic.com/research/ecdsa-curve-origins",
+    "title": "ecdsa curve origins",
+    "date": "Oct 16, 2026",
+    "category": "Frontier Red Team",
     "section": "publication"
   },
   {
@@ -600,6 +720,22 @@
     "section": "publication"
   },
   {
+    "slug": "effective-context-engineering-for-ai-agents",
+    "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+    "title": "effective context engineering for ai agents",
+    "date": "Sep 29, 2025",
+    "category": "",
+    "section": "publication"
+  },
+  {
+    "slug": "effective-harnesses-for-long-running-agents",
+    "url": "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents",
+    "title": "effective harnesses for long running agents",
+    "date": "Nov 26, 2025",
+    "category": "",
+    "section": "publication"
+  },
+  {
     "slug": "emergent-misalignment-reward-hacking",
     "url": "https://www.anthropic.com/research/emergent-misalignment-reward-hacking",
     "title": "emergent misalignment reward hacking",
@@ -613,6 +749,22 @@
     "title": "emotion concepts function",
     "date": "Apr 2, 2026",
     "category": "Interpretability",
+    "section": "publication"
+  },
+  {
+    "slug": "employment-at-anthropic",
+    "url": "https://www.anthropic.com/research/employment-at-anthropic",
+    "title": "employment at anthropic",
+    "date": "Oct 16, 2026",
+    "category": "Economics",
+    "section": "publication"
+  },
+  {
+    "slug": "enabling-independent-research",
+    "url": "https://www.anthropic.com/research/enabling-independent-research",
+    "title": "enabling independent research",
+    "date": "Aug 26, 2026",
+    "category": "Societal Impacts",
     "section": "publication"
   },
   {
@@ -632,11 +784,27 @@
     "section": "publication"
   },
   {
+    "slug": "equipping-agents-for-the-real-world-with-agent-skills",
+    "url": "https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills",
+    "title": "equipping agents for the real world with agent skills",
+    "date": "Oct 16, 2025",
+    "category": "",
+    "section": "publication"
+  },
+  {
     "slug": "estimating-productivity-gains",
     "url": "https://www.anthropic.com/research/estimating-productivity-gains",
     "title": "estimating productivity gains",
     "date": "Nov 25, 2025",
     "category": "Economics",
+    "section": "publication"
+  },
+  {
+    "slug": "eval-awareness-browsecomp",
+    "url": "https://www.anthropic.com/research/eval-awareness-browsecomp",
+    "title": "eval awareness browsecomp",
+    "date": "Mar 6, 2026",
+    "category": "",
     "section": "publication"
   },
   {
@@ -669,6 +837,14 @@
     "title": "evaluating feature steering",
     "date": "Oct 25, 2024",
     "category": "Societal Impacts, Interpretability",
+    "section": "publication"
+  },
+  {
+    "slug": "expectations-for-the-future",
+    "url": "https://www.anthropic.com/research/expectations-for-the-future",
+    "title": "expectations for the future",
+    "date": "Oct 16, 2026",
+    "category": "Economics",
     "section": "publication"
   },
   {
@@ -712,11 +888,27 @@
     "section": "publication"
   },
   {
-    "slug": "glasswing-initial-update",
-    "url": "https://www.anthropic.com/research/glasswing-initial-update",
-    "title": "glasswing initial update",
-    "date": "May 22, 2026",
-    "category": "Announcements",
+    "slug": "formal-verification",
+    "url": "https://www.anthropic.com/research/formal-verification",
+    "title": "formal verification",
+    "date": "Oct 22, 2026",
+    "category": "",
+    "section": "publication"
+  },
+  {
+    "slug": "formalizing-fermats-last-theorem",
+    "url": "https://www.anthropic.com/research/formalizing-fermats-last-theorem",
+    "title": "formalizing fermats last theorem",
+    "date": "Sep 4, 2026",
+    "category": "Science",
+    "section": "publication"
+  },
+  {
+    "slug": "glm-5-3-and-the-spread-of-advanced-cyber-capabilities",
+    "url": "https://www.anthropic.com/research/glm-5-3-and-the-spread-of-advanced-cyber-capabilities",
+    "title": "glm 5 3 and the spread of advanced cyber capabilities",
+    "date": "Sep 29, 2026",
+    "category": "Frontier Red Team",
     "section": "publication"
   },
   {
@@ -725,6 +917,22 @@
     "title": "global workspace",
     "date": "Jul 6, 2026",
     "category": "Interpretability",
+    "section": "publication"
+  },
+  {
+    "slug": "golden-gate-claude",
+    "url": "https://www.anthropic.com/research/golden-gate-claude",
+    "title": "golden gate claude",
+    "date": "May 23, 2024",
+    "category": "",
+    "section": "publication"
+  },
+  {
+    "slug": "harness-design-long-running-apps",
+    "url": "https://www.anthropic.com/research/harness-design-long-running-apps",
+    "title": "harness design long running apps",
+    "date": "Mar 24, 2026",
+    "category": "",
     "section": "publication"
   },
   {
@@ -749,6 +957,30 @@
     "title": "how canada uses claude",
     "date": "Jul 14, 2026",
     "category": "Economics",
+    "section": "publication"
+  },
+  {
+    "slug": "how-people-use-claude-for-support-advice-and-companionship",
+    "url": "https://www.anthropic.com/research/how-people-use-claude-for-support-advice-and-companionship",
+    "title": "how people use claude for support advice and companionship",
+    "date": "Jun 27, 2025",
+    "category": "",
+    "section": "publication"
+  },
+  {
+    "slug": "how-researchers-use-claude",
+    "url": "https://www.anthropic.com/research/how-researchers-use-claude",
+    "title": "how researchers use claude",
+    "date": "Nov 5, 2026",
+    "category": "",
+    "section": "publication"
+  },
+  {
+    "slug": "how-we-contain-claude",
+    "url": "https://www.anthropic.com/research/how-we-contain-claude",
+    "title": "how we contain claude",
+    "date": "May 25, 2026",
+    "category": "",
     "section": "publication"
   },
   {
@@ -784,6 +1016,22 @@
     "section": "publication"
   },
   {
+    "slug": "infrastructure-noise",
+    "url": "https://www.anthropic.com/research/infrastructure-noise",
+    "title": "infrastructure noise",
+    "date": "Feb 5, 2026",
+    "category": "",
+    "section": "publication"
+  },
+  {
+    "slug": "intelligence-targeting-conventional-weapons-capabilities",
+    "url": "https://www.anthropic.com/research/intelligence-targeting-conventional-weapons-capabilities",
+    "title": "intelligence targeting conventional weapons capabilities",
+    "date": "Sep 10, 2026",
+    "category": "Frontier Red Team",
+    "section": "publication"
+  },
+  {
     "slug": "interpretability-dreams",
     "url": "https://www.anthropic.com/research/interpretability-dreams",
     "title": "interpretability dreams",
@@ -808,6 +1056,22 @@
     "section": "publication"
   },
   {
+    "slug": "investigating-unintended-model-actions",
+    "url": "https://www.anthropic.com/research/investigating-unintended-model-actions",
+    "title": "investigating unintended model actions",
+    "date": "Oct 9, 2026",
+    "category": "Alignment",
+    "section": "publication"
+  },
+  {
+    "slug": "investigating-vault-particles-with-claude",
+    "url": "https://www.anthropic.com/research/investigating-vault-particles-with-claude",
+    "title": "investigating vault particles with claude",
+    "date": "Nov 4, 2026",
+    "category": "",
+    "section": "publication"
+  },
+  {
     "slug": "labor-market-impacts",
     "url": "https://www.anthropic.com/research/labor-market-impacts",
     "title": "labor market impacts",
@@ -824,9 +1088,17 @@
     "section": "publication"
   },
   {
+    "slug": "launching-opt-in-vuln-finding-service-for-open-source",
+    "url": "https://www.anthropic.com/research/launching-opt-in-vuln-finding-service-for-open-source",
+    "title": "launching opt in vuln finding service for open source",
+    "date": "Oct 8, 2026",
+    "category": "Frontier Red Team",
+    "section": "publication"
+  },
+  {
     "slug": "long-running-Claude",
-    "url": "https://www.anthropic.com/research/long-running-Claude",
-    "title": "long running Claude",
+    "url": "https://www.anthropic.com/research/long-running-claude",
+    "title": "long running claude",
     "date": "Mar 23, 2026",
     "category": "Science",
     "section": "publication"
@@ -837,6 +1109,14 @@
     "title": "making claude a chemist",
     "date": "Jun 5, 2026",
     "category": "Science",
+    "section": "publication"
+  },
+  {
+    "slug": "managed-agents",
+    "url": "https://www.anthropic.com/research/managed-agents",
+    "title": "managed agents",
+    "date": "Apr 8, 2026",
+    "category": "",
     "section": "publication"
   },
   {
@@ -885,6 +1165,14 @@
     "title": "measuring progress on scalable oversight for large language models",
     "date": "Nov 4, 2022",
     "category": "Alignment, Research",
+    "section": "publication"
+  },
+  {
+    "slug": "multi-agent-research-system",
+    "url": "https://www.anthropic.com/research/multi-agent-research-system",
+    "title": "multi agent research system",
+    "date": "Jun 13, 2025",
+    "category": "",
     "section": "publication"
   },
   {
@@ -976,6 +1264,14 @@
     "section": "publication"
   },
   {
+    "slug": "political-even-handedness",
+    "url": "https://www.anthropic.com/research/political-even-handedness",
+    "title": "political even handedness",
+    "date": "Nov 13, 2025",
+    "category": "",
+    "section": "publication"
+  },
+  {
     "slug": "predictability-and-surprise-in-large-generative-models",
     "url": "https://www.anthropic.com/research/predictability-and-surprise-in-large-generative-models",
     "title": "predictability and surprise in large generative models",
@@ -1000,6 +1296,14 @@
     "section": "publication"
   },
   {
+    "slug": "project-eve-claude-plays-mmorpgs",
+    "url": "https://www.anthropic.com/research/project-eve-claude-plays-mmorpgs",
+    "title": "project eve claude plays mmorpgs",
+    "date": "Nov 6, 2026",
+    "category": "",
+    "section": "publication"
+  },
+  {
     "slug": "project-fetch-phase-two",
     "url": "https://www.anthropic.com/research/project-fetch-phase-two",
     "title": "project fetch phase two",
@@ -1021,6 +1325,14 @@
     "title": "project pilot",
     "date": "Jul 24, 2026",
     "category": "Frontier Red Team",
+    "section": "publication"
+  },
+  {
+    "slug": "project-swap",
+    "url": "https://www.anthropic.com/research/project-swap",
+    "title": "project swap",
+    "date": "Sep 24, 2026",
+    "category": "Economics",
     "section": "publication"
   },
   {
@@ -1056,6 +1368,14 @@
     "section": "publication"
   },
   {
+    "slug": "provable-inference",
+    "url": "https://www.anthropic.com/research/provable-inference",
+    "title": "provable inference",
+    "date": "Nov 2, 2026",
+    "category": "",
+    "section": "publication"
+  },
+  {
     "slug": "question-decomposition-improves-the-faithfulness-of-model-generated-reasoning",
     "url": "https://www.anthropic.com/research/question-decomposition-improves-the-faithfulness-of-model-generated-reasoning",
     "title": "question decomposition improves the faithfulness of model generated reasoning",
@@ -1077,6 +1397,14 @@
     "title": "red teaming language models to reduce harms methods scaling behaviors and lessons learned",
     "date": "Aug 22, 2022",
     "category": "Societal Impacts",
+    "section": "publication"
+  },
+  {
+    "slug": "redesigning-source-control",
+    "url": "https://www.anthropic.com/research/redesigning-source-control",
+    "title": "redesigning source control",
+    "date": "Oct 13, 2026",
+    "category": "",
     "section": "publication"
   },
   {
@@ -1117,6 +1445,14 @@
     "title": "scaling laws and interpretability of learning from repeated data",
     "date": "May 21, 2022",
     "category": "Interpretability, Research",
+    "section": "publication"
+  },
+  {
+    "slug": "self-replicating-ai",
+    "url": "https://www.anthropic.com/research/self-replicating-ai",
+    "title": "self replicating ai",
+    "date": "Oct 12, 2026",
+    "category": "Frontier Red Team",
     "section": "publication"
   },
   {
@@ -1176,6 +1512,14 @@
     "section": "publication"
   },
   {
+    "slug": "strategic-warning-for-ai-risk-progress-and-insights-from-our-frontier-red-team",
+    "url": "https://www.anthropic.com/research/strategic-warning-for-ai-risk-progress-and-insights-from-our-frontier-red-team",
+    "title": "strategic warning for ai risk progress and insights from our frontier red team",
+    "date": "Mar 19, 2025",
+    "category": "",
+    "section": "publication"
+  },
+  {
     "slug": "studying-large-language-model-generalization-with-influence-functions",
     "url": "https://www.anthropic.com/research/studying-large-language-model-generalization-with-influence-functions",
     "title": "studying large language model generalization with influence functions",
@@ -1196,6 +1540,14 @@
     "url": "https://www.anthropic.com/research/swe-bench-sonnet",
     "title": "swe bench sonnet",
     "date": "Jan 06, 2025",
+    "category": "",
+    "section": "publication"
+  },
+  {
+    "slug": "teaching-ai-to-build-scientific-models",
+    "url": "https://www.anthropic.com/research/teaching-ai-to-build-scientific-models",
+    "title": "teaching ai to build scientific models",
+    "date": "Nov 6, 2026",
     "category": "",
     "section": "publication"
   },
@@ -1221,6 +1573,14 @@
     "title": "the capacity for moral self correction in large language models",
     "date": "Feb 15, 2023",
     "category": "Societal Impacts",
+    "section": "publication"
+  },
+  {
+    "slug": "the-missing-map-of-the-sky",
+    "url": "https://www.anthropic.com/research/the-missing-map-of-the-sky",
+    "title": "the missing map of the sky",
+    "date": "Oct 8, 2026",
+    "category": "Science",
     "section": "publication"
   },
   {
@@ -1304,11 +1664,99 @@
     "section": "publication"
   },
   {
+    "slug": "what-work-can-robots-do",
+    "url": "https://www.anthropic.com/research/what-work-can-robots-do",
+    "title": "what work can robots do",
+    "date": "Sep 30, 2026",
+    "category": "Economics",
+    "section": "publication"
+  },
+  {
+    "slug": "writing-tools-for-agents",
+    "url": "https://www.anthropic.com/research/writing-tools-for-agents",
+    "title": "writing tools for agents",
+    "date": "Sep 11, 2025",
+    "category": "",
+    "section": "publication"
+  },
+  {
+    "slug": "yes-claude-can-do-nine-loops",
+    "url": "https://www.anthropic.com/research/yes-claude-can-do-nine-loops",
+    "title": "yes claude can do nine loops",
+    "date": "Sep 25, 2026",
+    "category": "Science",
+    "section": "publication"
+  },
+  {
+    "slug": "your-thoughts-on-ai",
+    "url": "https://www.anthropic.com/research/your-thoughts-on-ai",
+    "title": "your thoughts on ai",
+    "date": "Sep 29, 2026",
+    "category": "Societal Impacts",
+    "section": "publication"
+  },
+  {
     "slug": "zero-days",
     "url": "https://www.anthropic.com/research/zero-days",
     "title": "zero days",
     "date": "Feb 5, 2026",
     "category": "Frontier Red Team",
+    "section": "publication"
+  },
+  {
+    "slug": "2028-ai-leadership",
+    "url": "https://www.anthropic.com/research/2028-ai-leadership",
+    "title": "2028: Two scenarios for global AI leadership",
+    "date": "May 14, 2026",
+    "category": "",
+    "section": "publication"
+  },
+  {
+    "slug": "AI-fluency-index",
+    "url": "https://www.anthropic.com/research/AI-fluency-index",
+    "title": "Anthropic Education Report: The AI Fluency Index",
+    "date": "",
+    "category": "",
+    "section": "publication"
+  },
+  {
+    "slug": "anthropic-institute-agenda",
+    "url": "https://www.anthropic.com/research/anthropic-institute-agenda",
+    "title": "Focus areas for The Anthropic Institute",
+    "date": "May 7, 2026",
+    "category": "Policy",
+    "section": "publication"
+  },
+  {
+    "slug": "deprecation-commitments",
+    "url": "https://www.anthropic.com/research/deprecation-commitments",
+    "title": "Commitments on model deprecation and preservation",
+    "date": "Nov 4, 2025",
+    "category": "Alignment",
+    "section": "publication"
+  },
+  {
+    "slug": "deprecation-updates-opus-3",
+    "url": "https://www.anthropic.com/research/deprecation-updates-opus-3",
+    "title": "An update on our model deprecation commitments for Claude Opus 3",
+    "date": "Feb 25, 2026",
+    "category": "Alignment",
+    "section": "publication"
+  },
+  {
+    "slug": "distillation-defenses",
+    "url": "https://www.anthropic.com/research/distillation-defenses",
+    "title": "Oct 12, 2026 Strengthening our defenses against distillation attacks",
+    "date": "Oct 12, 2026",
+    "category": "",
+    "section": "publication"
+  },
+  {
+    "slug": "glasswing-initial-update",
+    "url": "https://www.anthropic.com/research/glasswing-initial-update",
+    "title": "Project Glasswing: An initial update",
+    "date": "May 22, 2026",
+    "category": "Announcements",
     "section": "publication"
   }
 ]

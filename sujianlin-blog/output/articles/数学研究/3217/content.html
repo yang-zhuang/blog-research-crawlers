@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>高斯型积分的微扰展开（一）</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.8 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+ mjx-container { overflow-x: auto; max-width: 100%; }
+</style>
+<script>
+ MathJax = {
+   tex: {
+     inlineMath: [['$', '$'], ['\\(', '\\)']],
+     displayMath: [['$$', '$$'], ['\\[', '\\]']],
+     tags: 'ams'
+   },
+   svg: { fontCache: 'global' }
+ };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+
+<div class="PostContent" id="PostContent">
+<p>前段时间在研究费曼的路径积分理论，看到路径积分的微扰方法，也就是通过小参数展开的方式逐步逼近传播子。这样的技巧具有非常清晰的物理意义，有兴趣了解路径积分以及量子力学的读者，请去阅读费曼的《量子力学与路径积分》。然而从数学角度看来，这种逼近的技巧实际上非常粗糙，收敛范围和速度难以得到保证。事实上，数学上发展了各种各样的摄动技巧，来应对不同情况的微扰。下面我们研究积分<br/>
+$$\int_{-\infty}^{+\infty} e^{-ax^2-\varepsilon x^4} dx\tag{1}$$<br/>
+或者更一般地<br/>
+$$\int_{-\infty}^{+\infty} e^{-ax^2-\varepsilon V(x)} dx\tag{2}$$<br/>
+路径积分的级数展开比它稍微复杂一些，但是仍然是类似的形式。<!--more--></p><h3 id="简单直接的展开">简单直接的展开<a href="#简单直接的展开"> #</a></h3><p>为了计算上述积分，最简单直接的方法，就是把$e^{-\varepsilon V(x)}$作级数展开<br/>
+$$e^{-\varepsilon V(x)}=\sum_{n=0}^{\infty} (-1)^n \frac{1}{n!}\varepsilon^n V^n (x)$$<br/>
+从而<br/>
+$$\int_{-\infty}^{+\infty} e^{-ax^2-\varepsilon V(x)} dx=\sum_{n=0}^{\infty} (-1)^n\frac{1}{n!}\varepsilon^n \int_{-\infty}^{+\infty} e^{-ax^2} V^n (x)dx$$<br/>
+如果$e^{-ax^2}V^n (x)$的定积分容易计算，那么我们就可以得到原积分的一个逼近，比如对于$V(x)=x^4$的情况，我们有<br/>
+$$\int_{-\infty}^{+\infty} e^{-ax^2-\varepsilon x^4} dx=\sqrt{\frac{\pi}{a}}\left(1-\frac{3\varepsilon}{4a^2}+\frac{105\varepsilon^2}{32a^4}-\frac{3465\varepsilon^3}{128a^6}+\dots\right)\tag{3}$$<br/>
+该级数在$\varepsilon=a^2$的时候便完全失效了，而且就算$\varepsilon &lt; a^2$，收敛速度也是很慢的。事实上，这是一个渐近级数，严格来讲，它的收敛区域就是$\varepsilon=0$的时候！当然，我们可以取它的前几项，来对比较大的（相对于0来说）$\varepsilon$进行近似计算。渐近级数的“渐近”就是说，取的项越少，有效计算的半径越大，能计算，但精度不一定高；取的项越多，自然越精确，但是有效半径越小。取无穷多项时，收敛半径就只有0了。</p><h3 id="在指数中展开：一个封闭的解">在指数中展开：一个封闭的解<a href="#在指数中展开：一个封闭的解"> #</a></h3><p>在研究微分方程摄动展开的时候，为了得到周期解，我们不仅仅会把解关于小参数展开，而且还会把周期作关于小参数的展开。由此，笔者受到启发：能不能将原来的系数作参数展开呢？具体来讲，就是我们引入$A$<br/>
+$$\int_{-\infty}^{+\infty} e^{-ax^2-\varepsilon x^4} dx=\int_{-\infty}^{+\infty} e^{-Ax^2-[(a-A)x^2+\varepsilon x^4]} dx$$<br/>
+现在把方括号中的$(a-A)x^2+\varepsilon x^2$当作$V(x)$作一阶展开，得到<br/>
+$$\int_{-\infty}^{+\infty} e^{-Ax^2} \left\{1-[(a-A)x^2+\varepsilon x^4]\right\}dx$$<br/>
+计算<br/>
+$$\int_{-\infty}^{+\infty} e^{-Ax^2}[(a-A)x^2+\varepsilon x^4]dx=\sqrt{\frac{\pi}{A}}\frac{2 A (a-A)+3 \varepsilon}{4 A^2}$$<br/>
+接下来是关键的一步，选取适当的$A$，让这一项为$0$，也就是<br/>
+$$2 A (a-A)+3 \varepsilon=0\,\to\, A=\frac{1}{2} \left(a+\sqrt{a^2+6 \varepsilon}\right)$$<br/>
+所以<br/>
+$$\int_{-\infty}^{+\infty} e^{-ax^2-\varepsilon x^4} dx\approx\int_{-\infty}^{+\infty} e^{-Ax^2} =\sqrt{\frac{\pi}{A}}=\sqrt{\frac{2\pi}{a+\sqrt{a^2+6 \varepsilon}}}\tag{4}$$<br/>
+这是一个非常好的近似。有多好？好到难以置信！考虑最极端的情况：$a=0$，上式给出<br/>
+$$\int_{-\infty}^{+\infty} e^{-\varepsilon x^4} dx\approx\sqrt{\frac{2\pi}{\sqrt{6 \varepsilon}}}$$<br/>
+上式不仅给出了积分的一个近似值，而且就连尺度都是正确的，也就是说$\int_{-\infty}^{+\infty} e^{-\varepsilon x^4} dx$的精确值，就是一个常数乘上$\frac{1}{\varepsilon^{1/4}}$的形式！对于不同的$a,\varepsilon$组合，算出来的值比$(3)$式的一阶近似要好（有时甚至比它的高阶近似都要好）。另外一个极端情况是$\varepsilon\to+\infty$，此时积分的精确值为0，而$(4)$居然也可以给出这一结果，而$(3)$则再次完全失效了。</p><p>下表是精确值、取$(3)$式的一阶近似$\sqrt{\frac{\pi}{a}}\left(1-\frac{3\varepsilon}{4a^2}\right)$、$(4)$式的计算结果。从表中就可以看出，公式$(4)$的在所有场合都优于公式$(3)$的一阶近似。<br/>
+$$\begin{array}{c|cccc}<br/>
+\hline<br/>
+\text{情形} &amp; \varepsilon=1,a=10 &amp; \varepsilon=0.1,a=1 &amp; \varepsilon=1,a=1 &amp; \varepsilon=1,a=0 \\<br/>
+\hline<br/>
+\text{精确值} &amp; 0.556466 &amp;1.67409 &amp;1.36843 &amp;1.8128 \\<br/>
+\sqrt{\frac{\pi}{a}}\left(1-\frac{3\varepsilon}{4a^2}\right) &amp; 0.556295 &amp;1.63952 &amp; 0.443113 &amp; \text{负无穷} \\<br/>
+\sqrt{\frac{2\pi}{a+\sqrt{a^2+6 \varepsilon}}} &amp; 0.556402 &amp;1.66558 &amp; 1.31279 &amp; 1.60159 \\<br/>
+\hline<br/>
+\end{array}$$<br/>
+虽然$(4)$式的稳定性和精确度都较优，但它本质上仍然是一阶的近似式，后面我们会继续谈及它的高阶近似。</p>
+<p style="color: #FF8800; margin-top: 30px; margin-bottom: 0px"><em><strong>转载到请包括本文地址：</strong><a href="https://spaces.ac.cn/archives/3217" rel="bookmark" title="高斯型积分的微扰展开（一）">https://spaces.ac.cn/archives/3217</a></em></p>
+<p style="color: #FF8800; margin-top: 0px; margin-bottom: 15px"><em><strong>更详细的转载事宜请参考：</strong></em><a href="https://spaces.ac.cn/archives/6508#%E6%96%87%E7%AB%A0%E5%A6%82%E4%BD%95%E8%BD%AC%E8%BD%BD/%E5%BC%95%E7%94%A8" rel="bookmark" title="《科学空间FAQ》">《科学空间FAQ》</a></p>
+<div id="content_tips">
+<p style="border-top: 1px solid #ddd; color: #FF8800; padding-top: 5px"><strong>如果您还有什么疑惑或建议，欢迎在下方评论区继续讨论。</strong></p>
+<p style="color: #FF8800"><strong>如果您觉得本文还不错，欢迎<a href="#share">分享</a>/<a href="#pay">打赏</a>本文。打赏并非要从中获得收益，而是希望知道科学空间获得了多少读者的真心关注。当然，如果你无视它，也不会影响你的阅读。再次表示欢迎和感谢！</strong></p>
+</div>
+<div id="pay" style="padding: 10px 0; margin: 20px auto; width: 100%; font-size:16px; text-align: center;">
+<button disable="enable" id="payButton" onclick="var qr = document.getElementById('QR'); if (qr.style.display === 'none') {qr.style.display = 'block';} else {qr.style.display = 'none'}">
+<span>打赏</span>
+</button>
+<div id="QR" style="display: none;">
+<div id="wechat" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="wechat_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/wx.png"/></a>
+<p>微信打赏</p>
+</div>
+<div id="alipay" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="alipay_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/zfb.png"/></a>
+<p>支付宝打赏</p>
+</div>
+<p><font color="red">因为网站后台对打赏并无记录，因此欢迎在打赏时候备注留言。</font>你还可以<a href="http://mail.qq.com/cgi-bin/qm_share?t=qm_mailme&amp;email=tN7d1drY3drrx8H0xcWa19vZ" target="_blank"><strong>点击这里</strong></a>或在下方评论区留言来告知你的建议或需求。</p>
+</div>
+</div>
+<div id="how_to_cite">
+<p><strong>如果您需要引用本文，请参考：</strong></p>
+<p class="cite_style">苏剑林. (Feb. 14, 2015). 《高斯型积分的微扰展开（一） 》[Blog post]. Retrieved from <a href="https://spaces.ac.cn/archives/3217">https://spaces.ac.cn/archives/3217</a></p>
+<p class="cite_style">
+
+                    @online{kexuefm-3217,<br/>
+
+                                title={高斯型积分的微扰展开（一）},<br/>
+
+                                author={苏剑林},<br/>
+
+                                year={2015},<br/>
+
+                                month={Feb},<br/>
+
+                                url={\url{https://spaces.ac.cn/archives/3217}},<br/>
+
+                    }
+
+                    </p>
+</div>
+</div>
+
+</body>
+</html>

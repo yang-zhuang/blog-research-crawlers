@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Node 0.12 (Stable) and Azure Websites</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.7 -apple-system, "Segoe UI", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+ figure { margin: 16px 0; }
+ figcaption { font-size: 14px; color: #666; text-align: center; }
+</style>
+</head>
+<body>
+<div class="content gh-content" data-date="2015-02-06" data-slug="node-0-12-stable-and-azure-websites"><!--kg-card-begin: markdown--><p>A few minutes ago, Joyent released <a href="http://blog.nodejs.org/2015/02/06/node-v0-12-0-stable/?ref=felixrieseberg.com">Node 0.12 (Stable)</a>. Some might wonder if the pressure from the Node fork io.js had anything to do with this release, but as developers - it's worth pointing out that Joyent made it clear that it will continue to prioritize API stability.</p>
+<pre><code>We are also pleased to report that this release of Node.js has tests passing on all of our supported platforms. On the one hand, this seems obvious (what are tests for if not to verify before you release it?!), but this is actually the first release of Node.js that has operated under this constraint. Requiring that all tests pass before releasing Node.js marks an important development for the project, and is essential for building a solid path moving forward.
+</code></pre>
+<h2 id="letsrunitonazurewebsites">Let's run it on Azure Websites</h2>
+<p>I'm sure that Azure Websites will feature the new version as a preinstalled default within a few days - meaning that defining <code>0.12.0</code> as Node version in <code>package.json</code> should be sufficient. If you want to take it for a spin now, you can use <a href="https://github.com/felixrieseberg/node12-azure?ref=felixrieseberg.com">a small deployment script to make us of it today</a>. Simply head over to GitHub and click the big 'Deploy to Azure' button and you're good to go!</p>
+<!--kg-card-end: markdown--></div>
+</body>
+</html>

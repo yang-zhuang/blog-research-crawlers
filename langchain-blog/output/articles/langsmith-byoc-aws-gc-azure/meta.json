@@ -1,0 +1,13 @@
+{
+  "slug": "langsmith-byoc-aws-gc-azure",
+  "url": "https://www.langchain.com/blog/langsmith-byoc-aws-gc-azure",
+  "title": "LangSmith BYOC is now available on AWS, Azure, and Google Cloud",
+  "authors": [
+    "Karthic Subramanian"
+  ],
+  "date": "November 3, 2026",
+  "categories": [
+    "LangSmith"
+  ],
+  "read_time_min": "5"
+}

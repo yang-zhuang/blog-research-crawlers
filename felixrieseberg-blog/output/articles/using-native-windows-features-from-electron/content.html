@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Using Native Windows Features from Electron</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.7 -apple-system, "Segoe UI", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+ figure { margin: 16px 0; }
+ figcaption { font-size: 14px; color: #666; text-align: center; }
+</style>
+</head>
+<body>
+<div class="content gh-content" data-date="2017-01-09" data-slug="using-native-windows-features-from-electron"><!--kg-card-begin: markdown--><p>Electron combines the convenience of coding in JavaScript with the unlimited power of native development, allowing users to mix and match between simple JavaScript, C, C++, Objective C, and even Rust.</p>
+<p>Most developers are intimately familiar with macOS - many of us use Macs as our daily drivers. That said, there is a sizable number of users who might still need a USB port and are likely to run Windows.</p>
+<p>This post is a primer on how your Electron app can interact with Windows to deliver a user experience that feels truly native and integrates with the operating system.</p>
+<h2 id="windowsin2017">Windows in 2017</h2>
+<p>When we talk about modern Windows development, we usually talk about Windows 10, which just received its first major update (called the Anniversary Update). If you were to build a typical Electron app as a native Windows application, you would most likely build a <em>Universal Windows App</em>. Most applications in the Windows Store are universal Windows apps, communicating with Windows through a set of APIs found in the <a href="https://en.wikipedia.org/wiki/Windows_Runtime?ref=felixrieseberg.com"><em>Windows Runtime</em> (usually just called WinRT)</a>.</p>
+<p>WinRT is the home for anything interesting happening in Windows today. If you'd like to interact with hardware, lock screens, payments, notifications, or the Siri-like Cortana, you're talking to WinRT to make it happen. Logically, this post will now summarize the ways to call WinRT from Electron.</p>
+<h2 id="callingwindowswithelectronsapis">Calling Windows with Electron's APIs</h2>
+<p>You don't <em>have</em> to get your hands dirty and touch WinRT yourself - Electron already comes with a number of integrated Windows features enabling you to provide a more native Windows user experience.</p>
+<p>Consider making full use of the task bar - Electron allows you to set a custom <a href="https://github.com/electron/electron/blob/master/docs/api/browser-window.md?ref=felixrieseberg.com#winsetthumbnailclipregion-windows">thumbnail region</a>, <a href="https://github.com/electron/electron/blob/master/docs/api/browser-window.md?ref=felixrieseberg.com#winsetthumbarbuttonsbuttons-windows">buttons</a>, and <a href="https://github.com/electron/electron/blob/master/docs/api/browser-window.md?ref=felixrieseberg.com#winsetthumbnailtooltiptooltip-windows">tool tips</a>.</p>
+<p><img alt="Groove making use of the taskbar" loading="lazy" src="https://storage.ghost.io/c/89/e0/89e08557-681a-40be-8264-278bf46d6b25/content/images/2017/01/taskbar.png"/></p>
+<p>Using Electron's own modules, you can send <a href="https://github.com/electron/electron/blob/master/docs/tutorial/desktop-environment-integration.md?ref=felixrieseberg.com#notifications-windows-linux-macos">primitive notifications</a>, add entries <a href="https://github.com/electron/electron/blob/master/docs/tutorial/desktop-environment-integration.md?ref=felixrieseberg.com#recent-documents-windows--macos">to the recent document list</a>, or <a href="https://github.com/electron/electron/blob/master/docs/tutorial/desktop-environment-integration.md?ref=felixrieseberg.com#icon-overlays-in-taskbar-windows">set a little icon overlay</a>.</p>
+<p>That said, beyond those features, Electron does not go any deeper. That's fair, too - it's a cross-platform framework that gives you all the tools to implement the "rest of the way" yourself.</p>
+<h2 id="nativenodeaddonswithoutc">Native Node Addons (without C++)</h2>
+<p>If you want to go deeper, consider the power of native Node Addons. They are dynamically-linked shared objects, written in C or C++, and can be used just as if they were an ordinary Node.js module. They are used primarily to provide an interface between JavaScript running in Node.js and C/C++ libraries.</p>
+<p><a href="https://github.com/nadavbar?ref=felixrieseberg.com">Nadav Bar</a> over at Microsoft built a tool that automatically generates native Node addons for each WinRT module, enabling JavaScript developers to simply <code>require()</code> native Windows modules. The end result is an <a href="https://www.npmjs.com/~nodert-win10?ref=felixrieseberg.com">impressive number of modules available of npm</a>.</p>
+<p>Let's look at an example and use one of the more powerful Windows APIs - <code>Windows.Media.FaceAnalysis</code>, which contains tools to track and detect faces in images and videos. In particular, we can use the <a href="https://msdn.microsoft.com/en-us/library/windows/apps/windows.media.faceanalysis.facedetector.detectfacesasync?ref=felixrieseberg.com"><code>FaceDetector class</code></a> to scan images for faces. <a href="https://msdn.microsoft.com/en-us/library/windows/apps/windows.media.faceanalysis.facedetector.detectfacesasync.aspx?cs-save-lang=1&amp;cs-lang=cpp&amp;ref=felixrieseberg.com#code-snippet-1">According to the documentation</a>, we can use the method <code>DetectFacesAsync()</code> to scan a <code>SoftwareBitmap</code> for faces, as long as that <code>SoftwareBitmap</code> is in the right color mode. Working backwards, we need to do the following four things:</p>
+<ul>
+<li>Get a <code>Windows.Storage.Streams.IRandomAccessStream</code> from a file path (like <code>C:\images\myImage.jpg</code>)</li>
+<li>Turn that file stream into a <code>Windows.Graphics.Imaging.SoftwareBitmap</code></li>
+<li>Convert that bitmap into a color mode the computer can check for faces, like <code>gray8</code></li>
+<li>Instantiate a <code>FaceDetector</code> and use it to scan for faces</li>
+</ul>
+<p>That sounds like quite the heavy lifting, but using NodeRT, it really becomes quite simple. Let's load the file first:</p>
+<pre><code>const {FileAccessMode, StorageFile} = require('@nodert-win10/windows.storage')
+
+function getFileStream (file) {
+  return new Promise((resolve, reject) =&gt; {
+    StorageFile.getFileFromPathAsync(file, (err, storageFile) =&gt; {
+      storageFile.openAsync(FileAccessMode.read, (err, fileStream) =&gt; {
+        resolve(fileStream)
+      })
+    })
+  })
+}
+</code></pre>
+<p>Now that we got a <code>fileStream</code>, let's turn it into a SoftwareBitmap:</p>
+<pre><code>const {BitmapDecoder} = require('@nodert-win10/windows.graphics.imaging')
+
+function getSoftwareBitmap (fileStream) {
+  return new Promise((resolve, reject) =&gt; {
+    BitmapDecoder.createAsync(fileStream, (err, decoder) =&gt; {
+      decoder.getSoftwareBitmapAsync((err, bitmap) =&gt; {
+        resolve(bitmap)
+      })
+    })
+  })
+}
+</code></pre>
+<p>You should see a pattern emerging here: All the native WinRT classes and methods are turned into JavaScript classes and methods, with asynchronous methods using Node.js callbacks. I'd personally prefer Promises, but this way, you're not tied to a later version of Node.js. Let's continue by instantiating our face detector and using it to detect some faces:</p>
+<pre><code>const {FaceDetector} = require('@nodert-win10/windows.media.faceanalysis')
+const {SoftwareBitmap, BitmapPixelFormat} = require('@nodert-win10/windows.graphics.imaging')
+
+function detectFacesInBitmap (bitmap) {
+  return new Promise((resolve, reject) =&gt; {
+    const inputPixelFormat = BitmapPixelFormat.gray8
+    const grayBitmap = SoftwareBitmap.convert(bitmap, inputPixelFormat)
+
+    FaceDetector.createAsync((err, detector) =&gt; {
+      detector.detectFacesAsync(grayBitmap, (err, result) =&gt; {
+        resolve(result.length)
+      })
+    })
+  })
+}
+</code></pre>
+<p>Given how easy this was, I even went ahead and added some error handling and released a little Node module that you can go ahead and use for yourself - <a href="https://github.com/felixrieseberg/electron-face-detection-windows?ref=felixrieseberg.com">electron-face-detection-windows</a>.</p>
+<p>There are already a few modules out there offering native WinRT features as convenient Node modules - notable mentions are <code>electron-windows-notifications</code>, which enables you to send complex Windows Notifications (with buttons, text input, and all kinds of bells and whistles) - or <code>electron-windows-interactive-notifications</code>, which uses straight-up C++ to integrate Electron deeply with Windows.</p>
+<h2 id="nativenodeaddonswithc">Native Node Addons (with C++)</h2>
+<p>If you're ready to jump into the deep end of the pool, you can communicate with WinRT directly from the native C++ code of a native Node Addon. Many APIs are already accessible, but if you're interested in the whole corpus of WinRT, <code>cppwinrt</code> <a href="https://moderncpp.com/?ref=felixrieseberg.com">might be able to help you out</a>: The official Microsoft project is a standard C++ language projection for the Windows Runtime implemented solely in header files. It allows you to both author and consume Windows Runtime APIs using any standards-compliant C++ compiler - which includes <code>node-gyp</code> and all its friends.</p>
+<p>This allows you to use some of the most modern C++ methods. Let's look at doing some OCR recognition on a bitmap without NodeRT, directly from C++:</p>
+<pre><code>  future&lt;hstring&gt; OcrOperation() {
+    auto file = co_await StorageFile::GetFileFromPathAsync(L"…");
+    auto stream = co_await file.OpenAsync(FileAccessMode::Read);
+    auto decoder = co_await BitmapDecoder::CreateAsync(stream);
+    auto bitmap = co_await decoder.GetSoftwareBitmapAsync();
+    auto engine = OcrEngine::TryCreateFromUserProfileLanguages();
+    auto result = co_await engine.RecognizeAsync(bitmap);
+
+    return result.Text();
+  }
+</code></pre>
+<p>In summary: Look at all the cool stuff in WinRT - and use it, if it enhances your application!</p>
+<!--kg-card-end: markdown--></div>
+</body>
+</html>

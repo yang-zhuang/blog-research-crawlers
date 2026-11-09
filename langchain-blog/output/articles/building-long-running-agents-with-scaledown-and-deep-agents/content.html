@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Building Long-Running Agents with ScaleDown and Deep Agents</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.7 -apple-system, "Segoe UI", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+</style>
+</head>
+<body>
+<div class="text-rich-text-v2-blog-post google-next w-richtext" fs-toc-element="contents" fs-toc-offsettop="8rem"><p>Building long-running agents comes down to the art of context management: deciding which information goes into the context window, and when. That means summarizing old history, compacting large tool results, and extracting the right data from long inputs. Each of those steps is a decision. Historically we’ve made them with LLMs, which is slow and expensive at the volume a long-running agent needs.</p><p>To make those decisions faster and cheaper, we now have a <a href="https://docs.langchain.com/oss/python/integrations/middleware/scaledown">langchain-scaledown</a> integration and <a href="https://docs.langchain.com/langsmith/llm-gateway-direct-model-access#choose-a-provider-path">support in the LangSmith LLM Gateway</a> for <a href="https://scaledown.ai/">ScaleDown</a>’s constrained decoding models (CDMs). Where a general-purpose LLM writes any string one token at a time, a CDM is trained for one task and only returns answers that task allows, like a label from your list or spans of the input. That lets it be much smaller, faster, and cheaper: ScaleDown reports its models are 200x faster and 467x cheaper than frontier models on these narrow tasks.</p><p>The integration ships with three <a href="https://docs.langchain.com/oss/python/langchain/middleware/overview">middlewares</a> for <a href="https://docs.langchain.com/oss/python/langchain/agents">LangChain</a> and <a href="https://docs.langchain.com/oss/python/deepagents/overview">Deep Agents</a>: one summarizes old history, one compresses large tool results, and one extracts structured data from the conversation. In this post, we cover what ScaleDown’s models are and how to use them to <em>scale down</em> your agent’s context.</p><h2>What models does ScaleDown offer?</h2><p>ScaleDown has four models, each trained for a single task, so each can be far more efficient than a general-purpose LLM:</p><ul role="list"><li><a href="https://docs.scaledown.ai/api-reference/summarize-overview"><strong>Summarize</strong></a> writes a short summary of long text.</li><li><a href="https://docs.scaledown.ai/api-reference/compress-overview"><strong>Compress</strong></a> cuts a block of context down to the parts relevant to a question.</li><li><a href="https://docs.scaledown.ai/api-reference/extract-overview"><strong>Extract</strong></a> pulls the fields you describe out of text, each with a confidence score and its position in the source.</li><li><a href="https://docs.scaledown.ai/api-reference/classify-overview"><strong>Classify</strong></a> scores text against labels you define and returns a probability for each. You can decide whether to return a natural language reason for why the classification was made.</li></ul><figure class="w-richtext-figure-type-image w-richtext-align-center" data-rt-align="center" data-rt-type="image"><div><img alt="The agent model runs the loop, and ScaleDown handles the context work around it: Summarize before each model call, Classify on the model’s output, Compress on tool results, and Extract on the user’s message." loading="lazy" src="https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6acdab828208336ba4c088f6_scaledown-overview.png"/></div><figcaption>The agent model runs the loop, and ScaleDown handles the context work around it: Summarize before each model call, Classify on the model’s output, Compress on tool results, and Extract on the user’s message.</figcaption></figure><p>Every model takes up to <strong>1M tokens</strong> of input, so a full contract, a long policy page, or an hour of agent history fits in one call with no chunking. They’re also <strong>multimodal</strong>: Extract, Summarize, and Classify take images and scanned PDFs directly in addition to unstructured text, so a screenshot or a scanned invoice works as an input.</p><p>On <a href="https://docs.scaledown.ai/benchmarks/providers">ScaleDown's own benchmarks</a>, measured against the average of GPT-5.5, GPT-5.4 Mini, and GPT-5.4 Nano on <a href="https://docs.scaledown.ai/benchmarks/methodology">public datasets</a>, Summarize is 41x cheaper and 2.7x faster, and Compress is 138x cheaper and 1.8x faster, while scoring higher on accuracy for both.</p><p>If you’ve used a decision model like <a href="https://www.langchain.com/blog/building-a-harness-with-jev">Jev</a>, ScaleDown Classify will feel familiar: both return a typed answer with a probability. Jev takes <a href="https://docs.typesafe.ai/models">text only, up to 32K tokens</a> of state per question. Classify takes up to 1M tokens, images included, and <a href="https://docs.scaledown.ai/api-reference/classify">adds a one-sentence reason</a> to each decision. When an agent routes a ticket or stops a run based on a label, the reason tells you why, which makes the agent easier to debug.</p><h2><em>Summarizing</em> message history</h2><p>Long-running agents need summarization because their history eventually outgrows the context window. A coding agent that has been working for an hour has dozens of file reads and tool outputs in its history, most of which it no longer needs verbatim. Summarizing them with another frontier model call adds cost and latency every time the history fills up.</p><figure class="w-richtext-figure-type-image w-richtext-align-center" data-rt-align="center" data-rt-type="image"><div><img alt="Once history crosses the trigger, ScaleDown replaces the older messages with one summary and the recent messages stay as is." loading="lazy" src="https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6acdab828208336ba4c088f0_scaledown-summarization.png"/></div><figcaption>Once history crosses the trigger, ScaleDown replaces the older messages with one summary and the recent messages stay as is.</figcaption></figure><p><a href="https://docs.langchain.com/oss/python/integrations/middleware/scaledown#summarization">ScaledownSummarizationMiddleware</a> replaces Deep Agents’ built-in <a href="https://docs.langchain.com/oss/python/deepagents/context-engineering#summarization">summarization middleware</a>. It takes the same <code>trigger</code> and <code>keep</code> options to decide when to summarize and which recent messages to keep, and ScaleDown writes the summary:</p><pre class="w-code-block" contenteditable="false" style="display:block;overflow-x:auto;background:#2b2b2b;color:#f8f8f2;padding:0.5em"><code class="language-python" style="white-space:pre-wrap">from deepagents import create_deep_agent
+from langchain_scaledown import ScaledownSummarizationMiddleware
+
+agent = create_deep_agent(
+    model="openai:gpt-6-sol",
+    tools=[run_tests],
+    middleware=[
+        ScaledownSummarizationMiddleware(
+            "openai:gpt-6-sol",  # the agent’s model, used for its context window
+            trigger=("fraction", 0.8),
+            keep=("fraction", 0.1),
+        ),
+    ],
+)</code></pre><p>The agent keeps its own model for planning and writing code. Only the summary moves to ScaleDown, which by default returns the same sections as LangChain’s summary prompt (intent, summary, artifacts, and next steps). If a ScaleDown call fails, the middleware leaves history as is and the agent keeps running. The same middleware works with LangChain’s <code>create_agent</code>.</p><h2><em>Compressing</em> tool results</h2><p>Long-running agents call a lot of tools, and every large result stays in context for the rest of the run. A fetched web page can run to tens of thousands of characters when the agent only needs one paragraph of it. Every later step pays for those tokens again, and the agent gets worse at staying on task as its <a href="https://docs.langchain.com/oss/python/langchain/context-engineering">context</a> fills up.</p><figure class="w-richtext-figure-type-image w-richtext-align-center" data-rt-align="center" data-rt-type="image"><div><img alt="The model asks for what it needs on the tool call, and ScaleDown cuts the tool result down to the relevant parts before the model sees it." loading="lazy" src="https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6acdab828208336ba4c088f3_scaledown-tool-compression.png"/></div><figcaption>The model asks for what it needs on the tool call, and ScaleDown cuts the tool result down to the relevant parts before the model sees it.</figcaption></figure><p><a href="https://docs.langchain.com/oss/python/integrations/middleware/scaledown#tool-result-compression">ScaledownToolCompressionMiddleware</a> adds an optional <code>compression_query</code> parameter to your tools. When the model only needs part of a result, it fills in <code>compression_query</code> on the tool call, for example <code>"refund policy for EU orders"</code>. The middleware strips it before the tool runs, then ScaleDown compresses the output to the relevant parts before the model sees it:</p><pre class="w-code-block" contenteditable="false" style="display:block;overflow-x:auto;background:#2b2b2b;color:#f8f8f2;padding:0.5em"><code class="language-python" style="white-space:pre-wrap">from deepagents import create_deep_agent
+from langchain_scaledown import ScaledownToolCompressionMiddleware
+
+agent = create_deep_agent(
+    model="openai:gpt-6-luna",
+    tools=[search_docs, fetch_url],
+    middleware=[ScaledownToolCompressionMiddleware(tools=["fetch_url"])],
+)</code></pre><p>Your tools don’t change, so this works with any tool, including <a href="https://docs.langchain.com/oss/python/langchain/mcp">MCP tools</a>. In <a href="https://smith.langchain.com/public/81ea1429-91de-471d-aba0-2767e0c11c80/r/01a13127-d221-7c31-9b72-c852d4f17185">this trace</a>, ScaleDown cut a long docs page by almost 90% before the model saw it. The compressed result starts with a note like this one, so the model can call the tool again without <code>compression_query</code> if it needs the full page:</p><pre class="w-code-block" contenteditable="false" style="display:block;overflow-x:auto;background:#2b2b2b;color:#f8f8f2;padding:0.5em"><code class="language-plaintext" style="white-space:pre-wrap">[Compressed by ScaleDown for "refund policy for EU orders":
+ 18,402 -&gt; 3,110 chars.
+ Call this tool again without `compression_query` for the full output.]</code></pre><h2><em>Extracting</em> structured data</h2><p>Agents constantly pull specific values out of what they read, like an ID, a date, or a field the next tool call needs. That extraction sits inside the agent loop, so it has to be fast enough not to add latency to every turn, and exact enough that a tool can use the value as is.</p><p>For example, before a support agent can file a ticket, it needs the order number, the error message, and the customer’s email. The main model could fill those in as tool arguments, but it may paraphrase an error code or mistype an email address instead of copying it exactly.</p><p><a href="https://docs.langchain.com/oss/python/integrations/middleware/scaledown#extraction">ScaledownExtractionMiddleware</a> hands this step to ScaleDown. You describe each field in plain language, and Extract copies the value from the text. A field can also be a set of labels, which ScaleDown answers with Classify, so the ticket can be routed by issue type. Before the first model call of a run, the middleware sends the user’s messages to Extract and saves the fields to agent state under <code>scaledown_extraction</code>, where your tools can read them:</p><pre class="w-code-block" contenteditable="false" style="display:block;overflow-x:auto;background:#2b2b2b;color:#f8f8f2;padding:0.5em"><code class="language-python" style="white-space:pre-wrap">from deepagents import create_deep_agent
+from langchain.tools import ToolRuntime, tool
+from langchain_scaledown import ScaledownExtractionMiddleware
+
+ticket = ScaledownExtractionMiddleware(
+    entities={
+        "order_id": "Order number the customer mentions",
+        "error_message": "Exact error message or code the customer saw",
+        "customer_email": "Customer's email address",
+        "issue_type": {
+            "labels": [
+                {"name": "billing", "rubric": "Is this about a charge, refund, or payment?"},
+                {"name": "technical", "rubric": "Is this about a bug or something not working?"},
+                {"name": "account", "rubric": "Is this about login, password, or account settings?"},
+            ]
+        },
+    },
+    context_chars=0,  # skip evidence snippets to keep state small
+)
+
+
+@tool
+def file_ticket(runtime: ToolRuntime) -&gt; str:
+    """File a support ticket with the details gathered so far."""
+    fields = runtime.state.get("scaledown_extraction", {}).get("fields", {})
+    return crm.create_ticket(**fields)  # your ticketing system
+
+
+agent = create_deep_agent(model="openai:gpt-6-sol", tools=[file_ticket], middleware=[ticket])</code></pre><p>Extract only reads the user’s messages, never the agent’s replies, so every value is something the customer actually said. With a <a href="https://docs.langchain.com/oss/python/langgraph/persistence">checkpointer</a>, extraction re-runs each turn, so the record fills in as the customer adds detail. For <em>"Order A-1042 failed with ERR_PAYMENT_DECLINED. I already tried a different card."</em>, the fields come back as:</p><pre class="w-code-block" contenteditable="false" style="display:block;overflow-x:auto;background:#2b2b2b;color:#f8f8f2;padding:0.5em"><code class="language-python" style="white-space:pre-wrap">{
+    "order_id": "A-1042",
+    "error_message": "ERR_PAYMENT_DECLINED",
+    "customer_email": None,  # not mentioned yet
+    "issue_type": "billing",
+}</code></pre><h2><em>Classifying</em> drift</h2><p>An agent decides its next step based on its current state, like whether the task is done or whether the last tool call worked. Classifying that state happens on every turn, so it needs to be cheap and fast.</p><p>One state worth catching in long-running agents is drift: looping on the same failing tool call, or getting stuck in an unproductive cycle. There’s no prebuilt middleware for this, but you can call any ScaleDown model from your own <a href="https://docs.langchain.com/oss/python/langchain/middleware/custom">custom middleware</a>. Here’s a circuit breaker that runs after every model call, sends the history to ScaleDown Classify, and stops the run when it’s off track:</p><pre class="w-code-block" contenteditable="false" style="display:block;overflow-x:auto;background:#2b2b2b;color:#f8f8f2;padding:0.5em"><code class="language-python" style="white-space:pre-wrap">import os
+
+import requests
+from deepagents import create_deep_agent
+from langchain.agents.middleware import after_model
+from langchain_core.messages import AIMessage, get_buffer_string
+
+LABELS = [
+    {"name": "progressing", "rubric": "Is the agent making new progress on the user's task?"},
+    {"name": "looping", "rubric": "Is the agent repeating the same steps without new results?"},
+    {"name": "drifting", "rubric": "Is the agent working on something the user did not ask for?"},
+]
+
+
+@after_model(can_jump_to=["end"])
+def circuit_breaker(state, runtime):
+    result = requests.post(
+        "https://api.scaledown.xyz/classify",
+        headers={"x-api-key": os.environ["SCALEDOWN_API_KEY"]},
+        json={"text": get_buffer_string(state["messages"]), "labels": LABELS},
+    ).json()
+
+    label = result["top_label"]
+    if label != "progressing" and result["scores"][label] &gt; 0.8:
+        return {"jump_to": "end", "messages": [AIMessage(f"Stopped: {result['reasoning']}")]}
+    return None
+
+
+agent = create_deep_agent(model="openai:gpt-6-sol", tools=[run_tests], middleware=[circuit_breaker])</code></pre><p>Classify returns a probability for each label, so you choose how confident it has to be before the breaker trips. Its one-line reason shows up in the final message, so you can see why the run stopped. A gentler version doesn’t end the run on the first trip: it adds the reason to the conversation as a nudge to change course, and only stops if the agent drifts again.</p><p>These four sections show a few places ScaleDown’s models fit, and the list isn’t exhaustive. You can mix and match them, like running extract /  summarize on long tool results, or classification for runtime model routing. Check out <a href="https://docs.scaledown.ai/cookbooks/overview">ScaleDown Cookbooks</a> to see other ways to use CDMs models across different types of data.</p><h2>ScaleDown in the LangSmith LLM Gateway</h2><p>The <a href="https://docs.langchain.com/langsmith/llm-gateway">LangSmith LLM Gateway</a> lets you call models across providers with one LangSmith API key, traces every call, and enforces your <a href="https://docs.langchain.com/langsmith/llm-gateway-spend-policies">spend</a> and <a href="https://docs.langchain.com/langsmith/llm-gateway-rate-limit-policies">rate limits</a>. ScaleDown is now one of its <a href="https://docs.langchain.com/langsmith/llm-gateway-direct-model-access#choose-a-provider-path">direct model access providers</a>, at the <code>/scaledown</code> path.</p><p>An admin adds your ScaleDown key to the workspace’s <a href="https://docs.langchain.com/langsmith/llm-gateway-admin-setup">provider secrets</a> as <code>SCALEDOWN_API_KEY</code> once. Then point <code>langchain-scaledown</code> at the gateway and authenticate with your LangSmith key:</p><pre class="w-code-block" contenteditable="false" style="display:block;overflow-x:auto;background:#2b2b2b;color:#f8f8f2;padding:0.5em"><code class="language-bash" style="white-space:pre-wrap">export SCALEDOWN_BASE_URL="https://gateway.smith.langchain.com/scaledown"
+export SCALEDOWN_API_KEY="$LANGSMITH_API_KEY"</code></pre><p>Each ScaleDown call then shows up as a <a href="https://docs.langchain.com/langsmith/observability">LangSmith trace</a> and counts toward the same limits as your other model calls.</p><h2>When not to use ScaleDown</h2><p>Keep a general-purpose LLM for open-ended generation, like writing code, drafting replies, and planning. This follows the "cheap by default, frontier on exception" approach from our <a href="https://www.langchain.com/blog/building-prod-with-jev-and-langgraph">Jev posts</a>: use a large general-purpose LLM for the hard parts, and specialized models for the high-volume steps around it.</p><p>ScaleDown is fast and cheap enough to run on every turn, so your agent can make the structured decisions that context management depends on without slowing down the main loop or paying frontier prices for them. In a long-running agent, those decisions happen on almost every turn, so the savings add up fast.</p><h2>Get started</h2><p><a href="https://docs.langchain.com/oss/python/integrations/middleware/scaledown#installation">Install the integration</a> and <a href="https://docs.langchain.com/oss/python/integrations/middleware/scaledown#credentials">set your ScaleDown API key</a>:</p><pre class="w-code-block" contenteditable="false" style="display:block;overflow-x:auto;background:#2b2b2b;color:#f8f8f2;padding:0.5em"><code class="language-bash" style="white-space:pre-wrap">uv pip install -U langchain-scaledown
+export SCALEDOWN_API_KEY="..."</code></pre><p>New <a href="https://scaledown.ai/">ScaleDown</a> accounts get <a href="https://docs.langchain.com/oss/python/integrations/middleware/scaledown#setup">50M free tokens</a>. The <a href="https://docs.langchain.com/oss/python/integrations/middleware/scaledown">ScaleDown integration docs</a> cover the configuration options for each middleware. Give <code>langchain-scaledown</code> a try, and let us know what you think on the <a href="https://forum.langchain.com/">LangChain forum</a>, <a href="https://x.com/LangChain">X</a>, or <a href="https://github.com/scaledown-team/langchain-scaledown/issues">GitHub</a>.</p></div>
+</body>
+</html>

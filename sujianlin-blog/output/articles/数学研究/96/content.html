@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>几何-算术均值不等式的一般证明</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.8 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+ mjx-container { overflow-x: auto; max-width: 100%; }
+</style>
+<script>
+ MathJax = {
+   tex: {
+     inlineMath: [['$', '$'], ['\\(', '\\)']],
+     displayMath: [['$$', '$$'], ['\\[', '\\]']],
+     tags: 'ams'
+   },
+   svg: { fontCache: 'global' }
+ };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+
+<div class="PostContent" id="PostContent">
+<p><span style="color:Red"><strong>本证明是站长经过很长时间独立研究得出，望转载者要注明原作者和出处，否则定追究版权责任！</strong></span> <span style="color:Blue">（公式很多，推荐使用火狐浏览器）</span></p><p>关于这个不等式由来已久，从$\frac{a+b}{2} \geq \sqrt{ab}$开始，人们逐渐地发现，只要$a_1,a_2,...,a_n \geq 0$，那么就一定会有$\frac{a_1+a_2+...+a_n}{n} \geq \sqrt[n]{a_1 a_2...a_n}$。对于比较小的n，人们已经可以证明上式成立，但是，一般形式的证明则是近年来的事情。</p><p>我自己很早就接触到了这个不等式（好像是3年前，我读六年级），从那个时候开始，我就一直寻找这个不等式的证明，但是除了n=2的情况外，其余一直未果。直到三个月前的一节数学课，在发愣之余就想出来了(^_^)。一开始证明了n=3的情况，然后就势如破竹，证明了对于任何的n，这条不等式都成立。<!--more--></p><p><strong>事实上，上述不等式也等价于$a_1^n+a_2^n+...+a_n^n \geq n a_1 a_2...a_n$，本文目的要证明这一条不等式。采用的方法是“数学归纳法”，即当n=k时不等式成立的条件是n=k-1,n=k-2,...,n=1时不等式都要成立，而我们可以证明直接n=2成立，于是便逐步证明了该不等式。</strong>现将证明描述如下（这里的a,b,c等字母都表示非负数）：</p><p>在描述通用的证明前，我们不妨看几个例子</p><p><strong><span style="color:Red">(1)证明：$a^2+b^2 \geq 2ab$</span></strong><br/>
+我们不妨抛弃书本上的证明，令$a\leq b,b=a+x$，那么就有$a^2+(a+x)^2 \geq 2a(a+x)$，拆开后变成$2a^2+2ax+x^2 \geq 2a^2+2ax$，很明显这是成立的。</p><p><span style="color:Red"><strong>(2)证明：$a^3+b^3+c^3 \geq 3abc$</strong></span><br/>
+同样的办法，令$a\leq b\leq c,b=a+x,c=a+y$，那么就有$a^3+(a+x)^3+(a+y)^3 \geq 3a(a+x)(a+y)$，拆开$a^3+a^3+3a^2 x+3ax^2+x^3+a^3+3a^2 y+3ay^2+y^3 \geq 3a^3+3a^2 x+3a^2 y+3axy$<br/>
+变为：$x^3+y^3+3a(x^2+y^2) \geq 3axy$，很明显$x^2+y^2 \geq xy$，因此该式是成立的。</p><p>看完后，大家明白证明的要诀了吧？一般情形的证明如下</p><p><strong>初等数学语言版本</strong></p><p>假设对于n的值为1,2,...,n-1，该不等式成立，那么证明：$a_1^n+a_2^n+...+a_n^n \geq n a_1 a_2...a_n$</p><p>令$a_{i+1} \geq a_i,a_1=a,a_{i+1}=a+x_i$，其中i=1,2,3,...,n。变成：</p><p>$a^n+(a+x_1)^n+...+(a+x_{i-1})^n \geq na(a+x_1)...(a+x_{i-1})$，根据<strong><a href="http://zh.wikipedia.org/wiki/%E6%9D%A8%E8%BE%89%E4%B8%89%E8%A7%92%E5%BD%A2" target="_blank">杨辉三角</a></strong>展开：</p><p>$$\begin{aligned}a^n+ \\ a^n+C_n^1 a^{n-1}x_1+C_n^2 a^{n-2}x_1^2+...+x_1^n+ \\ a^n+C_n^1 a^{n-1}x_2+C_n^2 a^{n-2}x_2^2+...+x_2^n+ \\ ......+ \\ a^n+C_n^1 a^{n-1}x_{n-1}+C_n^2 a^{n-2}x_{n-1}^2+...+x_{n-1}^n \geq \\ na^n+na^{n-1}(x_1+x_2+...+x_{n-1})+na^{n-2}(x_1 x_2+x_1 x_3+...+x_{n-2}x_{n-1})+ \\ ...+nax_1 x_2...x_{n-1}\end{aligned}$$</p><p><span style="color:Red"><strong>注：这里的$C_a^b$是指排列组合数，也是<a href="http://zh.wikipedia.org/wiki/%E6%9D%A8%E8%BE%89%E4%B8%89%E8%A7%92%E5%BD%A2" target="_blank">杨辉三角</a>中数的计算公式。定义为：从a个不同数中挑选出b个数的不同组合方式的数目，计算规则为：$C_a^b=\frac{a!}{b!(a-b)!}$</strong></span></p><p>对消，合并，有</p><p>$$\begin{aligned}{C_n^2}/{n}a^{n-2}(x_1^2+...x_{n-1}^2)+{C_n^3}/{n}a^{n-3}(x_1^3+...x_{n-1}^3)+...+{x_1^n+x_2^n+...+x_{n-1}^n}/{n} \\ \geq a^{n-2}(x_1 x_2+...+x_{n-2}x_{n-1})+a^{n-3}(x_1 x_2 x_3+...+x_{n-3}x_{n-2}x_{n-1})+...\end{aligned}$$<br/>
+$+ax_1 x_2...x_{n-1}$ <span style="color:green"><strong>————(A)</strong></span></p><p><span style="color:Red">为了证明原式，则必须证明上式成立。</span></p><p>$(x_1 x_2+...+x_{n-2}x_{n-1})$的项数为$C_{n-1}^2$，$(x_1 x_2 x_3+...+x_{n-3}x_{n-2}x_{n-1})$的项数为$C_{n-1}^3$。</p><p><font color="green"><strong>通过轮换相乘可以知道，当<br/>
+
+$$a_1^p+a_2^p+...+a_p^p \geq p a_1 a_2...a_p$$<br/>
+
+成立的时候，必定有${C_{n-1}^p}/{n-1}(x_1^p+...+x_{n-1}^p) \geq (x_1 x_2...x_p+...+x_{n-p}x_{n-p+1}...x_{n-1})$</strong></font></p><p>而又有${C_{n}^p}/{n} \geq {C_{n-1}^p}/{n-1}$，<span style="color:Red"><strong>因此在(A)中，左边的每一项都不小于右边相对应的项，所以(A)式成立。因此$a_1^n+a_2^n+...+a_n^n \geq n a_1 a_2...a_n$成立</strong></span></p><p><span style="color:Blue"><strong>看完后，是不是感到很复杂？相信我，只要用点心阅读，一定会觉得很简单。特别是如果用来证明n比较小的特例，这绝对是最完美的方法！</strong></span></p>
+<p style="color: #FF8800; margin-top: 30px; margin-bottom: 0px"><em><strong>转载到请包括本文地址：</strong><a href="https://spaces.ac.cn/archives/96" rel="bookmark" title="几何-算术均值不等式的一般证明">https://spaces.ac.cn/archives/96</a></em></p>
+<p style="color: #FF8800; margin-top: 0px; margin-bottom: 15px"><em><strong>更详细的转载事宜请参考：</strong></em><a href="https://spaces.ac.cn/archives/6508#%E6%96%87%E7%AB%A0%E5%A6%82%E4%BD%95%E8%BD%AC%E8%BD%BD/%E5%BC%95%E7%94%A8" rel="bookmark" title="《科学空间FAQ》">《科学空间FAQ》</a></p>
+<div id="content_tips">
+<p style="border-top: 1px solid #ddd; color: #FF8800; padding-top: 5px"><strong>如果您还有什么疑惑或建议，欢迎在下方评论区继续讨论。</strong></p>
+<p style="color: #FF8800"><strong>如果您觉得本文还不错，欢迎<a href="#share">分享</a>/<a href="#pay">打赏</a>本文。打赏并非要从中获得收益，而是希望知道科学空间获得了多少读者的真心关注。当然，如果你无视它，也不会影响你的阅读。再次表示欢迎和感谢！</strong></p>
+</div>
+<div id="pay" style="padding: 10px 0; margin: 20px auto; width: 100%; font-size:16px; text-align: center;">
+<button disable="enable" id="payButton" onclick="var qr = document.getElementById('QR'); if (qr.style.display === 'none') {qr.style.display = 'block';} else {qr.style.display = 'none'}">
+<span>打赏</span>
+</button>
+<div id="QR" style="display: none;">
+<div id="wechat" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="wechat_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/wx.png"/></a>
+<p>微信打赏</p>
+</div>
+<div id="alipay" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="alipay_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/zfb.png"/></a>
+<p>支付宝打赏</p>
+</div>
+<p><font color="red">因为网站后台对打赏并无记录，因此欢迎在打赏时候备注留言。</font>你还可以<a href="http://mail.qq.com/cgi-bin/qm_share?t=qm_mailme&amp;email=tN7d1drY3drrx8H0xcWa19vZ" target="_blank"><strong>点击这里</strong></a>或在下方评论区留言来告知你的建议或需求。</p>
+</div>
+</div>
+<div id="how_to_cite">
+<p><strong>如果您需要引用本文，请参考：</strong></p>
+<p class="cite_style">苏剑林. (Aug. 24, 2009). 《几何-算术均值不等式的一般证明 》[Blog post]. Retrieved from <a href="https://spaces.ac.cn/archives/96">https://spaces.ac.cn/archives/96</a></p>
+<p class="cite_style">
+
+                    @online{kexuefm-96,<br/>
+
+                                title={几何-算术均值不等式的一般证明},<br/>
+
+                                author={苏剑林},<br/>
+
+                                year={2009},<br/>
+
+                                month={Aug},<br/>
+
+                                url={\url{https://spaces.ac.cn/archives/96}},<br/>
+
+                    }
+
+                    </p>
+</div>
+</div>
+
+</body>
+</html>

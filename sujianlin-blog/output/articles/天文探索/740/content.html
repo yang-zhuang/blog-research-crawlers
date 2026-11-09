@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>《向量》系列——3.当天体力学遇到向量(1)</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.8 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+ mjx-container { overflow-x: auto; max-width: 100%; }
+</style>
+<script>
+ MathJax = {
+   tex: {
+     inlineMath: [['$', '$'], ['\\(', '\\)']],
+     displayMath: [['$$', '$$'], ['\\[', '\\]']],
+     tags: 'ams'
+   },
+   svg: { fontCache: 'global' }
+ };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+
+<div class="PostContent" id="PostContent">
+<p>不知道各位读者还记得BoJone在<a href="https://spaces.ac.cn/search/%E3%80%8A%E6%96%B9%E7%A8%8B%E4%B8%8E%E5%AE%87%E5%AE%99%E3%80%8B/" target="_blank">《方程与宇宙》</a>这一章中写了整整三篇文章来学习天体力学中的二体问题吗？虽然对二体问题基本上做了一个描述，但是依旧是冰山一角。而在最近写的几篇文章中，BoJone又强调了“向量”的巨大作用。那么，当天体力学与向量碰头后，会发生什么大事呢？难道，火星撞上了地球？<!--more--></p><p>在《方程与宇宙》系列中，在开头我们便导出了二体问题的基本方程：<br/>
+在二体问题中，选择其中一个质点为参照物，另一个质点的运动方程可以表示为：<br/>
+$$\ddot{\vec{r}}=-\frac{\mu \vec{r}}{r^3}$$</p><p>$\mu=G(M+m)$。那么就从这个方程出发，运用向量以及一点点微积分知识，来完成天体力学中二体问题的解答。</p><p>首先我们来考虑$\vec{r}\times\dot{\vec{r}}=?$，首先求这个式子的导数<br/>
+$$\frac{d}{dt}(\vec{r}\times\dot{\vec{r}})=\dot{\vec{r}}\times\dot{\vec{r}}+\vec{r}\times\ddot{\vec{r}}=0+\vec{r}\times(-\frac{\mu \vec{r}}{r^3})=0$$</p><p>只有常数的导数等于0，对于向量来说也只有常向量（方向和大小是常数）的导数才等于0，所以<br/>
+$$\vec{r}\times\dot{\vec{r}}=\vec{k}\tag{1}$$<br/>
+$\vec{k}$是常向量。这个其实就是角动量守恒的体现，$m\vec{r}\times\dot{\vec{r}}$就是质点相对于参照质点的角动量，由于力矩为0，所以角动量守恒。这个规律“翻译”成天体力学的语言，就是“开普勒第二定律”。</p><p>为了找出其他的常向量，我们来考虑下：$\vec{k}\times\ddot{\vec{r}}$，根据向量的知识，有<br/>
+$$\vec{k}\times\ddot{\vec{r}}=(\vec{r}\times\dot{\vec{r}})\times(-\frac{\mu \vec{r}}{r^3})=-\frac{\mu}{r^3}[(\vec{r}\cdot \vec{r})\dot{\vec{r}}-(\vec{r}\cdot \dot{\vec{r}})\vec{r}]$$</p><p>并且不难证明：$\vec{r}*\dot{\vec{r}}=r\dot{r}$（参考下图）<br/>
+<div class="pic-container"><div class="typecho-caption aligncenter" style="max-width: 100%"><div style="margin: 5px"><a href="https://spaces.ac.cn/attachment/741/" title="二体问题-向径-速度.PNG"><img alt="二体问题-向径-速度" src="https://spaces.ac.cn/usr/uploads/2010/07/3845390905.png" style="max-width:100%"/></a></div><p class="typecho-caption-text">二体问题-向径-速度</p></div></div></p><p>于是$\vec{k}\times\ddot{\vec{r}}=-\mu(\frac{\dot{\vec{r}}}{r}-\frac{r\vec{r}}{r^2})=\frac{d}{dt}(-\frac{\mu\vec{r}}{r})$</p><p>两边积分，就得到：$\vec{k}\times\dot{\vec{r}}=-\frac{\mu\vec{r}}{r}-\mu\vec{e}$。其中$-\mu\vec{e}$代表着一个常向量，我们把这条式子改写成：<br/>
+$$\vec{k}\times\dot{\vec{r}}+\frac{\mu\vec{r}}{r}=-\mu\vec{e}\tag{2}$$<br/>
+接下来求关于速度的积分（活力积分）<br/>
+$$\frac{d}{dt}(1/2 \dot{\vec{r}^2})=\dot{\vec{r}}\cdot \ddot{\vec{r}}=\dot{\vec{r}}\cdot (-\frac{\mu \vec{r}}{r^3})=\frac{-\mu\dot{r}}{r^2}=\frac{d}{dt}(-\frac{\mu}{r})$$</p><p>两边积分：$1/2 \dot{\vec{r}}^2=-\frac{\mu}{r}+h$，或者写成$$1/2 v^2-\frac{\mu}{r}=h\tag{3}$$<br/>
+接着，我们有$\vec{k}*\vec{e}=\vec{k}*(-\frac{\vec{k}\times\dot{\vec{r}}}{\mu}-\frac{\vec{r}}{r})=0$，这给出了<br/>
+$$\mu^2(e^2-1)=2hk^2\tag{4}$$<br/>
+其中$k=|\vec{k}|,e=|\vec{e}|$。至此，我们已经用向量方法求出了二体问题中关于能量和角动量的相关公式，并且为下一步的相关计算奠定了基础。接下来就是求出轨道方程、开普勒方程等解了。这利用向量知识可以一步到位。(待续....)</p>
+<p style="color: #FF8800; margin-top: 30px; margin-bottom: 0px"><em><strong>转载到请包括本文地址：</strong><a href="https://spaces.ac.cn/archives/740" rel="bookmark" title="《向量》系列——3.当天体力学遇到向量(1)">https://spaces.ac.cn/archives/740</a></em></p>
+<p style="color: #FF8800; margin-top: 0px; margin-bottom: 15px"><em><strong>更详细的转载事宜请参考：</strong></em><a href="https://spaces.ac.cn/archives/6508#%E6%96%87%E7%AB%A0%E5%A6%82%E4%BD%95%E8%BD%AC%E8%BD%BD/%E5%BC%95%E7%94%A8" rel="bookmark" title="《科学空间FAQ》">《科学空间FAQ》</a></p>
+<div id="content_tips">
+<p style="border-top: 1px solid #ddd; color: #FF8800; padding-top: 5px"><strong>如果您还有什么疑惑或建议，欢迎在下方评论区继续讨论。</strong></p>
+<p style="color: #FF8800"><strong>如果您觉得本文还不错，欢迎<a href="#share">分享</a>/<a href="#pay">打赏</a>本文。打赏并非要从中获得收益，而是希望知道科学空间获得了多少读者的真心关注。当然，如果你无视它，也不会影响你的阅读。再次表示欢迎和感谢！</strong></p>
+</div>
+<div id="pay" style="padding: 10px 0; margin: 20px auto; width: 100%; font-size:16px; text-align: center;">
+<button disable="enable" id="payButton" onclick="var qr = document.getElementById('QR'); if (qr.style.display === 'none') {qr.style.display = 'block';} else {qr.style.display = 'none'}">
+<span>打赏</span>
+</button>
+<div id="QR" style="display: none;">
+<div id="wechat" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="wechat_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/wx.png"/></a>
+<p>微信打赏</p>
+</div>
+<div id="alipay" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="alipay_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/zfb.png"/></a>
+<p>支付宝打赏</p>
+</div>
+<p><font color="red">因为网站后台对打赏并无记录，因此欢迎在打赏时候备注留言。</font>你还可以<a href="http://mail.qq.com/cgi-bin/qm_share?t=qm_mailme&amp;email=tN7d1drY3drrx8H0xcWa19vZ" target="_blank"><strong>点击这里</strong></a>或在下方评论区留言来告知你的建议或需求。</p>
+</div>
+</div>
+<div id="how_to_cite">
+<p><strong>如果您需要引用本文，请参考：</strong></p>
+<p class="cite_style">苏剑林. (Jul. 24, 2010). 《《向量》系列——3.当天体力学遇到向量(1) 》[Blog post]. Retrieved from <a href="https://spaces.ac.cn/archives/740">https://spaces.ac.cn/archives/740</a></p>
+<p class="cite_style">
+
+                    @online{kexuefm-740,<br/>
+
+                                title={《向量》系列——3.当天体力学遇到向量(1)},<br/>
+
+                                author={苏剑林},<br/>
+
+                                year={2010},<br/>
+
+                                month={Jul},<br/>
+
+                                url={\url{https://spaces.ac.cn/archives/740}},<br/>
+
+                    }
+
+                    </p>
+</div>
+</div>
+
+</body>
+</html>
