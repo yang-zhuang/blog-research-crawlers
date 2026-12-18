@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How to create Skills: Key steps, limitations, and examples</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.7 -apple-system, "Segoe UI", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+</style>
+</head>
+<body>
+<div class="text-rich-text text-rich-text--article w-richtext"><p class=""><a href="https://claude.com/resources/articles/skills">Skills</a> are custom instructions that extend Claude's capabilities for specific tasks or domains.</p><p class="">When you create a skill via a <a href="http://skill.md">SKILL.md</a> file, you're teaching Claude how to handle specific scenarios more effectively. The power of skills lies in their ability to encode institutional knowledge, standardize outputs, and handle complex multi-step workflows that would otherwise require repeated explanation or investment in building a custom agent.</p><p class="">Learn how to create skills that transform Claude from general-purpose assistant into specialized expert for your specific workflows either with our <a href="https://github.com/anthropics/skills/tree/main/skill-creator">skill creator</a> template or manually. (Pro-tip: to make it easy, we recommend building your <a href="http://skill.md">SKILL.md</a> file with this template and tailoring from there).</p><h2 id="creating-a-skill-in-5-steps"><strong>Creating a skill in 5 steps</strong></h2><p class="">Follow this structured approach to build skills that trigger more reliably.</p><h3><strong>1. Understand the core requirements</strong></h3><p class="">Before writing anything, clarify what problem your skill solves. Strong skills address concrete needs with measurable outcomes. "Extract financial data from PDFs and format as CSV" beats "Help with my finance stuff" because it specifies the input format, the operation, and the expected output.</p><p class="">Start by asking yourself: What specific task does this skill accomplish? What triggers should activate it? What does success look like? What are the edge cases or limitations?</p><h3><strong>2. Write the name</strong></h3><p class="">Your skill needs three core components: <strong>name</strong> (clear identifier), <strong>description</strong> (when to activate), and <strong>instructions</strong> (how to execute). In fact, the name and description are the only parts of the <a href="http://skill.md">SKILL.md</a> file that influence triggering, in other words, the ability for Claude to call a skill for specialized knowledge or workflows.</p><p class="">The name should be straightforward and descriptive. Use lowercase with hyphens (e.g., pdf-editor, brand-guidelines). Keep it short and clear.</p><h3><strong>3. Write the description field</strong></h3><p class="">The description determines when your skill activates, making it the most critical component. Write it from Claude's perspective, focusing on triggers, capabilities, and use cases.</p><p class="">A strong description balances several elements: specific capabilities, clear triggers, relevant context, and boundaries.</p><p class=""><strong>Weak description</strong>:</p><div class="CodeBlock-module-scss-module__aqLerq__block" data-cta-ignore=""><button aria-label="Copy code" class="Button-module-scss-module__1SItCG__button Button-module-scss-module__1SItCG__variant-secondary Button-module-scss-module__1SItCG__size-small Button-module-scss-module__1SItCG__hasTrailingIcon text-caption CodeBlock-module-scss-module__aqLerq__copy">Copy<span class="Button-module-scss-module__1SItCG__icon"><div class="_base-module-scss-module__SsgDWW__wrapper" style="width:16px;height:16px"><svg aria-hidden="true" class="_base-module-scss-module__SsgDWW__vector" fill="currentColor" height="20" viewbox="0 0 20 20" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M12.5 3C13.3284 3 14 3.67157 14 4.5V6H15.5C16.3284 6 17 6.67157 17 7.5V15.5C17 16.3284 16.3284 17 15.5 17H7.5C6.67157 17 6 16.3284 6 15.5V14H4.5C3.67157 14 3 13.3284 3 12.5V4.5C3 3.67157 3.67157 3 4.5 3H12.5ZM14 12.5C14 13.3284 13.3284 14 12.5 14H7V15.5C7 15.7761 7.22386 16 7.5 16H15.5C15.7761 16 16 15.7761 16 15.5V7.5C16 7.22386 15.7761 7 15.5 7H14V12.5ZM4.5 4C4.22386 4 4 4.22386 4 4.5V12.5C4 12.7761 4.22386 13 4.5 13H12.5C12.7761 13 13 12.7761 13 12.5V4.5C13 4.22386 12.7761 4 12.5 4H4.5Z"></path></svg></div></span></button><pre class="CodeBlock-module-scss-module__aqLerq__pre"><code class="CodeBlock-module-scss-module__aqLerq__code language-markdown">This skill helps with PDFs and documents.</code></pre></div><p class=""><strong>Strong description</strong>:</p><div class="CodeBlock-module-scss-module__aqLerq__block" data-cta-ignore=""><button aria-label="Copy code" class="Button-module-scss-module__1SItCG__button Button-module-scss-module__1SItCG__variant-secondary Button-module-scss-module__1SItCG__size-small Button-module-scss-module__1SItCG__hasTrailingIcon text-caption CodeBlock-module-scss-module__aqLerq__copy">Copy<span class="Button-module-scss-module__1SItCG__icon"><div class="_base-module-scss-module__SsgDWW__wrapper" style="width:16px;height:16px"><svg aria-hidden="true" class="_base-module-scss-module__SsgDWW__vector" fill="currentColor" height="20" viewbox="0 0 20 20" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M12.5 3C13.3284 3 14 3.67157 14 4.5V6H15.5C16.3284 6 17 6.67157 17 7.5V15.5C17 16.3284 16.3284 17 15.5 17H7.5C6.67157 17 6 16.3284 6 15.5V14H4.5C3.67157 14 3 13.3284 3 12.5V4.5C3 3.67157 3.67157 3 4.5 3H12.5ZM14 12.5C14 13.3284 13.3284 14 12.5 14H7V15.5C7 15.7761 7.22386 16 7.5 16H15.5C15.7761 16 16 15.7761 16 15.5V7.5C16 7.22386 15.7761 7 15.5 7H14V12.5ZM4.5 4C4.22386 4 4 4.22386 4 4.5V12.5C4 12.7761 4.22386 13 4.5 13H12.5C12.7761 13 13 12.7761 13 12.5V4.5C13 4.22386 12.7761 4 12.5 4H4.5Z"></path></svg></div></span></button><pre class="CodeBlock-module-scss-module__aqLerq__pre"><code class="CodeBlock-module-scss-module__aqLerq__code language-markdown">Comprehensive PDF manipulation toolkit for extracting text and tables, creating new PDFs, merging/splitting documents, and handling forms. When Claude needs to fill in a PDF form or programmatically process, generate, or analyze PDF documents at scale. Use for document workflows and batch operations. Not for simple PDF viewing or basic conversions.</code></pre></div><p class="">The stronger version gives Claude multiple data points: specific verbs (extract, create, merge), concrete use cases (form filling, batch operations), and clear boundaries (not for simple viewing).</p><h3><strong>4. Write the main instructions</strong></h3><p class="">Your instructions should be structured, scannable, and actionable. Use markdown headers, bullet points for options, and code blocks for examples.</p><p class="">Structure with clear hierarchy: overview, prerequisites, execution steps, examples, error handling, and limitations. Break complex workflows into discrete phases with clear inputs and outputs.</p><p class="">Include concrete examples showing correct usage. Specify what the skill cannot do to prevent misuse and manage expectations. Your <a href="http://skill.md">SKILL.md</a> file can also include additional reference files and assets to provide even more clarity and guidance around what you’re asking the agent to do when the skill is triggered.</p><h3><strong>5. Upload your skill</strong></h3><p class="">Depending on what Claude surface you’re building on, here’s how to upload your skill for use:</p><ul><li><a href="http://claude.ai">Claude.ai</a> (Claude apps): Go to <strong>Settings</strong> and add your custom skill there. Custom skills require a Pro, Max, Ultra, Team, or Enterprise plan with code execution enabled. Skills uploaded here are individual to each user. They are not shared organization-wide and cannot be centrally managed by admins.</li><li><a href="https://www.claude.com/product/claude-code">Claude Code</a>: Create a skills/ directory in your plugin or project root and add skill folders containing SKILL.md files. Claude discovers and uses them automatically when the plugin is installed. Example structure:</li></ul><div class="CodeBlock-module-scss-module__aqLerq__block" data-cta-ignore=""><button aria-label="Copy code" class="Button-module-scss-module__1SItCG__button Button-module-scss-module__1SItCG__variant-secondary Button-module-scss-module__1SItCG__size-small Button-module-scss-module__1SItCG__hasTrailingIcon text-caption CodeBlock-module-scss-module__aqLerq__copy">Copy<span class="Button-module-scss-module__1SItCG__icon"><div class="_base-module-scss-module__SsgDWW__wrapper" style="width:16px;height:16px"><svg aria-hidden="true" class="_base-module-scss-module__SsgDWW__vector" fill="currentColor" height="20" viewbox="0 0 20 20" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M12.5 3C13.3284 3 14 3.67157 14 4.5V6H15.5C16.3284 6 17 6.67157 17 7.5V15.5C17 16.3284 16.3284 17 15.5 17H7.5C6.67157 17 6 16.3284 6 15.5V14H4.5C3.67157 14 3 13.3284 3 12.5V4.5C3 3.67157 3.67157 3 4.5 3H12.5ZM14 12.5C14 13.3284 13.3284 14 12.5 14H7V15.5C7 15.7761 7.22386 16 7.5 16H15.5C15.7761 16 16 15.7761 16 15.5V7.5C16 7.22386 15.7761 7 15.5 7H14V12.5ZM4.5 4C4.22386 4 4 4.22386 4 4.5V12.5C4 12.7761 4.22386 13 4.5 13H12.5C12.7761 13 13 12.7761 13 12.5V4.5C13 4.22386 12.7761 4 12.5 4H4.5Z"></path></svg></div></span></button><pre class="CodeBlock-module-scss-module__aqLerq__pre"><code class="CodeBlock-module-scss-module__aqLerq__code language-markdown">my-project/
+├── skills/
+│   └── my-skill/
+│       └── SKILL.md</code></pre></div><ul><li><a href="https://www.claude.com/platform/api">Claude Developer Platform</a>: Upload skills via the Skills API (/v1/skills endpoints). Use a POST request with the required beta headers:</li></ul><div class="CodeBlock-module-scss-module__aqLerq__block" data-cta-ignore=""><button aria-label="Copy code" class="Button-module-scss-module__1SItCG__button Button-module-scss-module__1SItCG__variant-secondary Button-module-scss-module__1SItCG__size-small Button-module-scss-module__1SItCG__hasTrailingIcon text-caption CodeBlock-module-scss-module__aqLerq__copy">Copy<span class="Button-module-scss-module__1SItCG__icon"><div class="_base-module-scss-module__SsgDWW__wrapper" style="width:16px;height:16px"><svg aria-hidden="true" class="_base-module-scss-module__SsgDWW__vector" fill="currentColor" height="20" viewbox="0 0 20 20" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M12.5 3C13.3284 3 14 3.67157 14 4.5V6H15.5C16.3284 6 17 6.67157 17 7.5V15.5C17 16.3284 16.3284 17 15.5 17H7.5C6.67157 17 6 16.3284 6 15.5V14H4.5C3.67157 14 3 13.3284 3 12.5V4.5C3 3.67157 3.67157 3 4.5 3H12.5ZM14 12.5C14 13.3284 13.3284 14 12.5 14H7V15.5C7 15.7761 7.22386 16 7.5 16H15.5C15.7761 16 16 15.7761 16 15.5V7.5C16 7.22386 15.7761 7 15.5 7H14V12.5ZM4.5 4C4.22386 4 4 4.22386 4 4.5V12.5C4 12.7761 4.22386 13 4.5 13H12.5C12.7761 13 13 12.7761 13 12.5V4.5C13 4.22386 12.7761 4 12.5 4H4.5Z"></path></svg></div></span></button><pre class="CodeBlock-module-scss-module__aqLerq__pre"><code class="CodeBlock-module-scss-module__aqLerq__code language-markdown">curl -X POST "https://api.anthropic.com/v1/skills" \
+  -H "x-api-key: $ANTHROPIC_API_KEY" \
+  -H "anthropic-version: 2023-06-01" \
+  -H "anthropic-beta: skills-2025-10-02" \
+  -F "display_title=My Skill Name" \
+  -F "files[]=@my-skill/SKILL.md;filename=my-skill/SKILL.md"</code></pre></div><h3><strong>4. Testing and validation</strong></h3><p class="">Test your skill with realistic scenarios before deploying it. Systematic testing reveals gaps in instructions, ambiguities in descriptions, and unexpected edge cases that only surface during actual use.</p><p class="">Create a test matrix covering three scenarios:</p><ul><li><strong>Normal operations</strong>: Test the skill with typical requests it should handle perfectly. If you built a financial analysis skill, try "analyze Microsoft's latest earnings" or "build a datapack for this 10-K filing." These baseline tests confirm your instructions work as intended.</li><li><strong>Edge cases</strong>: Test with incomplete or unusual inputs. What happens when data is missing? When file formats are unexpected? When users provide ambiguous instructions? Your skill should handle these gracefully—either producing degraded but useful output or explaining what's needed to proceed.</li><li><strong>Out-of-scope requests</strong>: Test with tasks that seem related but shouldn't trigger your skill. If you built an NDA review skill, try requesting "review this employment agreement" or "analyze this lease." The skill should stay dormant, letting other skills or general Claude capabilities handle the request.</li></ul><p class="">Consider implementing the following tests for even deeper validation:</p><ul><li><strong>Triggering tests:</strong> Does the skill activate when expected? Test with both explicit requests ("use the financial datapack skill to analyze this company") and natural requests ("help me understand this company's financials"). Does it stay inactive when irrelevant? A well-scoped skill knows when not to activate. Test similar but distinct requests to verify boundaries.</li><li><strong>Functional tests: </strong>These include output consistency (do multiple runs with similar inputs produce comparable results?), usability (can someone unfamiliar with the domain use it successfully?), and documentation accuracy (do your examples match actual behavior?).</li></ul><h3><strong>5. Iterate based on usage</strong></h3><p class="">Monitor how your skill performs in real-world usage. Refine descriptions if triggering is inconsistent. Clarify instructions if outputs vary unexpectedly. As with prompts, the best skills evolve through practical application.</p><h2 id="general-best-practices-for-creating-skills"><strong>General best practices for creating skills</strong></h2><p class="">These principles help you create skills that are maintainable, reusable, and genuinely useful rather than theoretical.</p><h3><strong>Start with use cases</strong></h3><p class="">Don't write skills speculatively. Build them when you have real, repeated tasks. The best skills solve problems you encounter regularly.</p><p class="">Before creating a skill, ask: Have I done this task at least five times? Will I do it at least ten more times? If yes, a skill makes sense.</p><h3><strong>Define success criteria—and include them in the skill</strong></h3><p class="">Tell Claude what a good output looks like. If you're creating financial reports, specify required sections, formatting standards, validation checks, and quality thresholds. Include these criteria in your instructions so Claude can self-check.</p><h3><strong>Use the Skill-Creator skill</strong></h3><p class="">The <a href="https://github.com/anthropics/skills/tree/main/skill-creator">skill-creator skill</a> guides you through creating well-structured skills. It asks clarifying questions, suggests description improvements, and helps format instructions properly. Available in the <a href="https://github.com/anthropics/skills">Skills repository on GitHub</a> and directly via <a href="http://claude.ai">Claude.ai</a>, it's particularly valuable for your first few skills.</p><h2 id="skill-limitations-and-considerations"><strong>Skill limitations and considerations</strong></h2><p class="">Understanding how skills work—and their boundaries—helps you design more effective skills and set appropriate expectations.</p><h3><strong>Skill triggering</strong></h3><p class="">Claude evaluates skill descriptions against your request to determine relevance. This isn't keyword matching—Claude understands semantic relationships. However, vague descriptions reduce triggering accuracy.</p><p class="">Multiple skills can activate simultaneously if they address different aspects of a complex task. Overly generic descriptions cause inappropriate activation, while missing use cases cause missed activations.</p><h3><strong>Appropriate file sizes</strong></h3><p class="">When writing skills, avoid bloating the context window with unnecessary content. Consider whether each piece of information needs to be loaded every time, or only conditionally.</p><p class="">Use a "menu" approach: if your skill covers multiple distinct processes or options, the SKILL.md should describe what's available and use relative paths to reference separate files for each. Claude then reads only the file relevant to the user's task, leaving the others untouched for that conversation.</p><p class="">These separate files don't need to represent mutually exclusive paths. The key principle is breaking content into reasonable chunks and letting Claude select what's needed based on the task at hand.</p><h2 id="real-world-skills-examples">‍<strong>Real-world skills examples</strong></h2><h3><strong>Skill example #1: <a href="https://github.com/anthropics/skills/tree/main/document-skills/docx">docx creation skill</a></strong></h3><div class="CodeBlock-module-scss-module__aqLerq__block" data-cta-ignore=""><button aria-label="Copy code" class="Button-module-scss-module__1SItCG__button Button-module-scss-module__1SItCG__variant-secondary Button-module-scss-module__1SItCG__size-small Button-module-scss-module__1SItCG__hasTrailingIcon text-caption CodeBlock-module-scss-module__aqLerq__copy">Copy<span class="Button-module-scss-module__1SItCG__icon"><div class="_base-module-scss-module__SsgDWW__wrapper" style="width:16px;height:16px"><svg aria-hidden="true" class="_base-module-scss-module__SsgDWW__vector" fill="currentColor" height="20" viewbox="0 0 20 20" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M12.5 3C13.3284 3 14 3.67157 14 4.5V6H15.5C16.3284 6 17 6.67157 17 7.5V15.5C17 16.3284 16.3284 17 15.5 17H7.5C6.67157 17 6 16.3284 6 15.5V14H4.5C3.67157 14 3 13.3284 3 12.5V4.5C3 3.67157 3.67157 3 4.5 3H12.5ZM14 12.5C14 13.3284 13.3284 14 12.5 14H7V15.5C7 15.7761 7.22386 16 7.5 16H15.5C15.7761 16 16 15.7761 16 15.5V7.5C16 7.22386 15.7761 7 15.5 7H14V12.5ZM4.5 4C4.22386 4 4 4.22386 4 4.5V12.5C4 12.7761 4.22386 13 4.5 13H12.5C12.7761 13 13 12.7761 13 12.5V4.5C13 4.22386 12.7761 4 12.5 4H4.5Z"></path></svg></div></span></button><pre class="CodeBlock-module-scss-module__aqLerq__pre"><code class="CodeBlock-module-scss-module__aqLerq__code language-markdown">#---
+name: docx
+description: "Comprehensive document creation, editing, and analysis with support for tracked changes, comments, formatting preservation, and text extraction. When Claude needs to work with professional documents (.docx files) for: (1) Creating new documents, (2) Modifying or editing content, (3) Working with tracked changes, (4) Adding comments, or any other document tasks"
+license: Proprietary. LICENSE.txt has complete terms
+---
+
+# DOCX creation, editing, and analysis
+
+## Overview
+
+A user may ask you to create, edit, or analyze the contents of a .docx file. A .docx file is essentially a ZIP archive containing XML files and other resources that you can read or edit. You have different tools and workflows available for different tasks.
+
+## Workflow Decision Tree
+
+### Reading/Analyzing Content
+Use "Text extraction" or "Raw XML access" sections below
+
+### Creating New Document
+Use "Creating a new Word document" workflow
+
+### Editing Existing Document
+- **Your own document + simple changes**
+  Use "Basic OOXML editing" workflow
+
+- **Someone else's document**
+  Use **"Redlining workflow"** (recommended default)
+
+- **Legal, academic, business, or government docs**
+  Use **"Redlining workflow"** (required)
+
+## Reading and analyzing content
+
+### Text extraction
+If you just need to read the text contents of a document, you should convert the document to markdown using pandoc. Pandoc provides excellent support for preserving document structure and can show tracked changes:
+
+```bash
+# Convert document to markdown with tracked changes
+pandoc --track-changes=all path-to-file.docx -o output.md
+# Options: --track-changes=accept/reject/all
+```
+
+### Raw XML access
+You need raw XML access for: comments, complex formatting, document structure, embedded media, and metadata. For any of these features, you'll need to unpack a document and read its raw XML contents.
+
+#### Unpacking a file
+`python ooxml/scripts/unpack.py &lt;office_file&gt; &lt;output_directory&gt;`
+
+#### Key file structures
+* `word/document.xml` - Main document contents
+* `word/comments.xml` - Comments referenced in document.xml
+* `word/media/` - Embedded images and media files
+* Tracked changes use `&lt;w:ins&gt;` (insertions) and `&lt;w:del&gt;` (deletions) tags
+
+## Creating a new Word document
+
+When creating a new Word document from scratch, use **docx-js**, which allows you to create Word documents using JavaScript/TypeScript.
+
+### Workflow
+1. **MANDATORY - READ ENTIRE FILE**: Read [`docx-js.md`](docx-js.md) (~500 lines) completely from start to finish. **NEVER set any range limits when reading this file.** Read the full file content for detailed syntax, critical formatting rules, and best practices before proceeding with document creation.
+2. Create a JavaScript/TypeScript file using Document, Paragraph, TextRun components (You can assume all dependencies are installed, but if not, refer to the dependencies section below)
+3. Export as .docx using Packer.toBuffer()
+
+## Editing an existing Word document
+
+When editing an existing Word document, use the **Document library** (a Python library for OOXML manipulation). The library automatically handles infrastructure setup and provides methods for document manipulation. For complex scenarios, you can access the underlying DOM directly through the library.
+
+### Workflow
+1. **MANDATORY - READ ENTIRE FILE**: Read [`ooxml.md`](ooxml.md) (~600 lines) completely from start to finish. **NEVER set any range limits when reading this file.** Read the full file content for the Document library API and XML patterns for directly editing document files.
+2. Unpack the document: `python ooxml/scripts/unpack.py &lt;office_file&gt; &lt;output_directory&gt;`
+3. Create and run a Python script using the Document library (see "Document Library" section in ooxml.md)
+4. Pack the final document: `python ooxml/scripts/pack.py &lt;input_directory&gt; &lt;office_file&gt;`
+
+The Document library provides both high-level methods for common operations and direct DOM access for complex scenarios.
+
+## Redlining workflow for document review
+
+This workflow allows you to plan comprehensive tracked changes using markdown before implementing them in OOXML. **CRITICAL**: For complete tracked changes, you must implement ALL changes systematically.
+
+**Batching Strategy**: Group related changes into batches of 3-10 changes. This makes debugging manageable while maintaining efficiency. Test each batch before moving to the next.
+
+**Principle: Minimal, Precise Edits**
+When implementing tracked changes, only mark text that actually changes. Repeating unchanged text makes edits harder to review and appears unprofessional. Break replacements into: [unchanged text] + [deletion] + [insertion] + [unchanged text]. Preserve the original run's RSID for unchanged text by extracting the `&lt;w:r&gt;` element from the original and reusing it.
+
+Example - Changing "30 days" to "60 days" in a sentence:
+```python
+# BAD - Replaces entire sentence
+'&lt;w:del&gt;&lt;w:r&gt;&lt;w:delText&gt;The term is 30 days.&lt;/w:delText&gt;&lt;/w:r&gt;&lt;/w:del&gt;&lt;w:ins&gt;&lt;w:r&gt;&lt;w:t&gt;The term is 60 days.&lt;/w:t&gt;&lt;/w:r&gt;&lt;/w:ins&gt;'
+
+# GOOD - Only marks what changed, preserves original &lt;w:r&gt; for unchanged text
+'&lt;w:r w:rsidR="00AB12CD"&gt;&lt;w:t&gt;The term is &lt;/w:t&gt;&lt;/w:r&gt;&lt;w:del&gt;&lt;w:r&gt;&lt;w:delText&gt;30&lt;/w:delText&gt;&lt;/w:r&gt;&lt;/w:del&gt;&lt;w:ins&gt;&lt;w:r&gt;&lt;w:t&gt;60&lt;/w:t&gt;&lt;/w:r&gt;&lt;/w:ins&gt;&lt;w:r w:rsidR="00AB12CD"&gt;&lt;w:t&gt; days.&lt;/w:t&gt;&lt;/w:r&gt;'
+```
+
+### Tracked changes workflow
+
+1. **Get markdown representation**: Convert document to markdown with tracked changes preserved:
+   ```bash
+   pandoc --track-changes=all path-to-file.docx -o current.md
+   ```
+
+2. **Identify and group changes**: Review the document and identify ALL changes needed, organizing them into logical batches:
+
+   **Location methods** (for finding changes in XML):
+   - Section/heading numbers (e.g., "Section 3.2", "Article IV")
+   - Paragraph identifiers if numbered
+   - Grep patterns with unique surrounding text
+   - Document structure (e.g., "first paragraph", "signature block")
+   - **DO NOT use markdown line numbers** - they don't map to XML structure
+
+   **Batch organization** (group 3-10 related changes per batch):
+   - By section: "Batch 1: Section 2 amendments", "Batch 2: Section 5 updates"
+   - By type: "Batch 1: Date corrections", "Batch 2: Party name changes"
+   - By complexity: Start with simple text replacements, then tackle complex structural changes
+   - Sequential: "Batch 1: Pages 1-3", "Batch 2: Pages 4-6"
+
+3. **Read documentation and unpack**:
+   - **MANDATORY - READ ENTIRE FILE**: Read [`ooxml.md`](ooxml.md) (~600 lines) completely from start to finish. **NEVER set any range limits when reading this file.** Pay special attention to the "Document Library" and "Tracked Change Patterns" sections.
+   - **Unpack the document**: `python ooxml/scripts/unpack.py &lt;file.docx&gt; &lt;dir&gt;`
+   - **Note the suggested RSID**: The unpack script will suggest an RSID to use for your tracked changes. Copy this RSID for use in step 4b.
+
+4. **Implement changes in batches**: Group changes logically (by section, by type, or by proximity) and implement them together in a single script. This approach:
+   - Makes debugging easier (smaller batch = easier to isolate errors)
+   - Allows incremental progress
+   - Maintains efficiency (batch size of 3-10 changes works well)
+
+   **Suggested batch groupings:**
+   - By document section (e.g., "Section 3 changes", "Definitions", "Termination clause")
+   - By change type (e.g., "Date changes", "Party name updates", "Legal term replacements")
+   - By proximity (e.g., "Changes on pages 1-3", "Changes in first half of document")
+
+   For each batch of related changes:
+
+   **a. Map text to XML**: Grep for text in `word/document.xml` to verify how text is split across `&lt;w:r&gt;` elements.
+
+   **b. Create and run script**: Use `get_node` to find nodes, implement changes, then `doc.save()`. See **"Document Library"** section in ooxml.md for patterns.
+
+   **Note**: Always grep `word/document.xml` immediately before writing a script to get current line numbers and verify text content. Line numbers change after each script run.
+
+5. **Pack the document**: After all batches are complete, convert the unpacked directory back to .docx:
+   ```bash
+   python ooxml/scripts/pack.py unpacked reviewed-document.docx
+   ```
+
+6. **Final verification**: Do a comprehensive check of the complete document:
+   - Convert final document to markdown:
+     ```bash
+     pandoc --track-changes=all reviewed-document.docx -o verification.md
+     ```
+   - Verify ALL changes were applied correctly:
+     ```bash
+     grep "original phrase" verification.md  # Should NOT find it
+     grep "replacement phrase" verification.md  # Should find it
+     ```
+   - Check that no unintended changes were introduced
+
+
+## Converting Documents to Images
+
+To visually analyze Word documents, convert them to images using a two-step process:
+
+1. **Convert DOCX to PDF**:
+   ```bash
+   soffice --headless --convert-to pdf document.docx
+   ```
+
+2. **Convert PDF pages to JPEG images**:
+   ```bash
+   pdftoppm -jpeg -r 150 document.pdf page
+   ```
+   This creates files like `page-1.jpg`, `page-2.jpg`, etc.
+
+Options:
+- `-r 150`: Sets resolution to 150 DPI (adjust for quality/size balance)
+- `-jpeg`: Output JPEG format (use `-png` for PNG if preferred)
+- `-f N`: First page to convert (e.g., `-f 2` starts from page 2)
+- `-l N`: Last page to convert (e.g., `-l 5` stops at page 5)
+- `page`: Prefix for output files
+
+Example for specific range:
+```bash
+pdftoppm -jpeg -r 150 -f 2 -l 5 document.pdf page  # Converts only pages 2-5
+```
+
+## Code Style Guidelines
+**IMPORTANT**: When generating code for DOCX operations:
+- Write concise code
+- Avoid verbose variable names and redundant operations
+- Avoid unnecessary print statements
+
+## Dependencies
+
+Required dependencies (install if not available):
+
+- **pandoc**: `sudo apt-get install pandoc` (for text extraction)
+- **docx**: `npm install -g docx` (for creating new documents)
+- **LibreOffice**: `sudo apt-get install libreoffice` (for PDF conversion)
+- **Poppler**: `sudo apt-get install poppler-utils` (for pdftoppm to convert PDF to images)
+- **defusedxml**: `pip install defusedxml` (for secure XML parsing)</code></pre></div><p class=""><strong>What makes it strong</strong>: Provides a clear decision tree that routes Claude to the right workflow based on task type, uses progressive disclosure to keep the main file lean while referencing detailed implementation files only when needed, and includes concrete good/bad examples that show exactly how to implement complex patterns like tracked changes.</p><h3><strong>Skill example #2: <a href="https://github.com/anthropics/skills/blob/main/brand-guidelines/SKILL.md?plain=1">Brand guidelines</a></strong></h3><div class="CodeBlock-module-scss-module__aqLerq__block" data-cta-ignore=""><button aria-label="Copy code" class="Button-module-scss-module__1SItCG__button Button-module-scss-module__1SItCG__variant-secondary Button-module-scss-module__1SItCG__size-small Button-module-scss-module__1SItCG__hasTrailingIcon text-caption CodeBlock-module-scss-module__aqLerq__copy">Copy<span class="Button-module-scss-module__1SItCG__icon"><div class="_base-module-scss-module__SsgDWW__wrapper" style="width:16px;height:16px"><svg aria-hidden="true" class="_base-module-scss-module__SsgDWW__vector" fill="currentColor" height="20" viewbox="0 0 20 20" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M12.5 3C13.3284 3 14 3.67157 14 4.5V6H15.5C16.3284 6 17 6.67157 17 7.5V15.5C17 16.3284 16.3284 17 15.5 17H7.5C6.67157 17 6 16.3284 6 15.5V14H4.5C3.67157 14 3 13.3284 3 12.5V4.5C3 3.67157 3.67157 3 4.5 3H12.5ZM14 12.5C14 13.3284 13.3284 14 12.5 14H7V15.5C7 15.7761 7.22386 16 7.5 16H15.5C15.7761 16 16 15.7761 16 15.5V7.5C16 7.22386 15.7761 7 15.5 7H14V12.5ZM4.5 4C4.22386 4 4 4.22386 4 4.5V12.5C4 12.7761 4.22386 13 4.5 13H12.5C12.7761 13 13 12.7761 13 12.5V4.5C13 4.22386 12.7761 4 12.5 4H4.5Z"></path></svg></div></span></button><pre class="CodeBlock-module-scss-module__aqLerq__pre"><code class="CodeBlock-module-scss-module__aqLerq__code language-markdown">#name: brand-guidelines
+description: Applies Anthropic's official brand colors and typography to any sort of artifact that may benefit from having Anthropic's look-and-feel. Use it when brand colors or style guidelines, visual formatting, or company design standards apply.
+license: Complete terms in LICENSE.txt
+---
+
+# Anthropic Brand Styling
+
+## Overview
+
+To access Anthropic's official brand identity and style resources, use this skill.
+
+**Keywords**: branding, corporate identity, visual identity, post-processing, styling, brand colors, typography, Anthropic brand, visual formatting, visual design
+
+## Brand Guidelines
+
+### Colors
+
+**Main Colors:**
+
+- Dark: `#141413` - Primary text and dark backgrounds
+- Light: `#faf9f5` - Light backgrounds and text on dark
+- Mid Gray: `#b0aea5` - Secondary elements
+- Light Gray: `#e8e6dc` - Subtle backgrounds
+
+**Accent Colors:**
+
+- Orange: `#d97757` - Primary accent
+- Blue: `#6a9bcc` - Secondary accent
+- Green: `#788c5d` - Tertiary accent
+
+### Typography
+
+- **Headings**: Poppins (with Arial fallback)
+- **Body Text**: Lora (with Georgia fallback)
+- **Note**: Fonts should be pre-installed in your environment for best results
+
+## Features
+
+### Smart Font Application
+
+- Applies Poppins font to headings (24pt and larger)
+- Applies Lora font to body text
+- Automatically falls back to Arial/Georgia if custom fonts unavailable
+- Preserves readability across all systems
+
+### Text Styling
+
+- Headings (24pt+): Poppins font
+- Body text: Lora font
+- Smart color selection based on background
+- Preserves text hierarchy and formatting
+
+### Shape and Accent Colors
+
+- Non-text shapes use accent colors
+- Cycles through orange, blue, and green accents
+- Maintains visual interest while staying on-brand
+
+## Technical Details
+
+### Font Management
+
+- Uses system-installed Poppins and Lora fonts when available
+- Provides automatic fallback to Arial (headings) and Georgia (body)
+- No font installation required - works with existing system fonts
+- For best results, pre-install Poppins and Lora fonts in your environment
+
+### Color Application
+
+- Uses RGB color values for precise brand matching
+- Applied via python-pptx's RGBColor class
+- Maintains color fidelity across different systems</code></pre></div><p class=""><strong>What makes it strong</strong>: Provides precise, actionable information Claude doesn't inherently have (exact hex codes, font names, size thresholds) with a clear description that tells Claude both what it does and when to trigger it.</p><h3><strong>Skill example #3: <a href="https://claude.com/resources/articles/improving-frontend-design-through-skills">frontend design skill</a></strong></h3><div class="CodeBlock-module-scss-module__aqLerq__block" data-cta-ignore=""><button aria-label="Copy code" class="Button-module-scss-module__1SItCG__button Button-module-scss-module__1SItCG__variant-secondary Button-module-scss-module__1SItCG__size-small Button-module-scss-module__1SItCG__hasTrailingIcon text-caption CodeBlock-module-scss-module__aqLerq__copy">Copy<span class="Button-module-scss-module__1SItCG__icon"><div class="_base-module-scss-module__SsgDWW__wrapper" style="width:16px;height:16px"><svg aria-hidden="true" class="_base-module-scss-module__SsgDWW__vector" fill="currentColor" height="20" viewbox="0 0 20 20" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M12.5 3C13.3284 3 14 3.67157 14 4.5V6H15.5C16.3284 6 17 6.67157 17 7.5V15.5C17 16.3284 16.3284 17 15.5 17H7.5C6.67157 17 6 16.3284 6 15.5V14H4.5C3.67157 14 3 13.3284 3 12.5V4.5C3 3.67157 3.67157 3 4.5 3H12.5ZM14 12.5C14 13.3284 13.3284 14 12.5 14H7V15.5C7 15.7761 7.22386 16 7.5 16H15.5C15.7761 16 16 15.7761 16 15.5V7.5C16 7.22386 15.7761 7 15.5 7H14V12.5ZM4.5 4C4.22386 4 4 4.22386 4 4.5V12.5C4 12.7761 4.22386 13 4.5 13H12.5C12.7761 13 13 12.7761 13 12.5V4.5C13 4.22386 12.7761 4 12.5 4H4.5Z"></path></svg></div></span></button><pre class="CodeBlock-module-scss-module__aqLerq__pre"><code class="CodeBlock-module-scss-module__aqLerq__code language-markdown">name: frontend-design
+description: Create distinctive, production-grade frontend interfaces with high design quality. Use this skill when the user asks to build web components, pages, or applications. Generates creative, polished code that avoids generic AI aesthetics.
+license: Complete terms in LICENSE.txt
+---
+
+This skill guides creation of distinctive, production-grade frontend interfaces that avoid generic "AI slop" aesthetics. Implement real working code with exceptional attention to aesthetic details and creative choices.
+
+The user provides frontend requirements: a component, page, application, or interface to build. They may include context about the purpose, audience, or technical constraints.
+
+## Design Thinking
+
+Before coding, understand the context and commit to a BOLD aesthetic direction:
+- **Purpose**: What problem does this interface solve? Who uses it?
+- **Tone**: Pick an extreme: brutally minimal, maximalist chaos, retro-futuristic, organic/natural, luxury/refined, playful/toy-like, editorial/magazine, brutalist/raw, art deco/geometric, soft/pastel, industrial/utilitarian, etc. There are so many flavors to choose from. Use these for inspiration but design one that is true to the aesthetic direction.
+- **Constraints**: Technical requirements (framework, performance, accessibility).
+- **Differentiation**: What makes this UNFORGETTABLE? What's the one thing someone will remember?
+
+**CRITICAL**: Choose a clear conceptual direction and execute it with precision. Bold maximalism and refined minimalism both work - the key is intentionality, not intensity.
+
+Then implement working code (HTML/CSS/JS, React, Vue, etc.) that is:
+- Production-grade and functional
+- Visually striking and memorable
+- Cohesive with a clear aesthetic point-of-view
+- Meticulously refined in every detail
+
+## Frontend Aesthetics Guidelines
+
+Focus on:
+- **Typography**: Choose fonts that are beautiful, unique, and interesting. Avoid generic fonts like Arial and Inter; opt instead for distinctive choices that elevate the frontend's aesthetics; unexpected, characterful font choices. Pair a distinctive display font with a refined body font.
+- **Color &amp; Theme**: Commit to a cohesive aesthetic. Use CSS variables for consistency. Dominant colors with sharp accents outperform timid, evenly-distributed palettes.
+- **Motion**: Use animations for effects and micro-interactions. Prioritize CSS-only solutions for HTML. Use Motion library for React when available. Focus on high-impact moments: one well-orchestrated page load with staggered reveals (animation-delay) creates more delight than scattered micro-interactions. Use scroll-triggering and hover states that surprise.
+- **Spatial Composition**: Unexpected layouts. Asymmetry. Overlap. Diagonal flow. Grid-breaking elements. Generous negative space OR controlled density.
+- **Backgrounds &amp; Visual Details**: Create atmosphere and depth rather than defaulting to solid colors. Add contextual effects and textures that match the overall aesthetic. Apply creative forms like gradient meshes, noise textures, geometric patterns, layered transparencies, dramatic shadows, decorative borders, custom cursors, and grain overlays.
+
+NEVER use generic AI-generated aesthetics like overused font families (Inter, Roboto, Arial, system fonts), cliched color schemes (particularly purple gradients on white backgrounds), predictable layouts and component patterns, and cookie-cutter design that lacks context-specific character.
+
+Interpret creatively and make unexpected choices that feel genuinely designed for the context. No design should be the same. Vary between light and dark themes, different fonts, different aesthetics. NEVER converge on common choices (Space Grotesk, for example) across generations.
+
+**IMPORTANT**: Match implementation complexity to the aesthetic vision. Maximalist designs need elaborate code with extensive animations and effects. Minimalist or refined designs need restraint, precision, and careful attention to spacing, typography, and subtle details. Elegance comes from executing the vision well.
+
+Remember: Claude is capable of extraordinary creative work. Don't hold back, show what can truly be created when thinking outside the box and committing fully to a distinctive vision.</code></pre></div><h2 id="common-questions"><strong>Common questions</strong></h2><h3><strong>How do I write descriptions that actually trigger?</strong></h3><p class="">Focus on capabilities and scenarios, not generic keywords. Include action verbs, specific file types, and clear use cases. Instead of "document processing skill," write "extract tables from PDFs and convert to CSV format for data analysis workflows."</p><h3><strong>How does Claude decide which skills to invoke?</strong></h3><p class="">Claude evaluates your request against skill descriptions using semantic understanding. It's not keyword matching—Claude determines contextual relevance. Multiple skills can activate if they address different aspects of your request.</p><h3><strong>What's the right granularity for my descriptions?</strong></h3><p class="">Aim for single-purpose skills. "SEO optimization for blog posts" is focused enough for specific instructions while broad enough for reusability. Too broad: "Content marketing helper." Too narrow: "Add meta descriptions."</p><h3><strong>How do I share Skills across my organization?</strong></h3><p class="">Regardless of your team size, we suggest creating a shared document repository with skill specifications.</p><p class=""><strong>For smaller teams</strong>, use a template format with name, description, instructions, and version info.</p><p class=""><strong>For medium to large teams</strong>, establish a skills governance process:</p><ul><li>Designate skill owners for each domain (finance, legal, marketing)</li><li>Maintain a central wiki or shared drive as your skill library</li><li>Include usage examples and common troubleshooting for each skill</li><li>Version your skills and document changes in a changelog</li><li>Schedule quarterly reviews to update or retire outdated skills</li></ul><p class=""><strong>Best practices for all team sizes</strong>:</p><ul><li>Document the business purpose for each skill</li><li>Assign clear ownership for maintenance and updates</li><li>Create onboarding materials showing new team members how to implement shared skills</li><li>Track which skills deliver the most value to prioritize maintenance efforts</li><li>Use consistent naming conventions so skills are easy to find</li></ul><p class="">Enterprise customers can work with Anthropic's customer success team to explore additional deployment options and governance frameworks.</p><h3><strong>How do I debug skills?</strong></h3><p class="">Test triggering and execution separately. If skills don't activate, broaden your description and add use cases. If results are inconsistent, add specificity to instructions and include validation steps. Create a test case library covering normal usage, edge cases, and out-of-scope requests.</p><h2 id="get-started"><strong>Get started</strong></h2><p class="">Ready to build with Skills? Here's how to start:</p><p class=""><a href="https://claude.ai/">Claude.ai</a> users:</p><ul><li>Enable Skills in Settings → Features</li><li>Create your first project at claude.ai/projects</li><li>Try combining project knowledge with Skills for your next analysis task</li></ul><p class="">API developers:</p><ul><li>Explore the Skills endpoint in<a href="https://docs.anthropic.com/"> documentation</a></li><li>Check out our <a href="https://platform.claude.com/cookbook/skills-notebooks-01-skills-introduction">skills cookbook</a></li></ul><p class="">Claude Code users:</p><ul><li>Install Skills via <a href="https://code.claude.com/docs/en/plugin-marketplaces">plugin marketplaces</a></li><li>Check out our <a href="https://platform.claude.com/cookbook/skills-notebooks-01-skills-introduction">skills cookbook</a></li></ul></div>
+</body>
+</html>

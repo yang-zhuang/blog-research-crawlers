@@ -1,0 +1,10 @@
+{
+  "slug": "building-agents-when-to-fold-subagents-into-your-main-agent-loop",
+  "url": "https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop",
+  "title": "Building agents: When to fold subagents into your main agent loop ",
+  "date": "2026-10-22",
+  "category": "Best practices, Perspectives",
+  "product": "Claude Platform",
+  "author": "Diane Sarkis",
+  "description": "When to consider using fewer subagents and how to migrate the into your main loop."
+}

@@ -1,0 +1,10 @@
+{
+  "slug": "auto-mode",
+  "url": "https://claude.com/resources/articles/auto-mode",
+  "title": "Auto mode for Claude Code",
+  "date": "2026-03-24",
+  "category": "Product updates",
+  "product": "Claude Code",
+  "author": "",
+  "description": "Auto mode lets Claude Code make permission decisions with built-in safeguards — fewer interruptions than default, less risk than skipping permissions."
+}

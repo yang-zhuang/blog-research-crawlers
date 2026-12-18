@@ -1,0 +1,10 @@
+{
+  "slug": "analysis-tool",
+  "url": "https://claude.com/resources/articles/analysis-tool",
+  "title": "Introducing the analysis tool in Claude.ai",
+  "date": "2024-10-24",
+  "category": "Product updates",
+  "product": "Claude apps",
+  "author": "",
+  "description": "Claude can now write and run JavaScript code directly in Claude.ai through the analysis tool, enabling precise data analysis and real-time insights with mathematically accurate results."
+}

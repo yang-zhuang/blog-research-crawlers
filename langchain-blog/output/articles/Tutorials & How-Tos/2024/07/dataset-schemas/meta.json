@@ -1,0 +1,14 @@
+{
+  "slug": "dataset-schemas",
+  "url": "https://www.langchain.com/blog/dataset-schemas",
+  "title": "Dataset schemas for fast and iterative data curation in LangSmith",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "July 31, 2024",
+  "categories": [
+    "Tutorials & How-Tos",
+    "LangSmith"
+  ],
+  "read_time_min": "4"
+}

@@ -1,0 +1,15 @@
+{
+  "slug": "composio-swekit",
+  "url": "https://www.langchain.com/blog/composio-swekit",
+  "title": "Composio’s SWE agent advances open-source on SweBench with a 48.6% score using LangGraph and LangSmith",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "November 11, 2024",
+  "categories": [
+    "Case Studies",
+    "LangGraph",
+    "LangSmith"
+  ],
+  "read_time_min": "6"
+}

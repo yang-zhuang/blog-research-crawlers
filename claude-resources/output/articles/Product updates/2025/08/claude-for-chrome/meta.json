@@ -1,0 +1,10 @@
+{
+  "slug": "claude-for-chrome",
+  "url": "https://claude.com/resources/articles/claude-for-chrome",
+  "title": "Piloting Claude in Chrome",
+  "date": "2025-08-25",
+  "category": "Product updates",
+  "product": "Claude apps",
+  "author": "",
+  "description": "We're piloting Claude in Chrome to test browser-based AI capabilities while addressing prompt injection risks and building the safety measures needed before wider release. ‍"
+}

@@ -1,5 +1,435 @@
 [
   {
+    "slug": "building-a-cli-for-coding-agents",
+    "url": "https://www.langchain.com/blog/building-a-cli-for-coding-agents",
+    "title": "Building a CLI for coding agents",
+    "authors": [
+      "Marat Gaipov"
+    ],
+    "date": "2026-12-17",
+    "categories": [
+      "LangSmith",
+      "Engineering"
+    ],
+    "read_time_min": "9"
+  },
+  {
+    "slug": "how-we-built-raven-1-million-token-trajectories",
+    "url": "https://www.langchain.com/blog/how-we-built-raven-1-million-token-trajectories",
+    "title": "How we built raven-1 to evaluate million-token agent trajectories",
+    "authors": [
+      "Nick Hollon",
+      "Eugene Yurtsev"
+    ],
+    "date": "2026-12-16",
+    "categories": [
+      "LangChain Labs"
+    ],
+    "read_time_min": "13"
+  },
+  {
+    "slug": "raven-1-evaluating-agent-trajectories",
+    "url": "https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories",
+    "title": "raven-1: a model for evaluating agent trajectories",
+    "authors": [
+      "Ankush Gola",
+      "Eugene Yurtsev",
+      "Nick Hollon"
+    ],
+    "date": "2026-12-16",
+    "categories": [
+      "LangChain Labs"
+    ],
+    "read_time_min": "6"
+  },
+  {
+    "slug": "scientific-discovery-deep-agents-langsmith-open-weight-models",
+    "url": "https://www.langchain.com/blog/scientific-discovery-deep-agents-langsmith-open-weight-models",
+    "title": "Advancing scientific discovery with Deep Agents, LangSmith and open-weight models",
+    "authors": [
+      "Michael Cunningham"
+    ],
+    "date": "2026-12-15",
+    "categories": [
+      "Deep Agents",
+      "Open Source",
+      "LangSmith"
+    ],
+    "read_time_min": "6"
+  },
+  {
+    "slug": "how-we-rebuilt-langsmith-chat-into-a-persistent-agent",
+    "url": "https://www.langchain.com/blog/how-we-rebuilt-langsmith-chat-into-a-persistent-agent",
+    "title": "How we rebuilt LangSmith Chat into a persistent agent",
+    "authors": [
+      "Vishnu Suresh",
+      "Tom Nguyen"
+    ],
+    "date": "2026-12-14",
+    "categories": [
+      "Agent Architecture",
+      "Engineering"
+    ],
+    "read_time_min": "15"
+  },
+  {
+    "slug": "second-frontier-of-intelligence",
+    "url": "https://www.langchain.com/blog/second-frontier-of-intelligence",
+    "title": "What It Actually Takes to Build on the Second Frontier of Intelligence",
+    "authors": [
+      "Sydney Runkle",
+      "Daniel Shea",
+      "Harrison Chase"
+    ],
+    "date": "2026-12-12",
+    "categories": [
+      "LangSmith"
+    ],
+    "read_time_min": "10"
+  },
+  {
+    "slug": "evaluation-of-agentic-products-powered-by-langsmith-at-expedia-group",
+    "url": "https://www.langchain.com/blog/evaluation-of-agentic-products-powered-by-langsmith-at-expedia-group",
+    "title": "Evaluation of Agentic Products Powered by LangSmith at Expedia Group",
+    "authors": [
+      "Rajesh Kumar Gupta Lakshminarayan Gupta",
+      "Niloofar Safi Samghabadi",
+      "Danny Godbout",
+      "Mani Najmabadi"
+    ],
+    "date": "2026-12-11",
+    "categories": [
+      "Case Studies"
+    ],
+    "read_time_min": "11"
+  },
+  {
+    "slug": "december-2026-langchain-newsletter",
+    "url": "https://www.langchain.com/blog/december-2026-langchain-newsletter",
+    "title": "December 2026: LangChain Newsletter",
+    "authors": [
+      "The LangChain Team"
+    ],
+    "date": "2026-12-10",
+    "categories": [
+      "Newsletter"
+    ],
+    "read_time_min": "2"
+  },
+  {
+    "slug": "langsmith-managed-agents",
+    "url": "https://www.langchain.com/blog/langsmith-managed-agents",
+    "title": "Introducing LangSmith Managed Agents",
+    "authors": [
+      "Nathan Drezner"
+    ],
+    "date": "2026-12-09",
+    "categories": [
+      "LangSmith"
+    ],
+    "read_time_min": "14"
+  },
+  {
+    "slug": "how-cogent-security-is-building-the-first-ai-native-cyber-defense-factory-with-langsmith",
+    "url": "https://www.langchain.com/blog/how-cogent-security-is-building-the-first-ai-native-cyber-defense-factory-with-langsmith",
+    "title": "How Cogent Security Is Building the First AI-Native Cyber Defense Factory with LangSmith",
+    "authors": [
+      "Sofia Sulikowski"
+    ],
+    "date": "2026-12-08",
+    "categories": [
+      "Case Studies",
+      "LangSmith"
+    ],
+    "read_time_min": "10"
+  },
+  {
+    "slug": "building-persistent-agents",
+    "url": "https://www.langchain.com/blog/building-persistent-agents",
+    "title": "Building Persistent Agents",
+    "authors": [
+      "Sydney Runkle",
+      "Victor Moreira",
+      "Harrison Chase",
+      "Nathan Drezner"
+    ],
+    "date": "2026-12-08",
+    "categories": [
+      "Agent Architecture",
+      "LangSmith",
+      "Observability & Evals",
+      "Deployment"
+    ],
+    "read_time_min": "42"
+  },
+  {
+    "slug": "unreasonable-effectiveness-of-ticketing-systems-for-agents",
+    "url": "https://www.langchain.com/blog/unreasonable-effectiveness-of-ticketing-systems-for-agents",
+    "title": "The unreasonable effectiveness of ticketing systems for agents",
+    "authors": [
+      "Harrison Chase"
+    ],
+    "date": "2026-12-06",
+    "categories": [
+      "Agent Architecture"
+    ],
+    "read_time_min": "6"
+  },
+  {
+    "slug": "citizen-evaluator-developer",
+    "url": "https://www.langchain.com/blog/citizen-evaluator-developer",
+    "title": "The Citizen Evaluator: the missing half of the Citizen Developer",
+    "authors": [
+      "Joel Johnson"
+    ],
+    "date": "2026-12-04",
+    "categories": [
+      "Observability & Evals"
+    ],
+    "read_time_min": "9"
+  },
+  {
+    "slug": "goal-oriented-agent-improvement-langsmith-engine",
+    "url": "https://www.langchain.com/blog/goal-oriented-agent-improvement-langsmith-engine",
+    "title": "Toward goal-oriented agent improvement with LangSmith Engine",
+    "authors": [
+      "Ben Tannyhill"
+    ],
+    "date": "2026-12-03",
+    "categories": [
+      "LangSmith",
+      "Company Announcements"
+    ],
+    "read_time_min": "10"
+  },
+  {
+    "slug": "fine-tuning-an-open-model-on-our-docs-agents-traces",
+    "url": "https://www.langchain.com/blog/fine-tuning-an-open-model-on-our-docs-agents-traces",
+    "title": "Fine-tuning an open model on our docs agent's traces",
+    "authors": [
+      "LangChain Labs"
+    ],
+    "date": "2026-12-02",
+    "categories": [
+      "LangChain Labs"
+    ],
+    "read_time_min": "7"
+  },
+  {
+    "slug": "the-agent-lake",
+    "url": "https://www.langchain.com/blog/the-agent-lake",
+    "title": "The Agent Lake",
+    "authors": [
+      "Sam Crowder"
+    ],
+    "date": "2026-11-24",
+    "categories": [
+      "LangSmith"
+    ],
+    "read_time_min": "8"
+  },
+  {
+    "slug": "ai-governance-iso-iec-42001-langsmith",
+    "url": "https://www.langchain.com/blog/ai-governance-iso-iec-42001-langsmith",
+    "title": "How We Achieved ISO 42001 with LangSmith",
+    "authors": [
+      "Ashwin Amardeep",
+      "Arthur Stromquist"
+    ],
+    "date": "2026-11-24",
+    "categories": [
+      "LangSmith"
+    ],
+    "read_time_min": "10"
+  },
+  {
+    "slug": "knowledge-factory",
+    "url": "https://www.langchain.com/blog/knowledge-factory",
+    "title": "How to build a knowledge factory",
+    "authors": [
+      "Harrison Chase"
+    ],
+    "date": "2026-11-21",
+    "categories": [
+      "Harrison's In the Loop",
+      "Deep Agents"
+    ],
+    "read_time_min": "8"
+  },
+  {
+    "slug": "langsmith-tool-gateway",
+    "url": "https://www.langchain.com/blog/langsmith-tool-gateway",
+    "title": "LangSmith Tool Gateway: Secure, governed tool use for agents",
+    "authors": [
+      "Karthic Subramanian"
+    ],
+    "date": "2026-11-19",
+    "categories": [
+      "LangSmith"
+    ],
+    "read_time_min": "10"
+  },
+  {
+    "slug": "agent-governance-observability",
+    "url": "https://www.langchain.com/blog/agent-governance-observability",
+    "title": "Why agent governance starts with observability",
+    "authors": [
+      "Christine Manegan"
+    ],
+    "date": "2026-11-19",
+    "categories": [
+      "LangSmith"
+    ],
+    "read_time_min": "10"
+  },
+  {
+    "slug": "langsmith-coding-agents-roi",
+    "url": "https://www.langchain.com/blog/langsmith-coding-agents-roi",
+    "title": "LangSmith for Coding Agents: Now track spend by outcome",
+    "authors": [
+      "Jacob Lee"
+    ],
+    "date": "2026-11-18",
+    "categories": [
+      "Company Announcements",
+      "Observability & Evals"
+    ],
+    "read_time_min": "8"
+  },
+  {
+    "slug": "protect-sensitive-data-in-your-traces-new-controls-in-langsmith",
+    "url": "https://www.langchain.com/blog/protect-sensitive-data-in-your-traces-new-controls-in-langsmith",
+    "title": "Protect sensitive data in your traces: new controls in LangSmith",
+    "authors": [
+      "Trammell Saltzgaber"
+    ],
+    "date": "2026-11-17",
+    "categories": [
+      "Company Announcements"
+    ],
+    "read_time_min": "5"
+  },
+  {
+    "slug": "what-weve-learned-building-proactive-agents",
+    "url": "https://www.langchain.com/blog/what-weve-learned-building-proactive-agents",
+    "title": "What We’ve Learned Building Proactive Agents",
+    "authors": [
+      "Sydney Runkle"
+    ],
+    "date": "2026-11-17",
+    "categories": [
+      "Agent Architecture"
+    ],
+    "read_time_min": "7"
+  },
+  {
+    "slug": "from-tasks-to-goals",
+    "url": "https://www.langchain.com/blog/from-tasks-to-goals",
+    "title": "From tasks to goals",
+    "authors": [
+      "Harrison Chase"
+    ],
+    "date": "2026-11-16",
+    "categories": [
+      "Harrison's In the Loop"
+    ],
+    "read_time_min": "5"
+  },
+  {
+    "slug": "we-rebuilt-langsmith-around-the-agent",
+    "url": "https://www.langchain.com/blog/we-rebuilt-langsmith-around-the-agent",
+    "title": "We rebuilt LangSmith around the agent",
+    "authors": [
+      "Sam Crowder"
+    ],
+    "date": "2026-11-16",
+    "categories": [
+      "LangSmith"
+    ],
+    "read_time_min": "8"
+  },
+  {
+    "slug": "goal-engineering",
+    "url": "https://www.langchain.com/blog/goal-engineering",
+    "title": "Goal Engineering: How to Design Goals",
+    "authors": [
+      "Harrison Chase",
+      "Mihir Garimella (Actively AI)",
+      "Anshul Gupta (Actively AI)"
+    ],
+    "date": "2026-11-14",
+    "categories": [
+      "Harrison's In the Loop"
+    ],
+    "read_time_min": "6"
+  },
+  {
+    "slug": "november-2026-langchain-newsletter",
+    "url": "https://www.langchain.com/blog/november-2026-langchain-newsletter",
+    "title": "November 2026: LangChain Newsletter",
+    "authors": [
+      "The LangChain Team"
+    ],
+    "date": "2026-11-13",
+    "categories": [
+      "Newsletter"
+    ],
+    "read_time_min": "2"
+  },
+  {
+    "slug": "series-c",
+    "url": "https://www.langchain.com/blog/series-c",
+    "title": "LangChain Raises $300M to Enable Every Company to Own Its Intelligence",
+    "authors": [
+      "Harrison Chase"
+    ],
+    "date": "2026-11-13",
+    "categories": [
+      "Company Announcements"
+    ],
+    "read_time_min": "3"
+  },
+  {
+    "slug": "gtm-agent-high-quality-sales-artifacts",
+    "url": "https://www.langchain.com/blog/gtm-agent-high-quality-sales-artifacts",
+    "title": "How our GTM Agent builds consistent, high-quality sales artifacts",
+    "authors": [
+      "Nick Bray"
+    ],
+    "date": "2026-11-10",
+    "categories": [
+      "Deep Agents"
+    ],
+    "read_time_min": "11"
+  },
+  {
+    "slug": "how-workday-built-an-enterprise-scale-ai-agent-platform-with-langgraph-and-langsmith",
+    "url": "https://www.langchain.com/blog/how-workday-built-an-enterprise-scale-ai-agent-platform-with-langgraph-and-langsmith",
+    "title": "How Workday Built an Enterprise-Scale AI Agent Platform with LangGraph and LangSmith",
+    "authors": [
+      "Sofia Sulikowski"
+    ],
+    "date": "2026-11-10",
+    "categories": [
+      "Case Studies"
+    ],
+    "read_time_min": "4"
+  },
+  {
+    "slug": "what-is-eval-driven-development",
+    "url": "https://www.langchain.com/blog/what-is-eval-driven-development",
+    "title": "What Is Eval-Driven Development? How to Improve AI Agents",
+    "authors": [
+      "Divya Santhanam"
+    ],
+    "date": "2026-11-09",
+    "categories": [
+      "Observability & Evals",
+      "LangSmith"
+    ],
+    "read_time_min": "12"
+  },
+  {
     "slug": "agents-are-going-async",
     "url": "https://www.langchain.com/blog/agents-are-going-async",
     "title": "Agents Are Going Async",
@@ -7,7 +437,7 @@
       "Sydney Runkle",
       "Thushanth Bengre"
     ],
-    "date": "November 5, 2026",
+    "date": "2026-11-05",
     "categories": [
       "Agent Architecture",
       "Open Source"
@@ -21,7 +451,7 @@
     "authors": [
       "Karthic Subramanian"
     ],
-    "date": "November 3, 2026",
+    "date": "2026-11-03",
     "categories": [
       "LangSmith"
     ],
@@ -35,7 +465,7 @@
       "Gowri Harish",
       "Sineha Manivannan"
     ],
-    "date": "November 3, 2026",
+    "date": "2026-11-03",
     "categories": [
       "Deep Agents",
       "Conceptual Guide"
@@ -49,7 +479,7 @@
     "authors": [
       "Sydney Runkle"
     ],
-    "date": "November 3, 2026",
+    "date": "2026-11-03",
     "categories": [
       "Deep Agents",
       "Agent Architecture"
@@ -63,7 +493,7 @@
     "authors": [
       "Harrison Chase"
     ],
-    "date": "November 2, 2026",
+    "date": "2026-11-02",
     "categories": [
       "Harrison's In the Loop"
     ],
@@ -77,7 +507,7 @@
       "Nathan Drezner",
       "Sydney Runkle"
     ],
-    "date": "October 29, 2026",
+    "date": "2026-10-29",
     "categories": [
       "Agent Architecture"
     ],
@@ -90,7 +520,7 @@
     "authors": [
       "Sydney Runkle"
     ],
-    "date": "October 29, 2026",
+    "date": "2026-10-29",
     "categories": [
       "Deep Agents",
       "Agent Architecture",
@@ -105,7 +535,7 @@
     "authors": [
       "Eugene Liu"
     ],
-    "date": "October 28, 2026",
+    "date": "2026-10-28",
     "categories": [
       "Open Source"
     ],
@@ -118,11 +548,11 @@
     "authors": [
       "Nathan Drezner"
     ],
-    "date": "October 28, 2026",
+    "date": "2026-10-28",
     "categories": [
       "Agent Architecture"
     ],
-    "read_time_min": "6"
+    "read_time_min": "7"
   },
   {
     "slug": "design-agent",
@@ -132,7 +562,7 @@
       "Amal Irgashev",
       "Shreya Talegaonkar"
     ],
-    "date": "October 27, 2026",
+    "date": "2026-10-27",
     "categories": [
       "Agent Architecture",
       "Deep Agents"
@@ -147,8 +577,9 @@
       "Harrison Chase",
       "Caspar Broekhuizen"
     ],
-    "date": "October 24, 2026",
+    "date": "2026-10-24",
     "categories": [
+      "Harrison's In the Loop",
       "Deep Agents"
     ],
     "read_time_min": "6"
@@ -160,7 +591,7 @@
     "authors": [
       "Jess Weng"
     ],
-    "date": "October 23, 2026",
+    "date": "2026-10-23",
     "categories": [
       "Deep Agents",
       "Conceptual Guide"
@@ -177,7 +608,7 @@
       "Shubhangi Hora",
       "Konstantinos Georgakilas"
     ],
-    "date": "October 19, 2026",
+    "date": "2026-10-19",
     "categories": [
       "Case Studies"
     ],
@@ -190,7 +621,7 @@
     "authors": [
       "Divya Santhanam"
     ],
-    "date": "October 15, 2026",
+    "date": "2026-10-15",
     "categories": [
       "Observability & Evals",
       "LangSmith"
@@ -204,7 +635,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "October 15, 2026",
+    "date": "2026-10-15",
     "categories": [
       "Newsletter"
     ],
@@ -217,7 +648,7 @@
     "authors": [
       "Jess Weng"
     ],
-    "date": "October 14, 2026",
+    "date": "2026-10-14",
     "categories": [
       "Deep Agents",
       "Conceptual Guide"
@@ -231,7 +662,7 @@
     "authors": [
       "Sofia Sulikowski"
     ],
-    "date": "October 13, 2026",
+    "date": "2026-10-13",
     "categories": [
       "Case Studies"
     ],
@@ -246,7 +677,7 @@
       "Eugene Yurtsev",
       "Suraj Vathsa"
     ],
-    "date": "October 13, 2026",
+    "date": "2026-10-13",
     "categories": [
       "Observability & Evals"
     ],
@@ -261,7 +692,7 @@
       "Srimanth Tangedipalli",
       "Neal Patel"
     ],
-    "date": "October 13, 2026",
+    "date": "2026-10-13",
     "categories": [
       "Open Source",
       "Agent Architecture",
@@ -277,7 +708,7 @@
     "authors": [
       "Nathan Drezner"
     ],
-    "date": "October 9, 2026",
+    "date": "2026-10-09",
     "categories": [
       "Deep Agents",
       "Tutorials & How-Tos"
@@ -291,7 +722,7 @@
     "authors": [
       "Oliver Armstrong"
     ],
-    "date": "October 8, 2026",
+    "date": "2026-10-08",
     "categories": [
       "Case Studies"
     ],
@@ -306,7 +737,7 @@
       "Sydney Runkle",
       "Nathan Drezner"
     ],
-    "date": "October 8, 2026",
+    "date": "2026-10-08",
     "categories": [
       "Deep Agents",
       "Tutorials & How-Tos",
@@ -321,7 +752,7 @@
     "authors": [
       "Sydney Runkle"
     ],
-    "date": "October 7, 2026",
+    "date": "2026-10-07",
     "categories": [
       "Open Source",
       "Agent Architecture",
@@ -336,11 +767,11 @@
     "authors": [
       "Nathan Drezner"
     ],
-    "date": "October 7, 2026",
+    "date": "2026-10-07",
     "categories": [
       "Deep Agents"
     ],
-    "read_time_min": "4"
+    "read_time_min": "5"
   },
   {
     "slug": "how-to-build-a-model-router-in-the-harness",
@@ -350,13 +781,26 @@
       "Sydney Runkle",
       "Eugene Yurtsev"
     ],
-    "date": "October 1, 2026",
+    "date": "2026-10-01",
     "categories": [
       "Open Source",
       "Agent Architecture",
       "LangChain"
     ],
     "read_time_min": "12"
+  },
+  {
+    "slug": "how-to-choose-the-right-sandbox-for-your-agent",
+    "url": "https://www.langchain.com/blog/how-to-choose-the-right-sandbox-for-your-agent",
+    "title": "How to Choose the Right Sandbox for Your Agent",
+    "authors": [
+      "Rahul Verma"
+    ],
+    "date": "2026-10-01",
+    "categories": [
+      "LangSmith"
+    ],
+    "read_time_min": "8"
   },
   {
     "slug": "building-prod-with-jev-and-langgraph",
@@ -366,7 +810,7 @@
       "Sydney Runkle",
       "Hunter Lovell"
     ],
-    "date": "September 25, 2026",
+    "date": "2026-09-25",
     "categories": [
       "Open Source",
       "Agent Architecture",
@@ -381,7 +825,7 @@
     "authors": [
       "Jacob Talbot"
     ],
-    "date": "September 25, 2026",
+    "date": "2026-09-25",
     "categories": [
       "LangSmith",
       "Company Announcements"
@@ -396,7 +840,7 @@
       "Ben Tannyhill",
       "Trammell Saltzgaber"
     ],
-    "date": "September 24, 2026",
+    "date": "2026-09-24",
     "categories": [
       "LangSmith"
     ],
@@ -410,7 +854,7 @@
       "Nathan Drezner",
       "Karthic Subramanian"
     ],
-    "date": "September 24, 2026",
+    "date": "2026-09-24",
     "categories": [
       "Deep Agents"
     ],
@@ -424,7 +868,7 @@
       "Winston Huynh",
       "Bonnie Pecevich"
     ],
-    "date": "September 24, 2026",
+    "date": "2026-09-24",
     "categories": [
       "LangSmith",
       "Observability & Evals"
@@ -440,7 +884,7 @@
       "Jake Broekhuizen",
       "Vivek Trivedy"
     ],
-    "date": "September 24, 2026",
+    "date": "2026-09-24",
     "categories": [
       "LangChain Labs",
       "LangSmith"
@@ -455,7 +899,7 @@
       "Sam Crowder",
       "Bonnie Pecevich"
     ],
-    "date": "September 24, 2026",
+    "date": "2026-09-24",
     "categories": [
       "LangSmith"
     ],
@@ -468,7 +912,7 @@
     "authors": [
       "Morgan Lo"
     ],
-    "date": "September 22, 2026",
+    "date": "2026-09-22",
     "categories": [
       "LangSmith"
     ],
@@ -481,7 +925,7 @@
     "authors": [
       "Winston Huynh"
     ],
-    "date": "September 21, 2026",
+    "date": "2026-09-21",
     "categories": [
       "LangSmith",
       "Observability & Evals"
@@ -496,7 +940,7 @@
       "Daniel Shea",
       "Seán Roche"
     ],
-    "date": "September 20, 2026",
+    "date": "2026-09-20",
     "categories": [
       "Observability & Evals",
       "LangSmith"
@@ -511,7 +955,7 @@
       "Sydney Runkle",
       "Hunter Lovell"
     ],
-    "date": "September 17, 2026",
+    "date": "2026-09-17",
     "categories": [
       "Open Source",
       "Agent Architecture",
@@ -527,7 +971,7 @@
       "Michael Cunningham",
       "Prab Singh"
     ],
-    "date": "September 17, 2026",
+    "date": "2026-09-17",
     "categories": [
       "Deep Agents"
     ],
@@ -540,7 +984,7 @@
     "authors": [
       "Sofia Sulikowski"
     ],
-    "date": "September 17, 2026",
+    "date": "2026-09-17",
     "categories": [
       "Case Studies"
     ],
@@ -553,7 +997,7 @@
     "authors": [
       "Jess Ou"
     ],
-    "date": "September 14, 2026",
+    "date": "2026-09-14",
     "categories": [
       "Conceptual Guide"
     ],
@@ -568,7 +1012,7 @@
       "Danny Lambert",
       "Jan Gomez"
     ],
-    "date": "September 13, 2026",
+    "date": "2026-09-13",
     "categories": [
       "Tutorials & How-Tos",
       "Agent Architecture"
@@ -582,7 +1026,7 @@
     "authors": [
       "Kara Kadri"
     ],
-    "date": "September 10, 2026",
+    "date": "2026-09-10",
     "categories": [
       "Case Studies"
     ],
@@ -595,7 +1039,7 @@
     "authors": [
       "Victor Moreira"
     ],
-    "date": "September 9, 2026",
+    "date": "2026-09-09",
     "categories": [
       "Deep Agents"
     ],
@@ -609,7 +1053,7 @@
       "Thushanth Bengre",
       "Chester Curme"
     ],
-    "date": "September 8, 2026",
+    "date": "2026-09-08",
     "categories": [
       "Agent Architecture",
       "Deep Agents",
@@ -624,7 +1068,7 @@
     "authors": [
       "Sydney Runkle"
     ],
-    "date": "September 3, 2026",
+    "date": "2026-09-03",
     "categories": [
       "Open Source",
       "Agent Architecture",
@@ -641,7 +1085,7 @@
       "Rodolphe Marques",
       "Karan Singh"
     ],
-    "date": "September 3, 2026",
+    "date": "2026-09-03",
     "categories": [
       "Partner"
     ],
@@ -654,7 +1098,7 @@
     "authors": [
       "Jess Ou"
     ],
-    "date": "September 3, 2026",
+    "date": "2026-09-03",
     "categories": [
       "Conceptual Guide"
     ],
@@ -667,11 +1111,24 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "August 26, 2026",
+    "date": "2026-08-26",
     "categories": [
       "Newsletter"
     ],
     "read_time_min": "4"
+  },
+  {
+    "slug": "evaluating-openwiki-with-wikibench",
+    "url": "https://www.langchain.com/blog/evaluating-openwiki-with-wikibench",
+    "title": "Evaluating OpenWiki with WikiBench",
+    "authors": [
+      "Nick Hollon"
+    ],
+    "date": "2026-08-26",
+    "categories": [
+      "Observability & Evals"
+    ],
+    "read_time_min": "6"
   },
   {
     "slug": "new-in-langsmith-engine-2x-better-issue-detection",
@@ -681,7 +1138,7 @@
       "Trammell Saltzgaber",
       "Ben Tannyhill"
     ],
-    "date": "August 25, 2026",
+    "date": "2026-08-25",
     "categories": [
       "LangSmith"
     ],
@@ -695,7 +1152,7 @@
       "Vivek Trivedy",
       "Nick Hollon"
     ],
-    "date": "August 25, 2026",
+    "date": "2026-08-25",
     "categories": [
       "Observability & Evals"
     ],
@@ -708,7 +1165,7 @@
     "authors": [
       "Colin Francis"
     ],
-    "date": "August 25, 2026",
+    "date": "2026-08-25",
     "categories": [
       "Open Source"
     ],
@@ -721,7 +1178,7 @@
     "authors": [
       "Sofia Sulikowski"
     ],
-    "date": "August 24, 2026",
+    "date": "2026-08-24",
     "categories": [],
     "read_time_min": "6"
   },
@@ -732,7 +1189,7 @@
     "authors": [
       "Victor Moreira"
     ],
-    "date": "August 20, 2026",
+    "date": "2026-08-20",
     "categories": [],
     "read_time_min": "4"
   },
@@ -745,7 +1202,7 @@
       "Shamik Karkhanis",
       "Vivek Trivedy"
     ],
-    "date": "August 18, 2026",
+    "date": "2026-08-18",
     "categories": [
       "LangSmith",
       "Observability & Evals"
@@ -763,7 +1220,7 @@
       "Madhu Samhitha Vangara",
       "Chethan Shriyan"
     ],
-    "date": "August 17, 2026",
+    "date": "2026-08-17",
     "categories": [
       "Partner"
     ],
@@ -776,7 +1233,7 @@
     "authors": [
       "Harrison Chase"
     ],
-    "date": "August 12, 2026",
+    "date": "2026-08-12",
     "categories": [
       "Harrison's In the Loop"
     ],
@@ -789,7 +1246,7 @@
     "authors": [
       "Romain Priour"
     ],
-    "date": "August 12, 2026",
+    "date": "2026-08-12",
     "categories": [],
     "read_time_min": "7"
   },
@@ -801,7 +1258,7 @@
       "Srimanth Tangedipalli",
       "Karan Singh"
     ],
-    "date": "August 11, 2026",
+    "date": "2026-08-11",
     "categories": [
       "Partner"
     ],
@@ -814,7 +1271,7 @@
     "authors": [
       "Omri Bruchim"
     ],
-    "date": "August 11, 2026",
+    "date": "2026-08-11",
     "categories": [],
     "read_time_min": "14"
   },
@@ -825,7 +1282,7 @@
     "authors": [
       "Victor Moreira"
     ],
-    "date": "August 7, 2026",
+    "date": "2026-08-07",
     "categories": [
       "LangSmith"
     ],
@@ -838,7 +1295,7 @@
     "authors": [
       "Sydney Runkle"
     ],
-    "date": "August 6, 2026",
+    "date": "2026-08-06",
     "categories": [
       "Open Source",
       "Agent Architecture",
@@ -853,7 +1310,7 @@
     "authors": [
       "Eric Johanson"
     ],
-    "date": "August 5, 2026",
+    "date": "2026-08-05",
     "categories": [],
     "read_time_min": "9"
   },
@@ -864,7 +1321,7 @@
     "authors": [
       "Caroline di Vittorio"
     ],
-    "date": "August 4, 2026",
+    "date": "2026-08-04",
     "categories": [],
     "read_time_min": "11"
   },
@@ -875,7 +1332,7 @@
     "authors": [
       "Jess Ou"
     ],
-    "date": "August 4, 2026",
+    "date": "2026-08-04",
     "categories": [
       "Conceptual Guide"
     ],
@@ -888,7 +1345,7 @@
     "authors": [
       "Sofia Sulikowski"
     ],
-    "date": "August 3, 2026",
+    "date": "2026-08-03",
     "categories": [
       "Case Studies"
     ],
@@ -901,7 +1358,7 @@
     "authors": [
       "Jess Ou"
     ],
-    "date": "July 31, 2026",
+    "date": "2026-07-31",
     "categories": [
       "Agent Architecture"
     ],
@@ -914,7 +1371,7 @@
     "authors": [
       "Nick Hollon"
     ],
-    "date": "July 31, 2026",
+    "date": "2026-07-31",
     "categories": [
       "Observability & Evals"
     ],
@@ -928,7 +1385,7 @@
       "Martha Janicki",
       "Ramon Petgrave"
     ],
-    "date": "July 30, 2026",
+    "date": "2026-07-30",
     "categories": [],
     "read_time_min": "6"
   },
@@ -939,7 +1396,7 @@
     "authors": [
       "Sydney Runkle"
     ],
-    "date": "July 29, 2026",
+    "date": "2026-07-29",
     "categories": [
       "Deep Agents",
       "Open Source",
@@ -954,7 +1411,7 @@
     "authors": [
       "Liora Korni"
     ],
-    "date": "July 29, 2026",
+    "date": "2026-07-29",
     "categories": [],
     "read_time_min": "10"
   },
@@ -965,7 +1422,7 @@
     "authors": [
       "Emily Hawkins"
     ],
-    "date": "July 27, 2026",
+    "date": "2026-07-27",
     "categories": [
       "Agent Architecture"
     ],
@@ -978,7 +1435,7 @@
     "authors": [
       "Harrison Chase"
     ],
-    "date": "July 25, 2026",
+    "date": "2026-07-25",
     "categories": [
       "Harrison's In the Loop"
     ],
@@ -991,7 +1448,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "July 23, 2026",
+    "date": "2026-07-23",
     "categories": [
       "Newsletter"
     ],
@@ -1005,7 +1462,7 @@
       "Nick Hollon",
       "Harrison Chase"
     ],
-    "date": "July 23, 2026",
+    "date": "2026-07-23",
     "categories": [
       "Open Source",
       "Observability & Evals"
@@ -1019,7 +1476,7 @@
     "authors": [
       "Vivek Trivedy"
     ],
-    "date": "July 22, 2026",
+    "date": "2026-07-22",
     "categories": [
       "Observability & Evals"
     ],
@@ -1033,7 +1490,7 @@
       "Sydney Runkle",
       "Harrison Chase"
     ],
-    "date": "July 22, 2026",
+    "date": "2026-07-22",
     "categories": [
       "Open Source",
       "LangGraph",
@@ -1048,7 +1505,7 @@
     "authors": [
       "Sofia Sulikowski"
     ],
-    "date": "July 21, 2026",
+    "date": "2026-07-21",
     "categories": [
       "Case Studies"
     ],
@@ -1061,7 +1518,7 @@
     "authors": [
       "Caroline di Vittorio"
     ],
-    "date": "July 21, 2026",
+    "date": "2026-07-21",
     "categories": [],
     "read_time_min": "4"
   },
@@ -1073,7 +1530,7 @@
       "Nick Bray",
       "Arjun Nargolwala"
     ],
-    "date": "July 20, 2026",
+    "date": "2026-07-20",
     "categories": [
       "Observability & Evals"
     ],
@@ -1086,7 +1543,7 @@
     "authors": [
       "Martha Janicki"
     ],
-    "date": "July 20, 2026",
+    "date": "2026-07-20",
     "categories": [
       "Conceptual Guide",
       "LangSmith"
@@ -1101,7 +1558,7 @@
       "Karan Singh",
       "David Tepper"
     ],
-    "date": "July 17, 2026",
+    "date": "2026-07-17",
     "categories": [
       "Partner"
     ],
@@ -1114,7 +1571,7 @@
     "authors": [
       "Brace Sproul"
     ],
-    "date": "July 16, 2026",
+    "date": "2026-07-16",
     "categories": [],
     "read_time_min": "4"
   },
@@ -1125,7 +1582,7 @@
     "authors": [
       "Caspar Broekhuizen"
     ],
-    "date": "July 15, 2026",
+    "date": "2026-07-15",
     "categories": [],
     "read_time_min": "4"
   },
@@ -1136,7 +1593,7 @@
     "authors": [
       "Amy Ru"
     ],
-    "date": "July 15, 2026",
+    "date": "2026-07-15",
     "categories": [
       "Conceptual Guide",
       "LangSmith"
@@ -1150,7 +1607,7 @@
     "authors": [
       "Hari Harish"
     ],
-    "date": "July 14, 2026",
+    "date": "2026-07-14",
     "categories": [],
     "read_time_min": "5"
   },
@@ -1161,7 +1618,7 @@
     "authors": [
       "Brace Sproul"
     ],
-    "date": "July 10, 2026",
+    "date": "2026-07-10",
     "categories": [],
     "read_time_min": "7"
   },
@@ -1172,7 +1629,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "July 8, 2026",
+    "date": "2026-07-08",
     "categories": [],
     "read_time_min": "7"
   },
@@ -1184,7 +1641,7 @@
       "Nick Hollon",
       "Srimanth Tangedipalli"
     ],
-    "date": "July 8, 2026",
+    "date": "2026-07-08",
     "categories": [
       "Case Studies",
       "Partner"
@@ -1198,7 +1655,7 @@
     "authors": [
       "Srimanth Tangedipalli"
     ],
-    "date": "July 8, 2026",
+    "date": "2026-07-08",
     "categories": [],
     "read_time_min": "7"
   },
@@ -1209,7 +1666,7 @@
     "authors": [
       "Vivek Trivedy"
     ],
-    "date": "July 7, 2026",
+    "date": "2026-07-07",
     "categories": [
       "Observability & Evals"
     ],
@@ -1224,7 +1681,7 @@
       "Nicolas Gauthier",
       "Amaury Gelin"
     ],
-    "date": "July 7, 2026",
+    "date": "2026-07-07",
     "categories": [
       "Case Studies"
     ],
@@ -1237,7 +1694,7 @@
     "authors": [
       "Amy Ru"
     ],
-    "date": "July 2, 2026",
+    "date": "2026-07-02",
     "categories": [
       "LangChain",
       "LangSmith",
@@ -1252,7 +1709,7 @@
     "authors": [
       "Brace Sproul"
     ],
-    "date": "July 1, 2026",
+    "date": "2026-07-01",
     "categories": [],
     "read_time_min": "4"
   },
@@ -1263,7 +1720,7 @@
     "authors": [
       "Sydney Runkle"
     ],
-    "date": "July 1, 2026",
+    "date": "2026-07-01",
     "categories": [
       "Deep Agents",
       "Agent Architecture",
@@ -1278,7 +1735,7 @@
     "authors": [
       "Zain Lakhani"
     ],
-    "date": "July 1, 2026",
+    "date": "2026-07-01",
     "categories": [],
     "read_time_min": "6"
   },
@@ -1289,7 +1746,7 @@
     "authors": [
       "Hunter Lovell"
     ],
-    "date": "June 30, 2026",
+    "date": "2026-06-30",
     "categories": [
       "Agent Architecture",
       "Deep Agents",
@@ -1304,7 +1761,7 @@
     "authors": [
       "Harrison Chase"
     ],
-    "date": "June 30, 2026",
+    "date": "2026-06-30",
     "categories": [
       "Harrison's In the Loop"
     ],
@@ -1318,7 +1775,7 @@
       "Nicholas Bohm",
       "Nick Hollon"
     ],
-    "date": "June 30, 2026",
+    "date": "2026-06-30",
     "categories": [
       "Observability & Evals",
       "Partner"
@@ -1334,7 +1791,7 @@
       "Colin Francis",
       "Hunter Lovell"
     ],
-    "date": "June 29, 2026",
+    "date": "2026-06-29",
     "categories": [
       "Open Source",
       "Deep Agents",
@@ -1350,7 +1807,7 @@
       "Ben Levine",
       "Patrick Hendershott"
     ],
-    "date": "June 29, 2026",
+    "date": "2026-06-29",
     "categories": [],
     "read_time_min": "13"
   },
@@ -1361,7 +1818,7 @@
     "authors": [
       "Alex Olsen"
     ],
-    "date": "June 26, 2026",
+    "date": "2026-06-26",
     "categories": [
       "Deep Agents",
       "Open Source"
@@ -1377,7 +1834,7 @@
       "Karan Singh",
       "Ryan Buchmayer"
     ],
-    "date": "June 26, 2026",
+    "date": "2026-06-26",
     "categories": [
       "Partner"
     ],
@@ -1390,7 +1847,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "June 25, 2026",
+    "date": "2026-06-25",
     "categories": [
       "Newsletter"
     ],
@@ -1405,7 +1862,7 @@
       "Akshay Aurora",
       "Sumedh Arani"
     ],
-    "date": "June 25, 2026",
+    "date": "2026-06-25",
     "categories": [
       "Systems at LangChain"
     ],
@@ -1418,7 +1875,7 @@
     "authors": [
       "James Donner"
     ],
-    "date": "June 25, 2026",
+    "date": "2026-06-25",
     "categories": [
       "Max Agency Podcast"
     ],
@@ -1431,7 +1888,7 @@
     "authors": [
       "Jake Broekhuizen"
     ],
-    "date": "June 24, 2026",
+    "date": "2026-06-24",
     "categories": [],
     "read_time_min": "6"
   },
@@ -1442,7 +1899,7 @@
     "authors": [
       "Sydney Runkle"
     ],
-    "date": "June 16, 2026",
+    "date": "2026-06-16",
     "categories": [
       "Deep Agents",
       "Open Source",
@@ -1457,7 +1914,7 @@
     "authors": [
       "Brace Sproul"
     ],
-    "date": "June 16, 2026",
+    "date": "2026-06-16",
     "categories": [],
     "read_time_min": "7"
   },
@@ -1469,7 +1926,7 @@
       "LangChain Labs",
       "Fireworks"
     ],
-    "date": "June 15, 2026",
+    "date": "2026-06-15",
     "categories": [
       "LangChain Labs"
     ],
@@ -1482,7 +1939,7 @@
     "authors": [
       "Martha Janicki"
     ],
-    "date": "June 15, 2026",
+    "date": "2026-06-15",
     "categories": [
       "LangSmith"
     ],
@@ -1495,22 +1952,9 @@
     "authors": [
       "Sofia Sulikowski"
     ],
-    "date": "June 12, 2026",
+    "date": "2026-06-12",
     "categories": [
       "Case Studies"
-    ],
-    "read_time_min": "6"
-  },
-  {
-    "slug": "how-to-choose-the-right-sandbox-for-your-agent",
-    "url": "https://www.langchain.com/blog/how-to-choose-the-right-sandbox-for-your-agent",
-    "title": "How to Choose the Right Sandbox for Your Agent",
-    "authors": [
-      "Rahul Verma"
-    ],
-    "date": "June 12, 2026",
-    "categories": [
-      "LangSmith"
     ],
     "read_time_min": "6"
   },
@@ -1521,7 +1965,7 @@
     "authors": [
       "James Donner"
     ],
-    "date": "June 11, 2026",
+    "date": "2026-06-11",
     "categories": [
       "Max Agency Podcast"
     ],
@@ -1534,7 +1978,7 @@
     "authors": [
       "Christian Bromann"
     ],
-    "date": "June 10, 2026",
+    "date": "2026-06-10",
     "categories": [
       "Open Source"
     ],
@@ -1549,7 +1993,7 @@
       "Akshay Aurora",
       "Sumedh Arani"
     ],
-    "date": "June 10, 2026",
+    "date": "2026-06-10",
     "categories": [
       "Systems at LangChain"
     ],
@@ -1562,7 +2006,7 @@
     "authors": [
       "Amy Ru"
     ],
-    "date": "June 5, 2026",
+    "date": "2026-06-05",
     "categories": [
       "LangSmith"
     ],
@@ -1575,7 +2019,7 @@
     "authors": [
       "Neil Dahlke"
     ],
-    "date": "June 4, 2026",
+    "date": "2026-06-04",
     "categories": [
       "Agent Architecture"
     ],
@@ -1589,7 +2033,7 @@
       "Quanzheng Long",
       "Sydney Runkle"
     ],
-    "date": "June 4, 2026",
+    "date": "2026-06-04",
     "categories": [
       "Open Source",
       "Agent Architecture",
@@ -1604,7 +2048,7 @@
     "authors": [
       "Sydney Runkle"
     ],
-    "date": "June 3, 2026",
+    "date": "2026-06-03",
     "categories": [
       "Open Source",
       "LangChain",
@@ -1620,7 +2064,7 @@
     "authors": [
       "Sofia Sulikowski"
     ],
-    "date": "June 3, 2026",
+    "date": "2026-06-03",
     "categories": [
       "Case Studies"
     ],
@@ -1634,7 +2078,7 @@
       "LangChain Labs",
       "Harvey"
     ],
-    "date": "June 2, 2026",
+    "date": "2026-06-02",
     "categories": [
       "LangChain Labs"
     ],
@@ -1648,7 +2092,7 @@
       "Shrikar Seshadri",
       "Sydney Runkle"
     ],
-    "date": "June 2, 2026",
+    "date": "2026-06-02",
     "categories": [
       "Deep Agents",
       "Open Source",
@@ -1663,7 +2107,7 @@
     "authors": [
       "Sofia Sulikowski"
     ],
-    "date": "June 1, 2026",
+    "date": "2026-06-01",
     "categories": [
       "Case Studies"
     ],
@@ -1676,7 +2120,7 @@
     "authors": [
       "Hunter Lovell"
     ],
-    "date": "May 29, 2026",
+    "date": "2026-05-29",
     "categories": [
       "Agent Architecture",
       "Deep Agents",
@@ -1691,7 +2135,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "May 27, 2026",
+    "date": "2026-05-27",
     "categories": [
       "Newsletter"
     ],
@@ -1704,7 +2148,7 @@
     "authors": [
       "Akshay Sharma"
     ],
-    "date": "May 27, 2026",
+    "date": "2026-05-27",
     "categories": [
       "Case Studies",
       "LangGraph",
@@ -1720,7 +2164,7 @@
     "authors": [
       "Gethin Dibben"
     ],
-    "date": "May 26, 2026",
+    "date": "2026-05-26",
     "categories": [
       "LangSmith"
     ],
@@ -1734,7 +2178,7 @@
       "Christian Bromann",
       "Nick Hollon"
     ],
-    "date": "May 21, 2026",
+    "date": "2026-05-21",
     "categories": [
       "LangChain",
       "Open Source",
@@ -1749,7 +2193,7 @@
     "authors": [
       "Mukil Loganathan"
     ],
-    "date": "May 21, 2026",
+    "date": "2026-05-21",
     "categories": [
       "LangSmith"
     ],
@@ -1765,7 +2209,7 @@
       "Saurabh Sharma",
       "Akhil Pothana"
     ],
-    "date": "May 20, 2026",
+    "date": "2026-05-20",
     "categories": [
       "Partner",
       "Deep Agents",
@@ -1780,7 +2224,7 @@
     "authors": [
       "Hunter Lovell"
     ],
-    "date": "May 20, 2026",
+    "date": "2026-05-20",
     "categories": [
       "Deep Agents",
       "Agent Architecture",
@@ -1795,7 +2239,7 @@
     "authors": [
       "Palash Shah"
     ],
-    "date": "May 19, 2026",
+    "date": "2026-05-19",
     "categories": [
       "LangSmith",
       "Agent Architecture",
@@ -1811,7 +2255,7 @@
     "authors": [
       "Jacob Talbot"
     ],
-    "date": "May 14, 2026",
+    "date": "2026-05-14",
     "categories": [
       "Company Announcements",
       "LangSmith"
@@ -1825,7 +2269,7 @@
     "authors": [
       "Harrison Chase"
     ],
-    "date": "May 14, 2026",
+    "date": "2026-05-14",
     "categories": [
       "Company Announcements"
     ],
@@ -1838,7 +2282,7 @@
     "authors": [
       "Ben Tannyhill"
     ],
-    "date": "May 13, 2026",
+    "date": "2026-05-13",
     "categories": [
       "LangSmith"
     ],
@@ -1851,7 +2295,7 @@
     "authors": [
       "Ankush Gola"
     ],
-    "date": "May 13, 2026",
+    "date": "2026-05-13",
     "categories": [
       "LangSmith"
     ],
@@ -1864,7 +2308,7 @@
     "authors": [
       "Harrison Chase"
     ],
-    "date": "May 13, 2026",
+    "date": "2026-05-13",
     "categories": [
       "LangSmith"
     ],
@@ -1877,7 +2321,7 @@
     "authors": [
       "Mukil Loganathan"
     ],
-    "date": "May 13, 2026",
+    "date": "2026-05-13",
     "categories": [
       "LangSmith"
     ],
@@ -1890,7 +2334,7 @@
     "authors": [
       "Victor Moreira"
     ],
-    "date": "May 13, 2026",
+    "date": "2026-05-13",
     "categories": [
       "Deep Agents"
     ],
@@ -1903,7 +2347,7 @@
     "authors": [
       "Sydney Runkle"
     ],
-    "date": "May 13, 2026",
+    "date": "2026-05-13",
     "categories": [
       "Deep Agents",
       "Open Source"
@@ -1917,7 +2361,7 @@
     "authors": [
       "Martha Janicki"
     ],
-    "date": "May 13, 2026",
+    "date": "2026-05-13",
     "categories": [
       "LangSmith"
     ],
@@ -1930,7 +2374,7 @@
     "authors": [
       "Sydney Runkle"
     ],
-    "date": "May 12, 2026",
+    "date": "2026-05-12",
     "categories": [
       "Deep Agents",
       "LangGraph",
@@ -1945,7 +2389,7 @@
     "authors": [
       "Harrison Chase"
     ],
-    "date": "May 9, 2026",
+    "date": "2026-05-09",
     "categories": [],
     "read_time_min": "14"
   },
@@ -1959,7 +2403,7 @@
       "Srimanth Tangedipalli",
       "Karan Singh"
     ],
-    "date": "May 8, 2026",
+    "date": "2026-05-08",
     "categories": [
       "Partner",
       "Deep Agents"
@@ -1973,7 +2417,7 @@
     "authors": [
       "Harrison Chase"
     ],
-    "date": "May 5, 2026",
+    "date": "2026-05-05",
     "categories": [
       "Harrison's In the Loop"
     ],
@@ -1987,7 +2431,7 @@
       "Vivek Trivedy",
       "Mason Daugherty"
     ],
-    "date": "April 29, 2026",
+    "date": "2026-04-29",
     "categories": [
       "Deep Agents",
       "Agent Architecture",
@@ -2003,7 +2447,7 @@
       "Parth Patel",
       "Ron Filippo"
     ],
-    "date": "April 29, 2026",
+    "date": "2026-04-29",
     "categories": [
       "Case Studies"
     ],
@@ -2016,7 +2460,7 @@
     "authors": [
       "Becca Weng"
     ],
-    "date": "April 28, 2026",
+    "date": "2026-04-28",
     "categories": [
       "Company Announcements"
     ],
@@ -2030,7 +2474,7 @@
       "Jacob Talbot",
       "Becca Weng"
     ],
-    "date": "April 27, 2026",
+    "date": "2026-04-27",
     "categories": [
       "Agent Architecture",
       "LangSmith",
@@ -2045,7 +2489,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "April 27, 2026",
+    "date": "2026-04-27",
     "categories": [
       "Newsletter"
     ],
@@ -2061,7 +2505,7 @@
       "Goyo Lozano Palacio",
       "Charles Yuan"
     ],
-    "date": "April 20, 2026",
+    "date": "2026-04-20",
     "categories": [
       "Case Studies",
       "LangSmith"
@@ -2076,7 +2520,7 @@
       "Sydney Runkle",
       "Vivek Trivedy"
     ],
-    "date": "April 20, 2026",
+    "date": "2026-04-20",
     "categories": [
       "Conceptual Guide",
       "Deep Agents"
@@ -2091,7 +2535,7 @@
       "Renuka Kumar",
       "Prashanth Ramagopal"
     ],
-    "date": "April 17, 2026",
+    "date": "2026-04-17",
     "categories": [
       "Agent Architecture",
       "Partner"
@@ -2106,7 +2550,7 @@
       "Hunter Lovell",
       "Colin Francis"
     ],
-    "date": "April 16, 2026",
+    "date": "2026-04-16",
     "categories": [
       "Agent Architecture",
       "Deep Agents",
@@ -2122,7 +2566,7 @@
       "Catherine Qiao",
       "Jacob Talbot"
     ],
-    "date": "April 16, 2026",
+    "date": "2026-04-16",
     "categories": [
       "Observability & Evals",
       "LangSmith"
@@ -2136,7 +2580,7 @@
     "authors": [
       "Siddhant Dash"
     ],
-    "date": "April 16, 2026",
+    "date": "2026-04-16",
     "categories": [
       "LangChain",
       "Partner"
@@ -2150,7 +2594,7 @@
     "authors": [
       "Naomi Pentrel"
     ],
-    "date": "April 15, 2026",
+    "date": "2026-04-15",
     "categories": [
       "Deep Agents",
       "Engineering"
@@ -2164,7 +2608,7 @@
     "authors": [
       "Harrison Chase"
     ],
-    "date": "April 11, 2026",
+    "date": "2026-04-11",
     "categories": [
       "Harrison's In the Loop"
     ],
@@ -2177,7 +2621,7 @@
     "authors": [
       "Rahul Verma"
     ],
-    "date": "April 9, 2026",
+    "date": "2026-04-09",
     "categories": [
       "LangSmith",
       "Observability & Evals"
@@ -2191,7 +2635,7 @@
     "authors": [
       "Sydney Runkle"
     ],
-    "date": "April 9, 2026",
+    "date": "2026-04-09",
     "categories": [
       "Deep Agents"
     ],
@@ -2204,7 +2648,7 @@
     "authors": [
       "Becca Weng"
     ],
-    "date": "April 9, 2026",
+    "date": "2026-04-09",
     "categories": [
       "Company Announcements"
     ],
@@ -2217,7 +2661,7 @@
     "authors": [
       "Vivek Trivedy"
     ],
-    "date": "April 8, 2026",
+    "date": "2026-04-08",
     "categories": [
       "Observability & Evals"
     ],
@@ -2230,7 +2674,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "April 7, 2026",
+    "date": "2026-04-07",
     "categories": [
       "LangSmith"
     ],
@@ -2243,7 +2687,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "April 7, 2026",
+    "date": "2026-04-07",
     "categories": [
       "Deep Agents"
     ],
@@ -2256,7 +2700,7 @@
     "authors": [
       "Harrison Chase"
     ],
-    "date": "April 5, 2026",
+    "date": "2026-04-05",
     "categories": [
       "Harrison's In the Loop"
     ],
@@ -2269,7 +2713,7 @@
     "authors": [
       "Vishnu Suresh"
     ],
-    "date": "April 3, 2026",
+    "date": "2026-04-03",
     "categories": [
       "Open Source"
     ],
@@ -2283,7 +2727,7 @@
       "Vivek Trivedy",
       "Mason Daugherty"
     ],
-    "date": "April 2, 2026",
+    "date": "2026-04-02",
     "categories": [
       "Deep Agents",
       "Open Source"
@@ -2297,7 +2741,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "April 1, 2026",
+    "date": "2026-04-01",
     "categories": [
       "Company Announcements"
     ],
@@ -2310,7 +2754,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "March 31, 2026",
+    "date": "2026-03-31",
     "categories": [
       "Company Announcements",
       "Partner"
@@ -2324,7 +2768,7 @@
     "authors": [
       "Sam Crowder"
     ],
-    "date": "March 31, 2026",
+    "date": "2026-03-31",
     "categories": [
       "Conceptual Guide",
       "Observability & Evals",
@@ -2339,7 +2783,7 @@
     "authors": [
       "Victor Moreira"
     ],
-    "date": "March 27, 2026",
+    "date": "2026-03-27",
     "categories": [
       "Observability & Evals",
       "LangSmith"
@@ -2353,7 +2797,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "March 26, 2026",
+    "date": "2026-03-26",
     "categories": [
       "Case Studies",
       "LangGraph",
@@ -2371,7 +2815,7 @@
       "Eugene Yurtsev",
       "Harrison Chase"
     ],
-    "date": "March 26, 2026",
+    "date": "2026-03-26",
     "categories": [
       "Deep Agents",
       "Observability & Evals"
@@ -2385,7 +2829,7 @@
     "authors": [
       "Sydney Runkle"
     ],
-    "date": "March 26, 2026",
+    "date": "2026-03-26",
     "categories": [
       "Agent Architecture",
       "Deep Agents"
@@ -2399,7 +2843,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "March 25, 2026",
+    "date": "2026-03-25",
     "categories": [
       "LangSmith",
       "Agent Architecture"
@@ -2413,7 +2857,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "March 24, 2026",
+    "date": "2026-03-24",
     "categories": [
       "Case Studies",
       "Deep Agents",
@@ -2428,7 +2872,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "March 23, 2026",
+    "date": "2026-03-23",
     "categories": [
       "Company Announcements",
       "Partner"
@@ -2442,7 +2886,7 @@
     "authors": [
       "Harrison Chase"
     ],
-    "date": "March 23, 2026",
+    "date": "2026-03-23",
     "categories": [
       "Harrison's In the Loop",
       "Deployment",
@@ -2457,7 +2901,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "March 19, 2026",
+    "date": "2026-03-19",
     "categories": [
       "Company Announcements",
       "LangSmith"
@@ -2471,12 +2915,12 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "March 18, 2026",
+    "date": "2026-03-18",
     "categories": [
       "Company Announcements",
       "LangSmith"
     ],
-    "read_time_min": "3"
+    "read_time_min": "4"
   },
   {
     "slug": "introducing-langsmith-sandboxes-secure-code-execution-for-agents",
@@ -2485,7 +2929,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "March 17, 2026",
+    "date": "2026-03-17",
     "categories": [
       "Company Announcements",
       "LangSmith",
@@ -2500,7 +2944,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "March 17, 2026",
+    "date": "2026-03-17",
     "categories": [
       "Deep Agents",
       "Open Source"
@@ -2514,7 +2958,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "March 16, 2026",
+    "date": "2026-03-16",
     "categories": [
       "Company Announcements",
       "Partner"
@@ -2528,7 +2972,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "March 16, 2026",
+    "date": "2026-03-16",
     "categories": [
       "Company Announcements",
       "Deployment"
@@ -2542,7 +2986,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "March 11, 2026",
+    "date": "2026-03-11",
     "categories": [
       "Agent Architecture"
     ],
@@ -2555,7 +2999,7 @@
     "authors": [
       "Vivek Trivedy"
     ],
-    "date": "March 10, 2026",
+    "date": "2026-03-10",
     "categories": [
       "Agent Architecture"
     ],
@@ -2568,7 +3012,7 @@
     "authors": [
       "Harrison Chase"
     ],
-    "date": "March 10, 2026",
+    "date": "2026-03-10",
     "categories": [
       "Harrison's In the Loop",
       "Deep Agents"
@@ -2582,7 +3026,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "March 9, 2026",
+    "date": "2026-03-09",
     "categories": [
       "Tutorials & How-Tos"
     ],
@@ -2595,7 +3039,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "March 5, 2026",
+    "date": "2026-03-05",
     "categories": [
       "Observability & Evals",
       "Agent Architecture"
@@ -2609,7 +3053,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "March 4, 2026",
+    "date": "2026-03-04",
     "categories": [
       "LangSmith"
     ],
@@ -2622,7 +3066,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "March 4, 2026",
+    "date": "2026-03-04",
     "categories": [
       "Company Announcements",
       "LangChain"
@@ -2636,7 +3080,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "March 3, 2026",
+    "date": "2026-03-03",
     "categories": [
       "Company Announcements"
     ],
@@ -2650,7 +3094,7 @@
       "Harrison Chase",
       "Sam Crowder"
     ],
-    "date": "February 26, 2026",
+    "date": "2026-02-26",
     "categories": [
       "Conceptual Guide"
     ],
@@ -2663,7 +3107,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "February 21, 2026",
+    "date": "2026-02-21",
     "categories": [
       "Observability & Evals"
     ],
@@ -2676,7 +3120,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "February 19, 2026",
+    "date": "2026-02-19",
     "categories": [
       "LangSmith"
     ],
@@ -2689,7 +3133,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "February 18, 2026",
+    "date": "2026-02-18",
     "categories": [
       "LangSmith",
       "Observability & Evals"
@@ -2703,7 +3147,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "February 18, 2026",
+    "date": "2026-02-18",
     "categories": [
       "Case Studies",
       "LangSmith"
@@ -2717,7 +3161,7 @@
     "authors": [
       "Vivek Trivedy"
     ],
-    "date": "February 17, 2026",
+    "date": "2026-02-17",
     "categories": [
       "Deep Agents",
       "Observability & Evals",
@@ -2732,7 +3176,7 @@
     "authors": [
       "Harrison Chase"
     ],
-    "date": "February 12, 2026",
+    "date": "2026-02-12",
     "categories": [
       "Harrison's In the Loop",
       "Agent Architecture"
@@ -2746,7 +3190,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "February 12, 2026",
+    "date": "2026-02-12",
     "categories": [
       "Company Announcements",
       "Deployment"
@@ -2760,7 +3204,7 @@
     "authors": [
       "Harrison Chase"
     ],
-    "date": "February 10, 2026",
+    "date": "2026-02-10",
     "categories": [
       "Harrison's In the Loop",
       "LangSmith"
@@ -2774,7 +3218,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "February 9, 2026",
+    "date": "2026-02-09",
     "categories": [
       "Company Announcements",
       "LangSmith",
@@ -2789,7 +3233,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "January 29, 2026",
+    "date": "2026-01-29",
     "categories": [
       "Company Announcements"
     ],
@@ -2802,7 +3246,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "January 28, 2026",
+    "date": "2026-01-28",
     "categories": [
       "Deep Agents",
       "Deployment"
@@ -2816,7 +3260,7 @@
     "authors": [
       "Harrison Chase"
     ],
-    "date": "January 27, 2026",
+    "date": "2026-01-27",
     "categories": [
       "Conceptual Guide"
     ],
@@ -2829,7 +3273,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "January 21, 2026",
+    "date": "2026-01-21",
     "categories": [
       "Deep Agents",
       "Agent Architecture"
@@ -2844,7 +3288,7 @@
       "Sydney Runkle",
       "Vivek Trivedy"
     ],
-    "date": "January 21, 2026",
+    "date": "2026-01-21",
     "categories": [
       "Deep Agents",
       "Observability & Evals"
@@ -2858,7 +3302,7 @@
     "authors": [
       "Harrison Chase"
     ],
-    "date": "January 20, 2026",
+    "date": "2026-01-20",
     "categories": [
       "Harrison's In the Loop",
       "Observability & Evals"
@@ -2872,7 +3316,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "January 19, 2026",
+    "date": "2026-01-19",
     "categories": [
       "Case Studies",
       "LangChain",
@@ -2887,7 +3331,7 @@
     "authors": [
       "Harrison Chase"
     ],
-    "date": "January 16, 2026",
+    "date": "2026-01-16",
     "categories": [
       "Conceptual Guide"
     ],
@@ -2900,7 +3344,7 @@
     "authors": [
       "Sydney Runkle"
     ],
-    "date": "January 14, 2026",
+    "date": "2026-01-14",
     "categories": [
       "Agent Architecture"
     ],
@@ -2913,7 +3357,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "January 13, 2026",
+    "date": "2026-01-13",
     "categories": [
       "Company Announcements",
       "LangSmith",
@@ -2928,7 +3372,7 @@
     "authors": [
       "Harrison Chase"
     ],
-    "date": "January 10, 2026",
+    "date": "2026-01-10",
     "categories": [
       "Harrison's In the Loop",
       "Observability & Evals"
@@ -2942,7 +3386,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "December 16, 2025",
+    "date": "2025-12-16",
     "categories": [
       "Case Studies",
       "LangGraph",
@@ -2957,13 +3401,13 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "December 10, 2025",
+    "date": "2025-12-10",
     "categories": [
       "Deep Agents",
       "LangSmith",
       "Observability & Evals"
     ],
-    "read_time_min": "6"
+    "read_time_min": "7"
   },
   {
     "slug": "introducing-langsmith-fetch",
@@ -2972,7 +3416,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "December 10, 2025",
+    "date": "2025-12-10",
     "categories": [
       "Company Announcements",
       "LangSmith"
@@ -2986,11 +3430,11 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "December 10, 2025",
+    "date": "2025-12-10",
     "categories": [
       "Agent Architecture"
     ],
-    "read_time_min": "4"
+    "read_time_min": "5"
   },
   {
     "slug": "agent-engineering-a-new-discipline",
@@ -2999,7 +3443,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "December 9, 2025",
+    "date": "2025-12-09",
     "categories": [
       "Deep Agents",
       "Observability & Evals"
@@ -3014,7 +3458,7 @@
       "Vivek Trivedy",
       "Eugene Yurtsev"
     ],
-    "date": "December 5, 2025",
+    "date": "2025-12-05",
     "categories": [
       "Deep Agents",
       "Observability & Evals"
@@ -3028,7 +3472,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "December 3, 2025",
+    "date": "2025-12-03",
     "categories": [
       "Deep Agents",
       "Agent Architecture",
@@ -3043,7 +3487,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "December 2, 2025",
+    "date": "2025-12-02",
     "categories": [
       "Company Announcements",
       "LangSmith"
@@ -3057,7 +3501,7 @@
     "authors": [
       "Lance Martin"
     ],
-    "date": "November 25, 2025",
+    "date": "2025-11-25",
     "categories": [
       "Deep Agents"
     ],
@@ -3070,7 +3514,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "November 21, 2025",
+    "date": "2025-11-21",
     "categories": [
       "LangSmith"
     ],
@@ -3083,7 +3527,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "November 19, 2025",
+    "date": "2025-11-19",
     "categories": [
       "Deep Agents",
       "Deployment"
@@ -3097,7 +3541,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "November 17, 2025",
+    "date": "2025-11-17",
     "categories": [
       "Case Studies",
       "LangSmith",
@@ -3112,7 +3556,7 @@
     "authors": [
       "Vivek Trivedy"
     ],
-    "date": "November 13, 2025",
+    "date": "2025-11-13",
     "categories": [
       "Deep Agents"
     ],
@@ -3125,7 +3569,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "November 10, 2025",
+    "date": "2025-11-10",
     "categories": [
       "Company Announcements",
       "Partner"
@@ -3139,7 +3583,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "November 5, 2025",
+    "date": "2025-11-05",
     "categories": [
       "Company Announcements",
       "Tutorials & How-Tos"
@@ -3153,7 +3597,7 @@
     "authors": [
       "Vivek Trivedy"
     ],
-    "date": "October 30, 2025",
+    "date": "2025-10-30",
     "categories": [
       "Company Announcements",
       "Deep Agents"
@@ -3167,7 +3611,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "October 29, 2025",
+    "date": "2025-10-29",
     "categories": [
       "Company Announcements",
       "LangSmith"
@@ -3181,7 +3625,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "October 28, 2025",
+    "date": "2025-10-28",
     "categories": [
       "Deep Agents"
     ],
@@ -3194,7 +3638,7 @@
     "authors": [
       "Harrison Chase"
     ],
-    "date": "October 25, 2025",
+    "date": "2025-10-25",
     "categories": [
       "Harrison's In the Loop",
       "LangGraph",
@@ -3209,7 +3653,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "October 23, 2025",
+    "date": "2025-10-23",
     "categories": [
       "Company Announcements",
       "LangSmith"
@@ -3223,7 +3667,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "October 22, 2025",
+    "date": "2025-10-22",
     "categories": [
       "Company Announcements",
       "LangChain",
@@ -3238,7 +3682,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "October 20, 2025",
+    "date": "2025-10-20",
     "categories": [
       "Company Announcements"
     ],
@@ -3251,7 +3695,7 @@
     "authors": [
       "Harrison Chase"
     ],
-    "date": "October 20, 2025",
+    "date": "2025-10-20",
     "categories": [
       "Harrison's In the Loop"
     ],
@@ -3264,7 +3708,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "October 13, 2025",
+    "date": "2025-10-13",
     "categories": [
       "Deep Agents",
       "Tutorials & How-Tos"
@@ -3278,7 +3722,7 @@
     "authors": [
       "Harrison Chase"
     ],
-    "date": "October 7, 2025",
+    "date": "2025-10-07",
     "categories": [
       "Harrison's In the Loop",
       "LangSmith"
@@ -3292,7 +3736,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "September 11, 2025",
+    "date": "2025-09-11",
     "categories": [
       "Agent Architecture"
     ],
@@ -3305,7 +3749,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "September 10, 2025",
+    "date": "2025-09-10",
     "categories": [
       "Case Studies",
       "LangGraph",
@@ -3320,7 +3764,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "September 8, 2025",
+    "date": "2025-09-08",
     "categories": [
       "Agent Architecture"
     ],
@@ -3333,7 +3777,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "September 4, 2025",
+    "date": "2025-09-04",
     "categories": [
       "LangGraph"
     ],
@@ -3346,7 +3790,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "September 3, 2025",
+    "date": "2025-09-03",
     "categories": [
       "Company Announcements",
       "Deep Agents",
@@ -3361,7 +3805,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "September 2, 2025",
+    "date": "2025-09-02",
     "categories": [
       "Company Announcements",
       "LangChain",
@@ -3376,7 +3820,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "August 6, 2025",
+    "date": "2025-08-06",
     "categories": [
       "Company Announcements",
       "Observability & Evals"
@@ -3390,7 +3834,7 @@
     "authors": [
       "Harrison Chase"
     ],
-    "date": "July 30, 2025",
+    "date": "2025-07-30",
     "categories": [
       "Harrison's In the Loop",
       "Deep Agents"
@@ -3404,7 +3848,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "July 29, 2025",
+    "date": "2025-07-29",
     "categories": [
       "Deployment"
     ],
@@ -3417,7 +3861,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "July 29, 2025",
+    "date": "2025-07-29",
     "categories": [
       "Company Announcements",
       "Partner",
@@ -3432,7 +3876,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "July 27, 2025",
+    "date": "2025-07-27",
     "categories": [
       "Deep Agents",
       "Open Source"
@@ -3446,7 +3890,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "July 16, 2025",
+    "date": "2025-07-16",
     "categories": [
       "Company Announcements",
       "LangSmith",
@@ -3461,7 +3905,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "July 16, 2025",
+    "date": "2025-07-16",
     "categories": [
       "Agent Architecture"
     ],
@@ -3474,7 +3918,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "July 9, 2025",
+    "date": "2025-07-09",
     "categories": [
       "Tutorials & How-Tos",
       "LangSmith",
@@ -3489,7 +3933,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "July 2, 2025",
+    "date": "2025-07-02",
     "categories": [
       "Tutorials & How-Tos",
       "LangGraph",
@@ -3504,7 +3948,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "June 30, 2025",
+    "date": "2025-06-30",
     "categories": [
       "Case Studies",
       "Agent Architecture"
@@ -3518,7 +3962,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "June 24, 2025",
+    "date": "2025-06-24",
     "categories": [
       "Case Studies",
       "Agent Architecture"
@@ -3532,7 +3976,7 @@
     "authors": [
       "Harrison Chase"
     ],
-    "date": "June 23, 2025",
+    "date": "2025-06-23",
     "categories": [
       "Harrison's In the Loop"
     ],
@@ -3545,7 +3989,7 @@
     "authors": [
       "Harrison Chase"
     ],
-    "date": "June 16, 2025",
+    "date": "2025-06-16",
     "categories": [
       "Harrison's In the Loop",
       "Observability & Evals",
@@ -3560,7 +4004,7 @@
     "authors": [
       "Harrison Chase"
     ],
-    "date": "June 12, 2025",
+    "date": "2025-06-12",
     "categories": [
       "Harrison's In the Loop",
       "LangGraph"
@@ -3574,7 +4018,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "June 10, 2025",
+    "date": "2025-06-10",
     "categories": [
       "LangGraph",
       "Deployment"
@@ -3588,7 +4032,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "June 9, 2025",
+    "date": "2025-06-09",
     "categories": [
       "LangGraph",
       "Company Announcements"
@@ -3602,7 +4046,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "May 22, 2025",
+    "date": "2025-05-22",
     "categories": [
       "Company Announcements",
       "Agent Architecture"
@@ -3616,7 +4060,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "May 19, 2025",
+    "date": "2025-05-19",
     "categories": [
       "Company Announcements",
       "LangGraph",
@@ -3631,7 +4075,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "May 14, 2025",
+    "date": "2025-05-14",
     "categories": [
       "Company Announcements"
     ],
@@ -3644,7 +4088,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "May 14, 2025",
+    "date": "2025-05-14",
     "categories": [
       "LangGraph",
       "Company Announcements"
@@ -3658,7 +4102,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "May 7, 2025",
+    "date": "2025-05-07",
     "categories": [
       "Company Announcements",
       "LangSmith"
@@ -3672,7 +4116,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "May 4, 2025",
+    "date": "2025-05-04",
     "categories": [
       "LangSmith",
       "Observability & Evals",
@@ -3687,7 +4131,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "April 29, 2025",
+    "date": "2025-04-29",
     "categories": [
       "Case Studies",
       "LangGraph",
@@ -3702,7 +4146,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "April 22, 2025",
+    "date": "2025-04-22",
     "categories": [
       "LangSmith",
       "Tutorials & How-Tos"
@@ -3716,7 +4160,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "April 21, 2025",
+    "date": "2025-04-21",
     "categories": [
       "Case Studies",
       "LangGraph",
@@ -3731,7 +4175,7 @@
     "authors": [
       "Harrison Chase"
     ],
-    "date": "April 20, 2025",
+    "date": "2025-04-20",
     "categories": [
       "Harrison's In the Loop",
       "LangGraph",
@@ -3746,7 +4190,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "April 15, 2025",
+    "date": "2025-04-15",
     "categories": [
       "Case Studies",
       "LangGraph",
@@ -3761,7 +4205,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "April 13, 2025",
+    "date": "2025-04-13",
     "categories": [
       "Case Studies",
       "LangGraph",
@@ -3776,7 +4220,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "April 7, 2025",
+    "date": "2025-04-07",
     "categories": [
       "Case Studies",
       "LangSmith",
@@ -3791,7 +4235,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "March 26, 2025",
+    "date": "2025-03-26",
     "categories": [
       "Company Announcements",
       "LangSmith"
@@ -3805,7 +4249,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "March 25, 2025",
+    "date": "2025-03-25",
     "categories": [
       "Case Studies",
       "LangSmith"
@@ -3819,7 +4263,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "March 23, 2025",
+    "date": "2025-03-23",
     "categories": [
       "Case Studies",
       "LangChain",
@@ -3834,7 +4278,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "March 19, 2025",
+    "date": "2025-03-19",
     "categories": [
       "Case Studies"
     ],
@@ -3847,7 +4291,7 @@
     "authors": [
       "Harrison Chase"
     ],
-    "date": "March 15, 2025",
+    "date": "2025-03-15",
     "categories": [
       "Harrison's In the Loop"
     ],
@@ -3860,7 +4304,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "March 10, 2025",
+    "date": "2025-03-10",
     "categories": [
       "Case Studies",
       "LangChain"
@@ -3874,7 +4318,7 @@
     "authors": [
       "Harrison Chase"
     ],
-    "date": "March 8, 2025",
+    "date": "2025-03-08",
     "categories": [
       "Harrison's In the Loop",
       "Agent Architecture"
@@ -3888,7 +4332,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "March 5, 2025",
+    "date": "2025-03-05",
     "categories": [
       "Case Studies"
     ],
@@ -3901,7 +4345,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "February 27, 2025",
+    "date": "2025-02-27",
     "categories": [
       "Observability & Evals",
       "Open Source",
@@ -3916,7 +4360,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "February 26, 2025",
+    "date": "2025-02-26",
     "categories": [
       "Case Studies",
       "LangChain"
@@ -3930,26 +4374,12 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "February 26, 2025",
+    "date": "2025-02-26",
     "categories": [
       "LangSmith",
       "Agent Architecture"
     ],
     "read_time_min": "5"
-  },
-  {
-    "slug": "beyond-rag-implementing-agent-search-with-langgraph-for-smarter-knowledge-retrieval",
-    "url": "https://www.langchain.com/blog/beyond-rag-implementing-agent-search-with-langgraph-for-smarter-knowledge-retrieval",
-    "title": "Beyond RAG: Implementing Agent Search with LangGraph for Smarter Knowledge Retrieval",
-    "authors": [
-      "The LangChain Team"
-    ],
-    "date": "February 22, 2025",
-    "categories": [
-      "Tutorials & How-Tos",
-      "LangGraph"
-    ],
-    "read_time_min": "13"
   },
   {
     "slug": "langmem-sdk-launch",
@@ -3958,7 +4388,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "February 18, 2025",
+    "date": "2025-02-18",
     "categories": [
       "Observability & Evals"
     ],
@@ -3971,7 +4401,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "February 12, 2025",
+    "date": "2025-02-12",
     "categories": [
       "Case Studies",
       "LangGraph",
@@ -3986,7 +4416,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "February 10, 2025",
+    "date": "2025-02-10",
     "categories": [
       "LangGraph",
       "LangSmith"
@@ -4000,7 +4430,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "February 10, 2025",
+    "date": "2025-02-10",
     "categories": [
       "Case Studies",
       "LangGraph",
@@ -4015,7 +4445,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "February 5, 2025",
+    "date": "2025-02-05",
     "categories": [
       "Case Studies"
     ],
@@ -4028,7 +4458,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "February 4, 2025",
+    "date": "2025-02-04",
     "categories": [
       "Company Announcements",
       "LangGraph",
@@ -4043,7 +4473,7 @@
     "authors": [
       "Harrison Chase"
     ],
-    "date": "February 3, 2025",
+    "date": "2025-02-03",
     "categories": [
       "Harrison's In the Loop",
       "Company Announcements"
@@ -4057,7 +4487,7 @@
     "authors": [
       "Ankush Gola"
     ],
-    "date": "January 29, 2025",
+    "date": "2025-01-29",
     "categories": [
       "Company Announcements",
       "LangGraph"
@@ -4071,7 +4501,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "January 28, 2025",
+    "date": "2025-01-28",
     "categories": [
       "LangGraph",
       "Deployment",
@@ -4086,7 +4516,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "January 22, 2025",
+    "date": "2025-01-22",
     "categories": [
       "Company Announcements",
       "Partner",
@@ -4101,7 +4531,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "January 20, 2025",
+    "date": "2025-01-20",
     "categories": [
       "Case Studies",
       "LangGraph",
@@ -4116,7 +4546,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "January 20, 2025",
+    "date": "2025-01-20",
     "categories": [
       "Case Studies",
       "LangGraph",
@@ -4131,7 +4561,7 @@
     "authors": [
       "Harrison Chase"
     ],
-    "date": "January 14, 2025",
+    "date": "2025-01-14",
     "categories": [
       "Harrison's In the Loop",
       "LangGraph"
@@ -4145,7 +4575,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "January 12, 2025",
+    "date": "2025-01-12",
     "categories": [
       "Case Studies",
       "LangSmith"
@@ -4159,7 +4589,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "January 6, 2025",
+    "date": "2025-01-06",
     "categories": [
       "Company Announcements"
     ],
@@ -4172,7 +4602,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "December 31, 2024",
+    "date": "2024-12-31",
     "categories": [
       "LangGraph",
       "Deployment"
@@ -4186,7 +4616,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "December 19, 2024",
+    "date": "2024-12-19",
     "categories": [
       "Company Announcements",
       "Agent Architecture"
@@ -4200,7 +4630,7 @@
     "authors": [
       "Ankush Gola"
     ],
-    "date": "December 19, 2024",
+    "date": "2024-12-19",
     "categories": [
       "Agent Architecture",
       "LangGraph"
@@ -4214,7 +4644,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "December 16, 2024",
+    "date": "2024-12-16",
     "categories": [
       "Case Studies",
       "LangGraph",
@@ -4229,7 +4659,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "December 14, 2024",
+    "date": "2024-12-14",
     "categories": [
       "Company Announcements",
       "LangSmith",
@@ -4244,7 +4674,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "December 10, 2024",
+    "date": "2024-12-10",
     "categories": [
       "Company Announcements",
       "LangSmith",
@@ -4259,7 +4689,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "December 9, 2024",
+    "date": "2024-12-09",
     "categories": [
       "Company Announcements",
       "LangSmith",
@@ -4274,7 +4704,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "December 5, 2024",
+    "date": "2024-12-05",
     "categories": [
       "Tutorials & How-Tos",
       "LangSmith"
@@ -4288,7 +4718,7 @@
     "authors": [
       "Ankush Gola"
     ],
-    "date": "December 5, 2024",
+    "date": "2024-12-05",
     "categories": [
       "LangGraph"
     ],
@@ -4301,7 +4731,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "December 2, 2024",
+    "date": "2024-12-02",
     "categories": [
       "Case Studies",
       "LangSmith"
@@ -4315,7 +4745,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "November 26, 2024",
+    "date": "2024-11-26",
     "categories": [
       "Case Studies",
       "LangChain"
@@ -4329,7 +4759,7 @@
     "authors": [
       "Ankush Gola"
     ],
-    "date": "November 19, 2024",
+    "date": "2024-11-19",
     "categories": [
       "LangGraph"
     ],
@@ -4342,7 +4772,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "November 19, 2024",
+    "date": "2024-11-19",
     "categories": [
       "Company Announcements",
       "LangSmith"
@@ -4356,7 +4786,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "November 18, 2024",
+    "date": "2024-11-18",
     "categories": [
       "Case Studies",
       "LangChain",
@@ -4371,7 +4801,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "November 13, 2024",
+    "date": "2024-11-13",
     "categories": [
       "LangSmith",
       "Tutorials & How-Tos"
@@ -4385,7 +4815,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "November 12, 2024",
+    "date": "2024-11-12",
     "categories": [
       "Observability & Evals"
     ],
@@ -4398,7 +4828,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "November 11, 2024",
+    "date": "2024-11-11",
     "categories": [
       "Case Studies",
       "LangGraph",
@@ -4413,7 +4843,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "November 7, 2024",
+    "date": "2024-11-07",
     "categories": [
       "LangGraph",
       "Deployment"
@@ -4427,7 +4857,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "November 6, 2024",
+    "date": "2024-11-06",
     "categories": [
       "Case Studies"
     ],
@@ -4440,7 +4870,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "October 31, 2024",
+    "date": "2024-10-31",
     "categories": [
       "Company Announcements",
       "LangGraph"
@@ -4454,7 +4884,7 @@
     "authors": [
       "Harrison Chase"
     ],
-    "date": "October 26, 2024",
+    "date": "2024-10-26",
     "categories": [
       "Harrison's In the Loop",
       "Agent Architecture"
@@ -4468,7 +4898,7 @@
     "authors": [
       "Harrison Chase"
     ],
-    "date": "October 24, 2024",
+    "date": "2024-10-24",
     "categories": [
       "Harrison's In the Loop",
       "Company Announcements"
@@ -4482,7 +4912,7 @@
     "authors": [
       "Harrison Chase"
     ],
-    "date": "October 19, 2024",
+    "date": "2024-10-19",
     "categories": [
       "Harrison's In the Loop"
     ],
@@ -4495,7 +4925,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "October 9, 2024",
+    "date": "2024-10-09",
     "categories": [
       "Company Announcements",
       "LangGraph",
@@ -4510,7 +4940,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "October 8, 2024",
+    "date": "2024-10-08",
     "categories": [
       "Case Studies",
       "LangGraph",
@@ -4525,7 +4955,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "October 8, 2024",
+    "date": "2024-10-08",
     "categories": [
       "LangGraph",
       "Company Announcements"
@@ -4539,7 +4969,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "October 3, 2024",
+    "date": "2024-10-03",
     "categories": [
       "Company Announcements",
       "LangGraph"
@@ -4553,7 +4983,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "September 26, 2024",
+    "date": "2024-09-26",
     "categories": [
       "Case Studies",
       "LangSmith"
@@ -4567,7 +4997,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "September 25, 2024",
+    "date": "2024-09-25",
     "categories": [
       "Company Announcements",
       "LangGraph"
@@ -4581,7 +5011,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "September 25, 2024",
+    "date": "2024-09-25",
     "categories": [
       "Company Announcements",
       "LangChain"
@@ -4595,7 +5025,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "September 19, 2024",
+    "date": "2024-09-19",
     "categories": [
       "LangGraph",
       "Deployment",
@@ -4610,7 +5040,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "September 16, 2024",
+    "date": "2024-09-16",
     "categories": [
       "Company Announcements",
       "LangChain"
@@ -4624,7 +5054,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "September 12, 2024",
+    "date": "2024-09-12",
     "categories": [
       "LangGraph"
     ],
@@ -4637,7 +5067,7 @@
     "authors": [
       "Harrison Chase"
     ],
-    "date": "September 11, 2024",
+    "date": "2024-09-11",
     "categories": [
       "Harrison's In the Loop",
       "Company Announcements",
@@ -4652,7 +5082,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "September 4, 2024",
+    "date": "2024-09-04",
     "categories": [
       "Case Studies",
       "LangSmith",
@@ -4667,7 +5097,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "September 3, 2024",
+    "date": "2024-09-03",
     "categories": [
       "LangGraph"
     ],
@@ -4680,7 +5110,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "August 15, 2024",
+    "date": "2024-08-15",
     "categories": [
       "Case Studies",
       "LangSmith"
@@ -4694,7 +5124,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "August 14, 2024",
+    "date": "2024-08-14",
     "categories": [
       "Company Announcements",
       "LangChain"
@@ -4708,7 +5138,7 @@
     "authors": [
       "Harrison Chase"
     ],
-    "date": "August 10, 2024",
+    "date": "2024-08-10",
     "categories": [
       "Harrison's In the Loop"
     ],
@@ -4721,7 +5151,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "August 7, 2024",
+    "date": "2024-08-07",
     "categories": [
       "LangGraph"
     ],
@@ -4734,7 +5164,7 @@
     "authors": [
       "Harrison Chase"
     ],
-    "date": "August 2, 2024",
+    "date": "2024-08-02",
     "categories": [
       "Harrison's In the Loop"
     ],
@@ -4747,7 +5177,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "August 1, 2024",
+    "date": "2024-08-01",
     "categories": [
       "Agent Architecture"
     ],
@@ -4760,7 +5190,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "July 31, 2024",
+    "date": "2024-07-31",
     "categories": [
       "Tutorials & How-Tos",
       "LangSmith"
@@ -4774,7 +5204,7 @@
     "authors": [
       "Harrison Chase"
     ],
-    "date": "July 26, 2024",
+    "date": "2024-07-26",
     "categories": [
       "Harrison's In the Loop"
     ],
@@ -4787,7 +5217,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "July 24, 2024",
+    "date": "2024-07-24",
     "categories": [
       "Agent Architecture"
     ],
@@ -4800,7 +5230,7 @@
     "authors": [
       "Ankush Gola"
     ],
-    "date": "July 21, 2024",
+    "date": "2024-07-21",
     "categories": [
       "Case Studies",
       "LangSmith",
@@ -4815,7 +5245,7 @@
     "authors": [
       "Harrison Chase"
     ],
-    "date": "July 20, 2024",
+    "date": "2024-07-20",
     "categories": [
       "Harrison's In the Loop",
       "Deployment",
@@ -4830,7 +5260,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "July 18, 2024",
+    "date": "2024-07-18",
     "categories": [
       "Company Announcements",
       "LangChain"
@@ -4844,7 +5274,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "July 15, 2024",
+    "date": "2024-07-15",
     "categories": [
       "LangGraph",
       "Agent Architecture"
@@ -4858,7 +5288,7 @@
     "authors": [
       "Harrison Chase"
     ],
-    "date": "July 13, 2024",
+    "date": "2024-07-13",
     "categories": [
       "Harrison's In the Loop",
       "Agent Architecture"
@@ -4872,7 +5302,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "July 12, 2024",
+    "date": "2024-07-12",
     "categories": [
       "Company Announcements",
       "LangChain"
@@ -4886,7 +5316,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "July 8, 2024",
+    "date": "2024-07-08",
     "categories": [
       "Case Studies",
       "LangSmith",
@@ -4901,7 +5331,7 @@
     "authors": [
       "Harrison Chase"
     ],
-    "date": "July 5, 2024",
+    "date": "2024-07-05",
     "categories": [
       "Harrison's In the Loop"
     ],
@@ -4914,7 +5344,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "July 3, 2024",
+    "date": "2024-07-03",
     "categories": [
       "Company Announcements",
       "LangGraph",
@@ -4929,7 +5359,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "July 2, 2024",
+    "date": "2024-07-02",
     "categories": [
       "Case Studies",
       "LangSmith"
@@ -4943,7 +5373,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "June 27, 2024",
+    "date": "2024-06-27",
     "categories": [
       "Company Announcements",
       "LangChain"
@@ -4957,7 +5387,7 @@
     "authors": [
       "Harrison Chase"
     ],
-    "date": "June 26, 2024",
+    "date": "2024-06-26",
     "categories": [
       "Harrison's In the Loop",
       "Observability & Evals"
@@ -4971,7 +5401,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "June 19, 2024",
+    "date": "2024-06-19",
     "categories": [
       "Case Studies",
       "LangSmith",
@@ -4986,7 +5416,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "June 13, 2024",
+    "date": "2024-06-13",
     "categories": [
       "Company Announcements",
       "LangSmith"
@@ -5000,7 +5430,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "May 20, 2024",
+    "date": "2024-05-20",
     "categories": [
       "Company Announcements",
       "LangChain"
@@ -5014,7 +5444,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "May 16, 2024",
+    "date": "2024-05-16",
     "categories": [
       "Partner",
       "LangChain"
@@ -5028,7 +5458,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "May 15, 2024",
+    "date": "2024-05-15",
     "categories": [
       "Company Announcements",
       "LangSmith"
@@ -5042,7 +5472,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "May 10, 2024",
+    "date": "2024-05-10",
     "categories": [
       "Company Announcements",
       "LangChain"
@@ -5056,7 +5486,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "May 9, 2024",
+    "date": "2024-05-09",
     "categories": [
       "Agent Architecture"
     ],
@@ -5069,7 +5499,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "May 8, 2024",
+    "date": "2024-05-08",
     "categories": [
       "Company Announcements",
       "LangSmith"
@@ -5083,7 +5513,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "May 2, 2024",
+    "date": "2024-05-02",
     "categories": [
       "Case Studies",
       "LangSmith"
@@ -5097,7 +5527,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "May 1, 2024",
+    "date": "2024-05-01",
     "categories": [
       "Tutorials & How-Tos",
       "LangSmith"
@@ -5111,7 +5541,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "April 25, 2024",
+    "date": "2024-04-25",
     "categories": [
       "Tutorials & How-Tos"
     ],
@@ -5124,7 +5554,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "April 24, 2024",
+    "date": "2024-04-24",
     "categories": [
       "Company Announcements",
       "LangSmith",
@@ -5139,7 +5569,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "April 22, 2024",
+    "date": "2024-04-22",
     "categories": [
       "Agent Architecture"
     ],
@@ -5152,7 +5582,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "April 11, 2024",
+    "date": "2024-04-11",
     "categories": [
       "Company Announcements",
       "LangChain"
@@ -5166,7 +5596,7 @@
     "authors": [
       "Ankush Gola"
     ],
-    "date": "April 5, 2024",
+    "date": "2024-04-05",
     "categories": [
       "Company Announcements"
     ],
@@ -5179,7 +5609,7 @@
     "authors": [
       "Ankush Gola"
     ],
-    "date": "April 2, 2024",
+    "date": "2024-04-02",
     "categories": [
       "LangSmith",
       "Tutorials & How-Tos",
@@ -5194,7 +5624,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "March 28, 2024",
+    "date": "2024-03-28",
     "categories": [
       "LangGraph"
     ],
@@ -5207,7 +5637,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "March 26, 2024",
+    "date": "2024-03-26",
     "categories": [
       "Agent Architecture"
     ],
@@ -5220,7 +5650,7 @@
     "authors": [
       "Ankush Gola"
     ],
-    "date": "March 20, 2024",
+    "date": "2024-03-20",
     "categories": [
       "Tutorials & How-Tos"
     ],
@@ -5233,7 +5663,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "March 18, 2024",
+    "date": "2024-03-18",
     "categories": [
       "Partner",
       "Company Announcements"
@@ -5247,7 +5677,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "March 15, 2024",
+    "date": "2024-03-15",
     "categories": [
       "Company Announcements",
       "LangSmith"
@@ -5261,7 +5691,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "March 15, 2024",
+    "date": "2024-03-15",
     "categories": [
       "LangSmith"
     ],
@@ -5274,7 +5704,7 @@
     "authors": [
       "Ankush Gola"
     ],
-    "date": "March 13, 2024",
+    "date": "2024-03-13",
     "categories": [
       "Tutorials & How-Tos"
     ],
@@ -5287,7 +5717,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "March 11, 2024",
+    "date": "2024-03-11",
     "categories": [
       "Agent Architecture"
     ],
@@ -5300,7 +5730,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "March 6, 2024",
+    "date": "2024-03-06",
     "categories": [
       "Company Announcements",
       "Partner"
@@ -5314,7 +5744,7 @@
     "authors": [
       "Ankush Gola"
     ],
-    "date": "February 27, 2024",
+    "date": "2024-02-27",
     "categories": [
       "LangGraph"
     ],
@@ -5327,7 +5757,7 @@
     "authors": [
       "Ankush Gola"
     ],
-    "date": "February 21, 2024",
+    "date": "2024-02-21",
     "categories": [
       "Tutorials & How-Tos"
     ],
@@ -5340,7 +5770,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "February 20, 2024",
+    "date": "2024-02-20",
     "categories": [
       "Tutorials & How-Tos",
       "Partner"
@@ -5354,7 +5784,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "February 19, 2024",
+    "date": "2024-02-19",
     "categories": [
       "LangChain",
       "Partner",
@@ -5369,7 +5799,7 @@
     "authors": [
       "Harrison Chase"
     ],
-    "date": "February 16, 2024",
+    "date": "2024-02-16",
     "categories": [
       "Harrison's In the Loop",
       "Observability & Evals"
@@ -5383,7 +5813,7 @@
     "authors": [
       "Ankush Gola"
     ],
-    "date": "February 15, 2024",
+    "date": "2024-02-15",
     "categories": [
       "Company Announcements",
       "LangSmith"
@@ -5397,7 +5827,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "February 14, 2024",
+    "date": "2024-02-14",
     "categories": [
       "Case Studies",
       "LangChain",
@@ -5412,7 +5842,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "February 14, 2024",
+    "date": "2024-02-14",
     "categories": [
       "Case Studies",
       "LangSmith",
@@ -5427,7 +5857,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "February 13, 2024",
+    "date": "2024-02-13",
     "categories": [
       "LangGraph",
       "Agent Architecture"
@@ -5441,7 +5871,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "February 12, 2024",
+    "date": "2024-02-12",
     "categories": [
       "LangGraph"
     ],
@@ -5454,7 +5884,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "February 8, 2024",
+    "date": "2024-02-08",
     "categories": [
       "Partner",
       "Case Studies"
@@ -5468,7 +5898,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "February 8, 2024",
+    "date": "2024-02-08",
     "categories": [
       "Company Announcements",
       "LangChain"
@@ -5482,7 +5912,7 @@
     "authors": [
       "Ankush Gola"
     ],
-    "date": "February 7, 2024",
+    "date": "2024-02-07",
     "categories": [
       "LangGraph"
     ],
@@ -5495,7 +5925,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "February 7, 2024",
+    "date": "2024-02-07",
     "categories": [
       "Observability & Evals"
     ],
@@ -5508,7 +5938,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "February 5, 2024",
+    "date": "2024-02-05",
     "categories": [
       "Agent Architecture"
     ],
@@ -5521,7 +5951,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "January 31, 2024",
+    "date": "2024-01-31",
     "categories": [
       "Observability & Evals",
       "Agent Architecture"
@@ -5535,7 +5965,7 @@
     "authors": [
       "Ankush Gola"
     ],
-    "date": "January 30, 2024",
+    "date": "2024-01-30",
     "categories": [
       "LangSmith",
       "Observability & Evals"
@@ -5549,7 +5979,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "January 30, 2024",
+    "date": "2024-01-30",
     "categories": [
       "Partner",
       "Case Studies"
@@ -5563,7 +5993,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "January 26, 2024",
+    "date": "2024-01-26",
     "categories": [
       "Observability & Evals",
       "Agent Architecture"
@@ -5577,7 +6007,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "January 25, 2024",
+    "date": "2024-01-25",
     "categories": [
       "Case Studies",
       "LangSmith"
@@ -5591,7 +6021,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "January 23, 2024",
+    "date": "2024-01-23",
     "categories": [
       "Agent Architecture",
       "LangChain"
@@ -5605,7 +6035,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "January 17, 2024",
+    "date": "2024-01-17",
     "categories": [
       "Company Announcements",
       "LangGraph"
@@ -5619,7 +6049,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "January 16, 2024",
+    "date": "2024-01-16",
     "categories": [
       "Tutorials & How-Tos"
     ],
@@ -5632,7 +6062,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "January 11, 2024",
+    "date": "2024-01-11",
     "categories": [
       "Partner"
     ],
@@ -5645,7 +6075,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "January 8, 2024",
+    "date": "2024-01-08",
     "categories": [
       "Company Announcements"
     ],
@@ -5658,7 +6088,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "December 21, 2023",
+    "date": "2023-12-21",
     "categories": [
       "Company Announcements"
     ],
@@ -5671,7 +6101,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "December 19, 2023",
+    "date": "2023-12-19",
     "categories": [
       "LangChain"
     ],
@@ -5684,7 +6114,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "December 19, 2023",
+    "date": "2023-12-19",
     "categories": [
       "Company Announcements",
       "Partner"
@@ -5698,7 +6128,7 @@
     "authors": [
       "Ankush Gola"
     ],
-    "date": "December 13, 2023",
+    "date": "2023-12-13",
     "categories": [
       "Tutorials & How-Tos"
     ],
@@ -5711,7 +6141,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "December 12, 2023",
+    "date": "2023-12-12",
     "categories": [
       "Company Announcements",
       "Tutorials & How-Tos"
@@ -5725,7 +6155,7 @@
     "authors": [
       "Ankush Gola"
     ],
-    "date": "December 6, 2023",
+    "date": "2023-12-06",
     "categories": [
       "Tutorials & How-Tos"
     ],
@@ -5738,7 +6168,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "December 5, 2023",
+    "date": "2023-12-05",
     "categories": [
       "Tutorials & How-Tos",
       "LangChain",
@@ -5753,7 +6183,7 @@
     "authors": [
       "Ankush Gola"
     ],
-    "date": "December 5, 2023",
+    "date": "2023-12-05",
     "categories": [
       "Tutorials & How-Tos"
     ],
@@ -5766,7 +6196,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "November 30, 2023",
+    "date": "2023-11-30",
     "categories": [
       "Company Announcements"
     ],
@@ -5779,7 +6209,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "November 29, 2023",
+    "date": "2023-11-29",
     "categories": [
       "Tutorials & How-Tos"
     ],
@@ -5792,7 +6222,7 @@
     "authors": [
       "Harrison Chase"
     ],
-    "date": "November 28, 2023",
+    "date": "2023-11-28",
     "categories": [
       "Harrison's In the Loop"
     ],
@@ -5805,7 +6235,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "November 28, 2023",
+    "date": "2023-11-28",
     "categories": [
       "Tutorials & How-Tos"
     ],
@@ -5818,7 +6248,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "November 22, 2023",
+    "date": "2023-11-22",
     "categories": [
       "LangSmith"
     ],
@@ -5831,7 +6261,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "November 21, 2023",
+    "date": "2023-11-21",
     "categories": [
       "Agent Architecture",
       "Tutorials & How-Tos"
@@ -5845,7 +6275,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "November 21, 2023",
+    "date": "2023-11-21",
     "categories": [
       "Deployment"
     ],
@@ -5858,7 +6288,7 @@
     "authors": [
       "Ankush Gola"
     ],
-    "date": "November 17, 2023",
+    "date": "2023-11-17",
     "categories": [
       "Tutorials & How-Tos",
       "Agent Architecture"
@@ -5872,7 +6302,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "November 16, 2023",
+    "date": "2023-11-16",
     "categories": [
       "Agent Architecture"
     ],
@@ -5885,7 +6315,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "November 15, 2023",
+    "date": "2023-11-15",
     "categories": [
       "Partner"
     ],
@@ -5898,7 +6328,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "November 14, 2023",
+    "date": "2023-11-14",
     "categories": [
       "LangChain"
     ],
@@ -5911,7 +6341,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "November 14, 2023",
+    "date": "2023-11-14",
     "categories": [
       "LangChain"
     ],
@@ -5924,7 +6354,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "November 9, 2023",
+    "date": "2023-11-09",
     "categories": [
       "LangSmith",
       "Observability & Evals",
@@ -5939,7 +6369,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "November 8, 2023",
+    "date": "2023-11-08",
     "categories": [
       "Deployment",
       "Tutorials & How-Tos"
@@ -5953,7 +6383,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "November 7, 2023",
+    "date": "2023-11-07",
     "categories": [
       "LangChain"
     ],
@@ -5966,7 +6396,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "November 2, 2023",
+    "date": "2023-11-02",
     "categories": [
       "LangChain",
       "Tutorials & How-Tos"
@@ -5980,7 +6410,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "October 31, 2023",
+    "date": "2023-10-31",
     "categories": [
       "Agent Architecture",
       "Tutorials & How-Tos"
@@ -5994,7 +6424,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "October 26, 2023",
+    "date": "2023-10-26",
     "categories": [
       "LangChain"
     ],
@@ -6007,7 +6437,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "October 24, 2023",
+    "date": "2023-10-24",
     "categories": [
       "Tutorials & How-Tos"
     ],
@@ -6020,7 +6450,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "October 24, 2023",
+    "date": "2023-10-24",
     "categories": [
       "Company Announcements"
     ],
@@ -6033,7 +6463,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "October 23, 2023",
+    "date": "2023-10-23",
     "categories": [
       "Partner",
       "Open Source"
@@ -6047,7 +6477,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "October 22, 2023",
+    "date": "2023-10-22",
     "categories": [
       "Observability & Evals"
     ],
@@ -6060,7 +6490,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "October 20, 2023",
+    "date": "2023-10-20",
     "categories": [
       "LangChain"
     ],
@@ -6073,7 +6503,7 @@
     "authors": [
       "Ankush Gola"
     ],
-    "date": "October 19, 2023",
+    "date": "2023-10-19",
     "categories": [
       "Company Announcements",
       "Agent Architecture"
@@ -6087,7 +6517,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "October 19, 2023",
+    "date": "2023-10-19",
     "categories": [
       "Partner",
       "Tutorials & How-Tos"
@@ -6101,7 +6531,7 @@
     "authors": [
       "Ankush Gola"
     ],
-    "date": "October 18, 2023",
+    "date": "2023-10-18",
     "categories": [
       "Agent Architecture"
     ],
@@ -6114,7 +6544,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "October 18, 2023",
+    "date": "2023-10-18",
     "categories": [
       "Case Studies",
       "LangChain"
@@ -6128,7 +6558,7 @@
     "authors": [
       "Ankush Gola"
     ],
-    "date": "October 18, 2023",
+    "date": "2023-10-18",
     "categories": [
       "Tutorials & How-Tos",
       "Agent Architecture"
@@ -6142,7 +6572,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "October 17, 2023",
+    "date": "2023-10-17",
     "categories": [
       "LangChain"
     ],
@@ -6155,7 +6585,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "October 16, 2023",
+    "date": "2023-10-16",
     "categories": [
       "Tutorials & How-Tos",
       "LangSmith",
@@ -6170,7 +6600,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "October 15, 2023",
+    "date": "2023-10-15",
     "categories": [
       "Partner"
     ],
@@ -6183,7 +6613,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "October 13, 2023",
+    "date": "2023-10-13",
     "categories": [
       "Partner",
       "Agent Architecture"
@@ -6197,7 +6627,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "October 12, 2023",
+    "date": "2023-10-12",
     "categories": [
       "Company Announcements",
       "LangChain"
@@ -6211,7 +6641,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "October 10, 2023",
+    "date": "2023-10-10",
     "categories": [
       "Tutorials & How-Tos",
       "LangSmith"
@@ -6225,7 +6655,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "October 4, 2023",
+    "date": "2023-10-04",
     "categories": [
       "Company Announcements",
       "LangChain"
@@ -6239,7 +6669,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "October 4, 2023",
+    "date": "2023-10-04",
     "categories": [
       "Tutorials & How-Tos"
     ],
@@ -6252,7 +6682,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "October 3, 2023",
+    "date": "2023-10-03",
     "categories": [
       "Tutorials & How-Tos"
     ],
@@ -6265,7 +6695,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "October 3, 2023",
+    "date": "2023-10-03",
     "categories": [
       "Tutorials & How-Tos"
     ],
@@ -6278,7 +6708,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "October 2, 2023",
+    "date": "2023-10-02",
     "categories": [
       "Partner",
       "Agent Architecture"
@@ -6292,7 +6722,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "September 28, 2023",
+    "date": "2023-09-28",
     "categories": [
       "Tutorials & How-Tos"
     ],
@@ -6305,7 +6735,7 @@
     "authors": [
       "Ankush Gola"
     ],
-    "date": "September 27, 2023",
+    "date": "2023-09-27",
     "categories": [
       "Tutorials & How-Tos"
     ],
@@ -6318,7 +6748,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "September 26, 2023",
+    "date": "2023-09-26",
     "categories": [
       "Partner",
       "LangSmith",
@@ -6333,7 +6763,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "September 24, 2023",
+    "date": "2023-09-24",
     "categories": [
       "Partner"
     ],
@@ -6346,7 +6776,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "September 21, 2023",
+    "date": "2023-09-21",
     "categories": [
       "Partner"
     ],
@@ -6359,7 +6789,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "September 21, 2023",
+    "date": "2023-09-21",
     "categories": [
       "Partner",
       "LangChain"
@@ -6373,7 +6803,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "September 20, 2023",
+    "date": "2023-09-20",
     "categories": [
       "LangSmith"
     ],
@@ -6386,7 +6816,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "September 20, 2023",
+    "date": "2023-09-20",
     "categories": [
       "Partner",
       "LangSmith"
@@ -6400,7 +6830,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "September 18, 2023",
+    "date": "2023-09-18",
     "categories": [
       "Partner",
       "LangSmith"
@@ -6414,7 +6844,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "September 12, 2023",
+    "date": "2023-09-12",
     "categories": [
       "Partner",
       "Tutorials & How-Tos"
@@ -6428,7 +6858,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "September 12, 2023",
+    "date": "2023-09-12",
     "categories": [
       "Partner",
       "LangChain"
@@ -6442,7 +6872,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "September 7, 2023",
+    "date": "2023-09-07",
     "categories": [
       "Partner",
       "LangChain"
@@ -6456,7 +6886,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "September 6, 2023",
+    "date": "2023-09-06",
     "categories": [
       "Observability & Evals"
     ],
@@ -6469,7 +6899,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "September 6, 2023",
+    "date": "2023-09-06",
     "categories": [
       "Partner",
       "Tutorials & How-Tos"
@@ -6483,7 +6913,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "September 5, 2023",
+    "date": "2023-09-05",
     "categories": [
       "Partner"
     ],
@@ -6496,7 +6926,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "September 5, 2023",
+    "date": "2023-09-05",
     "categories": [
       "Company Announcements",
       "LangChain"
@@ -6510,7 +6940,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "September 5, 2023",
+    "date": "2023-09-05",
     "categories": [
       "Partner"
     ],
@@ -6523,7 +6953,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "August 30, 2023",
+    "date": "2023-08-30",
     "categories": [
       "Partner",
       "Deployment"
@@ -6537,7 +6967,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "August 29, 2023",
+    "date": "2023-08-29",
     "categories": [
       "Partner",
       "Tutorials & How-Tos"
@@ -6551,7 +6981,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "August 29, 2023",
+    "date": "2023-08-29",
     "categories": [
       "Partner"
     ],
@@ -6564,7 +6994,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "August 25, 2023",
+    "date": "2023-08-25",
     "categories": [
       "Observability & Evals",
       "Agent Architecture"
@@ -6578,7 +7008,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "August 24, 2023",
+    "date": "2023-08-24",
     "categories": [
       "Agent Architecture",
       "LangChain"
@@ -6592,7 +7022,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "August 23, 2023",
+    "date": "2023-08-23",
     "categories": [
       "Tutorials & How-Tos",
       "Partner",
@@ -6607,7 +7037,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "August 23, 2023",
+    "date": "2023-08-23",
     "categories": [
       "Partner"
     ],
@@ -6620,7 +7050,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "August 23, 2023",
+    "date": "2023-08-23",
     "categories": [
       "Tutorials & How-Tos",
       "Partner"
@@ -6634,7 +7064,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "August 23, 2023",
+    "date": "2023-08-23",
     "categories": [
       "Partner",
       "LangSmith",
@@ -6649,7 +7079,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "August 23, 2023",
+    "date": "2023-08-23",
     "categories": [
       "LangSmith",
       "Tutorials & How-Tos"
@@ -6663,7 +7093,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "August 22, 2023",
+    "date": "2023-08-22",
     "categories": [
       "Company Announcements",
       "LangSmith",
@@ -6678,7 +7108,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "August 21, 2023",
+    "date": "2023-08-21",
     "categories": [
       "Partner"
     ],
@@ -6691,7 +7121,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "August 17, 2023",
+    "date": "2023-08-17",
     "categories": [
       "Partner",
       "LangSmith"
@@ -6705,7 +7135,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "August 17, 2023",
+    "date": "2023-08-17",
     "categories": [
       "Partner"
     ],
@@ -6718,7 +7148,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "August 16, 2023",
+    "date": "2023-08-16",
     "categories": [
       "Partner"
     ],
@@ -6731,7 +7161,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "August 15, 2023",
+    "date": "2023-08-15",
     "categories": [
       "Partner"
     ],
@@ -6744,7 +7174,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "August 14, 2023",
+    "date": "2023-08-14",
     "categories": [
       "LangChain"
     ],
@@ -6757,7 +7187,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "August 14, 2023",
+    "date": "2023-08-14",
     "categories": [
       "Partner"
     ],
@@ -6770,7 +7200,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "August 13, 2023",
+    "date": "2023-08-13",
     "categories": [
       "Tutorials & How-Tos",
       "Partner"
@@ -6784,7 +7214,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "August 10, 2023",
+    "date": "2023-08-10",
     "categories": [
       "Partner",
       "LangSmith"
@@ -6798,7 +7228,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "August 9, 2023",
+    "date": "2023-08-09",
     "categories": [
       "Tutorials & How-Tos",
       "Partner"
@@ -6812,7 +7242,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "August 8, 2023",
+    "date": "2023-08-08",
     "categories": [
       "Observability & Evals",
       "Partner"
@@ -6826,7 +7256,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "August 8, 2023",
+    "date": "2023-08-08",
     "categories": [
       "Tutorials & How-Tos"
     ],
@@ -6839,7 +7269,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "August 4, 2023",
+    "date": "2023-08-04",
     "categories": [
       "Agent Architecture",
       "Partner"
@@ -6853,7 +7283,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "August 3, 2023",
+    "date": "2023-08-03",
     "categories": [
       "LangChain"
     ],
@@ -6866,7 +7296,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "August 2, 2023",
+    "date": "2023-08-02",
     "categories": [
       "Agent Architecture",
       "Partner"
@@ -6880,7 +7310,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "August 1, 2023",
+    "date": "2023-08-01",
     "categories": [
       "Company Announcements"
     ],
@@ -6893,7 +7323,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "July 31, 2023",
+    "date": "2023-07-31",
     "categories": [
       "Company Announcements"
     ],
@@ -6906,7 +7336,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "July 26, 2023",
+    "date": "2023-07-26",
     "categories": [
       "Agent Architecture",
       "Partner"
@@ -6920,7 +7350,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "July 26, 2023",
+    "date": "2023-07-26",
     "categories": [
       "LangChain"
     ],
@@ -6933,7 +7363,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "July 24, 2023",
+    "date": "2023-07-24",
     "categories": [
       "Partner",
       "LangSmith"
@@ -6947,7 +7377,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "July 24, 2023",
+    "date": "2023-07-24",
     "categories": [
       "Agent Architecture",
       "Partner"
@@ -6961,7 +7391,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "July 18, 2023",
+    "date": "2023-07-18",
     "categories": [
       "Company Announcements",
       "LangSmith"
@@ -6975,7 +7405,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "July 16, 2023",
+    "date": "2023-07-16",
     "categories": [
       "Observability & Evals"
     ],
@@ -6988,7 +7418,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "July 13, 2023",
+    "date": "2023-07-13",
     "categories": [
       "Company Announcements",
       "LangChain"
@@ -7002,7 +7432,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "July 12, 2023",
+    "date": "2023-07-12",
     "categories": [
       "Partner"
     ],
@@ -7015,7 +7445,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "July 12, 2023",
+    "date": "2023-07-12",
     "categories": [
       "Company Announcements",
       "Observability & Evals"
@@ -7029,7 +7459,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "July 11, 2023",
+    "date": "2023-07-11",
     "categories": [
       "Agent Architecture",
       "Partner"
@@ -7043,7 +7473,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "June 26, 2023",
+    "date": "2023-06-26",
     "categories": [
       "Observability & Evals",
       "Agent Architecture"
@@ -7057,7 +7487,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "June 22, 2023",
+    "date": "2023-06-22",
     "categories": [
       "Partner"
     ],
@@ -7070,7 +7500,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "June 19, 2023",
+    "date": "2023-06-19",
     "categories": [
       "LangChain"
     ],
@@ -7083,7 +7513,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "June 6, 2023",
+    "date": "2023-06-06",
     "categories": [
       "LangChain",
       "Partner"
@@ -7097,7 +7527,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "June 5, 2023",
+    "date": "2023-06-05",
     "categories": [
       "Agent Architecture"
     ],
@@ -7110,7 +7540,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "May 21, 2023",
+    "date": "2023-05-21",
     "categories": [
       "Tutorials & How-Tos"
     ],
@@ -7123,7 +7553,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "May 16, 2023",
+    "date": "2023-05-16",
     "categories": [
       "Observability & Evals",
       "Tutorials & How-Tos"
@@ -7137,7 +7567,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "May 14, 2023",
+    "date": "2023-05-14",
     "categories": [
       "Agent Architecture"
     ],
@@ -7150,7 +7580,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "May 10, 2023",
+    "date": "2023-05-10",
     "categories": [
       "LangChain"
     ],
@@ -7163,7 +7593,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "May 9, 2023",
+    "date": "2023-05-09",
     "categories": [
       "Agent Architecture"
     ],
@@ -7176,7 +7606,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "May 2, 2023",
+    "date": "2023-05-02",
     "categories": [
       "Partner"
     ],
@@ -7189,7 +7619,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "May 1, 2023",
+    "date": "2023-05-01",
     "categories": [
       "LangChain"
     ],
@@ -7202,7 +7632,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "May 1, 2023",
+    "date": "2023-05-01",
     "categories": [
       "Agent Architecture"
     ],
@@ -7215,7 +7645,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "April 28, 2023",
+    "date": "2023-04-28",
     "categories": [
       "LangChain"
     ],
@@ -7228,7 +7658,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "April 23, 2023",
+    "date": "2023-04-23",
     "categories": [
       "LangChain",
       "Tutorials & How-Tos"
@@ -7242,7 +7672,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "April 22, 2023",
+    "date": "2023-04-22",
     "categories": [
       "Partner"
     ],
@@ -7255,7 +7685,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "April 20, 2023",
+    "date": "2023-04-20",
     "categories": [
       "LangChain"
     ],
@@ -7268,24 +7698,11 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "April 18, 2023",
+    "date": "2023-04-18",
     "categories": [
       "Observability & Evals"
     ],
     "read_time_min": "7"
-  },
-  {
-    "slug": "ai-powered-medical-knowledge",
-    "url": "https://www.langchain.com/blog/ai-powered-medical-knowledge",
-    "title": "AI-Powered Medical Knowledge: Revolutionizing Care for Rare Conditions",
-    "authors": [
-      "The LangChain Team"
-    ],
-    "date": "April 17, 2023",
-    "categories": [
-      "LangChain"
-    ],
-    "read_time_min": "3"
   },
   {
     "slug": "auto-eval-of-question-answering-tasks",
@@ -7294,7 +7711,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "April 15, 2023",
+    "date": "2023-04-15",
     "categories": [
       "LangChain"
     ],
@@ -7307,7 +7724,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "April 11, 2023",
+    "date": "2023-04-11",
     "categories": [
       "Company Announcements",
       "LangChain",
@@ -7322,7 +7739,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "April 8, 2023",
+    "date": "2023-04-08",
     "categories": [
       "Partner",
       "LangChain"
@@ -7336,7 +7753,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "April 4, 2023",
+    "date": "2023-04-04",
     "categories": [
       "Company Announcements"
     ],
@@ -7349,7 +7766,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "April 3, 2023",
+    "date": "2023-04-03",
     "categories": [
       "Agent Architecture",
       "LangChain"
@@ -7363,7 +7780,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "March 23, 2023",
+    "date": "2023-03-23",
     "categories": [
       "Agent Architecture",
       "LangChain"
@@ -7377,7 +7794,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "March 16, 2023",
+    "date": "2023-03-16",
     "categories": [
       "Partner",
       "Agent Architecture"
@@ -7391,7 +7808,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "March 13, 2023",
+    "date": "2023-03-13",
     "categories": [
       "Tutorials & How-Tos",
       "LangChain",
@@ -7406,7 +7823,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "March 8, 2023",
+    "date": "2023-03-08",
     "categories": [
       "Agent Architecture",
       "Partner"
@@ -7420,7 +7837,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "March 8, 2023",
+    "date": "2023-03-08",
     "categories": [
       "LangChain",
       "Open Source"
@@ -7434,7 +7851,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "March 6, 2023",
+    "date": "2023-03-06",
     "categories": [
       "LangChain",
       "Open Source"
@@ -7448,7 +7865,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "March 2, 2023",
+    "date": "2023-03-02",
     "categories": [
       "Observability & Evals",
       "Tutorials & How-Tos"
@@ -7462,7 +7879,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "March 1, 2023",
+    "date": "2023-03-01",
     "categories": [
       "Agent Architecture",
       "LangChain"
@@ -7476,7 +7893,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "February 17, 2023",
+    "date": "2023-02-17",
     "categories": [
       "Company Announcements",
       "LangChain",
@@ -7491,7 +7908,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "February 14, 2023",
+    "date": "2023-02-14",
     "categories": [
       "Company Announcements",
       "Open Source"
@@ -7505,7 +7922,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "February 13, 2023",
+    "date": "2023-02-13",
     "categories": [
       "Partner",
       "LangChain"
@@ -7519,7 +7936,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "February 13, 2023",
+    "date": "2023-02-13",
     "categories": [
       "Company Announcements"
     ],
@@ -7532,7 +7949,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "February 8, 2023",
+    "date": "2023-02-08",
     "categories": [
       "Company Announcements",
       "Open Source"
@@ -7546,7 +7963,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "February 6, 2023",
+    "date": "2023-02-06",
     "categories": [
       "Company Announcements"
     ],
@@ -7559,7 +7976,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "February 5, 2023",
+    "date": "2023-02-05",
     "categories": [
       "Tutorials & How-Tos",
       "LangChain"
@@ -7573,7 +7990,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "February 5, 2023",
+    "date": "2023-02-05",
     "categories": [
       "Partner",
       "LangChain"
@@ -7587,7 +8004,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "February 1, 2023",
+    "date": "2023-02-01",
     "categories": [
       "Agent Architecture"
     ],
@@ -7600,7 +8017,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "January 29, 2023",
+    "date": "2023-01-29",
     "categories": [
       "LangSmith",
       "Observability & Evals"
@@ -7614,7 +8031,7 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "January 23, 2023",
+    "date": "2023-01-23",
     "categories": [
       "Company Announcements",
       "LangChain"
@@ -7628,24 +8045,11 @@
     "authors": [
       "The LangChain Team"
     ],
-    "date": "January 16, 2023",
+    "date": "2023-01-16",
     "categories": [
       "Company Announcements",
       "LangChain"
     ],
     "read_time_min": "7"
-  },
-  {
-    "slug": "evaluating-openwiki-with-wikibench",
-    "url": "https://www.langchain.com/blog/evaluating-openwiki-with-wikibench",
-    "title": "Evaluating OpenWiki with WikiBench",
-    "authors": [
-      "Nick Hollon"
-    ],
-    "date": "",
-    "categories": [
-      "Observability & Evals"
-    ],
-    "read_time_min": "6"
   }
 ]

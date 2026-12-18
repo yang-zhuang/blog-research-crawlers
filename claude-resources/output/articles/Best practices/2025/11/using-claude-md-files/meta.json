@@ -1,0 +1,10 @@
+{
+  "slug": "using-claude-md-files",
+  "url": "https://claude.com/resources/articles/using-claude-md-files",
+  "title": "Using CLAUDE.md files: Customizing Claude Code for your codebase",
+  "date": "2025-11-25",
+  "category": "Best practices",
+  "product": "Claude Code",
+  "author": "",
+  "description": "Learn how to use CLAUDE.md files to give Claude Code persistent context about your project structure, coding standards, and workflows."
+}

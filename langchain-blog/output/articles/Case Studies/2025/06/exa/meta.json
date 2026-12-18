@@ -1,0 +1,14 @@
+{
+  "slug": "exa",
+  "url": "https://www.langchain.com/blog/exa",
+  "title": "How Exa built a Web Research Multi-Agent System with LangGraph and LangSmith",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "June 30, 2025",
+  "categories": [
+    "Case Studies",
+    "Agent Architecture"
+  ],
+  "read_time_min": "4"
+}

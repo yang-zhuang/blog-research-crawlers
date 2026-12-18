@@ -1,0 +1,10 @@
+{
+  "slug": "getting-started-with-loops",
+  "url": "https://claude.com/resources/articles/getting-started-with-loops",
+  "title": "Loop engineering: Getting started with loops",
+  "date": "2026-06-30",
+  "category": "Best practices, Perspectives",
+  "product": "Claude Code",
+  "author": "",
+  "description": "Loop engineering with Anthropic's Claude Code: design turn-based, goal, time, and proactive agent loops that run to a stop condition."
+}

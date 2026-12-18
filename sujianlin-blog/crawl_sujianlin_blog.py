@@ -2,7 +2,7 @@
 """
 苏剑林博客（科学空间 https://spaces.ac.cn/）爬虫
 
-按站点的 10 个一级分类分目录存储，不平铺。
+按站点的 10 个一级分类分目录存储，再按 年/月 分层；多分类文章每类一份副本。
 
 机制（2026-10-11 实测）：
 1. 反爬：首次请求返回 403 并在响应头种 Cookie + JS 自跳转；
@@ -14,12 +14,13 @@
    主分类 = 固定遍历顺序中第一个命中的分类，meta.categories 记录全部分类。
 4. 正文容器：div.Post > div.PostContent；相对路径图片/链接转绝对地址。
 
-输出（相对本脚本所在目录，与其他子爬虫同一约定，但按分类分目录）：
+输出（相对本脚本所在目录）：
   output/
-    index.json                       # 全量元数据索引（含 categories 与主分类）
-    articles/README.md               # 分类说明表（信息时代 = AI/NLP 主阵地等）
-    articles/<中文分类>/<文章ID>/meta.json
-    articles/<中文分类>/<文章ID>/content.html   # 自包含完整 HTML 文档（内嵌基础 CSS）
+    index.json                                # 全量元数据索引（含 categories 与主分类）
+    articles/README.md                        # 分类说明表（信息时代 = AI/NLP 主阵地等）
+    articles/<中文分类>/<年>/<月>/<文章ID>/meta.json
+    articles/<中文分类>/<年>/<月>/<文章ID>/content.html  # 自包含 HTML（内嵌基础 CSS）
+  多分类文章在每个命中分类目录下各存一份完整副本；无日期进 _无日期/。
 
 用法：
   全量抓取:   python crawl_sujianlin_blog.py
@@ -29,6 +30,7 @@
 
 import json
 import re
+import shutil
 import sys
 import time
 from pathlib import Path
@@ -45,6 +47,7 @@ DELAY = 0.4
 TIMEOUT = 30
 RETRIES = 3
 MAX_PAGES_PER_CATEGORY = 200  # 防失控上限
+NO_DATE_DIR = "_无日期"
 
 # 站点侧栏的分类顺序即固定遍历顺序；目录名 = 中文名去掉 "/"（生活/情感 -> 生活情感）
 CATEGORIES = [
@@ -126,6 +129,42 @@ def make_session():
     return get
 
 
+def split_categories(cats):
+    """['信息时代', '数学研究'] -> 原样；空 -> [_未分类]。"""
+    parts = [str(c).strip() for c in (cats or []) if str(c).strip()]
+    return parts or ["_未分类"]
+
+
+def article_dirs(art):
+    """按全部分类和日期算出所有落盘目录（每个分类一份完整副本）。"""
+    raw_date = art.get("date", "")
+    date_path = Path(raw_date[:4]) / raw_date[5:7] if re.fullmatch(
+        r"\d{4}-\d{2}-\d{2}", raw_date) else Path(NO_DATE_DIR)
+    return [ARTICLES_DIR / cat / date_path / art["slug"]
+            for cat in split_categories(art.get("categories", []))]
+
+
+def scan_disk():
+    """扫描磁盘，返回 (已有正文的 slug 集合, slug->meta 路径列表)。slug 即文章 ID。"""
+    slugs, metas = set(), {}
+    for content in ARTICLES_DIR.rglob("content.html"):
+        slugs.add(content.parent.name)
+    for meta_path in ARTICLES_DIR.rglob("meta.json"):
+        metas.setdefault(meta_path.parent.name, []).append(meta_path)
+    return slugs, metas
+
+
+def remove_stale_copies(slug, keep_dirs):
+    """refresh 时删除该 slug 不在新目录集合里的旧副本。"""
+    keep = {str(d.resolve()) for d in keep_dirs}
+    stale = [p.parent for p in ARTICLES_DIR.rglob("content.html")
+             if p.parent.name == slug and str(p.parent.resolve()) not in keep]
+    for folder in stale:
+        shutil.rmtree(folder)
+    if stale:
+        print(f"  [info] {slug}: 清理 {len(stale)} 个旧目录副本")
+
+
 def parse_post_head(head, category):
     """解析列表页的一个 div.PostHead，返回元数据 dict（该分类视角）。"""
     a = head.select_one("h2 a") or head.select_one("h1 a") or head.select_one("h3 a")
@@ -195,23 +234,24 @@ def extract_article_content(html, page_url):
 
 
 def fetch_article(art, get, refresh=False):
-    """抓单篇文章，落盘 meta.json + content.html。返回 True/False 表示正文是否成功。"""
-    art_dir = ARTICLES_DIR / art["primary_category"] / art["slug"]
-    art_dir.mkdir(parents=True, exist_ok=True)
-    if not refresh and (art_dir / "content.html").exists():
-        return True  # 已有正文，增量跳过
+    """抓单篇（仅一次网络请求），解析后写入所有分类副本目录。"""
     html = get(art["url"])
     soup = BeautifulSoup(html, "html.parser")
     h1 = soup.select_one("h1")
     if h1:
         art["title"] = h1.get_text(" ", strip=True)  # 详情页标题更完整
-    (art_dir / "meta.json").write_text(
-        json.dumps(art, ensure_ascii=False, indent=2), encoding="utf-8")
     content = extract_article_content(html, art["url"])
     page = (STANDALONE_TEMPLATE
             .replace("__TITLE__", art["title"])
             .replace("__CONTENT__", content))
-    (art_dir / "content.html").write_text(page, encoding="utf-8")
+    meta_text = json.dumps(art, ensure_ascii=False, indent=2)
+    dirs = article_dirs(art)
+    if refresh:
+        remove_stale_copies(art["slug"], dirs)
+    for folder in dirs:
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / "meta.json").write_text(meta_text, encoding="utf-8")
+        (folder / "content.html").write_text(page, encoding="utf-8")
     time.sleep(DELAY)
     if not content:
         print(f"    [warn] 未找到正文容器: {art['url']}（已存空 content.html）")
@@ -238,8 +278,9 @@ def main():
     new_slugs = current_slugs - old_slugs
     print(f"列表抓取完成: 共 {len(articles)} 篇, 相比上次新增 {len(new_slugs)} 篇")
 
+    slugs_on_disk, _ = scan_disk()
     todo = [a for a in articles
-            if refresh or not (ARTICLES_DIR / a["primary_category"] / a["slug"] / "content.html").exists()]
+            if refresh or a["slug"] not in slugs_on_disk]
     if limit is not None:
         todo = todo[:limit]
     print(f"== 第 2 步: 抓取正文, 待抓 {len(todo)} 篇 ==")
@@ -261,7 +302,8 @@ def main():
         json.dumps(articles, ensure_ascii=False, indent=2), encoding="utf-8")
 
     print("== 完成 ==")
-    print(f"总文章数: {len(articles)} | 本次新增列表条目: {len(new_slugs)}")
+    n_copies = sum(1 for _ in ARTICLES_DIR.rglob("content.html"))
+    print(f"总文章数: {len(articles)} | 磁盘正文副本数: {n_copies} | 本次新增列表条目: {len(new_slugs)}")
     print(f"本次抓正文: 成功 {ok} + 空正文 {empty} + 失败 {len(failed)}")
     if failed:
         print("失败清单: " + ", ".join(failed))

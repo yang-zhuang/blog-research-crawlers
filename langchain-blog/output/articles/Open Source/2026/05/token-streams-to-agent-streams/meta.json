@@ -1,0 +1,16 @@
+{
+  "slug": "token-streams-to-agent-streams",
+  "url": "https://www.langchain.com/blog/token-streams-to-agent-streams",
+  "title": "From Token Streams to Agent Streams",
+  "authors": [
+    "Christian Bromann",
+    "Nick Hollon"
+  ],
+  "date": "May 21, 2026",
+  "categories": [
+    "LangChain",
+    "Open Source",
+    "LangGraph"
+  ],
+  "read_time_min": "9"
+}

@@ -1,0 +1,10 @@
+{
+  "slug": "building-verification-loops-in-claude-code-with-skills",
+  "url": "https://claude.com/resources/articles/building-verification-loops-in-claude-code-with-skills",
+  "title": "Building verification loops in Claude Code with skills",
+  "date": "2026-07-22",
+  "category": "Best practices",
+  "product": "Claude Code",
+  "author": "Delba de Oliveira",
+  "description": "How Anthropic builds verification loops in Claude Code: turn your manual checks into skills so Claude tests, fixes, and verifies its own work."
+}

@@ -1,0 +1,10 @@
+{
+  "slug": "prompt-generator",
+  "url": "https://claude.com/resources/articles/prompt-generator",
+  "title": "Generate better prompts in the developer console",
+  "date": "2024-05-20",
+  "category": "Product updates",
+  "product": "Claude Platform",
+  "author": "",
+  "description": "Claude now generates production-ready prompt templates, helping developers create effective prompts faster. You can now generate production-ready prompt templates in the Anthropic Console."
+}

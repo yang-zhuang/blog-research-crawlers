@@ -1,0 +1,15 @@
+{
+  "slug": "how-and-when-to-build-multi-agent-systems",
+  "url": "https://www.langchain.com/blog/how-and-when-to-build-multi-agent-systems",
+  "title": "How and when to build multi-agent systems",
+  "authors": [
+    "Harrison Chase"
+  ],
+  "date": "June 16, 2025",
+  "categories": [
+    "Harrison's In the Loop",
+    "Observability & Evals",
+    "Agent Architecture"
+  ],
+  "read_time_min": "8"
+}

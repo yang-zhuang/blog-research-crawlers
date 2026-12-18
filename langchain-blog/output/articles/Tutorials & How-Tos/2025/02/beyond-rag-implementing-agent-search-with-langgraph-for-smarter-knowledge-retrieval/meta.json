@@ -1,0 +1,14 @@
+{
+  "slug": "beyond-rag-implementing-agent-search-with-langgraph-for-smarter-knowledge-retrieval",
+  "url": "https://www.langchain.com/blog/beyond-rag-implementing-agent-search-with-langgraph-for-smarter-knowledge-retrieval",
+  "title": "Beyond RAG: Implementing Agent Search with LangGraph for Smarter Knowledge Retrieval",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "February 22, 2025",
+  "categories": [
+    "Tutorials & How-Tos",
+    "LangGraph"
+  ],
+  "read_time_min": "13"
+}

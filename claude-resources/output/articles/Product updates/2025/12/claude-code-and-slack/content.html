@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Claude Code and Slack</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.7 -apple-system, "Segoe UI", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+</style>
+</head>
+<body>
+<div class="text-rich-text text-rich-text--article w-richtext"><p class="">Today, we're introducing the ability to delegate tasks to Claude Code directly from Slack. Now in beta as a research preview, Claude makes it easy to move context from Slack conversations to coding sessions.</p><figure><div class="Video-module-scss-module__miVj5a__video Video-module-scss-module__miVj5a__youtubeEmbed Media-module-scss-module__7ZZCyW__video" data-youtube-id="XpXImenrSPI"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="" class="Video-module-scss-module__miVj5a__player" sandbox="allow-scripts allow-same-origin allow-presentation allow-popups" src="https://www.youtube-nocookie.com/embed/XpXImenrSPI?enablejsapi=1&amp;rel=0&amp;playsinline=1&amp;modestbranding=1" title="YouTube video"></iframe></div></figure><h2 id="from-discussion-to-implementation"><strong>From discussion to implementation</strong></h2><p class="">The critical context around engineering work often lives in Slack, including bug reports, feature requests, and engineering discussion. When a bug report appears or a teammate needs a code fix, you can now tag Claude in Slack to automatically spin up a Claude Code session using the surrounding context. Use it for:</p><ul><li><strong>Bug investigation and fixes</strong>: Ask Claude to investigate and fix bugs as soon as they’re reported.</li><li><strong>Quick code reviews and modifications</strong>: Have Claude implement small features or refactor code based on team feedback.</li><li><strong>Collaborative debugging</strong>: When team discussion provides crucial context—error reproductions or user reports—Claude can use that information to inform its debugging approach.</li></ul><h2 id="route-tasks-to-claude-code-automatically"><strong>Route tasks to Claude Code automatically</strong></h2><p class="">This functionality expands on our existing <a href="https://claude.com/resources/articles/claude-and-slack">Claude app for Slack</a>, allowing Claude to relay tasks back to Claude Code on the web. When you mention @Claude in Slack, Claude reviews your message to determine if it’s a coding task. If it is, a new Claude Code session will automatically be created. You can also manually tell Claude to handle requests as coding tasks.</p><p class="">Claude gathers context from recent channel and thread messages in Slack to feed into the Claude Code session. It will use this context to automatically choose which repository to run the task on based on the repositories you’ve authenticated to Claude Code on the web.</p><p class="">As the Claude Code session progresses, Claude posts status updates back to your Slack thread. Once complete, you'll find a link to the full session where you can review changes, and a direct link to open a pull request.</p><h2 id="getting-started"><strong>Getting started</strong></h2><p class="">To get started, ensure the Claude app is installed in your Slack workspace via the<a href="https://slack.com/marketplace/A08SF47R6P4"> Slack App Marketplace</a>. Once installed, authenticate with your Claude account and start mentioning @Claude for coding tasks. You’ll need access to <a href="https://claude.com/resources/articles/claude-code-on-the-web">Claude Code on the web</a> for Claude to route coding tasks.</p><p class=""><a href="https://code.claude.com/docs/en/slack">Explore documentation</a> to learn more.</p><p class="">‍</p></div>
+</body>
+</html>

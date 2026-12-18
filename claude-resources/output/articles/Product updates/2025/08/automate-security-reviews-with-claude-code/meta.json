@@ -1,0 +1,10 @@
+{
+  "slug": "automate-security-reviews-with-claude-code",
+  "url": "https://claude.com/resources/articles/automate-security-reviews-with-claude-code",
+  "title": "Automate security reviews with Claude Code",
+  "date": "2025-08-06",
+  "category": "Product updates",
+  "product": "Claude Code",
+  "author": "",
+  "description": "Meta Description (238 characters): \"Introducing automated security reviews in Claude Code. Use the new /security-review command and GitHub Actions integration to identify and fix vulnerabilities before they reach production. Catch SQL injection, XSS, and authentication flaws automatically."
+}

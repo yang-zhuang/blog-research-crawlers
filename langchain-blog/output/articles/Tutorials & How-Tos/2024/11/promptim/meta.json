@@ -1,0 +1,14 @@
+{
+  "slug": "promptim",
+  "url": "https://www.langchain.com/blog/promptim",
+  "title": "Promptim: an experimental library for prompt optimization",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "November 13, 2024",
+  "categories": [
+    "LangSmith",
+    "Tutorials & How-Tos"
+  ],
+  "read_time_min": "5"
+}

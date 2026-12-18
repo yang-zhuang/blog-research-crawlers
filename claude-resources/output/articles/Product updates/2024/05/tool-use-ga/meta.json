@@ -1,0 +1,10 @@
+{
+  "slug": "tool-use-ga",
+  "url": "https://claude.com/resources/articles/tool-use-ga",
+  "title": "Claude can now use tools",
+  "date": "2024-05-30",
+  "category": "Product updates",
+  "product": "Claude Platform",
+  "author": "",
+  "description": "Claude now connects with external tools and APIs to perform tasks, manipulate data, and deliver more accurate responses. Tool use, which enables Claude to interact with external tools and APIs, is now generally available across the entire Claude 3 model family on the Anthropic Messages API, Amazon..."
+}

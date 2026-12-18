@@ -1,0 +1,10 @@
+{
+  "slug": "common-workflow-patterns-for-ai-agents-and-when-to-use-them",
+  "url": "https://claude.com/resources/articles/common-workflow-patterns-for-ai-agents-and-when-to-use-them",
+  "title": "Common agentic design patterns for AI agent workflows—and when to use them",
+  "date": "2026-03-05",
+  "category": "Best practices",
+  "product": "Claude Platform",
+  "author": "",
+  "description": "Agentic design patterns for AI agent workflows: when to use sequential, parallel, and evaluator-optimizer patterns, plus routing and orchestrator-workers."
+}

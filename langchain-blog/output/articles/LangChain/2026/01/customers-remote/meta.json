@@ -1,0 +1,15 @@
+{
+  "slug": "customers-remote",
+  "url": "https://www.langchain.com/blog/customers-remote",
+  "title": "How Remote uses LangChain and LangGraph to onboard thousands of customers with AI",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "January 19, 2026",
+  "categories": [
+    "Case Studies",
+    "LangChain",
+    "LangGraph"
+  ],
+  "read_time_min": "5"
+}

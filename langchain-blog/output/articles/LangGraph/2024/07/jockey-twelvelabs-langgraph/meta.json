@@ -1,0 +1,15 @@
+{
+  "slug": "jockey-twelvelabs-langgraph",
+  "url": "https://www.langchain.com/blog/jockey-twelvelabs-langgraph",
+  "title": "Jockey: A Conversational Video Agent Powered by Twelve Labs APIs and LangGraph",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "July 3, 2024",
+  "categories": [
+    "Company Announcements",
+    "LangGraph",
+    "Deployment"
+  ],
+  "read_time_min": "6"
+}

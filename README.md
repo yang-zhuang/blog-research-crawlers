@@ -13,6 +13,7 @@
 | LangChain 博客 | Webflow + Finsweet | 查询参数 `?8457a1db_page=N` | `div.blog-post-content div.w-richtext` |
 | Lilian Weng 博客 | GitHub Pages / Jekyll | 无分页，单页长列表 | Jekyll 生成的 `article` 正文 |
 | Anthropic Research | 自研站（CSS modules） | 无翻页，列表 = 首页 + sitemap.xml | 首页 `<a><time>` 条目 + 详情页正文 |
+| Claude Resources | Next.js + CSS modules | 列表 = sitemap.xml（英文 articles 323 篇）；分区页有 `?page=N` | 详情页 `article .w-richtext`，元数据在侧栏 label/value |
 | 苏剑林博客 (spaces.ac.cn) | 自建站 | 403 cookie 挑战 + 分类目录页 `/category/<slug>/<N>/` | `div.PostContent`（含 MathJax 公式） |
 | felixrieseberg.com | Ghost 6.71 | 无翻页，列表 = sitemap-posts.xml（42 篇） | `div.gh-content` |
 | OpenAI / Meta AI / MSR 等 | 各不相同（部分有反爬，见各子目录 README） | 待逐站探明 | 待逐站探明 |
@@ -36,10 +37,14 @@ G:/Code/blog-research-crawlers/
     crawl_anthropic_research.py    # 爬虫脚本（首页 featured + sitemap 全量 publications）
     README.md                      # 该站点的机制说明与用法（含 featured/publication 分类口径）
     output/
+  claude-resources/                # Claude Resources（claude.com/resources，只抓英文 articles）
+    crawl_claude_resources.py      # 爬虫脚本（sitemap 全量清单 + 详情页侧栏补分类）
+    README.md                      # 该站点的机制说明与用法（含日期规范化说明）
+    output/                        # articles/<分类>/<年>/<月>/<slug>/
   sujianlin-blog/                  # 苏剑林科学空间（spaces.ac.cn），按中文分类目录存储
     crawl_sujianlin_blog.py        # 爬虫脚本（10 个分类目录页翻页 + 403 cookie 挑战重试）
     README.md                      # 该站点的机制说明与用法（含分类映射与 MathJax 处理）
-    output/                        # articles/<中文分类>/<slug>/
+    output/                        # articles/<中文分类>/<年>/<月>/<slug>/
   felixrieseberg-blog/             # Felix Rieseberg 博客（felixrieseberg.com，Electron/Claude）
     crawl_felixrieseberg_blog.py   # 爬虫脚本（sitemap-posts.xml 取全列表，无翻页）
     README.md                      # 该站点的机制说明与用法
@@ -48,17 +53,26 @@ G:/Code/blog-research-crawlers/
 
 ## 统一的输出约定（各子项目保持一致）
 
-每个子爬虫的 `output/` 目录布局相同：
+每个子爬虫的 `output/` 都是 `index.json` + `articles/` 两级，但 `articles/` 下按站点元数据分层，不再全部平铺：
 
 ```
 output/
-  index.json                       # 全量元数据索引，按站点列表顺序（即时间倒序）
-  articles/<slug>/meta.json        # 单篇元数据（标题/URL/作者/日期/分类等）
-  articles/<slug>/content.html     # 单篇正文 HTML 片段，可直接用 BeautifulSoup 解析
+  index.json                       # 全量元数据索引，每篇唯一一条（不随副本数膨胀）
+  articles/.../<slug>/meta.json    # 单篇元数据（标题/URL/作者/日期/分类等）
+  articles/.../<slug>/content.html # 自包含 HTML 文档（内嵌基础 CSS，本地双击可读）
 ```
 
-- `index.json` 与各 `meta.json` 内容一致，前者用于程序快速浏览/对比，后者随文章目录自包含。
-- 所有爬虫都是**增量可重跑**：正文文件已存在的文章自动跳过，每次运行只补新文章。
+`articles/` 到 `<slug>` 之间的层级由各站已有的单值元数据决定：
+
+| 站点 | 分层 | 多分类处理 |
+|------|------|-----------|
+| anthropic-research / langchain-blog / claude-resources | `<分类>/<年>/<月>/<slug>/` | 每个分类各存一份完整副本 |
+| sujianlin-blog | `<中文分类>/<年>/<月>/<slug>/` | 每个命中分类各一份副本 |
+| lilianweng-posts / felixrieseberg-blog | `<年>/<月>/<slug>/`（无分类字段） | — |
+
+- 多分类文章只请求一次网络，落盘时复制到所有分类目录；无分类进 `_未分类/`，无日期进 `_无日期/`。
+- 同一 slug 的所有副本元数据与正文完全一致；`index.json` 保持每篇唯一一条。
+- 所有爬虫都是**增量可重跑**：按 slug 扫描磁盘，正文已存在的文章自动跳过；`refresh` 会先清理旧副本再按当前分类写入。
 
 ## 如何新增一个站点的爬虫
 

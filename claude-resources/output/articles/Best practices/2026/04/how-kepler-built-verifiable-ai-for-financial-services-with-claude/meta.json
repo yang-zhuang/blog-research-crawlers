@@ -1,0 +1,10 @@
+{
+  "slug": "how-kepler-built-verifiable-ai-for-financial-services-with-claude",
+  "url": "https://claude.com/resources/articles/how-kepler-built-verifiable-ai-for-financial-services-with-claude",
+  "title": "How Kepler built verifiable AI for financial services with Claude",
+  "date": "2026-04-30",
+  "category": "Best practices",
+  "product": "Claude Platform",
+  "author": "",
+  "description": "Inside a platform that indexes 26M+ SEC filings, earnings call transcripts, IR presentations, consensus estimates, and private data across 14,000+ companies and 27 global markets, and how the team behind it built AI that validates every number to the exact filing, page, and line item."
+}

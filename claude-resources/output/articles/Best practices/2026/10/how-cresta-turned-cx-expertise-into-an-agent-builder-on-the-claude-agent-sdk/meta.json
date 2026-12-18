@@ -1,0 +1,10 @@
+{
+  "slug": "how-cresta-turned-cx-expertise-into-an-agent-builder-on-the-claude-agent-sdk",
+  "url": "https://claude.com/resources/articles/how-cresta-turned-cx-expertise-into-an-agent-builder-on-the-claude-agent-sdk",
+  "title": "How Cresta turned CX expertise into an agent builder on the Claude Agent SDK",
+  "date": "2026-10-05",
+  "category": "Best practices",
+  "product": "Claude Platform",
+  "author": "",
+  "description": "See how Cresta built Conductor, an agent that builds other agents, on the Claude Agent SDK, and how the team evaluates it with every new Claude model."
+}

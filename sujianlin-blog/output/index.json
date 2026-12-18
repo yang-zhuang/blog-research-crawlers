@@ -1873,6 +1873,46 @@
     ]
   },
   {
+    "slug": "12014",
+    "url": "https://spaces.ac.cn/archives/12014",
+    "title": "Muon背后的优化理论：1. 全量、随机与动量",
+    "date": "2026-11-23",
+    "primary_category": "数学研究",
+    "categories": [
+      "数学研究"
+    ]
+  },
+  {
+    "slug": "12010",
+    "url": "https://spaces.ac.cn/archives/12010",
+    "title": "最佳学习率调度的变分估计",
+    "date": "2026-11-17",
+    "primary_category": "数学研究",
+    "categories": [
+      "数学研究"
+    ]
+  },
+  {
+    "slug": "12003",
+    "url": "https://spaces.ac.cn/archives/12003",
+    "title": "让炼丹更科学一些（十一）：无调度学习率新思路",
+    "date": "2026-11-09",
+    "primary_category": "数学研究",
+    "categories": [
+      "数学研究"
+    ]
+  },
+  {
+    "slug": "11964",
+    "url": "https://spaces.ac.cn/archives/11964",
+    "title": "慢即是快：2. Adam的尽头还是Muon？",
+    "date": "2026-10-15",
+    "primary_category": "数学研究",
+    "categories": [
+      "数学研究"
+    ]
+  },
+  {
     "slug": "11928",
     "url": "https://spaces.ac.cn/archives/11928",
     "title": "通过微扰分析求解等式约束优化问题",
@@ -6950,9 +6990,110 @@
     ]
   },
   {
+    "slug": "12052",
+    "url": "https://spaces.ac.cn/archives/12052",
+    "title": "BytePiece 1.0.0：通往高阶分词之路",
+    "date": "2026-12-17",
+    "primary_category": "信息时代",
+    "categories": [
+      "信息时代"
+    ]
+  },
+  {
+    "slug": "12048",
+    "url": "https://spaces.ac.cn/archives/12048",
+    "title": "Any-Gram：迈向任意阶的统计语言模型",
+    "date": "2026-12-12",
+    "primary_category": "信息时代",
+    "categories": [
+      "信息时代"
+    ]
+  },
+  {
+    "slug": "12045",
+    "url": "https://spaces.ac.cn/archives/12045",
+    "title": "如何让GDN2更稳定一些？（三）",
+    "date": "2026-12-10",
+    "primary_category": "信息时代",
+    "categories": [
+      "信息时代",
+      "资源共享"
+    ]
+  },
+  {
+    "slug": "12042",
+    "url": "https://spaces.ac.cn/archives/12042",
+    "title": "最优截断阈值的Scaling Law",
+    "date": "2026-12-07",
+    "primary_category": "信息时代",
+    "categories": [
+      "信息时代"
+    ]
+  },
+  {
+    "slug": "12036",
+    "url": "https://spaces.ac.cn/archives/12036",
+    "title": "从子串到词：无监督分词的边界校准",
+    "date": "2026-12-04",
+    "primary_category": "信息时代",
+    "categories": [
+      "信息时代"
+    ]
+  },
+  {
+    "slug": "12029",
+    "url": "https://spaces.ac.cn/archives/12029",
+    "title": "如何让GDN2更稳定一些？（二）",
+    "date": "2026-12-02",
+    "primary_category": "信息时代",
+    "categories": [
+      "信息时代"
+    ]
+  },
+  {
+    "slug": "12024",
+    "url": "https://spaces.ac.cn/archives/12024",
+    "title": "BytePiece 0.8.0：更高效的Unigram Tokenizer",
+    "date": "2026-11-28",
+    "primary_category": "信息时代",
+    "categories": [
+      "信息时代"
+    ]
+  },
+  {
+    "slug": "11993",
+    "url": "https://spaces.ac.cn/archives/11993",
+    "title": "平均之路：从Attention到TTT",
+    "date": "2026-11-01",
+    "primary_category": "信息时代",
+    "categories": [
+      "信息时代"
+    ]
+  },
+  {
+    "slug": "11985",
+    "url": "https://spaces.ac.cn/archives/11985",
+    "title": "从参数对称性到有效学习率",
+    "date": "2026-10-27",
+    "primary_category": "信息时代",
+    "categories": [
+      "信息时代"
+    ]
+  },
+  {
+    "slug": "11980",
+    "url": "https://spaces.ac.cn/archives/11980",
+    "title": "连续化 Softmax Attention",
+    "date": "2026-10-19",
+    "primary_category": "信息时代",
+    "categories": [
+      "信息时代"
+    ]
+  },
+  {
     "slug": "11945",
     "url": "https://spaces.ac.cn/archives/11945",
-    "title": "如何让GDN2更稳定一些？",
+    "title": "如何让GDN2更稳定一些？（一）",
     "date": "2026-10-09",
     "primary_category": "信息时代",
     "categories": [

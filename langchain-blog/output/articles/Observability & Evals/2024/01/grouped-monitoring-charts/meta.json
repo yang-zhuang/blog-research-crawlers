@@ -1,0 +1,14 @@
+{
+  "slug": "grouped-monitoring-charts",
+  "url": "https://www.langchain.com/blog/grouped-monitoring-charts",
+  "title": "LangSmith's Latest Feature: Grouped Monitoring Charts",
+  "authors": [
+    "Ankush Gola"
+  ],
+  "date": "January 30, 2024",
+  "categories": [
+    "LangSmith",
+    "Observability & Evals"
+  ],
+  "read_time_min": "4"
+}

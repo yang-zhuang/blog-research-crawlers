@@ -1,0 +1,10 @@
+{
+  "slug": "how-anthropic-secures-its-ai-native-software-development-lifecycle",
+  "url": "https://claude.com/resources/articles/how-anthropic-secures-its-ai-native-software-development-lifecycle",
+  "title": "How Anthropic secures its AI-native software development lifecycle",
+  "date": "2026-07-21",
+  "category": "Best practices, Perspectives",
+  "product": "Claude Code, Claude Tag, Claude Enterprise",
+  "author": "Jason Clinton",
+  "description": "Anthropic Deputy CISO Jason Clinton details how the Security Engineering team secures an AI-native SDLC where AI authors 80% of merged code."
+}

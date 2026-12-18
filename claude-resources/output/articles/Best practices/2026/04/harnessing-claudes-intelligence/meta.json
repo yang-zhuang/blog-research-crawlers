@@ -1,0 +1,10 @@
+{
+  "slug": "harnessing-claudes-intelligence",
+  "url": "https://claude.com/resources/articles/harnessing-claudes-intelligence",
+  "title": "Agent Harness Design: 3 Patterns for Harnessing Claude's Intelligence",
+  "date": "2026-04-02",
+  "category": "Best practices",
+  "product": "Claude Platform",
+  "author": "",
+  "description": "Agent harness design is deciding what scaffolding your agent needs—and what it doesn't. Three patterns from Anthropic for building harnesses that improve as Claude does."
+}

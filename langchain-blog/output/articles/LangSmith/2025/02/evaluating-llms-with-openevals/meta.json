@@ -1,0 +1,14 @@
+{
+  "slug": "evaluating-llms-with-openevals",
+  "url": "https://www.langchain.com/blog/evaluating-llms-with-openevals",
+  "title": "Evaluating Large Language Models With OpenEvals",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "February 26, 2025",
+  "categories": [
+    "LangSmith",
+    "Agent Architecture"
+  ],
+  "read_time_min": "5"
+}

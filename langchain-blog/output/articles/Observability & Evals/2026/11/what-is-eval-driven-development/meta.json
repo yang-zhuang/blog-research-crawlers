@@ -1,0 +1,14 @@
+{
+  "slug": "what-is-eval-driven-development",
+  "url": "https://www.langchain.com/blog/what-is-eval-driven-development",
+  "title": "What Is Eval-Driven Development? How to Improve AI Agents",
+  "authors": [
+    "Divya Santhanam"
+  ],
+  "date": "2026-11-09",
+  "categories": [
+    "Observability & Evals",
+    "LangSmith"
+  ],
+  "read_time_min": "12"
+}

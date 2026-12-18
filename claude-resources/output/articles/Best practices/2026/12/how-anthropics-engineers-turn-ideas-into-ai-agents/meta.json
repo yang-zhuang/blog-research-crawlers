@@ -1,0 +1,10 @@
+{
+  "slug": "how-anthropics-engineers-turn-ideas-into-ai-agents",
+  "url": "https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents",
+  "title": "How Anthropic's engineers turn ideas into AI agents",
+  "date": "2026-12-07",
+  "category": "Best practices",
+  "product": "Claude Platform",
+  "author": "Abby Sticha",
+  "description": "The process our forward deployed engineers use to get agents through use case intake, design, evals, and sign-off, and into production in large enterprises."
+}

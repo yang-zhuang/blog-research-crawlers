@@ -1,0 +1,14 @@
+{
+  "slug": "customers-podium",
+  "url": "https://www.langchain.com/blog/customers-podium",
+  "title": "How Podium optimized agent behavior and reduced engineering intervention by 90% with LangSmith",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "August 15, 2024",
+  "categories": [
+    "Case Studies",
+    "LangSmith"
+  ],
+  "read_time_min": "7"
+}

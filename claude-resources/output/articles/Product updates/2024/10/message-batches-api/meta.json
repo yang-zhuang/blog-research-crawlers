@@ -1,0 +1,10 @@
+{
+  "slug": "message-batches-api",
+  "url": "https://claude.com/resources/articles/message-batches-api",
+  "title": "Introducing the Message Batches API",
+  "date": "2024-10-08",
+  "category": "Product updates",
+  "product": "Claude Platform",
+  "author": "",
+  "description": "Claude now offers a Message Batches API that processes large volumes of queries asynchronously at lower cost. Update: The Message Batches API is Generally Available on the Anthropic API. Customers using Claude in Amazon Bedrock can use batch inference."
+}

@@ -1,0 +1,14 @@
+{
+  "slug": "langgraph-cloud",
+  "url": "https://www.langchain.com/blog/langgraph-cloud",
+  "title": "Announcing LangGraph v0.1 & LangGraph Cloud: Running agents at scale, reliably",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "June 27, 2024",
+  "categories": [
+    "Company Announcements",
+    "LangChain"
+  ],
+  "read_time_min": "7"
+}

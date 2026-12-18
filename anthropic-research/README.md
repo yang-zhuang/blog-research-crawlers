@@ -43,19 +43,21 @@ C:/Users/123/.workbuddy/binaries/python/envs/default/Scripts/python.exe G:/Code/
 
 依赖同其他子爬虫：`requests + beautifulsoup4`（venv 已装好）。
 
-## 输出结构（与其他子爬虫同一约定）
+## 输出结构（按分类/年/月分层，不平铺）
 
 ```
 output/
-  index.json                        # 全量元数据索引（featured 在前，publications 按 sitemap 顺序）
-  articles/<slug>/meta.json         # slug/url/title/date/category/section
-  articles/<slug>/content.html      # 自包含完整 HTML 文档（内嵌基础 CSS）
+  index.json                                      # 全量元数据索引（featured 在前，publications 按 sitemap 顺序）
+  articles/<分类>/<年>/<月>/<slug>/meta.json      # slug/url/title/date/category/section
+  articles/<分类>/<年>/<月>/<slug>/content.html   # 自包含完整 HTML 文档（内嵌基础 CSS）
 ```
+
+多分类文章（category 逗号分隔）在每个分类目录下各存一份完整副本；无分类进 `_未分类/`，无日期进 `_无日期/`。同一篇只请求一次网络。增量按 slug 扫描磁盘，`refresh` 会清理旧分类副本后再写。
 
 ## 已知边界
 
-- 18 篇无 category：交互式工具页（econ-scenarios、AI-fluency-index 等）和部分旧版页面，
-  站点本身就没有分类标签，date 同样为空。
+- 无 category 的文章（2026-12-18 实测 86 篇）：交互式工具页（econ-scenarios、AI-fluency-index 等）
+  和部分旧版页面，站点本身就没有分类标签，这些文章进 `_未分类/` 目录；无 date 的仅 2 篇，进 `_无日期/`。
 - category 取自详情页 hero 区的 `div[class*=subjects]`，多团队并列时为逗号分隔
   （如 "Interpretability, Research"）。
 - Anthropic 更新较频繁（每周多篇），已配每日 09:30 定时任务。

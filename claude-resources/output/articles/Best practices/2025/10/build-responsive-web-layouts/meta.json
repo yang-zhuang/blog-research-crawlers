@@ -1,0 +1,10 @@
+{
+  "slug": "build-responsive-web-layouts",
+  "url": "https://claude.com/resources/articles/build-responsive-web-layouts",
+  "title": "Build responsive web layouts",
+  "date": "2025-10-10",
+  "category": "Best practices",
+  "product": "Claude apps, Claude Code",
+  "author": "",
+  "description": "Generate responsive designs that work across all devices, without the trial and error. Responsive layouts often behave unpredictably across viewport sizes. A three-column card grid that displays perfectly on desktop can become illegible on tablets, with text overflowing containers and navigation..."
+}

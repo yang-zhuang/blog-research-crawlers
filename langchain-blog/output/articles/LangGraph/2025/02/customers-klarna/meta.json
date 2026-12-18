@@ -1,0 +1,15 @@
+{
+  "slug": "customers-klarna",
+  "url": "https://www.langchain.com/blog/customers-klarna",
+  "title": "How Klarna's AI assistant redefined customer support at scale for 85 million active users",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "February 12, 2025",
+  "categories": [
+    "Case Studies",
+    "LangGraph",
+    "LangSmith"
+  ],
+  "read_time_min": "3"
+}

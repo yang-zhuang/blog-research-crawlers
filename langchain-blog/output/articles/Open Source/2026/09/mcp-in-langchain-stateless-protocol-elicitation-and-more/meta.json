@@ -1,0 +1,15 @@
+{
+  "slug": "mcp-in-langchain-stateless-protocol-elicitation-and-more",
+  "url": "https://www.langchain.com/blog/mcp-in-langchain-stateless-protocol-elicitation-and-more",
+  "title": "MCP in LangChain: Stateless Protocol, Elicitation, and More!",
+  "authors": [
+    "Sydney Runkle"
+  ],
+  "date": "September 3, 2026",
+  "categories": [
+    "Open Source",
+    "Agent Architecture",
+    "LangChain"
+  ],
+  "read_time_min": "5"
+}

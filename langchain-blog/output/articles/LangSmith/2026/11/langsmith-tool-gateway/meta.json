@@ -1,0 +1,13 @@
+{
+  "slug": "langsmith-tool-gateway",
+  "url": "https://www.langchain.com/blog/langsmith-tool-gateway",
+  "title": "LangSmith Tool Gateway: Secure, governed tool use for agents",
+  "authors": [
+    "Karthic Subramanian"
+  ],
+  "date": "2026-11-19",
+  "categories": [
+    "LangSmith"
+  ],
+  "read_time_min": "10"
+}

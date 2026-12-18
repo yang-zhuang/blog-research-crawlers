@@ -1,0 +1,10 @@
+{
+  "slug": "self-hosted-claude-managed-agents",
+  "url": "https://claude.com/resources/articles/self-hosted-claude-managed-agents",
+  "title": "Operate Claude Managed Agents inside your security perimeter",
+  "date": "2026-11-12",
+  "category": "Product updates",
+  "product": "Claude Platform, Claude Managed Agents",
+  "author": "",
+  "description": "Introducing self-hosted Claude Managed Agents in private beta. Now you can run agents in your own environment, whether that’s in your own cloud or on-premise."
+}

@@ -1,0 +1,15 @@
+{
+  "slug": "customers-kensho",
+  "url": "https://www.langchain.com/blog/customers-kensho",
+  "title": "How Kensho built a multi-agent framework with LangGraph to solve trusted financial data retrieval",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "March 26, 2026",
+  "categories": [
+    "Case Studies",
+    "LangGraph",
+    "Observability & Evals"
+  ],
+  "read_time_min": "4"
+}

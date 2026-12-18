@@ -1,0 +1,16 @@
+{
+  "slug": "introducing-rubrics-for-deepagents",
+  "url": "https://www.langchain.com/blog/introducing-rubrics-for-deepagents",
+  "title": "Introducing Rubrics: Build Agents that Evaluate and Correct Their Work",
+  "authors": [
+    "Shrikar Seshadri",
+    "Sydney Runkle"
+  ],
+  "date": "June 2, 2026",
+  "categories": [
+    "Deep Agents",
+    "Open Source",
+    "Agent Architecture"
+  ],
+  "read_time_min": "4"
+}

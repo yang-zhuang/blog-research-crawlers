@@ -1,0 +1,10 @@
+{
+  "slug": "contribution-metrics",
+  "url": "https://claude.com/resources/articles/contribution-metrics",
+  "title": "Understand Claude Code’s impact with contribution metrics",
+  "date": "2026-01-29",
+  "category": "Product updates",
+  "product": "Claude Code",
+  "author": "",
+  "description": "Measure how Claude Code impacts your team's velocity. Track PRs shipped and code committed with GitHub integration—no extra tools required."
+}

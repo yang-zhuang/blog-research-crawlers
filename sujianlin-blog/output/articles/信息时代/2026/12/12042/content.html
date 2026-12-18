@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>最优截断阈值的Scaling Law</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.8 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+ mjx-container { overflow-x: auto; max-width: 100%; }
+</style>
+<script>
+ MathJax = {
+   tex: {
+     inlineMath: [['$', '$'], ['\\(', '\\)']],
+     displayMath: [['$$', '$$'], ['\\[', '\\]']],
+     tags: 'ams'
+   },
+   svg: { fontCache: 'global' }
+ };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+<div class="PostContent" id="PostContent">
+<p>这篇文章很短，信息量不多，但笔者觉得挺好玩的，所以还是跟大家分享一下。</p><p>在BytePiece的训练中，有一个比较关键的超参数min_count，它是$n$-gram语言模型在计数时的截断阈值，低于这个阈值的我们认为是纯噪声，弃之不用。当然不止BytePiece了，很多统计计数场景都有这么一个阈值。本文想要讨论的问题是，这个阈值该怎么选取。</p><p>按照如今LLM的炼丹经验，调参的最佳方式，就是找出相应的Scaling Law，这里我们就借鉴LLM的经验，联合理论和实验来估计截断阈值的渐近规律。</p><h2 id="有效语料">有效语料<a href="#有效语料"> #</a></h2><p>设语料总字节数为$N$，BytePiece的训练，是先统计一个$n$-gram语言模型，其中计数会经过阈值$m$截断，接着用这个截断后的语言模型去对语料做预切分，最后送入剪枝环节，得到一个目标大小为$K$的词汇表。<!--more--></p><p>阈值$m$的最直接效果，就是留下来$n$-gram数（记为$D$）变少了。另一方面，在同样的阈值下，$N$越大留下来的$n$-gram显然也越多，我们假设它服从幂律，即<br/>
+\begin{equation}D \propto N^a m^{-b} \label{eq:assump-1}\end{equation}<br/>
+从实验结果来看，$b$的值比较稳定，大概就是$b=1$左右，这也可以从“$n$-gram服从幂次为1的<a href="https://en.wikipedia.org/wiki/Zipf%27s_law" target="_blank">Zipf分布</a>”推出，所以不管是理论还是实践，看上去都很一致与合理。</p><p>至于$a$，在不同的$m,n$之下，拟合的结果不如$b$稳定，并且多数情况下都比$1/2$大，但由于我们最终的目标是最佳阈值$m^*$，它的甜点区间很大，所以我们还是取比较简单的$a=1/2$。</p><p>事实上，假设$\eqref{eq:assump-1}$只是一个中间步骤，我们也可以完全不管它的物理含义，只要把它想象中某种截断过后的有效语料大小就行了。</p><h2 id="有效词表">有效词表<a href="#有效词表"> #</a></h2><p>接着，我们参考<a href="https://en.wikipedia.org/wiki/Heaps%27s_law" target="_blank">Heaps定律</a>，假设有效词表大小也服从幂律，即<br/>
+\begin{equation}K \propto D^c \propto N^{ac} m^{-bc} \label{eq:assump-2}\end{equation}<br/>
+我们的任务，是从给定$N,K$，反解出$m$来，结果是<br/>
+\begin{equation}m \propto N^{a/b}K^{-1/bc}\end{equation}<br/>
+经过一系列实验，我们发现$\sqrt{N/K}$是一个比较好用的经验阈值，这相当于在上一节$a=1/2,b=1$的基础上，让$c=2$，这证实了上述推导的有效性。</p><p>等等，$c=2$意味着$K \propto D^2$，但Heaps定律中应该是$0 &lt; c &lt; 1$才对？非也。这里的$D$是留下来的不同$n$-gram数，在预分词过程中，它们还会组合成$n+1,n+2,\cdots$长度的候选词，供剪枝阶段使用，组合数会超线性增加，所以$K$关于$D$是超线性增长反而更科学。</p><p>同样还是式$\eqref{eq:assump-2}$，代入$a=1/2,b=1,c=2$，我们有$K\propto N m^{-2}$，它关于总字节数$N$是线性的，并且考虑到$m$的作用，整体更多是次线性的，这样看就符合Heaps定律了。</p><h2 id="文章小结">文章小结<a href="#文章小结"> #</a></h2><p>这篇文章从两个简单的理论假设出发，推导了BytePiece中的min_count参数的Scaling Law，并实验验证了结果的有效性。这也为Scaling Law的普适性提供了一个新例子，表明Scaling Law并非是LLM专属的内容。</p><p>（注：本文的结果已经内置在 <a href="https://github.com/bojone/bytepiece/releases/tag/v0.9.2" target="_blank">BytePiece 0.9.2</a> 中，设置<code class="language-python">min_count='auto'</code>即可开启，并已作为默认参数。）</p>
+<p style="color: #FF8800; margin-top: 30px; margin-bottom: 0px"><em><strong>转载到请包括本文地址：</strong><a href="https://spaces.ac.cn/archives/12042" rel="bookmark" title="最优截断阈值的Scaling Law">https://spaces.ac.cn/archives/12042</a></em></p>
+<p style="color: #FF8800; margin-top: 0px; margin-bottom: 15px"><em><strong>更详细的转载事宜请参考：</strong></em><a href="https://spaces.ac.cn/archives/6508#%E6%96%87%E7%AB%A0%E5%A6%82%E4%BD%95%E8%BD%AC%E8%BD%BD/%E5%BC%95%E7%94%A8" rel="bookmark" title="《科学空间FAQ》">《科学空间FAQ》</a></p>
+<div id="content_tips">
+<p style="border-top: 1px solid #ddd; color: #FF8800; padding-top: 5px"><strong>如果您还有什么疑惑或建议，欢迎在下方评论区继续讨论。</strong></p>
+<p style="color: #FF8800"><strong>如果您觉得本文还不错，欢迎<a href="#share">分享</a>/<a href="#pay">打赏</a>本文。打赏并非要从中获得收益，而是希望知道科学空间获得了多少读者的真心关注。当然，如果你无视它，也不会影响你的阅读。再次表示欢迎和感谢！</strong></p>
+</div>
+<div id="pay" style="padding: 10px 0; margin: 20px auto; width: 100%; font-size:16px; text-align: center;">
+<button disable="enable" id="payButton" onclick="var qr = document.getElementById('QR'); if (qr.style.display === 'none') {qr.style.display = 'block';} else {qr.style.display = 'none'}">
+<span>打赏</span>
+</button>
+<div id="QR" style="display: none;">
+<div id="wechat" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="wechat_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/wx.png"/></a>
+<p>微信打赏</p>
+</div>
+<div id="alipay" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="alipay_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/zfb.png"/></a>
+<p>支付宝打赏</p>
+</div>
+<p><font color="red">因为网站后台对打赏并无记录，因此欢迎在打赏时候备注留言。</font>你还可以<a href="http://mail.qq.com/cgi-bin/qm_share?t=qm_mailme&amp;email=tN7d1drY3drrx8H0xcWa19vZ" target="_blank"><strong>点击这里</strong></a>或在下方评论区留言来告知你的建议或需求。</p>
+</div>
+</div>
+<div id="how_to_cite">
+<p><strong>如果您需要引用本文，请参考：</strong></p>
+<p class="cite_style">苏剑林. (Dec. 07, 2026). 《最优截断阈值的Scaling Law 》[Blog post]. Retrieved from <a href="https://spaces.ac.cn/archives/12042">https://spaces.ac.cn/archives/12042</a></p>
+<p class="cite_style">
+                    @online{kexuefm-12042,<br/>
+                                title={最优截断阈值的Scaling Law},<br/>
+                                author={苏剑林},<br/>
+                                year={2026},<br/>
+                                month={Dec},<br/>
+                                url={\url{https://spaces.ac.cn/archives/12042}},<br/>
+                    }
+                    </p>
+</div>
+</div>
+</body>
+</html>

@@ -50,22 +50,24 @@ C:/Users/123/.workbuddy/binaries/python/envs/default/Scripts/python.exe G:/Code/
 每次运行做两件事：
 
 1. **翻页抓列表**（33 个请求，约 20 秒），重写 `output/index.json`，统计相比上次新增了哪些文章。
-2. **补正文**：只对 `output/articles/<slug>/content.html` 不存在的文章请求详情页，
-   存 `meta.json`（先写，正文失败也有元数据）和 `content.html`。
+2. **补正文**：按 slug 扫描磁盘，只对还没有 `content.html` 的文章请求详情页，
+   存 `meta.json` 和 `content.html` 到所有命中分类目录。多分类每类一份副本。
 
 ### 性能预期
 
 - 增量日常跑：约 20 秒（只有列表翻页 + 新增几篇）。
 - 首次全量：528 篇 × (请求 + 0.4s 礼貌延时)，约 10 分钟。
 
-## 输出结构
+## 输出结构（按分类/年/月分层，不平铺）
 
 ```
 output/
-  index.json                        # 全量元数据索引（列表页顺序 = 时间倒序），每次运行整体重写
-  articles/<slug>/meta.json         # 单篇元数据，字段：slug/url/title/authors/date/categories/read_time_min
-  articles/<slug>/content.html      # 自包含完整 HTML 文档（内嵌基础 CSS，本地双击即可阅读，表格/代码块正常显示）
+  index.json                                      # 全量元数据索引（列表页顺序 = 时间倒序），每次运行整体重写
+  articles/<分类>/<年>/<月>/<slug>/meta.json      # 单篇元数据，字段：slug/url/title/authors/date/categories/read_time_min
+  articles/<分类>/<年>/<月>/<slug>/content.html   # 自包含完整 HTML 文档（内嵌基础 CSS，本地双击即可阅读）
 ```
+
+多分类文章（categories 列表，实测 312 篇多分类）在每个分类目录下各存一份完整副本；无分类进 `_未分类/`，无日期进 `_无日期/`。同一篇只请求一次网络。日期英文（如 `July 22, 2026`）规范化为 ISO 后切年/月。
 
 `content.html` 的正文部分是 `<body>` 里原样保留的 `div.w-richtext` 片段。解析时先选中正文容器，
 避免把 `<head>` 里的 CSS 文本混进提取结果：
@@ -80,7 +82,8 @@ articles = json.loads((out / "index.json").read_text(encoding="utf-8"))
 for a in articles[:3]:
     print(a["date"], a["title"], a["url"])
 
-html = (out / "articles" / "building-prod-with-jev-and-langgraph" / "content.html").read_text(encoding="utf-8")
+# 正文按分类/年/月分层，用 rglob 按 slug 找，不必写死分类和日期
+html = next((out / "articles").rglob("building-prod-with-jev-and-langgraph/content.html")).read_text(encoding="utf-8")
 soup = BeautifulSoup(html, "html.parser")
 text = " ".join(rt.get_text(" ", strip=True) for rt in soup.select("div.w-richtext"))
 ```

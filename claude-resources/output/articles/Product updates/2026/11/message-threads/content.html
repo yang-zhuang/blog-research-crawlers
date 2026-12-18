@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Make long-running agents faster with message threads</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.7 -apple-system, "Segoe UI", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+</style>
+</head>
+<body>
+<div class="text-rich-text text-rich-text--article w-richtext"><p class="">Message threads is now available in public beta on the Claude Platform. With message threads, agents no longer need to resend the full conversation history on every turn, reducing latency for long-running sessions.</p><h3>How message threads works</h3><p class="">A coding agent might make hundreds of requests in one session, and each request resends every earlier message and tool result. Once a conversation reaches hundreds of thousands of tokens, resending all of it adds time before Claude starts responding. With message threads, agents send only what’s new since the last turn, which reduces time to first token (TTFT).</p><p class="">With message threads on by default for most Claude Code users, requests with 500k to 1M tokens see median TTFT drop by about 35%.</p><p class="">To use message threads, add the <code class="text-inline-code">thread</code> parameter to Messages API requests. The first request includes the full conversation and starts a thread. Each request after that includes only the new messages and the ID of the previous response. Between turns, we hold each thread in memory, where it’s encrypted and not written to disk. A thread expires 5 minutes after its last request and your client then resends the full conversation to start a new one. While each request is smaller with message threads, Claude still reads the full conversation on every turn, so token usage stays the same.</p><p class="">Message threads is best for active sessions where latency matters, including:</p><ul><li><strong>Long-running coding agents</strong>,<strong> </strong>where each tool result or file edit adds to the conversation.</li><li><strong>Computer use agents</strong>,<strong> </strong>where screenshots stay with the thread instead of being re-uploaded on every turn.</li><li><strong>Document and image-heavy workflows</strong>, where requests are made smaller.</li></ul><p class="">The more context an agent carries, the more message threads can reduce time to first token.</p><h3>Getting started</h3><p class="">Message threads is available now in public beta on the native Claude Platform, and on Claude Platform on AWS, Claude in Microsoft Foundry, and on <a href="https://claude.com/resources/articles/claude-models-on-google-cloud-anthropic-managed">Claude Models on Google Cloud (Anthropic managed)</a>. Standard Claude token rates and existing rate limits apply. See the <a href="https://platform.claude.com/docs/en/build-with-claude/message-threads">documentation</a> to get started.</p></div>
+</body>
+</html>

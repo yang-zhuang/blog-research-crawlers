@@ -1,0 +1,10 @@
+{
+  "slug": "claude-enterprise-inference-hooks",
+  "url": "https://claude.com/resources/articles/claude-enterprise-inference-hooks",
+  "title": "Inference hooks: inline data loss prevention for Claude Enterprise",
+  "date": "2026-08-05",
+  "category": "Product updates",
+  "product": "Claude Enterprise, Claude apps, Claude Cowork, Claude Code",
+  "author": "",
+  "description": "Inference hooks lets your compliance team inspect and enforce policy on every prompt and tool call response before they reach Claude — across Claude Enterprise surfaces including chat, Claude Code, Claude Cowork, and more. "
+}

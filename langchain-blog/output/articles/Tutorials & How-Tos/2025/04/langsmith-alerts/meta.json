@@ -1,0 +1,14 @@
+{
+  "slug": "langsmith-alerts",
+  "url": "https://www.langchain.com/blog/langsmith-alerts",
+  "title": "Catch production failures early with LangSmith Alerts",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "April 22, 2025",
+  "categories": [
+    "LangSmith",
+    "Tutorials & How-Tos"
+  ],
+  "read_time_min": "2"
+}

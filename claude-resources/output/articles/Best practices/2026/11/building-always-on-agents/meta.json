@@ -1,0 +1,10 @@
+{
+  "slug": "building-always-on-agents",
+  "url": "https://claude.com/resources/articles/building-always-on-agents",
+  "title": "Building always-on agents",
+  "date": "2026-11-13",
+  "category": "Best practices",
+  "product": "Claude Platform",
+  "author": "William Hu",
+  "description": "Learn the agentic AI architecture behind always-on agents: an event inbox, timers, memory, permissions, and an outbox, and how they fit together in one cycle."
+}

@@ -31,14 +31,16 @@ C:/Users/123/.workbuddy/binaries/python/envs/default/Scripts/python.exe G:/Code/
 
 依赖与 langchain-blog 相同：`requests + beautifulsoup4`（venv 已装好）。
 
-## 输出结构（与 langchain-blog 同一约定）
+## 输出结构（按年/月分层，不平铺）
 
 ```
 output/
-  index.json                        # 全量元数据索引（archives 顺序 = 时间倒序）
-  articles/<slug>/meta.json         # slug/url/title/date/read_time_min/author
-  articles/<slug>/content.html      # 自包含完整 HTML 文档（内嵌基础 CSS，图片为绝对地址）
+  index.json                                # 全量元数据索引（archives 顺序 = 时间倒序）
+  articles/<年>/<月>/<slug>/meta.json       # slug/url/title/date/read_time_min/author
+  articles/<年>/<月>/<slug>/content.html    # 自包含完整 HTML 文档（内嵌基础 CSS，图片为绝对地址）
 ```
+
+本站无分类字段，故按 `年/月` 分层；英文日期（如 `July 4, 2026`）规范化为 ISO 后切年/月，无日期进 `_无日期/`。
 
 解析注意：CSS 在 `<head><style>`，正文是 `<body>` 里的 `div.post-content`，
 先选容器再取文本即可，与 langchain-blog 的解析方式一致。

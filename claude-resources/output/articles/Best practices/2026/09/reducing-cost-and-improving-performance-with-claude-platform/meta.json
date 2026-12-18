@@ -1,0 +1,10 @@
+{
+  "slug": "reducing-cost-and-improving-performance-with-claude-platform",
+  "url": "https://claude.com/resources/articles/reducing-cost-and-improving-performance-with-claude-platform",
+  "title": "Reducing cost and improving performance with Claude Platform",
+  "date": "2026-09-08",
+  "category": "Best practices",
+  "product": "Claude Platform",
+  "author": "Lance Martin",
+  "description": "Tuning prompt caching, instructions, and effort can reduce Claude's cost without sacrificing application performance."
+}

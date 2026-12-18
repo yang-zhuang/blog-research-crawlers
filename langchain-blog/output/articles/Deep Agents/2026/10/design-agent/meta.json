@@ -1,0 +1,15 @@
+{
+  "slug": "design-agent",
+  "url": "https://www.langchain.com/blog/design-agent",
+  "title": "How We Built Our Design Agent",
+  "authors": [
+    "Amal Irgashev",
+    "Shreya Talegaonkar"
+  ],
+  "date": "October 27, 2026",
+  "categories": [
+    "Agent Architecture",
+    "Deep Agents"
+  ],
+  "read_time_min": "22"
+}

@@ -1,0 +1,10 @@
+{
+  "slug": "agent-capabilities-api",
+  "url": "https://claude.com/resources/articles/agent-capabilities-api",
+  "title": "New capabilities for building agents on the Anthropic API",
+  "date": "2025-05-22",
+  "category": "Product updates",
+  "product": "Claude Platform",
+  "author": "",
+  "description": "Claude now offers code execution, MCP server connections, file storage, and extended prompt caching through the API—giving developers powerful tools to build agents that analyze data, connect to external systems, and maintain context for longer periods of time."
+}

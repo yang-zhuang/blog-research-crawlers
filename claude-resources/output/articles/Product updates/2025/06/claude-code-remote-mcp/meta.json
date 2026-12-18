@@ -1,0 +1,10 @@
+{
+  "slug": "claude-code-remote-mcp",
+  "url": "https://claude.com/resources/articles/claude-code-remote-mcp",
+  "title": "Remote MCP support in Claude Code",
+  "date": "2025-06-18",
+  "category": "Product updates",
+  "product": "Claude Platform",
+  "author": "",
+  "description": "Connect your favorite development tools and data sources securely to Claude Code through remote MCP servers. Today, we’re announcing support for remote MCP servers in Claude Code."
+}

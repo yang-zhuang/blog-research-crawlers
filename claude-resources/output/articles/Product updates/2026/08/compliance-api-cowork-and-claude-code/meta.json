@@ -1,0 +1,10 @@
+{
+  "slug": "compliance-api-cowork-and-claude-code",
+  "url": "https://claude.com/resources/articles/compliance-api-cowork-and-claude-code",
+  "title": "Compliance API coverage extends to Claude Cowork and Claude Code",
+  "date": "2026-08-11",
+  "category": "Product updates",
+  "product": "Claude Enterprise, Claude apps, Claude Code, Claude Cowork",
+  "author": "",
+  "description": "Claude's Compliance API now covers Cowork across the desktop app, web, and mobile, as well as Claude Code in the CLI and desktop app. Coverage is in beta for Claude Enterprise customers."
+}

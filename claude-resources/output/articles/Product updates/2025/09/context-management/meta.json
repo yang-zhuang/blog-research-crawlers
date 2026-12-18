@@ -1,0 +1,10 @@
+{
+  "slug": "context-management",
+  "url": "https://claude.com/resources/articles/context-management",
+  "title": "Managing context on the Claude Developer Platform",
+  "date": "2025-09-29",
+  "category": "Product updates",
+  "product": "Claude Platform",
+  "author": "",
+  "description": "New context editing and memory tools enable Claude agents to handle long-running tasks without hitting context limits. "
+}

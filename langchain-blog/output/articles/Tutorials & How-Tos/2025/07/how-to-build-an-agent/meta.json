@@ -1,0 +1,15 @@
+{
+  "slug": "how-to-build-an-agent",
+  "url": "https://www.langchain.com/blog/how-to-build-an-agent",
+  "title": "How to Build an Agent",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "July 9, 2025",
+  "categories": [
+    "Tutorials & How-Tos",
+    "LangSmith",
+    "LangGraph"
+  ],
+  "read_time_min": "8"
+}

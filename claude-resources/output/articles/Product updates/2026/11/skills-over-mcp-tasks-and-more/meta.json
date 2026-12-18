@@ -1,0 +1,10 @@
+{
+  "slug": "skills-over-mcp-tasks-and-more",
+  "url": "https://claude.com/resources/articles/skills-over-mcp-tasks-and-more",
+  "title": "MCP servers can now ship skills, run tasks, and more with Claude",
+  "date": "2026-11-24",
+  "category": "Product updates",
+  "product": "Claude apps, Claude Platform",
+  "author": "",
+  "description": "Skills over MCP is in public beta in Claude, so MCP servers can ship skills alongside their tools. Tasks and Elicitation are now generally available, and File Uploads is rolling out soon."
+}

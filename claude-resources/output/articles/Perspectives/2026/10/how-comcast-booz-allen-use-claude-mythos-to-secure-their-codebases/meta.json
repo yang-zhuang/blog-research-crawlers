@@ -1,0 +1,10 @@
+{
+  "slug": "how-comcast-booz-allen-use-claude-mythos-to-secure-their-codebases",
+  "url": "https://claude.com/resources/articles/how-comcast-booz-allen-use-claude-mythos-to-secure-their-codebases",
+  "title": "How Comcast and Booz Allen use Claude Mythos to find exploit chains and secure their codebases",
+  "date": "2026-10-06",
+  "category": "Perspectives",
+  "product": "",
+  "author": "",
+  "description": "Security teams at Comcast and Booz Allen used Claude Mythos-class models through Project Glasswing to find, validate, and fix vulnerabilities their existing scanners missed."
+}

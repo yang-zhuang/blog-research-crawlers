@@ -1,0 +1,15 @@
+{
+  "slug": "deep-agents-vs-langchain-vs-langgraph",
+  "url": "https://www.langchain.com/blog/deep-agents-vs-langchain-vs-langgraph",
+  "title": "Deep Agents vs LangChain vs LangGraph",
+  "authors": [
+    "Sydney Runkle"
+  ],
+  "date": "August 6, 2026",
+  "categories": [
+    "Open Source",
+    "Agent Architecture",
+    "Deep Agents"
+  ],
+  "read_time_min": "8"
+}

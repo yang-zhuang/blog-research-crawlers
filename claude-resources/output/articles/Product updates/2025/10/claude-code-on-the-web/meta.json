@@ -1,0 +1,10 @@
+{
+  "slug": "claude-code-on-the-web",
+  "url": "https://claude.com/resources/articles/claude-code-on-the-web",
+  "title": "Claude Code on the web",
+  "date": "2025-10-20",
+  "category": "Product updates",
+  "product": "Claude Code",
+  "author": "",
+  "description": "Today, we're introducing Claude Code on the web, a new way to delegate coding tasks directly from your browser. Now in beta as a research preview, you can assign multiple coding tasks to Claude that run on Anthropic-managed cloud infrastructure, perfect for tackling bug backlogs, routine fixes, or..."
+}

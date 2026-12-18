@@ -14,13 +14,17 @@ Anthropic Research 爬虫（https://www.anthropic.com/research）
 
 正文提取：详情页取 <article>（/research/ 与 /news/ 都是），没有则取 <main>
 （/institute/ 交互页）；相对路径图片/链接转绝对地址。
-增量可重跑：正文已存在的文章自动跳过。
 
-输出目录结构（相对本脚本所在目录，与其他子爬虫同一约定）：
+输出目录结构（相对本脚本所在目录）：
   output/
-    index.json                   # 全量元数据索引（featured 在前，publications 按团队页顺序）
-    articles/<slug>/meta.json    # slug/url/title/date/category/section
-    articles/<slug>/content.html # 自包含完整 HTML 文档（内嵌基础 CSS，本地双击可读）
+    index.json                                      # 全量索引（featured 在前，publication 后续）
+    articles/<分类>/<年>/<月>/<slug>/meta.json      # slug/url/title/date/category/section
+    articles/<分类>/<年>/<月>/<slug>/content.html   # 自包含 HTML（内嵌基础 CSS）
+  多分类文章每个分类各存一份完整副本；无分类进 _未分类/；无日期进 _无日期/。
+  同一篇只请求一次网络。
+
+增量可重跑：按 slug 扫描磁盘是否已有 content.html（不依赖目录路径，因为分类
+是抓完详情页才知道的）。refresh 会先清理旧副本再写入。
 
 用法：
   全量抓取:   python crawl_anthropic_research.py
@@ -29,8 +33,11 @@ Anthropic Research 爬虫（https://www.anthropic.com/research）
 """
 
 import json
+import re
+import shutil
 import sys
 import time
+from datetime import datetime
 from pathlib import Path
 from urllib.parse import urljoin
 
@@ -45,6 +52,8 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
 DELAY = 0.4
 TIMEOUT = 30
 RETRIES = 3
+NO_CATEGORY_DIR = "_未分类"
+NO_DATE_DIR = "_无日期"
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 OUTPUT_DIR = SCRIPT_DIR / "output"
@@ -91,6 +100,64 @@ def http_get(url):
     raise RuntimeError(f"请求彻底失败: {url} -> {last_err}")
 
 
+def normalize_date(raw):
+    """ISO / 'May 14, 2026' / 'Sep 17, 2026' -> YYYY-MM-DD；失败返回 ''。"""
+    if not raw:
+        return ""
+    raw = raw.strip()
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", raw):
+        return raw
+    for fmt in ("%B %d, %Y", "%b %d, %Y"):
+        try:
+            return datetime.strptime(raw, fmt).date().isoformat()
+        except ValueError:
+            continue
+    return ""
+
+
+def safe_dirname(name):
+    """把分类名转成安全的目录名（去 Windows 非法字符和首尾空格/点）。"""
+    cleaned = re.sub(r'[<>:"/\\|?*]', "_", name).strip()
+    return cleaned.rstrip(".") or NO_CATEGORY_DIR
+
+
+def split_categories(category_text):
+    """'Alignment, Interpretability' -> ['Alignment', 'Interpretability']。"""
+    parts = [p.strip() for p in (category_text or "").split(",")]
+    parts = [p for p in parts if p]
+    return parts or [NO_CATEGORY_DIR]
+
+
+def article_dirs(art):
+    """按分类和日期算出所有落盘目录（每个分类一份完整副本）。"""
+    iso = normalize_date(art.get("date", ""))
+    date_path = Path(iso[:4]) / iso[5:7] if iso else Path(NO_DATE_DIR)
+    return [ARTICLES_DIR / safe_dirname(cat) / date_path / art["slug"]
+            for cat in split_categories(art.get("category", ""))]
+
+
+def scan_disk():
+    """扫描磁盘，返回 (已有正文的 slug 集合小写, slug->meta 路径列表)。"""
+    slugs, metas = set(), {}
+    for content in ARTICLES_DIR.rglob("content.html"):
+        slugs.add(content.parent.name.lower())
+    for meta_path in ARTICLES_DIR.rglob("meta.json"):
+        metas.setdefault(meta_path.parent.name.lower(), []).append(meta_path)
+    return slugs, metas
+
+
+def remove_stale_copies(slug, keep_dirs):
+    """refresh 时删除该 slug 不在新目录集合里的旧副本。"""
+    keep = {str(d.resolve()) for d in keep_dirs}
+    stale = [p.parent for p in ARTICLES_DIR.rglob("content.html")
+             if p.parent.name.lower() == slug.lower()
+             and str(p.parent.resolve()) not in keep]
+    for folder in stale:
+        shutil.rmtree(folder)
+    if stale:
+        print(f"  [info] {slug}: 清理 {len(stale)} 个旧目录副本")
+
+
 def parse_home(html):
     """解析 /research 首页，返回 articles（不含团队页链接）。
 
@@ -113,7 +180,7 @@ def parse_home(html):
             "slug": slug,
             "url": url,
             "title": title.strip(),
-            "date": date.strip(),
+            "date": normalize_date(date.strip()),
             "category": category.strip(),
             "section": section,
         })
@@ -196,21 +263,19 @@ def extract_article_content(html, page_url):
 
 
 def fetch_article(art, refresh=False):
-    """抓单篇文章，落盘 meta.json + content.html。返回 True/False 表示正文是否成功。"""
-    art_dir = ARTICLES_DIR / art["slug"]
-    art_dir.mkdir(parents=True, exist_ok=True)
-    if not refresh and (art_dir / "content.html").exists():
-        return True  # 已有正文，增量跳过
+    """抓单篇（仅一次网络请求），解析后写入所有分类副本目录。"""
     html = http_get(art["url"])
     soup = BeautifulSoup(html, "html.parser")
     # sitemap 条目缺标题/日期，从详情页补齐
     if not art.get("date"):
         time_el = soup.select_one("time")
         meta_time = soup.select_one('meta[property="article:published_time"]')
+        raw = ""
         if time_el:
-            art["date"] = time_el.get_text(" ", strip=True)
+            raw = time_el.get_text(" ", strip=True)
         elif meta_time:
-            art["date"] = meta_time.get("content", "")[:10]
+            raw = meta_time.get("content", "")[:10]
+        art["date"] = normalize_date(raw)
     if not art.get("category"):
         cat = (soup.select_one("span.caption")
                or soup.select_one("span[class*=subject]")
@@ -222,13 +287,19 @@ def fetch_article(art, refresh=False):
     h1 = soup.select_one("h1")
     if h1 and (not art["title"] or art["title"] == art["slug"].replace("-", " ")):
         art["title"] = h1.get_text(" ", strip=True)
-    (art_dir / "meta.json").write_text(
-        json.dumps(art, ensure_ascii=False, indent=2), encoding="utf-8")
+
     content = extract_article_content(html, art["url"])
     page = (STANDALONE_TEMPLATE
             .replace("__TITLE__", art["title"])
             .replace("__CONTENT__", content))
-    (art_dir / "content.html").write_text(page, encoding="utf-8")
+    meta_text = json.dumps(art, ensure_ascii=False, indent=2)
+    dirs = article_dirs(art)
+    if refresh:
+        remove_stale_copies(art["slug"], dirs)
+    for folder in dirs:
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / "meta.json").write_text(meta_text, encoding="utf-8")
+        (folder / "content.html").write_text(page, encoding="utf-8")
     time.sleep(DELAY)
     if not content:
         print(f"    [warn] 未找到正文容器: {art['url']}（已存空 content.html）")
@@ -249,15 +320,16 @@ def main():
     old_index = []
     if INDEX_PATH.exists():
         old_index = json.loads(INDEX_PATH.read_text(encoding="utf-8"))
-    old_slugs = {a["slug"] for a in old_index}
-    current_slugs = {a["slug"] for a in articles}
+    old_slugs = {a["slug"].lower() for a in old_index}
+    current_slugs = {a["slug"].lower() for a in articles}
     INDEX_PATH.write_text(
         json.dumps(articles, ensure_ascii=False, indent=2), encoding="utf-8")
     new_slugs = current_slugs - old_slugs
     print(f"列表抓取完成: 共 {len(articles)} 篇, 相比上次新增 {len(new_slugs)} 篇")
 
+    slugs_on_disk, metas_on_disk = scan_disk()
     todo = [a for a in articles
-            if refresh or not (ARTICLES_DIR / a["slug"] / "content.html").exists()]
+            if refresh or a["slug"].lower() not in slugs_on_disk]
     if limit is not None:
         todo = todo[:limit]
     print(f"== 第 2 步: 抓取正文, 待抓 {len(todo)} 篇 ==")
@@ -275,26 +347,27 @@ def main():
             print(f"  进度 {i}/{len(todo)} (成功 {ok}, 空正文 {empty}, 失败 {len(failed)})")
 
     print("== 完成 ==")
-    # 回填：详情页补齐的 title/date/category 同步进 index.json
+    # 回填：磁盘 meta 补齐 title/date/category/section
+    _, metas_on_disk = scan_disk()
     for art in articles:
-        mp = ARTICLES_DIR / art["slug"] / "meta.json"
-        if mp.exists():
-            m = json.loads(mp.read_text(encoding="utf-8"))
-            for k in ("title", "date", "category"):
-                if not art.get(k) and m.get(k):
-                    art[k] = m[k]
-    # 站点撤下/改版后不再出现在列表里的历史文章仍留在磁盘上，
-    # 补进 index，保证索引与 articles/ 全量一致；同时统一 slug 大小写。
+        paths = metas_on_disk.get(art["slug"].lower())
+        if not paths:
+            continue
+        m = json.loads(paths[0].read_text(encoding="utf-8"))
+        for k in ("title", "date", "category", "section"):
+            if not art.get(k) and m.get(k):
+                art[k] = m[k]
+    # 站点撤下/改版后不再出现在列表里的历史文章仍留在磁盘上，补进 index。
     listed = {a["slug"].lower(): a for a in articles}
-    for mp in sorted(ARTICLES_DIR.glob("*/meta.json")):
-        key = mp.parent.name.lower()
-        if key in listed:
-            listed[key]["slug"] = mp.parent.name
-        else:
-            articles.append(json.loads(mp.read_text(encoding="utf-8")))
+    for slug_key, paths in metas_on_disk.items():
+        if slug_key not in listed:
+            m = json.loads(paths[0].read_text(encoding="utf-8"))
+            articles.append(m)
+            listed[slug_key] = m
     INDEX_PATH.write_text(
         json.dumps(articles, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"总文章数: {len(articles)} | 本次新增列表条目: {len(new_slugs)}")
+    n_copies = sum(1 for _ in ARTICLES_DIR.rglob("content.html"))
+    print(f"总文章数: {len(articles)} | 磁盘正文副本数: {n_copies} | 本次新增列表条目: {len(new_slugs)}")
     print(f"本次抓正文: 成功 {ok} + 空正文 {empty} + 失败 {len(failed)}")
     if failed:
         print("失败清单: " + ", ".join(failed))

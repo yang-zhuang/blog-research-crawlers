@@ -1,0 +1,14 @@
+{
+  "slug": "using-langsmith-to-support-fine-tuning-of-open-source-llms",
+  "url": "https://www.langchain.com/blog/using-langsmith-to-support-fine-tuning-of-open-source-llms",
+  "title": "Using LangSmith to Support Fine-tuning",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "August 23, 2023",
+  "categories": [
+    "LangSmith",
+    "Tutorials & How-Tos"
+  ],
+  "read_time_min": "11"
+}

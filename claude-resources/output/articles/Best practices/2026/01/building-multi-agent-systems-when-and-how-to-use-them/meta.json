@@ -1,0 +1,10 @@
+{
+  "slug": "building-multi-agent-systems-when-and-how-to-use-them",
+  "url": "https://claude.com/resources/articles/building-multi-agent-systems-when-and-how-to-use-them",
+  "title": "Building multi-agent systems: When and how to use them",
+  "date": "2026-01-23",
+  "category": "Best practices",
+  "product": "Claude Platform, Claude Code",
+  "author": "",
+  "description": "A multi-agent system runs several LLM agents with separate contexts. Learn the three cases where they beat a single agent, the costs, and how to build one."
+}

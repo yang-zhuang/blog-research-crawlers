@@ -1,0 +1,15 @@
+{
+  "slug": "pytest-and-vitest-for-langsmith-evals",
+  "url": "https://www.langchain.com/blog/pytest-and-vitest-for-langsmith-evals",
+  "title": "Introducing Pytest and Vitest integrations for LangSmith Evaluations",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "January 22, 2025",
+  "categories": [
+    "Company Announcements",
+    "Partner",
+    "LangSmith"
+  ],
+  "read_time_min": "8"
+}

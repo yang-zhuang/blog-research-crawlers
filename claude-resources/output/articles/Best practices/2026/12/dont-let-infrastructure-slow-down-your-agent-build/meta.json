@@ -1,0 +1,10 @@
+{
+  "slug": "dont-let-infrastructure-slow-down-your-agent-build",
+  "url": "https://claude.com/resources/articles/dont-let-infrastructure-slow-down-your-agent-build",
+  "title": "Don't let infrastructure slow down your agent build",
+  "date": "2026-12-14",
+  "category": "Best practices",
+  "product": "Claude Platform",
+  "author": "Alexander Bricken",
+  "description": "What to request before you build an enterprise AI agent: backend access, test data, an MCP gateway, an agent runtime, observability, and an evaluation harness."
+}

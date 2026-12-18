@@ -1,0 +1,10 @@
+{
+  "slug": "structured-outputs-on-the-claude-developer-platform",
+  "url": "https://claude.com/resources/articles/structured-outputs-on-the-claude-developer-platform",
+  "title": "Structured outputs on the Claude Developer Platform",
+  "date": "2025-11-14",
+  "category": "Product updates",
+  "product": "Claude Platform",
+  "author": "",
+  "description": "Structured outputs on the Claude Developer Platform guarantee API responses match your JSON schemas and tool definitions. Now in public beta for Sonnet 4.5 and Opus 4.1, this feature eliminates parsing errors and failed tool calls for production applications."
+}

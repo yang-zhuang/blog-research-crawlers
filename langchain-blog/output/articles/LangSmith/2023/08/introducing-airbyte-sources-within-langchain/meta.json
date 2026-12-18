@@ -1,0 +1,15 @@
+{
+  "slug": "introducing-airbyte-sources-within-langchain",
+  "url": "https://www.langchain.com/blog/introducing-airbyte-sources-within-langchain",
+  "title": "Introducing Airbyte sources within LangChain",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "August 22, 2023",
+  "categories": [
+    "Company Announcements",
+    "LangSmith",
+    "Observability & Evals"
+  ],
+  "read_time_min": "5"
+}

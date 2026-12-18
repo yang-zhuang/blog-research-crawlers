@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Open SWE: An Open-Source Framework for Internal Coding Agents</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.7 -apple-system, "Segoe UI", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+</style>
+</head>
+<body>
+<div class="text-rich-text-v2-blog-post google-next w-richtext" fs-toc-element="contents" fs-toc-offsettop="8rem"><p>Over the past year, we've observed several engineering organizations building internal coding agents that operate alongside their development teams. Stripe developed <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="90e37e89-f373-d0c1-0e69-58fec718fa8f" data-wf-native-id-path="90e37e89-f373-d0c1-0e69-58fec718fa8f" href="https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents?ref=blog.langchain.com">Minions</a>, Ramp built <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="e51292f8-8597-52c9-20e3-bd608c18488f" data-wf-native-id-path="e51292f8-8597-52c9-20e3-bd608c18488f" href="https://modal.com/blog/how-ramp-built-a-full-context-background-coding-agent-on-modal?ref=blog.langchain.com">Inspect</a>, and Coinbase created <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="9a8ef312-71c6-da73-439a-6002119f5e18" data-wf-native-id-path="9a8ef312-71c6-da73-439a-6002119f5e18" href="https://www.coinbase.com/blog/building-enterprise-AI-agents-at-Coinbase?ref=blog.langchain.com">Cloudbot</a>. These systems integrate into existing workflows (accessible through Slack, Linear, and GitHub) rather than requiring engineers to adopt new interfaces.</p><p>While these systems were developed independently, they've converged on similar architectural patterns: isolated cloud sandboxes, curated toolsets, subagent orchestration, and integration with developer workflows. This convergence suggests some common requirements for deploying AI agents in production engineering environments.</p><p>Today, we're releasing <strong>Open SWE</strong>, an open-source framework that captures these patterns in a customizable form. Built on <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="03a4a78f-0085-6110-329a-bfa0c7d1a37c" data-wf-native-id-path="03a4a78f-0085-6110-329a-bfa0c7d1a37c" href="https://github.com/langchain-ai/deepagents?ref=blog.langchain.com">Deep Agents</a> and <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="3e43af3e-f2ae-bc4d-3300-ce7c54d33946" data-wf-native-id-path="3e43af3e-f2ae-bc4d-3300-ce7c54d33946" href="https://langchain-ai.github.io/langgraph/?ref=blog.langchain.com">LangGraph</a>, Open SWE provides the core architectural components we've observed across these implementations. If your organization is exploring internal coding agents, this can serve as a starting point.</p><h2>Patterns from Production Deployments</h2><p>Stripe, Ramp, and Coinbase have all built their own internal coding agents. Kishan Dahya <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="fa5cb6ab-f077-0fe9-14b3-9e0a2774d216" data-wf-native-id-path="fa5cb6ab-f077-0fe9-14b3-9e0a2774d216" href="https://x.com/kishan_dahya/status/2028971339974099317?ref=blog.langchain.com">wrote a great post</a> on the different architectural decisions these coding agents made. We summarize them below and then dive into how OpenSWE compares on those dimensions.</p><p><strong>Isolated execution environments</strong>: Tasks run in dedicated cloud sandboxes with full permissions inside strict boundaries. This isolates the blast radius of any mistake from production systems while allowing agents to execute commands without approval prompts for each action.</p><p><strong>Curated toolsets</strong>: According to <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="2e90a3a7-579b-b00c-7ec6-569761bbeddb" data-wf-native-id-path="2e90a3a7-579b-b00c-7ec6-569761bbeddb" href="https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents?ref=blog.langchain.com">Stripe's engineering team</a>, their agents have access to around 500 tools, but these are carefully selected and maintained rather than accumulated over time. Tool curation appears to matter more than tool quantity.</p><p><strong>Slack-first invocation</strong>: All three systems integrate with Slack as a primary interface, meeting developers in their existing communication workflows rather than requiring context switches to new applications.</p><p><strong>Rich context at startup</strong>: These agents pull full context from Linear issues, Slack threads, or GitHub PRs before beginning work, reducing the overhead of discovering requirements through tool calls.</p><p><strong>Subagent orchestration</strong>: Complex tasks get decomposed and delegated to specialized child agents, each with isolated context and focused responsibilities.</p><p>These architectural choices have proven effective across multiple production deployments, though organizations will likely need to adapt specific components to their own environments and requirements.</p><h2>Open SWE's Architecture</h2><p>Open SWE provides an open-source implementation of similar architectural patterns. Here's how the framework maps to what we've observed:</p><h3>1. Agent Harness: Composed on Deep Agents</h3><p>Rather than forking an existing agent or building from scratch, Open SWE composes on the <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="3f879d0c-adad-ee7b-436a-1df18684a9ac" data-wf-native-id-path="3f879d0c-adad-ee7b-436a-1df18684a9ac" href="https://github.com/langchain-ai/deepagents?ref=blog.langchain.com">Deep Agents</a> framework. This approach is similar to how <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="f248c342-c888-5c7f-9e3e-d1b406a06967" data-wf-native-id-path="f248c342-c888-5c7f-9e3e-d1b406a06967" href="https://modal.com/blog/how-ramp-built-a-full-context-background-coding-agent-on-modal?ref=blog.langchain.com">Ramp's team built Inspect</a> on top of OpenCode.</p><p>Composition provides two advantages:</p><p><strong>Upgrade path</strong>: When Deep Agents improves (better context management, more efficient planning, optimized token usage), you can incorporate those improvements without rebuilding your customizations.</p><p><strong>Customization without forking</strong>: You can maintain org-specific tools, prompts, and workflows as configuration rather than as modifications to core agent logic.</p><p><code>create_deep_agent(<br/>    model="anthropic:claude-opus-4-6",<br/>    system_prompt=construct_system_prompt(repo_dir, ...),<br/>    tools=[<br/>        http_request,<br/>        fetch_url,<br/>        commit_and_open_pr,<br/>        linear_comment,<br/>        slack_thread_reply<br/>    ],<br/>    backend=sandbox_backend,<br/>    middleware=[<br/>        ToolErrorMiddleware(),<br/>        check_message_queue_before_model,<br/>        ...<br/>    ],<br/>)<br/></code></p><p>Deep Agents provides infrastructure that can support these patterns: built-in planning via <code>write_todos</code>, file-based context management, native subagent spawning via the <code>task</code> tool, and middleware hooks for deterministic orchestration.</p><h3>2. Sandbox: Isolated Cloud Environments</h3><p>Each task runs in its own isolated cloud sandbox, a remote Linux environment with full shell access. The repository is cloned in, the agent receives complete permissions, and any errors are contained within that environment.</p><p>Open SWE supports multiple sandbox providers out of the box:</p><ul role="list"><li><a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="b95db2cd-8b90-8d2d-856d-d1acd55953ed" data-wf-native-id-path="b95db2cd-8b90-8d2d-856d-d1acd55953ed" href="https://modal.com/?ref=blog.langchain.com">Modal</a></li><li><a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="8afba004-17ff-f470-fc1d-4bd77e330285" data-wf-native-id-path="8afba004-17ff-f470-fc1d-4bd77e330285" href="https://www.daytona.io/?ref=blog.langchain.com">Daytona</a></li><li><a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="68330619-23f6-1d6e-92c4-b6ca55be141a" data-wf-native-id-path="68330619-23f6-1d6e-92c4-b6ca55be141a" href="https://www.runloop.ai/?ref=blog.langchain.com">Runloop</a></li><li><a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="5cd96843-2d23-2d70-8d4c-4a1abc56a609" data-wf-native-id-path="5cd96843-2d23-2d70-8d4c-4a1abc56a609" href="https://blog.langchain.com/introducing-langsmith-sandboxes-secure-code-execution-for-agents/">LangSmith</a></li></ul><p>You can also implement your own sandbox backend.</p><p>This follows a pattern we've observed: isolate first, then grant full permissions inside the boundary.</p><p>Key behaviors:</p><ul role="list"><li>Each conversation thread gets a persistent sandbox, reused across follow-up messages</li><li>Sandboxes automatically recreate if they become unreachable</li><li>Multiple tasks run in parallel, each in its own sandbox</li></ul><h3>3. Tools: Curated, Not Accumulated</h3><p>Open SWE ships with a focused toolset:</p><div class="w-embed"><div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>execute</td>
+<td>Shell commands in the sandbox</td>
+</tr>
+<tr>
+<td>fetch_url</td>
+<td>Fetch web pages as markdown</td>
+</tr>
+<tr>
+<td>http_request</td>
+<td>API calls (GET, POST, etc.)</td>
+</tr>
+<tr>
+<td>commit_and_open_pr</td>
+<td>Git commit and open a GitHub draft PR</td>
+</tr>
+<tr>
+<td>linear_comment</td>
+<td>Post updates to Linear tickets</td>
+</tr>
+<tr>
+<td>slack_thread_reply</td>
+<td>Reply in Slack threads</td>
+</tr>
+</tbody>
+</table>
+</div></div><p>Plus the built-in Deep Agents tools: <code>read_file</code>, <code>write_file</code>, <code>edit_file</code>, <code>ls</code>, <code>glob</code>, <code>grep</code>, <code>write_todos</code>, and <code>task</code> (subagent spawning).</p><p>A smaller, curated toolset can be easier to test, maintain, and reason about. When you need additional tools for your organization (internal APIs, custom deployment systems, specialized testing frameworks), you can add them explicitly.</p><h3>4. Context Engineering: <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="70e3ed5b-d82e-4437-83e7-e84f021830bf" data-wf-native-id-path="70e3ed5b-d82e-4437-83e7-e84f021830bf" href="http://agents.md/?ref=blog.langchain.com">AGENTS.md</a> + Source Context</h3><p>Open SWE gathers context from two sources:</p><p><strong><code>AGENTS.md</code> file</strong>: If your repository contains an <code>AGENTS.md</code> file at the root, it's read from the sandbox and injected into the system prompt. This file can encode conventions, testing requirements, architectural decisions, and team-specific patterns that every agent run should follow.</p><p><strong>Source context</strong>: The full Linear issue (title, description, comments) or Slack thread history is assembled and passed to the agent before it starts, providing task-specific context without additional tool calls.</p><p>This two-layer approach balances repository-wide knowledge with task-specific information.</p><h3>5. Orchestration: Subagents + Middleware</h3><p>Open SWE's orchestration combines two mechanisms:</p><p><strong>Subagents</strong>: The Deep Agents framework supports spawning child agents via the <code>task</code> tool. The main agent can delegate independent subtasks to isolated subagents, each with its own middleware stack, todo list, and file operations.</p><p><strong>Middleware</strong>: Deterministic middleware hooks run around the agent loop:</p><ul role="list"><li><code>check_message_queue_before_model</code>: Injects follow-up messages (Linear comments or Slack messages that arrive mid-run) before the next model call. This allows users to provide additional input while the agent is working.</li><li><code>open_pr_if_needed</code>: Acts as a safety net that commits and opens a PR if the agent didn't complete this step. This ensures critical steps happen reliably.</li><li><code>ToolErrorMiddleware</code>: Catches and handles tool errors gracefully.</li></ul><p>This separation between agentic (model-driven) and deterministic (middleware-driven) orchestration can help balance reliability with flexibility.</p><h3>6. Invocation: Slack, Linear, and GitHub</h3><p>We've observed that many teams converge on Slack as a primary invocation surface. Open SWE follows a similar pattern:</p><p><strong>Slack</strong>: Mention the bot in any thread. Supports <code>repo:owner/name</code> syntax to specify which repository to work on. The agent replies in-thread with status updates and PR links.</p><p><strong>Linear</strong>: Comment <code>@openswe</code> on any issue. The agent reads the full issue context, reacts with 👀 to acknowledge, and posts results back as comments.</p><p><strong>GitHub</strong>: Tag <code>@openswe</code> in PR comments on agent-created PRs to have it address review feedback and push fixes to the same branch.</p><p>Each invocation creates a deterministic thread ID, so follow-up messages on the same issue or thread route to the same running agent.</p><h3>7. Validation: Prompt-Driven + Safety Nets</h3><p>The agent is instructed to run linters, formatters, and tests before committing. The <code>open_pr_if_needed</code> middleware acts as a backstop—if the agent finishes without opening a PR, the middleware handles it automatically.</p><p>You can extend this validation layer by adding deterministic CI checks, visual verification, or review gates as additional middleware.</p><h2>Why Deep Agents</h2><p>Deep Agents provides the foundation that makes this architecture composable and maintainable.</p><p><strong>Context management</strong>: Long-running coding tasks can produce large amounts of intermediate data (file contents, command outputs, search results). Deep Agents handles this through file-based memory, offloading large results instead of keeping everything in the conversation history. This can help prevent context overflow when working on larger codebases.</p><p><strong>Planning primitives</strong>: The built-in <code>write_todos</code> tool provides a structured way to break down complex work, track progress, and adapt plans as new information emerges. We've found this particularly helpful for multi-step tasks that span extended periods.</p><p><strong>Subagent isolation</strong>: When the main agent spawns a child agent via the <code>task</code> tool, that subagent gets its own isolated context. Different subtasks don't pollute each other's conversation history, which can lead to clearer reasoning on complex, multi-faceted work.</p><p><strong>Middleware hooks</strong>: Deep Agents' middleware system allows you to inject deterministic logic at specific points in the agent loop. This is how Open SWE implements message injection and automatic PR creation—behaviors that need to happen reliably.</p><p><strong>Upgrade path</strong>: Because Deep Agents is actively developed as a standalone library, improvements to context compression, prompt caching, planning efficiency, and subagent orchestration can flow to Open SWE without requiring you to rebuild your customizations.</p><p>This composability offers similar advantages to what <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="5c5901a8-099e-2372-92bb-e3385e56ad46" data-wf-native-id-path="5c5901a8-099e-2372-92bb-e3385e56ad46" href="https://modal.com/blog/how-ramp-built-a-full-context-background-coding-agent-on-modal?ref=blog.langchain.com">Ramp's team described</a> when building on OpenCode: you get the benefits of a maintained, improving foundation while retaining control over your org-specific layer.</p><h2>Customization for Your Organization</h2><p>Open SWE is intended as a customizable foundation rather than a finished product. Every major component is pluggable:</p><p><strong>Sandbox provider</strong>: Swap between Modal, Daytona, Runloop, or LangSmith. Implement your own sandbox backend if you have internal infrastructure requirements.</p><p><strong>Model</strong>: Use any LLM provider. The default is Claude Opus 4, but you can configure different models for different subtasks.</p><p><strong>Tools</strong>: Add tools for your internal APIs, deployment systems, testing frameworks, or monitoring platforms. Remove tools you don't need.</p><p><strong>Triggers</strong>: Modify the Slack, Linear, and GitHub integration logic. Add new trigger surfaces like email, webhooks, or custom UIs.</p><p><strong>System prompt</strong>: Customize the base prompt and the logic for incorporating <code>AGENTS.md</code> files. Add org-specific instructions, constraints, or conventions.</p><p><strong>Middleware</strong>: Add your own middleware hooks for validation, approval gates, logging, or safety checks.</p><p>The <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="623061e6-c379-a081-3acf-9ab04cf8142e" data-wf-native-id-path="623061e6-c379-a081-3acf-9ab04cf8142e" href="https://github.com/langchain-ai/open-swe/blob/main/CUSTOMIZATION.md?ref=blog.langchain.com">Customization Guide</a> walks through each of these extension points with examples.</p><h2>Comparison to Internal Implementations</h2><p>Here's how Open SWE compares to the internal systems at Stripe, Ramp, and Coinbase based on <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="269bf96f-9a61-c8ff-8872-50f37c8cac1a" data-wf-native-id-path="269bf96f-9a61-c8ff-8872-50f37c8cac1a" href="https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents?ref=blog.langchain.com">publicly</a> <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="4d56357f-69c1-1b1b-7c00-252c8ff38f57" data-wf-native-id-path="4d56357f-69c1-1b1b-7c00-252c8ff38f57" href="https://modal.com/blog/how-ramp-built-a-full-context-background-coding-agent-on-modal?ref=blog.langchain.com">available</a> <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="da790ce0-a6f5-f007-3a1b-b38787131f7c" data-wf-native-id-path="da790ce0-a6f5-f007-3a1b-b38787131f7c" href="https://www.coinbase.com/blog/building-enterprise-AI-agents-at-Coinbase?ref=blog.langchain.com">information</a>:</p><div class="w-embed"><div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Open SWE</th>
+<th>Stripe (Minions)</th>
+<th>Ramp (Inspect)</th>
+<th>Coinbase (Cloudbot)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Harness</td>
+<td>Composed (Deep Agents/LangGraph)</td>
+<td>Forked (Goose)</td>
+<td>Composed (OpenCode)</td>
+<td>Built from scratch</td>
+</tr>
+<tr>
+<td>Sandbox</td>
+<td>Pluggable (Modal, Daytona, Runloop, etc.)</td>
+<td>AWS EC2 devboxes (pre-warmed)</td>
+<td>Modal containers (pre-warmed) </td>
+<td>In-house</td>
+</tr>
+<tr>
+<td>Tools</td>
+<td>~15, curated</td>
+<td>~500, curated per-agent</td>
+<td>OpenCode SDK + extensions</td>
+<td>MCPs + custom Skills</td>
+</tr>
+<tr>
+<td>Context</td>
+<td>Agents.md + issue/thread</td>
+<td>Rule files + pre-hydration</td>
+<td>OpenCode built-in</td>
+<td>Linear-fear + MCPs</td>
+</tr>
+<tr>
+<td>Orchestration</td>
+<td>Subagents + middleware</td>
+<td>Blueprints (deterministic + agentic)</td>
+<td>Sessions + child sessions</td>
+<td>Three modes</td>
+</tr>
+<tr>
+<td>Invocation</td>
+<td>Slack, Linear, GitHub</td>
+<td>Slack + embedded buttons</td>
+<td>Slack + web + Chrome extension</td>
+<td>Slack-native</td>
+</tr>
+<tr>
+<td>Validation</td>
+<td>Prompt-driven + PR safety net</td>
+<td>3-layer (local + CI + 1 retry)</td>
+<td>Visual DOM verification</td>
+<td>Agent councils + auto-merge</td>
+</tr>
+</tbody>
+</table>
+</div></div><p>The core patterns are similar. The differences lie in implementation details, internal integrations, and org-specific tooling—which is exactly what you'd expect when adapting a framework to different environments.</p><h2>Getting Started</h2><p>Open SWE is available now on <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="68b04d98-d765-c1a3-c6a6-9653cc5aa5e3" data-wf-native-id-path="68b04d98-d765-c1a3-c6a6-9653cc5aa5e3" href="https://github.com/langchain-ai/open-swe?ref=blog.langchain.com">GitHub</a>.</p><p><a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="c69e70f2-198f-c0c9-ed79-fd6bb199af92" data-wf-native-id-path="c69e70f2-198f-c0c9-ed79-fd6bb199af92" href="https://github.com/langchain-ai/open-swe/blob/main/INSTALLATION.md?ref=blog.langchain.com"><strong>Installation Guide</strong></a>: Walks through GitHub App creation, LangSmith setup, Linear/Slack/GitHub triggers, and production deployment.</p><p><a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="8b8bfd7e-d019-d91f-7825-d61fcd8b8e06" data-wf-native-id-path="8b8bfd7e-d019-d91f-7825-d61fcd8b8e06" href="https://github.com/langchain-ai/open-swe/blob/main/CUSTOMIZATION.md?ref=blog.langchain.com"><strong>Customization Guide</strong></a>: Shows how to swap the sandbox, model, tools, triggers, system prompt, and middleware for your organization.</p><p>The framework is MIT-licensed. You can fork it, customize it, and deploy it internally. If you build something interesting on top of it, we'd be interested to hear about it.</p><p>Several engineering organizations have successfully deployed internal coding agents in production. Open SWE provides an open-source implementation of similar architectural patterns, designed to be customized for different codebases and workflows. While we're still learning what works across different contexts, this framework offers a starting point for teams exploring this approach.</p><p><strong>Try Open SWE</strong>: <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="2b7f8f81-1c76-7289-358b-1c3a51d7de08" data-wf-native-id-path="2b7f8f81-1c76-7289-358b-1c3a51d7de08" href="https://github.com/langchain-ai/open-swe?ref=blog.langchain.com">github.com/langchain-ai/open-swe</a></p><p><strong>Learn about Deep Agents</strong>: <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="ce544ca3-5bfc-6e93-ad30-469a9f047375" data-wf-native-id-path="ce544ca3-5bfc-6e93-ad30-469a9f047375" href="https://docs.langchain.com/oss/python/deepagents/overview?ref=blog.langchain.com">docs.langchain.com/oss/python/deepagents</a></p><p><strong>Sign up for the LangSmith Sandboxes Waitlist:</strong> <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="c3a8012a-5abb-a173-0a7f-1850651ddaa5" data-wf-native-id-path="c3a8012a-5abb-a173-0a7f-1850651ddaa5" href="https://www.langchain.com/langsmith-sandboxes-waitlist?ref=blog.langchain.com">https://www.langchain.com/langsmith-sandboxes-waitlist</a></p><p><strong>Read the docs</strong>: <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="66badbb6-e1ed-a1df-882b-efab67826204" data-wf-native-id-path="66badbb6-e1ed-a1df-882b-efab67826204" href="https://github.com/langchain-ai/open-swe/tree/main/apps/docs?ref=blog.langchain.com">Open SWE Documentation</a></p></div>
+</body>
+</html>

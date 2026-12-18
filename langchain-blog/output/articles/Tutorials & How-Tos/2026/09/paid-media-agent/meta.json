@@ -1,0 +1,16 @@
+{
+  "slug": "paid-media-agent",
+  "url": "https://www.langchain.com/blog/paid-media-agent",
+  "title": "How we built LangChain's Paid Media Agent",
+  "authors": [
+    "Amal Irgashev",
+    "Danny Lambert",
+    "Jan Gomez"
+  ],
+  "date": "September 13, 2026",
+  "categories": [
+    "Tutorials & How-Tos",
+    "Agent Architecture"
+  ],
+  "read_time_min": "19"
+}

@@ -1,0 +1,15 @@
+{
+  "slug": "cisco-outshift",
+  "url": "https://www.langchain.com/blog/cisco-outshift",
+  "title": "How Outshift by Cisco achieved a 10x productivity boost with their Agentic AI Platform Engineer",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "May 4, 2025",
+  "categories": [
+    "LangSmith",
+    "Observability & Evals",
+    "Deployment"
+  ],
+  "read_time_min": "5"
+}

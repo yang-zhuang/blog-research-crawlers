@@ -1,0 +1,15 @@
+{
+  "slug": "opentelemetry-langsmith",
+  "url": "https://www.langchain.com/blog/opentelemetry-langsmith",
+  "title": "Introducing OpenTelemetry support for LangSmith",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "December 9, 2024",
+  "categories": [
+    "Company Announcements",
+    "LangSmith",
+    "Partner"
+  ],
+  "read_time_min": "5"
+}

@@ -1,0 +1,10 @@
+{
+  "slug": "building-agents-that-reach-production-systems-with-mcp",
+  "url": "https://claude.com/resources/articles/building-agents-that-reach-production-systems-with-mcp",
+  "title": "Building agents that reach production systems with MCP",
+  "date": "2026-04-22",
+  "category": "Best practices",
+  "product": "Claude Platform",
+  "author": "",
+  "description": "Patterns for building effective MCP integrations: server design, OAuth with CIMD and vaults, context-efficient clients, and skills. Plus where MCP fits alongside direct API calls and CLIs for connecting agents to your systems."
+}

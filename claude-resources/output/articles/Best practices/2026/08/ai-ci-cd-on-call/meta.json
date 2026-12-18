@@ -1,0 +1,10 @@
+{
+  "slug": "ai-ci-cd-on-call",
+  "url": "https://claude.com/resources/articles/ai-ci-cd-on-call",
+  "title": "Claude on call: How Claude Tag serves as Anthropic’s first responder for CI/CD failures",
+  "date": "2026-08-18",
+  "category": "Best practices",
+  "product": "Claude Tag",
+  "author": "Sachin Malhotra",
+  "description": "How Anthropic runs AI incident response for CI/CD: an engineer on our Continuous Integration team walks through the Claude Tag agent that detects, triages, and resolves CI failures."
+}

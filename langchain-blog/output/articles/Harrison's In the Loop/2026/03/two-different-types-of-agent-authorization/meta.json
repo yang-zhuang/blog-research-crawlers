@@ -1,0 +1,15 @@
+{
+  "slug": "two-different-types-of-agent-authorization",
+  "url": "https://www.langchain.com/blog/two-different-types-of-agent-authorization",
+  "title": "Two different types of agent authorization",
+  "authors": [
+    "Harrison Chase"
+  ],
+  "date": "March 23, 2026",
+  "categories": [
+    "Harrison's In the Loop",
+    "Deployment",
+    "Agent Architecture"
+  ],
+  "read_time_min": "4"
+}

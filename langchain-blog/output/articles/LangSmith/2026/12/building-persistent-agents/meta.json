@@ -1,0 +1,19 @@
+{
+  "slug": "building-persistent-agents",
+  "url": "https://www.langchain.com/blog/building-persistent-agents",
+  "title": "Building Persistent Agents",
+  "authors": [
+    "Sydney Runkle",
+    "Victor Moreira",
+    "Harrison Chase",
+    "Nathan Drezner"
+  ],
+  "date": "2026-12-08",
+  "categories": [
+    "Agent Architecture",
+    "LangSmith",
+    "Observability & Evals",
+    "Deployment"
+  ],
+  "read_time_min": "42"
+}

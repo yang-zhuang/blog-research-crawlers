@@ -1,0 +1,10 @@
+{
+  "slug": "how-to-configure-hooks",
+  "url": "https://claude.com/resources/articles/how-to-configure-hooks",
+  "title": "Claude Code power user customization: How to configure hooks",
+  "date": "2025-12-11",
+  "category": "Best practices",
+  "product": "Claude Code",
+  "author": "",
+  "description": "Learn how to configure Claude Code hooks to automate repetitive tasks, enforce project rules, and inject dynamic context into your coding sessions. "
+}

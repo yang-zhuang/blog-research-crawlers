@@ -1,0 +1,10 @@
+{
+  "slug": "carta-healthcare-clinical-abstractor",
+  "url": "https://claude.com/resources/articles/carta-healthcare-clinical-abstractor",
+  "title": "How Carta Healthcare gets AI to reason like a clinical abstractor",
+  "date": "2026-04-08",
+  "category": "Best practices",
+  "product": "Claude Platform",
+  "author": "",
+  "description": "How Carta Healthcare used Claude and context engineering to build Lighthouse, a clinical abstraction platform reaching 99% accuracy across 22,000 cases a year."
+}

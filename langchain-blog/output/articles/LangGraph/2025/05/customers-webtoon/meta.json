@@ -1,0 +1,15 @@
+{
+  "slug": "customers-webtoon",
+  "url": "https://www.langchain.com/blog/customers-webtoon",
+  "title": "How Webtoon Entertainment built agentic workflows with LangGraph to scale story understanding",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "May 19, 2025",
+  "categories": [
+    "Company Announcements",
+    "LangGraph",
+    "Deployment"
+  ],
+  "read_time_min": "4"
+}

@@ -6,24 +6,30 @@ LangChain 官方博客爬虫（https://www.langchain.com/blog 的 Recent stories
 1. 翻页抓取 "Recent stories" 列表（每页 16 篇，翻页参数 ?8457a1db_page=N），
    提取每篇的元数据：标题 / 链接 / 作者 / 日期 / 分类 / 阅读时长。
 2. 逐篇抓取文章详情页，提取正文（div.blog-post-content 下的 div.w-richtext）。
-3. 增量可重跑：正文已存在的文章自动跳过，每次运行只补新文章。
+3. 增量可重跑：按 slug 扫描磁盘是否已有正文，已存在即跳过。
 
 输出目录结构（相对本脚本所在目录）：
   output/
-    index.json                  # 全量元数据索引（每次运行整体重写）
-    articles/<slug>/meta.json   # 单篇元数据
-    articles/<slug>/content.html# 单篇正文 HTML 片段（后续可直接解析）
+    index.json                                      # 全量元数据索引（列表顺序 = 时间倒序）
+    articles/<分类>/<年>/<月>/<slug>/meta.json      # 单篇元数据
+    articles/<分类>/<年>/<月>/<slug>/content.html   # 自包含 HTML（内嵌基础 CSS）
+  多分类文章每个分类各存一份完整副本；无分类进 _未分类/；无日期进 _无日期/。
+  同一篇只请求一次网络。
 
 用法：
   全量抓取:     python crawl_langchain_blog.py
-  限制本次抓取正文篇数（测试用，位置参数）: python crawl_langchain_blog.py 5
+  限制篇数:     python crawl_langchain_blog.py 5
+  强制重抓:     python crawl_langchain_blog.py refresh
 
 运行环境：requests + beautifulsoup4（安装见 README.md）
 """
 
 import json
+import re
+import shutil
 import sys
 import time
+from datetime import datetime
 from pathlib import Path
 
 import requests
@@ -38,6 +44,8 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
 DELAY = 0.4       # 每次请求间隔（秒），别调太小，礼貌抓取
 TIMEOUT = 30      # 单请求超时（秒）
 RETRIES = 3       # 单请求失败重试次数
+NO_CATEGORY_DIR = "_未分类"
+NO_DATE_DIR = "_无日期"
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 OUTPUT_DIR = SCRIPT_DIR / "output"
@@ -86,6 +94,63 @@ def http_get(url):
     raise RuntimeError(f"请求彻底失败: {url} -> {last_err}")
 
 
+def normalize_date(raw):
+    """'July 22, 2026' / ISO -> YYYY-MM-DD；失败返回 ''。"""
+    if not raw:
+        return ""
+    raw = raw.strip()
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", raw):
+        return raw
+    for fmt in ("%B %d, %Y", "%b %d, %Y"):
+        try:
+            return datetime.strptime(raw, fmt).date().isoformat()
+        except ValueError:
+            continue
+    return ""
+
+
+def safe_dirname(name):
+    """把分类名转成安全的目录名（去 Windows 非法字符和首尾空格/点）。"""
+    cleaned = re.sub(r'[<>:"/\\|?*]', "_", name).strip()
+    return cleaned.rstrip(".") or NO_CATEGORY_DIR
+
+
+def split_categories(cats):
+    """['Open Source', 'LangGraph'] -> 原样；空 -> [_未分类]。"""
+    parts = [str(c).strip() for c in (cats or []) if str(c).strip()]
+    return parts or [NO_CATEGORY_DIR]
+
+
+def article_dirs(art):
+    """按分类和日期算出所有落盘目录（每个分类一份完整副本）。"""
+    iso = normalize_date(art.get("date", ""))
+    date_path = Path(iso[:4]) / iso[5:7] if iso else Path(NO_DATE_DIR)
+    return [ARTICLES_DIR / safe_dirname(cat) / date_path / art["slug"]
+            for cat in split_categories(art.get("categories", []))]
+
+
+def scan_disk():
+    """扫描磁盘，返回 (已有正文的 slug 集合小写, slug->meta 路径列表)。"""
+    slugs, metas = set(), {}
+    for content in ARTICLES_DIR.rglob("content.html"):
+        slugs.add(content.parent.name.lower())
+    for meta_path in ARTICLES_DIR.rglob("meta.json"):
+        metas.setdefault(meta_path.parent.name.lower(), []).append(meta_path)
+    return slugs, metas
+
+
+def remove_stale_copies(slug, keep_dirs):
+    """refresh 时删除该 slug 不在新目录集合里的旧副本。"""
+    keep = {str(d.resolve()) for d in keep_dirs}
+    stale = [p.parent for p in ARTICLES_DIR.rglob("content.html")
+             if p.parent.name.lower() == slug.lower()
+             and str(p.parent.resolve()) not in keep]
+    for folder in stale:
+        shutil.rmtree(folder)
+    if stale:
+        print(f"  [info] {slug}: 清理 {len(stale)} 个旧目录副本")
+
+
 def parse_list_page(html):
     """解析一页列表 HTML，返回 (articles, has_next)。
 
@@ -111,7 +176,7 @@ def parse_list_page(html):
             "url": BASE_SITE + a["href"],
             "title": title_el.get_text(" ", strip=True) if title_el else "",
             "authors": authors,
-            "date": date_el.get_text(" ", strip=True) if date_el else "",
+            "date": normalize_date(date_el.get_text(" ", strip=True) if date_el else ""),
             "categories": categories,
             "read_time_min": read_el.get_text(" ", strip=True).replace("min", "").strip() if read_el else "",
         })
@@ -170,19 +235,20 @@ def extract_article_content(html):
 
 
 def fetch_article(art, refresh=False):
-    """抓单篇文章，落盘 meta.json + content.html。返回 True/False 表示正文是否成功。"""
-    art_dir = ARTICLES_DIR / art["slug"]
-    art_dir.mkdir(parents=True, exist_ok=True)
-    (art_dir / "meta.json").write_text(
-        json.dumps(art, ensure_ascii=False, indent=2), encoding="utf-8")
-    if not refresh and (art_dir / "content.html").exists():
-        return True  # 已有正文，增量跳过
+    """抓单篇（仅一次网络请求），解析后写入所有分类副本目录。"""
     html = http_get(art["url"])
     content = extract_article_content(html)
     page = (STANDALONE_TEMPLATE
             .replace("__TITLE__", art["title"])
             .replace("__CONTENT__", content))
-    (art_dir / "content.html").write_text(page, encoding="utf-8")
+    meta_text = json.dumps(art, ensure_ascii=False, indent=2)
+    dirs = article_dirs(art)
+    if refresh:
+        remove_stale_copies(art["slug"], dirs)
+    for folder in dirs:
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / "meta.json").write_text(meta_text, encoding="utf-8")
+        (folder / "content.html").write_text(page, encoding="utf-8")
     time.sleep(DELAY)
     if not content:
         print(f"    [warn] 未找到正文容器: {art['url']}（已存空 content.html）")
@@ -192,8 +258,6 @@ def fetch_article(art, refresh=False):
 
 def main():
     # 用法: crawl_langchain_blog.py [limit] [refresh]
-    #   limit   可选，限制本次抓取正文篇数（测试用）
-    #   refresh 可选，写上这个词就无视已有 content.html 全部重抓
     args = sys.argv[1:]
     limit = int(args[0]) if args and args[0].isdigit() else None
     refresh = "refresh" in args
@@ -206,16 +270,17 @@ def main():
     old_index = []
     if INDEX_PATH.exists():
         old_index = json.loads(INDEX_PATH.read_text(encoding="utf-8"))
-    old_slugs = {a["slug"] for a in old_index}
-    current_slugs = {a["slug"] for a in articles}
+    old_slugs = {a["slug"].lower() for a in old_index}
+    current_slugs = {a["slug"].lower() for a in articles}
     INDEX_PATH.write_text(
         json.dumps(articles, ensure_ascii=False, indent=2), encoding="utf-8")
     new_slugs = current_slugs - old_slugs
     print(f"列表抓取完成: 共 {len(articles)} 篇, 相比上次新增 {len(new_slugs)} 篇")
 
-    # 只对没有正文的文章抓详情
+    # 只对磁盘上没有正文的文章抓详情（按 slug 扫描，不依赖目录路径）
+    slugs_on_disk, _ = scan_disk()
     todo = [a for a in articles
-            if refresh or not (ARTICLES_DIR / a["slug"] / "content.html").exists()]
+            if refresh or a["slug"].lower() not in slugs_on_disk]
     if limit is not None:
         todo = todo[:limit]
     print(f"== 第 2 步: 抓取正文, 待抓 {len(todo)} 篇 ==")

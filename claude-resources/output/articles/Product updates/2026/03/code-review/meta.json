@@ -1,0 +1,10 @@
+{
+  "slug": "code-review",
+  "url": "https://claude.com/resources/articles/code-review",
+  "title": "Bringing Code Review to Claude Code",
+  "date": "2026-03-09",
+  "category": "Product updates",
+  "product": "Claude Code",
+  "author": "",
+  "description": "Claude Code now dispatches a team of agents on every PR to catch bugs that skims miss. Generally available for Team and Enterprise."
+}

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>一道整数边三角形题目</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.8 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+ mjx-container { overflow-x: auto; max-width: 100%; }
+</style>
+<script>
+ MathJax = {
+   tex: {
+     inlineMath: [['$', '$'], ['\\(', '\\)']],
+     displayMath: [['$$', '$$'], ['\\[', '\\]']],
+     tags: 'ams'
+   },
+   svg: { fontCache: 'global' }
+ };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+
+<div class="PostContent" id="PostContent">
+<p>这是一道来自“<a href="http://www.math15.com/thread-9118-1-1.html" target="_blank">数联天地</a>”的题目：</p><blockquote>三边长均为整数的三角形，周长为1000，其中一个内角是另外一个内角的两倍。求三边长度</blockquote><p>咋看上去这是一道几何题目，但实际上这是一道初等数论题，而且主要是不定方程问题。类似的题目在数学竞赛中其实有可能出到，在这里和大家探讨一番。话说回来，其实笔者小时候很喜欢数论方面的内容的，在小学和初中，经常围绕着“素数”、“完全数”、“亲和数”、“大数分解”等等名词钻研看书。现在学习了微积分等内容之后，兴趣逐渐转向了实用性较强的数学，因而数论内容的水平不高，大家见笑了。<!--more--></p><p>设三边为a,b,c，对应的角为A,B,C，并且设B=2A。根据已知条件，我们有a+b+c=1000</p><p>根据余弦定理，我们有$\cos A=\frac{b^2+c^2-a^2}{2bc}$</p><p>根据正弦定理，我们有$\frac{a}{\sin A}=\frac{b}{\sin 2A}=\frac{b}{2\sin A \cos A}$</p><p>把cos A的表达式代入上式，得到：$a=\frac{b}{2(\frac{b^2+c^2-a^2}{2bc})}$</p><p>即$\frac{c}{a}=1+(\frac{c}{b})^2-(\frac{a}{b})^2$</p><p><u><font color="red">也许有的读者会困惑为什么要写成这个形式。</font></u>其实BoJone是想到在研究问题时<u>要尽可能把式子写简短，并且未知数尽可能地少</u>。在上边的式子中，$\frac{c}{a}$可以写成$\frac{c//b}{a//b}$，只要令$\frac{a}{b}=m,\frac{c}{b}=n$就可以将上式变成只含有两个未知数的式子。即<br/>
+$$\frac{n}{m}=1+n^2-m^2$$</p><p>从<u>物理的角度</u>来讲，之所以会产生这种便捷，是因为改写后的$\frac{a}{b},\frac{c}{b}$都是“零量纲”的量。至于怎么能够很快地想到这个步骤，BoJone也无他法，只能说这需要<font color="red">一定的练习和直觉以及不断的尝试</font>。</p><p>上式可以继续变成$\frac{n-m}{m}=(n-m)(n+m)$。很容易检验$ n !=m$，那么就有$1=(n+m)m$，换回原来的未知数就是：$a^2+ac=b^2$。此时，最直接的方法就是用计算机编程枚举。当然在数学竞赛中不能这样做，或者有的读者是追求分析的过程，那么就值得把求解计算过程再探讨一番。</p><p>经过一系列的尝试后，我想到了以下比较容易计算的思路。在$a^2+ac=b^2$两边加上$(1/2 c)^2$，得到$(a+1/2 c)^2=b^2+(1/2 c)^2$</p><p>这变成了一个勾股数问题（当然我们不知道c是奇数还是偶数）。我们记得所有的勾股数都可以表示成$(x^2+y^2)^2=(x^2-y^2)^2+(2xy)^2$，不妨先令$x^2+y^2=a+1/2 c,x^2-y^2=b,2xy=1/2c$<br/>
+<strong><font color="red">（这里有一个小小的问题需要思考：为什么不是$x^2-y^2=1/2 c,2xy=b$？）</font></strong></p><p>根据$a+b+c=1000$，我们有$x^2+xy=500 \Rightarrow y=\frac{500-x^2}{x}$。</p><p>$$\begin{aligned}x &gt; y \Rightarrow x &gt; \sqrt{250}=15.8... \\ y&gt;0 \Rightarrow x &lt; sqrt{500} =22.36...\end{aligned}$$</p><p>由于$x^2+xy=500$，因此x,y不可能都是“**.5”的形式，因此c必定为偶数。只需要把x的取值在16～22的整数检验一遍，就可以得出x=20,y=5。由此得到最终结果：<br/>
+a=225,b=375,c=400</p>
+<p style="color: #FF8800; margin-top: 30px; margin-bottom: 0px"><em><strong>转载到请包括本文地址：</strong><a href="https://spaces.ac.cn/archives/1417" rel="bookmark" title="一道整数边三角形题目">https://spaces.ac.cn/archives/1417</a></em></p>
+<p style="color: #FF8800; margin-top: 0px; margin-bottom: 15px"><em><strong>更详细的转载事宜请参考：</strong></em><a href="https://spaces.ac.cn/archives/6508#%E6%96%87%E7%AB%A0%E5%A6%82%E4%BD%95%E8%BD%AC%E8%BD%BD/%E5%BC%95%E7%94%A8" rel="bookmark" title="《科学空间FAQ》">《科学空间FAQ》</a></p>
+<div id="content_tips">
+<p style="border-top: 1px solid #ddd; color: #FF8800; padding-top: 5px"><strong>如果您还有什么疑惑或建议，欢迎在下方评论区继续讨论。</strong></p>
+<p style="color: #FF8800"><strong>如果您觉得本文还不错，欢迎<a href="#share">分享</a>/<a href="#pay">打赏</a>本文。打赏并非要从中获得收益，而是希望知道科学空间获得了多少读者的真心关注。当然，如果你无视它，也不会影响你的阅读。再次表示欢迎和感谢！</strong></p>
+</div>
+<div id="pay" style="padding: 10px 0; margin: 20px auto; width: 100%; font-size:16px; text-align: center;">
+<button disable="enable" id="payButton" onclick="var qr = document.getElementById('QR'); if (qr.style.display === 'none') {qr.style.display = 'block';} else {qr.style.display = 'none'}">
+<span>打赏</span>
+</button>
+<div id="QR" style="display: none;">
+<div id="wechat" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="wechat_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/wx.png"/></a>
+<p>微信打赏</p>
+</div>
+<div id="alipay" style="display: inline-block">
+<a class="fancybox" rel="group"><img alt="科学空间" id="alipay_qr" src="https://spaces.ac.cn/usr/themes/geekg/payment/zfb.png"/></a>
+<p>支付宝打赏</p>
+</div>
+<p><font color="red">因为网站后台对打赏并无记录，因此欢迎在打赏时候备注留言。</font>你还可以<a href="http://mail.qq.com/cgi-bin/qm_share?t=qm_mailme&amp;email=tN7d1drY3drrx8H0xcWa19vZ" target="_blank"><strong>点击这里</strong></a>或在下方评论区留言来告知你的建议或需求。</p>
+</div>
+</div>
+<div id="how_to_cite">
+<p><strong>如果您需要引用本文，请参考：</strong></p>
+<p class="cite_style">苏剑林. (Jul. 19, 2011). 《一道整数边三角形题目 》[Blog post]. Retrieved from <a href="https://spaces.ac.cn/archives/1417">https://spaces.ac.cn/archives/1417</a></p>
+<p class="cite_style">
+
+                    @online{kexuefm-1417,<br/>
+
+                                title={一道整数边三角形题目},<br/>
+
+                                author={苏剑林},<br/>
+
+                                year={2011},<br/>
+
+                                month={Jul},<br/>
+
+                                url={\url{https://spaces.ac.cn/archives/1417}},<br/>
+
+                    }
+
+                    </p>
+</div>
+</div>
+
+</body>
+</html>

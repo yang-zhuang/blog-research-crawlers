@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Claude Cowork and chat come together for Enterprise</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.7 -apple-system, "Segoe UI", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+</style>
+</head>
+<body>
+<div class="text-rich-text text-rich-text--article w-richtext"><h2 id="maintaining-security">Maintaining security</h2><p class="">If your organization has already approved Claude chat, this builds on the enterprise controls you already use, including single sign-on (SSO) and the Compliance API. Anthropic still encrypts data in transit and at rest and doesn’t use it for model training by default.</p><p class="">Claude does agentic work in cloud sessions, each running in its own isolated virtual machine with network egress off by default for Claude Enterprise and connector credentials kept outside the sandbox. Because that work runs in one environment that Anthropic manages, your security team gets central visibility and controls over it. The <a href="https://trust.anthropic.com/resources?s=3puokpm2aa1nn24nbcp0l&amp;name=unified-claude-security-best-practices">security best practices guide</a> on the Anthropic Trust Center covers the full architecture.</p><h2 id="managing-cost">Managing cost</h2><p class="">Claude Enterprise pricing stays usage-based. The newest Claude models are more efficient than their predecessors: billed through usage, Claude Opus 5.5 <a href="https://claude.dev/blog/what-a-task-costs-on-opus-5-5/">costs 40% less to run</a> than Claude Opus 5 on typical workloads, and Claude Sonnet 5.5 costs up to 30% less than Claude Sonnet 5 for most work. </p><p class="">Depending on the task, agentic work can use more tokens than a quick chat. Claude Enterprise admins have four controls for managing this usage. Efficient mode is a new setting that keeps the unified Claude experience on Sonnet and Haiku models. Model entitlements set which models each role can use. <a href="https://claude.com/resources/articles/giving-admins-more-visibility-and-control-over-claude-usage-and-spend">Spend limits</a> apply at the organization, group, and member level, and pooled group budgets give a group one shared monthly amount to draw from.</p><h2 id="getting-started">Getting started</h2><p class="">The unified Claude experience is generally available today for Claude Enterprise plans. Admins can manage the rollout in Organization settings. Organizations that use zero data retention for Claude Code stay on their current configuration.</p><p class=""><strong>Update, December 15, 2026:</strong> The unified Claude experience is now available for Claude Enterprise organizations that use customer-managed encryption keys (CMEK) or a HIPAA-ready configuration. With CMEK, an Owner can turn it on today. <a href="https://platform.claude.com/docs/en/manage-claude/cmek-coverage-claude-enterprise">See what CMEK covers</a>. With a HIPAA-ready configuration, the Primary Owner first applies the unified HIPAA configuration, and then an Owner can turn it on. <a href="https://support.claude.com/en/articles/17318731-unified-claude-coverage-for-hipaa-customers">See what's covered for HIPAA</a>.</p><p class="">See the <a href="https://support.claude.com/en/articles/17444462">admin setup guide</a> for details. If you're an existing Claude Enterprise customer, you'll receive an email about the rollout for your organization.</p></div>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "slug": "context-engineering-for-agents",
+  "url": "https://www.langchain.com/blog/context-engineering-for-agents",
+  "title": "Context Engineering",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "July 2, 2025",
+  "categories": [
+    "Tutorials & How-Tos",
+    "LangGraph",
+    "Deployment"
+  ],
+  "read_time_min": "14"
+}

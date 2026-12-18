@@ -1,0 +1,232 @@
+[
+  {
+    "n": 1,
+    "url": "https://claude.com/resources/collections/notes-from-the-field",
+    "anchor": "Notes from the Field",
+    "anchors": [
+      "Notes from the Field"
+    ],
+    "bare": false,
+    "count": 1,
+    "lines": [
+      3
+    ],
+    "first_line": 3,
+    "in_image": false,
+    "context": "*In our [Notes from the Field](https://claude.com/resources/collections/notes-from-the-field) series, Anthropic forward deployed engineers and technical deploym"
+  },
+  {
+    "n": 2,
+    "url": "https://www.anthropic.com/engineering/building-effective-agents",
+    "anchor": "Building effective agents",
+    "anchors": [
+      "Building effective agents"
+    ],
+    "bare": false,
+    "count": 1,
+    "lines": [
+      167
+    ],
+    "first_line": 167,
+    "in_image": false,
+    "context": "Then design the agent architecture for that workflow: the triggers, the tools, the decision points, the escalation paths, and how the work splits into sub-agent"
+  },
+  {
+    "n": 3,
+    "url": "https://claude.com/resources/articles/dont-let-infrastructure-slow-down-your-agent-build",
+    "anchor": "shared agent runtime and MCP gateway",
+    "anchors": [
+      "shared agent runtime and MCP gateway"
+    ],
+    "bare": false,
+    "count": 1,
+    "lines": [
+      177
+    ],
+    "first_line": 177,
+    "in_image": false,
+    "context": "Designing a centralized agent platform, such as a [shared agent runtime and MCP gateway](https://claude.com/resources/articles/dont-let-infrastructure-slow-down"
+  },
+  {
+    "n": 4,
+    "url": "https://claude.com/resources/articles/building-agents-that-reach-production-systems-with-mcp",
+    "anchor": "designing the MCP servers",
+    "anchors": [
+      "designing the MCP servers"
+    ],
+    "bare": false,
+    "count": 1,
+    "lines": [
+      179
+    ],
+    "first_line": 179,
+    "in_image": false,
+    "context": "**MCP servers.** We decide how each tool in the architecture connects to the company's systems, which in practice means [designing the MCP servers](https://clau"
+  },
+  {
+    "n": 5,
+    "url": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+    "anchor": "Writing effective tools for agents",
+    "anchors": [
+      "Writing effective tools for agents"
+    ],
+    "bare": false,
+    "count": 2,
+    "lines": [
+      179,
+      370
+    ],
+    "first_line": 179,
+    "in_image": false,
+    "context": "**MCP servers.** We decide how each tool in the architecture connects to the company's systems, which in practice means [designing the MCP servers](https://clau"
+  },
+  {
+    "n": 6,
+    "url": "https://code.claude.com/docs/en/agent-sdk/secure-deployment",
+    "anchor": "Securely deploying AI agents",
+    "anchors": [
+      "Securely deploying AI agents"
+    ],
+    "bare": false,
+    "count": 2,
+    "lines": [
+      181,
+      369
+    ],
+    "first_line": 181,
+    "in_image": false,
+    "context": "**Agent runtime.** The agent runtime is the sandboxed environment where the agent runs and its tools execute, and its design must account for isolation, credent"
+  },
+  {
+    "n": 7,
+    "url": "https://www.anthropic.com/engineering/managed-agents",
+    "anchor": "Claude Managed Agents",
+    "anchors": [
+      "Claude Managed Agents",
+      "Scaling Managed Agents: Decoupling the brain from the hands"
+    ],
+    "bare": false,
+    "count": 2,
+    "lines": [
+      185,
+      366
+    ],
+    "first_line": 185,
+    "in_image": false,
+    "context": "The runtime and infrastructure can be hosted by Anthropic (see [Claude Managed Agents](https://www.anthropic.com/engineering/managed-agents) in public beta), a "
+  },
+  {
+    "n": 8,
+    "url": "https://platform.claude.com/docs/en/managed-agents/self-hosted",
+    "anchor": "Self-hosted Claude Managed Agents",
+    "anchors": [
+      "Self-hosted Claude Managed Agents"
+    ],
+    "bare": false,
+    "count": 2,
+    "lines": [
+      185,
+      367
+    ],
+    "first_line": 185,
+    "in_image": false,
+    "context": "The runtime and infrastructure can be hosted by Anthropic (see [Claude Managed Agents](https://www.anthropic.com/engineering/managed-agents) in public beta), a "
+  },
+  {
+    "n": 9,
+    "url": "https://claude.dev/blog/automating-eval-design-and-hillclimbing/",
+    "anchor": "hillclimbing",
+    "anchors": [
+      "hillclimbing"
+    ],
+    "bare": false,
+    "count": 1,
+    "lines": [
+      216
+    ],
+    "first_line": 216,
+    "in_image": false,
+    "context": "In practice, the steps overlap, as we keep adding to the evals and [hillclimbing](https://claude.dev/blog/automating-eval-design-and-hillclimbing/) through prod"
+  },
+  {
+    "n": 10,
+    "url": "https://claude.com/resources/articles/building-agents-with-skills-equipping-agents-for-specialized-work",
+    "anchor": "the skills that capture how the work is done",
+    "anchors": [
+      "the skills that capture how the work is done"
+    ],
+    "bare": false,
+    "count": 1,
+    "lines": [
+      220
+    ],
+    "first_line": 220,
+    "in_image": false,
+    "context": "Here we build the day zero prototype, using the SOP and the ARD as the basis of the first agent spec. The prototype brings together the agent's core building bl"
+  },
+  {
+    "n": 11,
+    "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+    "anchor": "Demystifying evals for AI agents",
+    "anchors": [
+      "Demystifying evals for AI agents"
+    ],
+    "bare": false,
+    "count": 2,
+    "lines": [
+      261,
+      372
+    ],
+    "first_line": 261,
+    "in_image": false,
+    "context": "We typically weight the graders by what an error costs. In most regulated workflows, a missed error matters far more than a false alarm. [Demystifying evals for"
+  },
+  {
+    "n": 12,
+    "url": "https://www.anthropic.com/research/building-effective-agents",
+    "anchor": "Building effective agents",
+    "anchors": [
+      "Building effective agents"
+    ],
+    "bare": false,
+    "count": 1,
+    "lines": [
+      365
+    ],
+    "first_line": 365,
+    "in_image": false,
+    "context": "- [Building effective agents](https://www.anthropic.com/research/building-effective-agents): workflows versus agents, and the patterns between them."
+  },
+  {
+    "n": 13,
+    "url": "https://docs.claude.com/en/docs/agent-sdk/overview",
+    "anchor": "Claude Agent SDK overview",
+    "anchors": [
+      "Claude Agent SDK overview"
+    ],
+    "bare": false,
+    "count": 1,
+    "lines": [
+      368
+    ],
+    "first_line": 368,
+    "in_image": false,
+    "context": "- [Claude Agent SDK overview](https://docs.claude.com/en/docs/agent-sdk/overview)"
+  },
+  {
+    "n": 14,
+    "url": "https://docs.anthropic.com/en/docs/test-and-evaluate/define-success",
+    "anchor": "Define success criteria and build evaluations",
+    "anchors": [
+      "Define success criteria and build evaluations"
+    ],
+    "bare": false,
+    "count": 1,
+    "lines": [
+      371
+    ],
+    "first_line": 371,
+    "in_image": false,
+    "context": "- [Define success criteria and build evaluations](https://docs.anthropic.com/en/docs/test-and-evaluate/define-success): how to turn acceptance criteria into eva"
+  }
+]

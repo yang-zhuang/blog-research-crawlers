@@ -1,0 +1,10 @@
+{
+  "slug": "claude-code-mods",
+  "url": "https://claude.com/resources/articles/claude-code-mods",
+  "title": "Customize Claude Code with mods",
+  "date": "2026-10-01",
+  "category": "Product updates",
+  "product": "Claude Code",
+  "author": "",
+  "description": "Mods are small TypeScript functions that change how Claude Code works. Rewrite prompts, block risky commands, add custom UI, or replace built-in features. Write one yourself or ask Claude Code to write it, then share it as a plugin."
+}

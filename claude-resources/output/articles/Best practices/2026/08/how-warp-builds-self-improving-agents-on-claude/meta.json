@@ -1,0 +1,10 @@
+{
+  "slug": "how-warp-builds-self-improving-agents-on-claude",
+  "url": "https://claude.com/resources/articles/how-warp-builds-self-improving-agents-on-claude",
+  "title": "How Warp builds self-improving agents on Claude",
+  "date": "2026-08-26",
+  "category": "Best practices",
+  "product": "Claude Platform",
+  "author": "Michael Segner",
+  "description": "How Warp devised a simple development pattern that anyone can use to create self-improving agents."
+}

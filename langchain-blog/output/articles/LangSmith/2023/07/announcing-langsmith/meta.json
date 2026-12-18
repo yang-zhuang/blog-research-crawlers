@@ -1,0 +1,14 @@
+{
+  "slug": "announcing-langsmith",
+  "url": "https://www.langchain.com/blog/announcing-langsmith",
+  "title": "Announcing LangSmith, a unified platform for debugging, testing, evaluating, and monitoring your LLM applications",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "July 18, 2023",
+  "categories": [
+    "Company Announcements",
+    "LangSmith"
+  ],
+  "read_time_min": "8"
+}

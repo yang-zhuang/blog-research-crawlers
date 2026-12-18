@@ -1,0 +1,10 @@
+{
+  "slug": "what-is-model-context-protocol",
+  "url": "https://claude.com/resources/articles/what-is-model-context-protocol",
+  "title": "What is Model Context Protocol? Connect AI to your world",
+  "date": "2025-10-31",
+  "category": "Best practices",
+  "product": "Claude apps",
+  "author": "",
+  "description": "Connect AI assistants to your tools without custom integrations using Model Context Protocol. AI models are only as good as the context provided to them. AI assistants like Claude can answer questions and perform an impressive range of tasks, but if they can't access the data or tools they need,..."
+}

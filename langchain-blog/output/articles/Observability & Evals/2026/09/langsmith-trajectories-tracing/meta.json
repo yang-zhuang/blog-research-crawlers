@@ -1,0 +1,15 @@
+{
+  "slug": "langsmith-trajectories-tracing",
+  "url": "https://www.langchain.com/blog/langsmith-trajectories-tracing",
+  "title": "Trajectories now in LangSmith: A readable view of every agent session",
+  "authors": [
+    "Winston Huynh",
+    "Bonnie Pecevich"
+  ],
+  "date": "September 24, 2026",
+  "categories": [
+    "LangSmith",
+    "Observability & Evals"
+  ],
+  "read_time_min": "5"
+}

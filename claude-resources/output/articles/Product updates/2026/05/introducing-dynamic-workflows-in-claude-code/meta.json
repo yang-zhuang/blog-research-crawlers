@@ -1,0 +1,10 @@
+{
+  "slug": "introducing-dynamic-workflows-in-claude-code",
+  "url": "https://claude.com/resources/articles/introducing-dynamic-workflows-in-claude-code",
+  "title": "Introducing dynamic workflows in Claude Code",
+  "date": "2026-05-28",
+  "category": "Product updates",
+  "product": "Claude Code",
+  "author": "",
+  "description": "Dynamic workflows in Claude Code let Claude tackle the most challenging tasks by executing across 10s to 100s of parallel subagents, and checking its work before anything reaches you."
+}

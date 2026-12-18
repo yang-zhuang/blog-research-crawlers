@@ -1,0 +1,10 @@
+{
+  "slug": "how-datadog-built-a-universal-machine-tool-for-claude-code",
+  "url": "https://claude.com/resources/articles/how-datadog-built-a-universal-machine-tool-for-claude-code",
+  "title": "How Datadog built a “universal machine tool” for Claude Code",
+  "date": "2026-07-21",
+  "category": "Best practices",
+  "product": "Claude Code",
+  "author": "Michael Segner",
+  "description": "Datadog has an agent write specifications for a deterministic kernel to write application code"
+}

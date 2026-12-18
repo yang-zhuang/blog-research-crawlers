@@ -1,0 +1,14 @@
+{
+  "slug": "gradio-llm-agents",
+  "url": "https://www.langchain.com/blog/gradio-llm-agents",
+  "title": "Gradio & LLM Agents",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "April 23, 2023",
+  "categories": [
+    "LangChain",
+    "Tutorials & How-Tos"
+  ],
+  "read_time_min": "4"
+}

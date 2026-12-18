@@ -1,0 +1,10 @@
+{
+  "slug": "workload-authorization-grant",
+  "url": "https://claude.com/resources/articles/workload-authorization-grant",
+  "title": "Workload Authorization Grant: an open standard for secure agent access",
+  "date": "2026-12-08",
+  "category": "Product updates",
+  "product": "Claude Managed Agents, Claude Tag",
+  "author": "",
+  "description": "WAG is an open standard built on OAuth that gives each agent its own traceable identity and scoped access to tools and systems."
+}

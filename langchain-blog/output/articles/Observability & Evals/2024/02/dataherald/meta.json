@@ -1,0 +1,15 @@
+{
+  "slug": "dataherald",
+  "url": "https://www.langchain.com/blog/dataherald",
+  "title": "How Dataherald Makes Natural Language to SQL Easy",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "February 14, 2024",
+  "categories": [
+    "Case Studies",
+    "LangSmith",
+    "Observability & Evals"
+  ],
+  "read_time_min": "4"
+}

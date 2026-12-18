@@ -1,0 +1,10 @@
+{
+  "slug": "optimize-code-performance-quickly",
+  "url": "https://claude.com/resources/articles/optimize-code-performance-quickly",
+  "title": "Optimize code performance quickly",
+  "date": "2025-10-06",
+  "category": "Best practices",
+  "product": "Claude Code",
+  "author": "",
+  "description": "Go from reactive profiling to proactive optimization. Find and fix bottlenecks in your codebase before they slow down production. Performance bottlenecks sneak up on you. Your API was fast last week, but now it's timing out. User dashboards that load instantly are suddenly crawling."
+}

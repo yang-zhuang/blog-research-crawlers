@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How we build evals for Deep Agents</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.7 -apple-system, "Segoe UI", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+</style>
+</head>
+<body>
+<div class="text-rich-text-v2-blog-post google-next w-richtext" fs-toc-element="contents" fs-toc-offsettop="8rem"><h2>Evals shape agent behavior</h2><p>We’ve been curating evaluations to measure and improve <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="ad2682a2-5c45-f20c-b7a2-f6a38009d44d" data-wf-native-id-path="ad2682a2-5c45-f20c-b7a2-f6a38009d44d" href="https://github.com/langchain-ai/deepagents?ref=blog.langchain.com">Deep Agents</a>. Deep Agents is an open source, model agnostic agent harness that powers products like <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="68a6af95-98c1-8d5b-3d32-0e6d5849ac4f" data-wf-native-id-path="68a6af95-98c1-8d5b-3d32-0e6d5849ac4f" href="https://www.langchain.com/langsmith/fleet?ref=blog.langchain.com">Fleet</a> and <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="0f9f5f9c-79bb-3d7a-ffcb-ec06bcc2767b" data-wf-native-id-path="0f9f5f9c-79bb-3d7a-ffcb-ec06bcc2767b" href="https://github.com/langchain-ai/open-swe?ref=blog.langchain.com">Open SWE</a>. <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="dce6cc2e-4d5a-e8e6-6d35-12eed97f65bc" data-wf-native-id-path="dce6cc2e-4d5a-e8e6-6d35-12eed97f65bc" href="https://www.langchain.com/resources/llm-evals">Evals</a> define and shape agent behavior, which is why it’s so important to design them thoughtfully.</p><p>Every eval is a vector that shifts the behavior of your agentic system. For example, if an eval for efficient file reading fails, you’ll likely tweak the system prompt or the <code>read_file</code> tool description to nudge behavior until it passes. Every eval you keep applies pressure on the overall system over time.</p><p>It is crucial to be thoughtful when adding evals. It can be tempting to blindly add hundreds (or thousands) of tests. This leads to an illusion of “improving your agent” by scoring well on an eval suite that may not accurately reflect behaviors you care about in production.</p><p><strong>More evals ≠ better agents. Instead, build targeted evals that reflect desired behaviors in production.</strong></p><p>When building Deep Agents, we catalog the behaviors that matter in production, such as retrieving content across multiple files in the filesystem or accurately composing 5+ tool calls in sequence. Rather than using benchmark tasks in aggregate, we take the following approach to eval curation:</p><ol role="list"><li>Decide which behaviors we want our agent to follow. Then research and curate targeted evals that measure those behaviors in a verifiable way.</li><li>For each eval, add a docstring that explains <em>how</em> it measures an agent capability. This ensures <strong>each eval is self-documenting.</strong> We also tag each eval with categories like <code>tool_use</code> to enable grouped runs.</li><li>Review output traces to understand failure modes and update eval coverage.</li></ol><p>Because we trace every eval run to a shared <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="49a30087-fc5f-f858-c4eb-eebc63ecc03a" data-wf-native-id-path="49a30087-fc5f-f858-c4eb-eebc63ecc03a" href="https://docs.langchain.com/langsmith/observability?ref=blog.langchain.com">LangSmith</a> project, anyone on the team can jump in to analyze issues, make fixes, and reassess the value of a given eval. This creates shared responsibility for adding and maintaining good evals. Running many models across many evals can also get expensive, so targeted evals save money while improving your agent.</p><p>In this blog we cover:</p><ul role="list"><li>How we curate data</li><li>How we define metrics</li><li>How we run the evals</li></ul><h2>How we curate data</h2><p>There’s a few ways we source evals:</p><ol role="list"><li>Using feedback from dogfooding our agents</li><li>Pulling selected evals from external benchmarks (like <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="38aea6b3-93c5-2d72-c738-66da634e7735" data-wf-native-id-path="38aea6b3-93c5-2d72-c738-66da634e7735" href="https://www.tbench.ai/?ref=blog.langchain.com">Terminal Bench 2.0</a> or <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="77a2be5d-a034-5ad7-52b7-21ef1def07f6" data-wf-native-id-path="77a2be5d-a034-5ad7-52b7-21ef1def07f6" href="https://gorilla.cs.berkeley.edu/leaderboard.html?ref=blog.langchain.com">BFCL</a>) and often adapting them for a particular agent</li><li>Writing our own (artisanal) evals and unit tests by hand for behaviors we think are important</li></ol><figure class="w-richtext-align-fullwidth w-richtext-figure-type-image" style="max-width:1022pxpx"><div><img alt="" loading="lazy" src="https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/69cfea0025714ef9e7e8f078_69cb92b34e27ebfe25fc02cf_Screenshot-2026-03-24-at-11.53.59---PM.png"/></div><figcaption>We dogfood our agents every day. Every error becomes an opportunity to write an eval and update our agent definition &amp; context engineering practices.</figcaption></figure><p>💡</p><p><strong>Note:</strong> We separate SDK unit and integration tests (system prompt passthrough, interrupt config, subagent routing) from model capability evals. Any model passes those tests, so including them in scoring adds no signal. You should absolutely write unit and integration tests, but this blog focuses solely on model capability evals.</p><h3>Dogfooding agents &amp; reading traces are great sources of evals</h3><p>This makes finding mistakes possible. <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="55ce833d-54c5-e921-554d-1454bb930144" data-wf-native-id-path="55ce833d-54c5-e921-554d-1454bb930144" href="https://docs.langchain.com/langsmith/observability-concepts?ref=blog.langchain.com#traces">Traces</a> give us data to understand agent behavior. Because traces are often large, we use a built-in agent like <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="84ab8e41-4ce3-fb29-4d46-023033ef23a0" data-wf-native-id-path="84ab8e41-4ce3-fb29-4d46-023033ef23a0" href="https://docs.langchain.com/langsmith/polly?ref=blog.langchain.com">Polly</a> or <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="35032bf5-37fd-4019-b50e-77e21bd7dcff" data-wf-native-id-path="35032bf5-37fd-4019-b50e-77e21bd7dcff" href="https://docs.langchain.com/langsmith/insights?ref=blog.langchain.com">Insights</a> to analyze them at scale. You can do the same with other agents (like Claude Code or the <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="5d029dec-a46b-1bda-fd0a-ddadfd6e44d0" data-wf-native-id-path="5d029dec-a46b-1bda-fd0a-ddadfd6e44d0" href="https://docs.langchain.com/oss/python/deepagents/cli/overview?ref=blog.langchain.com">Deep Agents CLI</a>) plus a way to pull down traces, like the <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="6d8e37d3-43c0-c579-4dd0-1e8ba4df8934" data-wf-native-id-path="6d8e37d3-43c0-c579-4dd0-1e8ba4df8934" href="https://docs.langchain.com/langsmith/langsmith-cli?ref=blog.langchain.com">LangSmith CLI</a>. Our goal is to understand each failure mode, propose a fix, rerun the agent, and track progress and regressions over time.</p><p>For example, a large fraction of bug-fix PRs are now driven through <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="1fbf2e66-0c3c-e15e-9538-6b9a32fd53b2" data-wf-native-id-path="1fbf2e66-0c3c-e15e-9538-6b9a32fd53b2" href="https://blog.langchain.com/open-swe-an-open-source-framework-for-internal-coding-agents/">Open SWE</a>, our open source background coding agent. Teams using it touch many different codebases with different context, conventions, and goals. This naturally leads to mistakes. Every interaction of Open SWE is traced, so those can easily become evals to make sure the mistake doesn’t happen again.</p><p>Other evals are pulled and adjusted from existing benchmarks like <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="51dc715c-8118-6d8e-3bfa-b6fcf6bd4073" data-wf-native-id-path="51dc715c-8118-6d8e-3bfa-b6fcf6bd4073" href="https://gorilla.cs.berkeley.edu/leaderboard.html?ref=blog.langchain.com">BFCL</a> for function calling. For coding tasks, we integrate with <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="523a9501-30f9-a19e-d35b-fa8f78004978" data-wf-native-id-path="523a9501-30f9-a19e-d35b-fa8f78004978" href="https://github.com/laude-institute/terminal-bench?ref=blog.langchain.com">Harbor</a> to run selected tasks from datasets like <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="c6139092-ffce-9a95-ed3c-276841ce97d6" data-wf-native-id-path="c6139092-ffce-9a95-ed3c-276841ce97d6" href="https://www.tbench.ai/leaderboard/terminal-bench/2.0?ref=blog.langchain.com">Terminal Bench 2.0</a> tasks in sandboxed environments. Many evals are written from scratch and act as focused tests to observe isolated behavior, like testing a <code>read_file</code> tool.</p><h3><strong>We group evals by what they test</strong></h3><p>It’s helpful to have a taxonomy of evals to get a middle view of how agents perform (not a single number, not individual runs).</p><div class="w-embed"><style>
+.callout-link { color: #1a1917; text-decoration: underline; }
+.callout-link:hover { text-decoration: none; }
+</style>
+<div style="display: flex; align-items: center; gap: 10px; padding: 1.125rem; background: #dce9f5; border-radius: 4px; color: #1a1917;">
+<span>💡</span>
+<span><div><b>Tip:</b> Create that taxonomy by looking at what they test, not where they come from. </div><div><br/></div><div>For example, tasks from <a class="callout-link" href="https://huggingface.co/datasets/google/frames-benchmark">FRAMES</a> and <a class="callout-link" href="https://gorilla.cs.berkeley.edu/leaderboard.html">BFCL</a> could be tagged "external benchmarks," but that would not show how they measure retrieval and tool use, respectively.</div></span>
+</div></div><p>‍</p><p>Here are some categories we define and what they test:</p><div class="w-embed"><div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>What It Tests</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>file_operations</code></td>
+<td>File tools (read, write, edit, ls, grep, glob), parallel invocation, pagination</td>
+</tr>
+<tr>
+<td><code>retrieval</code></td>
+<td>Finding information across files, search strategies, multi-hop document synthesis</td>
+</tr>
+<tr>
+<td><code>tool_use</code></td>
+<td>Selecting the right tool, chaining multi-step calls, tracking state across turns</td>
+</tr>
+<tr>
+<td><code>memory</code></td>
+<td>Recalling seeded context, extracting implicit preferences, persisting durable info</td>
+</tr>
+<tr>
+<td><code>conversation</code></td>
+<td>Asking clarifying questions for vague requests, sustaining multi-turn dialogue with correct actions</td>
+</tr>
+<tr>
+<td><code>summarization</code></td>
+<td>Handling context overflow, triggering summarization, recovering info after compaction</td>
+</tr>
+<tr>
+<td><code>unit_tests</code></td>
+<td>SDK plumbing - do our system prompt passthrough, interrupt config, subagent routing, skill path resolution, etc. all work?</td>
+</tr>
+</tbody>
+</table>
+</div></div><p>Today, all evals are end-to-end runs of an agent on a task. We intentionally encourage diversity in eval structure. Some tasks finish in a single step from an input prompt, while others take 10+ turns with another model simulating a user.</p><h2>How we define metrics</h2><p>When choosing a model for our agent, we start with correctness. If a model can’t reliably complete the tasks we care about, nothing else matters. We run multiple models on our evals and refine the harness over time to address the issues we uncover.</p><p>Measuring correctness depends on what’s being tested. Most internal evals use custom assertions such as "did the agent parallelize tool calls?". External benchmarks like BFCL use exact matching against ground truth answers from the dataset. For evals where correctness is semantic like whether the agent persisted the correct thing in memory, we use LLM-as-a-judge.</p><p>Once several models clear that bar, we move to efficiency. <strong>Two models that solve the same task can behave very differently as in practice</strong>. One might take extra turns, make unnecessary tool calls, or move through the task more slowly because of model size. In production, those differences show up as higher latency, higher cost, and a worse overall user experience.</p><p>All together, the metrics we measure for each evaluator run are:</p><div class="w-embed"><div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Correctness</td>
+<td>Whether the model completed the task correctly</td>
+</tr>
+<tr>
+<td>Step ratio</td>
+<td>Observed agent steps / ideal agent steps</td>
+</tr>
+<tr>
+<td>Tool call ratio</td>
+<td>Observed tool calls / ideal tool calls</td>
+</tr>
+<tr>
+<td>Latency ratio</td>
+<td>Observed latency / ideal latency</td>
+</tr>
+<tr>
+<td>Solve rate</td>
+<td>Number of expected steps / observed latency, with a score of 0 if the task was not solved correctly</td>
+</tr>
+</tbody>
+</table>
+</div></div><p>Solve rate measures how quickly an agent solves a task, normalized by the expected number of steps. Like latency ratio, it captures end-to-end time to solve the task, including model round trips, provider latency, wrong turns, and tool execution time. For simple tasks where we can define an ideal trajectory, solve rate can be easier to work with than latency ratio because it only requires measuring the given agent’s task duration.</p><p>This gives us a simple way to choose models with a targeted eval set:</p><ol role="list"><li>Check correctness first: which models are accurate enough on the tasks you actually care about?</li><li>Then, compare efficiency: among the models that are good enough, which one gives the best tradeoff between correctness, latency, and cost?</li></ol><h3>Example of useful metrics around evals</h3><p>To make model comparisons actionable, we examine <em>how</em> models succeed and fail. That requires a concrete reference point for what "good" execution looks like beyond accuracy. One primitive we use is an <strong>ideal trajectory.</strong> This is a sequence of steps that produces a correct outcome with no "unnecessary" actions.</p><p>For simple, well-scoped tasks, the variables are defined tightly enough that the optimal path is usually obvious. For more open-ended tasks, we approximate a trajectory using the best-performing model we’ve seen so far, then revisit the baseline as models and harnesses improve. In this way, observing agent behavior helps us refine our priors about ideal trajectories.</p><p>Consider a simple request:</p><blockquote>"What is the current time and weather where I live?"</blockquote><p>An agent’s ideal trajectory might look like this:</p><ul role="list"><li>It makes the fewest necessary tool calls (e.g., resolve user → resolve location → fetch time and weather)</li><li>It parallelizes independent tool calls where possible</li><li>It produces the final answer without unnecessary intermediate turns</li></ul><p><strong>Ideal trajectory:</strong> 4 steps, 4 tool calls, ~8 seconds</p><figure class="w-richtext-align-fullwidth w-richtext-figure-type-image" style="max-width:2000pxpx"><div><img alt="" loading="lazy" src="https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/69cfea0025714ef9e7e8f07e_69cb92b34e27ebfe25fc02cc_LLM-User-Interaction-Flow-2026-03-25-171715.png"/></div></figure><p>Now compare that with a trajectory that is still technically correct, but less efficient.</p><p><strong>Inefficient trajectory:</strong> 6 steps, 5 tool calls, ~14 seconds.</p><figure class="w-richtext-align-fullwidth w-richtext-figure-type-image" style="max-width:2000pxpx"><div><img alt="" loading="lazy" src="https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/69cfea0025714ef9e7e8f081_69cb92b34e27ebfe25fc02c9_LLM-User-Interaction-Flow-2026-03-25-171748.png"/></div></figure><p><strong>Correct but inefficient trajectory:</strong> 6 agent steps, 5 tool calls, includes an unnecessary tool call, and doesn’t parallelize tool calls.</p><p><em>The above examples are illustrative: a REPL could solve this particular task even faster, but the simpler tool-calling version makes the idea easier to explain.</em></p><p>Both runs are correct, but the second run increases latency and cost, and creates more opportunities for failure.</p><p>This framing lets us evaluate both correctness and efficiency over evals. We maintain and update metrics to distill the runs into measurable numbers we can use to compare experiments.</p><p>From the example above, the inefficient but correct run would score:</p><div class="w-embed"><div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Definition</th>
+<th>Example</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Correctness</td>
+<td>Whether the model completed the task correctly</td>
+<td>1</td>
+<td>The run succeeded</td>
+</tr>
+<tr>
+<td>Step ratio</td>
+<td>Observed agent steps / ideal agent steps</td>
+<td>6 / 4 = 1.5</td>
+<td>50% more agent steps than ideal; lower is better</td>
+</tr>
+<tr>
+<td>Tool call ratio</td>
+<td>Observed tool calls / ideal tool calls</td>
+<td>5 / 4 = 1.25</td>
+<td>25% more tool calls than ideal; lower is better</td>
+</tr>
+<tr>
+<td>Latency ratio</td>
+<td>Observed latency / ideal latency</td>
+<td>14 / 8 = 1.75</td>
+<td>75% slower than ideal; lower is better</td>
+</tr>
+<tr>
+<td>Solve rate</td>
+<td>Number of expected steps / observed latency, with a score of 0 if the task was not solved correctly</td>
+<td>4 / 14 = 0.29 expected steps per second</td>
+<td>Faster progress through the expected trajectory; higher is better</td>
+</tr>
+</tbody>
+</table>
+</div></div><h2>How we run evals</h2><p>We use pytest with GitHub Actions to run evals in CI so changes run in a clean, reproducible environment. Each eval creates a Deep Agent instance with a given model, feeds it a task, and computes correctness and efficiency metrics.</p><p>We can also run a subset of eval using tags save costs and measure targeted experiments. For example, if building an agent that requires a lot of local file processing and synthesis, we may focus on the <code>file_operations</code> and <code>tool_use</code> tagged subsets.</p><p><code>export LANGSMITH_API_KEY="lsv2_..."<br/><br/>uv run pytest tests/evals --eval-category file_operations --eval-category tool_use --model baseten:nvidia/zai-org/GLM-5<br/><br/></code></p><p>Our eval architecture and implementation is open sourced in the <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="f6a5daef-67cb-ed4a-881e-5b28e3538939" data-wf-native-id-path="f6a5daef-67cb-ed4a-881e-5b28e3538939" href="https://github.com/langchain-ai/deepagents/tree/main/libs/evals?ref=blog.langchain.com">Deep Agents repository</a>.</p><h2>What’s next</h2><p>We’re expanding our eval suite and doing more work around open source LLMs! Some things we’re excited to share soon:</p><ul role="list"><li>How Open Models measure against closed frontier models across eval categories</li><li>Evals as a mechanism to auto-improve agents for tasks in real time</li><li>Openly share how we maintain, reduce, and expand evals per agent over time</li></ul><p><a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="6df6aefb-113f-535f-2751-3da18a66d712" data-wf-native-id-path="6df6aefb-113f-535f-2751-3da18a66d712" href="https://github.com/langchain-ai/deepagents?ref=blog.langchain.com">Deep Agents</a> is fully open source. Try it and let us know what you think! We’re excited to help teams build great agents &amp; evals.</p></div>
+</body>
+</html>

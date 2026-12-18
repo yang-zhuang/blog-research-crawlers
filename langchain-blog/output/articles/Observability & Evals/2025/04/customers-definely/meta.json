@@ -1,0 +1,15 @@
+{
+  "slug": "customers-definely",
+  "url": "https://www.langchain.com/blog/customers-definely",
+  "title": "Why Definely chose LangGraph for building their multi-agent AI system",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "April 7, 2025",
+  "categories": [
+    "Case Studies",
+    "LangSmith",
+    "Observability & Evals"
+  ],
+  "read_time_min": "3"
+}

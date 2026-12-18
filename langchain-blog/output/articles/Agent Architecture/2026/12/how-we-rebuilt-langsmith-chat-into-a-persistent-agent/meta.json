@@ -1,0 +1,15 @@
+{
+  "slug": "how-we-rebuilt-langsmith-chat-into-a-persistent-agent",
+  "url": "https://www.langchain.com/blog/how-we-rebuilt-langsmith-chat-into-a-persistent-agent",
+  "title": "How we rebuilt LangSmith Chat into a persistent agent",
+  "authors": [
+    "Vishnu Suresh",
+    "Tom Nguyen"
+  ],
+  "date": "2026-12-14",
+  "categories": [
+    "Agent Architecture",
+    "Engineering"
+  ],
+  "read_time_min": "15"
+}

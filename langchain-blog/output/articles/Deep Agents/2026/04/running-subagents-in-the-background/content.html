@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Running Subagents in the Background</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.7 -apple-system, "Segoe UI", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+</style>
+</head>
+<body>
+<div class="text-rich-text-v2-blog-post google-next w-richtext" fs-toc-element="contents" fs-toc-offsettop="8rem"><p>We're starting to ask more of our agents — we want them to take on longer and more complex tasks. As we've done that, the typical way that we've orchestrated agents has started to show some cracks.</p><p>We shipped <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="adfb5541-490d-cc2f-228c-f06e7ded21dc" data-wf-native-id-path="adfb5541-490d-cc2f-228c-f06e7ded21dc" href="https://docs.langchain.com/oss/javascript/deepagents/async-subagents" target="_blank">async subagents</a> to Deep Agents recently to help address that! It's a pattern that lets agents run delegated work in the background, and is something we're excited about since it remedies some of the shortcomings of traditional agent architectures.</p><h2>Where traditional subagents break down</h2><p>A subagent is an agent that a supervisor agent delegates scoped work to. The subagent gets instructions from the supervisor, access to relevant tools, and returns a summary when it’s done. It’s a context engineering pattern that we’ve been adopting in practically all of the agents we build for a couple of important reasons:</p><ol role="list"><li><strong>Agents perform better when work is broken up into smaller tasks</strong> - a supervisor agent gets an understanding of the problem, organizes the tasks, then coordinates workers that execute on them.</li><li><strong>Not all information about a small task is important for the large objective</strong> - by splitting things out into focused, independent agent runs, we hide away unnecessary context from the supervisor.</li></ol><p>This pattern works. But as we’ve given agents longer and more complex tasks, inline subagents have started to break down.</p><h2>Agent are put in a deadlock while subagents are working</h2><p>Subagents are called via a tool that's given to the supervisor agent, and because of the way that tool calling works inside of an agent, the supervisor can't reason about anything else until the tool call has been answered with the subagent response.</p><p>This wasn't that big of an issue when subagents were tasked with smaller, low-stakes tasks. But now that we've given agents more complicated tasks and tooling (and with models that take longer to run), this becomes more strongly felt. If a subagent takes an hour, you have to wait an hour before you can interact with the agent again.</p><h2>New information is hard to coordinate</h2><p>There are a couple of channels of information that are important to an agent as it's working:</p><ul role="list"><li><strong>User input</strong> — the user might want to steer the agent, add context, or change priorities while a task is in flight.</li><li><strong>Results from other work</strong> — one subagent's output might inform what another subagent should do next.</li><li><strong>Partial progress</strong> — sometimes you want to course-correct a task that's heading in the wrong direction before it finishes.</li></ul><p>With inline subagents, none of these channels are available. The supervisor is blocked, so the user can't talk to it. Subagents can't run concurrently, so there's no cross-pollination of results. And subagent turns are all-or-nothing  meaning there's no way to send a mid-task update or gracefully handle a partial failure. The supervisor fires off a subagent and hopes for the best.</p><h2>Enter: Async Subagents</h2><p>A simple way to think about async subagents are as subagents that run in the background instead of sequentially. Instead of waiting for the subagent to finish before moving on, the supervisor launches a task, gets a task ID back immediately, and continues working. It can talk to the user, kick off more subagents, or make progress on other parts of the problem while work is happening in the background.</p><p>Because subagents are stateful and maintain their own conversation thread, the supervisor can send follow-up instructions, course-correct mid-task, or cancel work that's no longer needed. Think of it less like "fire-and-forget" and more like "fire-and-steer."</p><h3>How they work</h3><p>Instead of giving the supervisor a single blocking tool call per subagent, async subagents give the supervisor a set of management tools that work more like a task queue:</p><div class="w-embed"><div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>start_async_task</code></td>
+<td>Launch a task on a remote agent. Returns a task ID immediately.</td>
+</tr>
+<tr>
+<td><code>check_async_task</code></td>
+<td>Poll a task's status and retrieve its result when complete.</td>
+</tr>
+<tr>
+<td><code>update_async_task</code></td>
+<td>Send follow-up instructions to a running task.</td>
+</tr>
+<tr>
+<td><code>cancel_async_task</code></td>
+<td>Cancel a running task.</td>
+</tr>
+<tr>
+<td><code>list_async_tasks</code></td>
+<td>List all tracked tasks with their current statuses.</td>
+</tr>
+</tbody>
+</table>
+</div></div><p>The supervisor uses these tools naturally as part of its reasoning loop — it can start a few tasks, go back to talking with the user, check in on progress, and course-correct as needed.</p><p>Traditional subagents are really just a function of the parent agent — they share a process, they share state, and they only exist inside the supervisor's execution loop. Async subagents treat them as separate, individually addressable agents entirely. They can run in their own process, maintain their own state, and scale to runs that might call hundreds or thousands of subagents.</p><h3><strong>Built on Agent Protocol</strong></h3><p>That kind of separation requires more than in-process function calls. Async subagents are built on <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="6555f55c-2b72-49d2-00f9-d7c3d35fd4be" data-wf-native-id-path="6555f55c-2b72-49d2-00f9-d7c3d35fd4be" href="https://github.com/langchain-ai/agent-protocol" target="_blank">Agent Protocol</a>, a framework-agnostic API specification for managing remote agents. It defines standard endpoints for creating threads, launching runs, polling status, sending updates, and managing long-term memory. Everything the supervisor needs to manage async work through a consistent interface.</p><p>The key benefit is deployment flexibility. You aren't locked into any single hosting platform. Run your async subagents on <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="6555f55c-2b72-49d2-00f9-d7c3d35fd4c3" data-wf-native-id-path="6555f55c-2b72-49d2-00f9-d7c3d35fd4c3" href="https://docs.langchain.com/langsmith" target="_blank">LangSmith deployments</a> for a managed experience, or host them yourself on your own infrastructure. The supervisor doesn't care where the subagent lives. It sends a task, gets a task ID, and manages the lifecycle through the same standard interface either way.</p><p>To learn more about Agent Protocol, see the <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="6555f55c-2b72-49d2-00f9-d7c3d35fd4c8" data-wf-native-id-path="6555f55c-2b72-49d2-00f9-d7c3d35fd4c8" href="https://github.com/langchain-ai/agent-protocol" target="_blank">specification</a> and <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="6555f55c-2b72-49d2-00f9-d7c3d35fd4cb" data-wf-native-id-path="6555f55c-2b72-49d2-00f9-d7c3d35fd4cb" href="https://langchain-ai.github.io/agent-protocol/api.html" target="_blank">API reference</a>.</p><h2><strong>How to use async subagents in Deep Agents</strong></h2><p><a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="6555f55c-2b72-49d2-00f9-d7c3d35fd4d2" data-wf-native-id-path="6555f55c-2b72-49d2-00f9-d7c3d35fd4d2" href="https://docs.langchain.com/oss/python/deepagents" target="_blank">Deep Agents</a> is our general purpose agent harness that <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="6555f55c-2b72-49d2-00f9-d7c3d35fd4d5" data-wf-native-id-path="6555f55c-2b72-49d2-00f9-d7c3d35fd4d5" href="https://blog.langchain.com/" target="_blank">we talk a lot about</a>. Adding async subagents to DeepAgents is as simple as swapping an async subagent spec into the <code>subagents</code> list — you can mix and match them freely with inline subagents.</p><h3><strong>With LangSmith Deployment</strong></h3><p>Define your agents and register them in <code>langgraph.json</code>. Because the researcher is a separate agent, the supervisor gets the async management tools automatically:</p><pre class="w-code-block" contenteditable="false" style="display:block;overflow-x:auto;background:#2b2b2b;color:#f8f8f2;padding:0.5em"><code class="language-typescript" style="white-space:pre-wrap"><span><span style="color:#d4d0ab">// agents.ts</span><span>
+</span></span><span><span></span><span style="color:#dcc6e0">import</span><span> { createAgent } </span><span style="color:#dcc6e0">from</span><span> </span><span style="color:#abe338">"langchain"</span><span>;
+</span></span><span><span></span><span style="color:#dcc6e0">import</span><span> { createDeepAgent } </span><span style="color:#dcc6e0">from</span><span> </span><span style="color:#abe338">"deepagents"</span><span>;
+</span></span><span>
+</span><span><span></span><span style="color:#dcc6e0">export</span><span> </span><span style="color:#dcc6e0">const</span><span> researcher = createAgent({
+</span></span><span><span>  </span><span class="hljs-attr">model</span><span>: </span><span style="color:#abe338">"anthropic:claude-sonnet-4-6"</span><span>,
+</span></span><span><span>  </span><span class="hljs-attr">instructions</span><span>: </span><span style="color:#abe338">"Perform deep research on the given topic."</span><span>,
+</span></span><span><span>  </span><span class="hljs-attr">tools</span><span>: [searchWeb, readUrl],
+</span></span><span>});
+</span><span>
+</span><span><span></span><span style="color:#dcc6e0">export</span><span> </span><span style="color:#dcc6e0">const</span><span> agent = createDeepAgent({
+</span></span><span><span>  </span><span class="hljs-attr">model</span><span>: </span><span style="color:#abe338">"anthropic:claude-opus-4-6"</span><span>,
+</span></span><span><span>  </span><span class="hljs-attr">subagents</span><span>: [{
+</span></span><span><span>    </span><span class="hljs-attr">name</span><span>: </span><span style="color:#abe338">"researcher"</span><span>,
+</span></span><span><span>    </span><span class="hljs-attr">description</span><span>: </span><span style="color:#abe338">"Performs deep research on a topic."</span><span>,
+</span></span><span><span>    </span><span class="hljs-attr">graphId</span><span>: </span><span style="color:#abe338">"researcher"</span><span>,
+</span></span><span>  }],
+</span><span>});</span></code></pre><pre class="w-code-block" contenteditable="false" style="display:block;overflow-x:auto;background:#2b2b2b;color:#f8f8f2;padding:0.5em"><code class="language-json" style="white-space:pre-wrap"><span><span style="color:#d4d0ab">// langgraph.json</span><span>
+</span></span><span>{
+</span><span><span>  </span><span class="hljs-attr">"dependencies"</span><span>: [</span><span style="color:#abe338">"."</span><span>],
+</span></span><span><span>  </span><span class="hljs-attr">"graphs"</span><span>: {
+</span></span><span><span>    </span><span class="hljs-attr">"researcher"</span><span>: </span><span style="color:#abe338">"./agents.ts:researcher"</span><span>,
+</span></span><span><span>    </span><span class="hljs-attr">"agent"</span><span>: </span><span style="color:#abe338">"./agents.ts:agent"</span><span>
+</span></span><span>  }
+</span><span>}</span></code></pre><p>The subagent runs in its own process with its own state and the supervisor just delegates and checks back.</p><h2>Self-hosted</h2><p>If you want full control over where your subagents run, you can host them yourself. The subagent just needs to implement the Agent Protocol endpoints and the supervisor connects to it via a URL instead of a graph ID.</p><pre class="w-code-block" contenteditable="false" style="display:block;overflow-x:auto;background:#2b2b2b;color:#f8f8f2;padding:0.5em"><code class="language-typescript" style="white-space:pre-wrap"><span><span style="color:#dcc6e0">export</span><span> </span><span style="color:#dcc6e0">const</span><span> agent = createDeepAgent({
+</span></span><span><span>  </span><span class="hljs-attr">model</span><span>: </span><span style="color:#abe338">"anthropic:claude-opus-4-6"</span><span>,
+</span></span><span><span>  </span><span class="hljs-attr">subagents</span><span>: [{
+</span></span><span><span>    </span><span class="hljs-attr">name</span><span>: </span><span style="color:#abe338">"researcher"</span><span>,
+</span></span><span><span>    </span><span class="hljs-attr">description</span><span>: </span><span style="color:#abe338">"Performs deep research on a topic."</span><span>,
+</span></span><span><span>    </span><span class="hljs-attr">graphId</span><span>: </span><span style="color:#abe338">"researcher"</span><span>,
+</span></span><span><span>    </span><span class="hljs-attr">url</span><span>: </span><span style="color:#abe338">"http://localhost:2024"</span><span>,  </span><span style="color:#d4d0ab">// points to your self-hosted server</span><span>
+</span></span><span>  }],
+</span><span>});</span></code></pre><p>The self-hosted server implements the Agent Protocol endpoints (creating threads, launching runs, polling status, cancelling tasks) and can run anywhere — a Docker container, a VM, your own Kubernetes cluster. We have a <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="f65e5c1c-69c3-44c8-af12-52f4796f5af5" data-wf-native-id-path="f65e5c1c-69c3-44c8-af12-52f4796f5af5" href="https://github.com/langchain-ai/deepagentsjs/tree/main/examples/async-subagent-server" target="_blank">complete self-hosted example</a> that includes a Hono server, Postgres-backed state, and Docker Compose setup you can use as a starting point.</p><h2>Learn more</h2><p>For a complete walkthrough — including deployment configuration, tracing, and troubleshooting — see the <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="f65e5c1c-69c3-44c8-af12-52f4796f5afd" data-wf-native-id-path="f65e5c1c-69c3-44c8-af12-52f4796f5afd" href="https://docs.langchain.com/oss/javascript/deepagents/async-subagents" target="_blank">async subagents documentation</a>.</p></div>
+</body>
+</html>

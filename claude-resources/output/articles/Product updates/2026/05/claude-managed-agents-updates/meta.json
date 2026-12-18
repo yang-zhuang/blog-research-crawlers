@@ -1,0 +1,10 @@
+{
+  "slug": "claude-managed-agents-updates",
+  "url": "https://claude.com/resources/articles/claude-managed-agents-updates",
+  "title": "New in Claude Managed Agents: self-hosted sandboxes and MCP tunnels",
+  "date": "2026-05-19",
+  "category": "Product updates",
+  "product": "Claude Platform",
+  "author": "",
+  "description": "Claude Managed Agents can now operate in a sandbox you control and connect to your private Model Context Protocol (MCP) servers"
+}

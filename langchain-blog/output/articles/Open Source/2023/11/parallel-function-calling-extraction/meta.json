@@ -1,0 +1,15 @@
+{
+  "slug": "parallel-function-calling-extraction",
+  "url": "https://www.langchain.com/blog/parallel-function-calling-extraction",
+  "title": "Parallel Function Calling for Structured Data Extraction",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "November 9, 2023",
+  "categories": [
+    "LangSmith",
+    "Observability & Evals",
+    "Open Source"
+  ],
+  "read_time_min": "4"
+}

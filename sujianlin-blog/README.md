@@ -45,16 +45,17 @@ C:/Users/123/.workbuddy/binaries/python/envs/default/Scripts/python.exe G:/Code/
 - 首次全量正文：1341 篇 × (请求 + 0.4s 延时)，约 30-40 分钟。
 - 增量日常跑：列表翻页 + 新增几篇，约 5 分钟。
 
-## 输出结构（按分类分目录，不平铺）
+## 输出结构（按分类/年/月分层，不平铺）
 
 ```
 output/
-  index.json                        # 全量元数据索引：slug/url/title/date/primary_category/categories
-  articles/README.md                # 分类说明表（信息时代 = AI/NLP 主阵地等，一眼可查）
-  articles/<中文分类>/<文章ID>/meta.json    # slug/url/title/date/primary_category/categories
-  articles/<中文分类>/<文章ID>/content.html # 自包含完整 HTML 文档（内嵌基础 CSS）
+  index.json                                            # 全量元数据索引：slug/url/title/date/primary_category/categories
+  articles/README.md                                    # 分类说明表（信息时代 = AI/NLP 主阵地等，一眼可查）
+  articles/<中文分类>/<年>/<月>/<文章ID>/meta.json      # slug/url/title/date/primary_category/categories
+  articles/<中文分类>/<年>/<月>/<文章ID>/content.html   # 自包含完整 HTML 文档（内嵌基础 CSS）
 ```
 
+- 在原有 10 个一级分类下插入 `年/月` 两级；多分类文章（实测 106 篇）在每个命中分类目录下各存一份完整副本；无日期进 `_无日期/`。同一篇只请求一次网络。
 - 文章 ID 即站点 `/archives/<ID>` 的数字。
 - "生活/情感" 分类目录名写作 `生活情感`（斜杠不能做目录名）。
 - 解析正文：`content.html` 的 `<body>` 里是原样保留的 `div.PostContent`，

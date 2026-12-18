@@ -1,0 +1,10 @@
+{
+  "slug": "claude-platform-compliance-api",
+  "url": "https://claude.com/resources/articles/claude-platform-compliance-api",
+  "title": "Audit Claude Platform activity with the Compliance API",
+  "date": "2026-03-30",
+  "category": "Product updates",
+  "product": "Claude Platform",
+  "author": "",
+  "description": "The Compliance API gives admins programmatic access to audit logs across their Claude Platform organization."
+}

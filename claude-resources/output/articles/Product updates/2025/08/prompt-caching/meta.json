@@ -1,0 +1,10 @@
+{
+  "slug": "prompt-caching",
+  "url": "https://claude.com/resources/articles/prompt-caching",
+  "title": "Prompt caching with Claude",
+  "date": "2025-08-14",
+  "category": "Product updates",
+  "product": "Claude Platform",
+  "author": "",
+  "description": "Claude caches frequently used context between API calls, reducing costs and latency for long prompts. Update : Prompt caching is Generally Available on the Anthropic API. Prompt caching is also available in preview in Amazon Bedrock and on Google Cloud’s Vertex AI."
+}

@@ -36,16 +36,16 @@ C:/Python314/python.exe G:/Code/blog-research-crawlers/felixrieseberg-blog/crawl
 
 依赖：`requests + beautifulsoup4`（`C:/Python314` 已装好）。
 
-## 输出结构（与 langchain-blog 等同一约定）
+## 输出结构（按年/月分层，不平铺）
 
 ```
 output/
-  index.json                        # 全量元数据索引（按日期倒序）
-  articles/<slug>/meta.json         # slug/url/title/date/read_time_min/tags
-  articles/<slug>/content.html      # 自包含完整 HTML 文档（内嵌基础 CSS，图片为绝对地址）
+  index.json                                # 全量元数据索引（按日期倒序）
+  articles/<年>/<月>/<slug>/meta.json       # slug/url/title/date/read_time_min/tags
+  articles/<年>/<月>/<slug>/content.html    # 自包含完整 HTML 文档（内嵌基础 CSS，图片为绝对地址）
 ```
 
-- 文章无分类体系（仅松散 tag），故文章直接平铺在 `articles/` 下，不做分类目录。
+- 文章无分类体系（仅松散 tag），故按 `年/月` 分层，不建分类目录；45 个 tag 建目录会碎，tag 仍留在 meta 里。无日期进 `_无日期/`。
 - `content.html` 是完整 HTML 文档：`<body>` 内保留 `div.gh-content` 原始片段结构，
   可直接用 BeautifulSoup 解析；双击本地可读。
 - 图片统一绝对地址（站内图在 `storage.ghost.io` CDN）。

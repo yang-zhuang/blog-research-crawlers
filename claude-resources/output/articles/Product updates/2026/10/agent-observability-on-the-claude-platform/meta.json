@@ -1,0 +1,10 @@
+{
+  "slug": "agent-observability-on-the-claude-platform",
+  "url": "https://claude.com/resources/articles/agent-observability-on-the-claude-platform",
+  "title": "Agent observability on the Claude Platform",
+  "date": "2026-10-14",
+  "category": "Product updates",
+  "product": "",
+  "author": "",
+  "description": "Announcing OpenTelemetry traces from Claude Managed Agents, the Messages API, and Claude SDKs on the Claude Platform."
+}

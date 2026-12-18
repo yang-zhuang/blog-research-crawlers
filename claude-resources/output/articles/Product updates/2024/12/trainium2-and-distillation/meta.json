@@ -1,0 +1,10 @@
+{
+  "slug": "trainium2-and-distillation",
+  "url": "https://claude.com/resources/articles/trainium2-and-distillation",
+  "title": "Claude 3.5 Haiku on AWS Trainium2 and model distillation in Amazon Bedrock",
+  "date": "2024-12-03",
+  "category": "Product updates",
+  "product": "Claude Enterprise",
+  "author": "",
+  "description": "We're bringing faster inference to Claude 3.5 Haiku through AWS Trainium2 optimization and enabling model distillation in Amazon Bedrock to help you achieve frontier-level performance at lower costs."
+}

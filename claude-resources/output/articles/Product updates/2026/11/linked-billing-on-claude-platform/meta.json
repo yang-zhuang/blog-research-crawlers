@@ -1,0 +1,10 @@
+{
+  "slug": "linked-billing-on-claude-platform",
+  "url": "https://claude.com/resources/articles/linked-billing-on-claude-platform",
+  "title": "Linked billing on the Claude Platform",
+  "date": "2026-11-17",
+  "category": "Product updates",
+  "product": "Claude Platform",
+  "author": "",
+  "description": "Linked billing is now in beta on the Claude Platform. Third-party platforms can let customers pay for Claude API usage without sharing an API key."
+}

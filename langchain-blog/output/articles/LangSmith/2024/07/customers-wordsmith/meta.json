@@ -1,0 +1,15 @@
+{
+  "slug": "customers-wordsmith",
+  "url": "https://www.langchain.com/blog/customers-wordsmith",
+  "title": "LangSmith for the full product lifecycle: How Wordsmith quickly builds, debugs, and evaluates LLM performance in production",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "July 8, 2024",
+  "categories": [
+    "Case Studies",
+    "LangSmith",
+    "Observability & Evals"
+  ],
+  "read_time_min": "5"
+}

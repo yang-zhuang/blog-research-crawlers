@@ -1,0 +1,10 @@
+{
+  "slug": "claude-on-google-cloud-fedramp-high",
+  "url": "https://claude.com/resources/articles/claude-on-google-cloud-fedramp-high",
+  "title": "Claude on Google Cloud’s Vertex AI: FedRAMP High and IL2 Authorized",
+  "date": "2025-04-02",
+  "category": "Product updates",
+  "product": "Claude Platform",
+  "author": "",
+  "description": "Claude is now authorized for FedRAMP High and IL2 workloads on Google Cloud's Vertex AI, enabling federal agencies and defense organizations to use our models while meeting strict compliance requirements."
+}

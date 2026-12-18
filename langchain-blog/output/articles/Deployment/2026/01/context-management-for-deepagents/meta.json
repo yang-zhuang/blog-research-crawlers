@@ -1,0 +1,14 @@
+{
+  "slug": "context-management-for-deepagents",
+  "url": "https://www.langchain.com/blog/context-management-for-deepagents",
+  "title": "Context Management for Deep Agents",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "January 28, 2026",
+  "categories": [
+    "Deep Agents",
+    "Deployment"
+  ],
+  "read_time_min": "6"
+}

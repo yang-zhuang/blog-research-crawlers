@@ -1,0 +1,15 @@
+{
+  "slug": "debugging-deep-agents-with-langsmith",
+  "url": "https://www.langchain.com/blog/debugging-deep-agents-with-langsmith",
+  "title": "Debugging Deep Agents with LangSmith",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "December 10, 2025",
+  "categories": [
+    "Deep Agents",
+    "LangSmith",
+    "Observability & Evals"
+  ],
+  "read_time_min": "6"
+}

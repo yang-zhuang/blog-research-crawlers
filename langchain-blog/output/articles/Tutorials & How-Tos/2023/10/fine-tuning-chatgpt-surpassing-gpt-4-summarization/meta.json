@@ -1,0 +1,14 @@
+{
+  "slug": "fine-tuning-chatgpt-surpassing-gpt-4-summarization",
+  "url": "https://www.langchain.com/blog/fine-tuning-chatgpt-surpassing-gpt-4-summarization",
+  "title": "Fine-tuning ChatGPT: Surpassing GPT-4 Summarization Performance–A 63% Cost Reduction and 11x Speed Enhancement using Synthetic Data and LangSmith",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "October 10, 2023",
+  "categories": [
+    "Tutorials & How-Tos",
+    "LangSmith"
+  ],
+  "read_time_min": "5"
+}

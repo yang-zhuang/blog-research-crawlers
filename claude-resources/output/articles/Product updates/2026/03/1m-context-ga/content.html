@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>1M context is now generally available for Opus 4.6 and Sonnet 4.6</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.7 -apple-system, "Segoe UI", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+</style>
+</head>
+<body>
+<div class="text-rich-text text-rich-text--article w-richtext"><p class="">Claude Opus 4.6 and Sonnet 4.6 now include the full 1M context window at standard pricing on the Claude Platform. Standard pricing applies across the full window — $5/$25 per million tokens for Opus 4.6 and $3/$15 for Sonnet 4.6. There's no multiplier: a 900K-token request is billed at the same per-token rate as a 9K one.</p><p class=""><strong>What's new with general availability:</strong></p><ul><li><strong>One price, full context window.</strong> No long-context premium.</li><li><strong>Full rate limits at every context length.</strong> Your standard account throughput applies across the entire window.</li><li><strong>6x more media per request</strong>. Up to 600 images or PDF pages, up from 100. Available today on Claude Platform natively, Microsoft Foundry, and Google Cloud’s Vertex AI.</li><li>​​<strong>No beta header required.</strong> Requests over 200K tokens work automatically. If you're already sending the beta header, it's ignored so no code changes are required.</li></ul><p class=""><strong>1M context is now included in Claude Code for Max, Ultra, Team, and Enterprise users with Opus 4.6.</strong> Opus 4.6 sessions can use the full 1M context window automatically, meaning fewer compactions and more of the conversation kept intact. 1M context previously required extra usage.</p><h3><strong>Long context that holds up</strong></h3><p class="">A million tokens of context only matters if the model can recall the right details and reason across them. Opus 4.6 scores 78.3% on MRCR v2, the highest among frontier models at that context length.</p><figure style="--media-natural-width:1920px"><img alt="" class="Media-module-scss-module__7ZZCyW__image" decoding="async" height="1080" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://assets.claude.com/20962572d16ec5031b2100795c58a3974ab7a304.png" style='background-image:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAALCAYAAAB/Ca1DAAAACXBIWXMAAAsSAAALEgHS3X78AAABkUlEQVQokW2S647qMAyEef/HhEVCCE5p0/iWpHM0bru7P7aSiUnSr2OPL/jjGWNARPB8PnG73XC9XnH7+sL9fsfj8UApBb13bNuWdxnM+VxOwLm5bQOjN7gbyrLg/X7j9XrlOk3/EhYR6LxjCpEVqhUtPN+/8Ke1dlzqeaC1wLTCVCBSoUe4SZ7zgy0MtXwwT2+syyfh2xi4EGJmGcx5sMwflDKj1pIKThUEugvCBW4VVmfUZYLJmopBhe6eZajqrrBF9i+VqUKoUgVqAjOFmsJcYcFVIFoRWe7Ye8iX5nlOCIEMlk8wW+ERMN8rYOxAg4fD3KFuiNZ+TPkNPI0Zo2d+KvYDQCWZE+4GFcG6rrk3xgFkydz8AQ5sPbCNlmvvngb0xvAM/g9XuK6QlYZIGpJAQgilUq4tFKEFzSt6KNphQFjN/HeErXApaRKr+p7D02lC6abUkl+N7J1iLQtKWfbRoTKaQ6NoXuV4afY755DAc+K5mTPZGvrRx4iGpRRM04Raa/aUvSSQbSKUleXYYMN/bHxbe5eFR5gAAAAASUVORK5CYII=");background-size:cover;background-position:center;background-repeat:no-repeat' width="1920"/><figcaption>Claude Opus 4.6 and Sonnet 4.6 maintain accuracy across the full 1M window. Long context retrieval has improved with each model generation.</figcaption></figure><p class="">That means you can load an entire codebase, thousands of pages of contracts, or the full trace of a long-running agent — tool calls, observations, intermediate reasoning — and use it directly. The engineering work, lossy summarization, and context clearing that long-context work previously required are no longer needed. The full conversation stays intact.</p></div>
+</body>
+</html>

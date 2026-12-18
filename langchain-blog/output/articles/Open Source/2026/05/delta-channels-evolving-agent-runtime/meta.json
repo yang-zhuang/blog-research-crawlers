@@ -1,0 +1,15 @@
+{
+  "slug": "delta-channels-evolving-agent-runtime",
+  "url": "https://www.langchain.com/blog/delta-channels-evolving-agent-runtime",
+  "title": "Delta Channels: Evolving our Runtime for Long-Running Agents",
+  "authors": [
+    "Sydney Runkle"
+  ],
+  "date": "May 12, 2026",
+  "categories": [
+    "Deep Agents",
+    "LangGraph",
+    "Open Source"
+  ],
+  "read_time_min": "7"
+}

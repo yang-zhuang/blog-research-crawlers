@@ -1,0 +1,10 @@
+{
+  "slug": "prompt-improver",
+  "url": "https://claude.com/resources/articles/prompt-improver",
+  "title": "Improve your prompts in the developer console",
+  "date": "2024-10-14",
+  "category": "Product updates",
+  "product": "Claude Platform",
+  "author": "",
+  "description": "Claude can now automatically refine prompts in the developer console using techniques like chain-of-thought reasoning and example enrichment. ‍ Today, we're introducing the ability to improve prompts and manage examples directly in the Anthropic Console ."
+}

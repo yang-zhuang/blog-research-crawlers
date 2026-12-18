@@ -1,0 +1,10 @@
+{
+  "slug": "beyond-permission-prompts-making-claude-code-more-secure-and-autonomous",
+  "url": "https://claude.com/resources/articles/beyond-permission-prompts-making-claude-code-more-secure-and-autonomous",
+  "title": "Beyond permission prompts: making Claude Code more secure and autonomous",
+  "date": "2025-10-08",
+  "category": "Product updates",
+  "product": "Claude Code",
+  "author": "",
+  "description": "In Claude Code, Claude writes, tests, and debugs code alongside you, navigating your codebase, editing multiple files, and running commands to verify its work."
+}

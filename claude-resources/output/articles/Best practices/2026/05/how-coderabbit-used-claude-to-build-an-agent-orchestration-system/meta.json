@@ -1,0 +1,10 @@
+{
+  "slug": "how-coderabbit-used-claude-to-build-an-agent-orchestration-system",
+  "url": "https://claude.com/resources/articles/how-coderabbit-used-claude-to-build-an-agent-orchestration-system",
+  "title": "How CodeRabbit used Claude to build an agent orchestration system",
+  "date": "2026-05-27",
+  "category": "Best practices",
+  "product": "Claude Code",
+  "author": "",
+  "description": "CodeRabbit built a layer on Claude that sits between a coding request and a coding agent, producing a structured coding plan the team can review before any code gets generated."
+}

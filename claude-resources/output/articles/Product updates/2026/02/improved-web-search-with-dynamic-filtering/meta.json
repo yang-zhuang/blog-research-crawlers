@@ -1,0 +1,10 @@
+{
+  "slug": "improved-web-search-with-dynamic-filtering",
+  "url": "https://claude.com/resources/articles/improved-web-search-with-dynamic-filtering",
+  "title": "Increase web search accuracy and efficiency with dynamic filtering",
+  "date": "2026-02-17",
+  "category": "Product updates",
+  "product": "Claude Platform",
+  "author": "",
+  "description": "Claude's web search and web fetch tools now use code execution to dynamically filter results before they reach the context window. Benchmarks show accuracy gains averaging 11% while using 24% fewer input tokens. Available now on the API."
+}

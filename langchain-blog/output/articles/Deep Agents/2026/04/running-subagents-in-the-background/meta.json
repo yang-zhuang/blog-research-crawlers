@@ -1,0 +1,16 @@
+{
+  "slug": "running-subagents-in-the-background",
+  "url": "https://www.langchain.com/blog/running-subagents-in-the-background",
+  "title": "Running Subagents in the Background",
+  "authors": [
+    "Hunter Lovell",
+    "Colin Francis"
+  ],
+  "date": "April 16, 2026",
+  "categories": [
+    "Agent Architecture",
+    "Deep Agents",
+    "Open Source"
+  ],
+  "read_time_min": "4"
+}

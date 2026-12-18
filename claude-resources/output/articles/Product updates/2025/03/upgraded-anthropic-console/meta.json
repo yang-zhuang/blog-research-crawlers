@@ -1,0 +1,10 @@
+{
+  "slug": "upgraded-anthropic-console",
+  "url": "https://claude.com/resources/articles/upgraded-anthropic-console",
+  "title": "Get to production faster with the upgraded Anthropic Console",
+  "date": "2025-03-06",
+  "category": "Product updates",
+  "product": "",
+  "author": "",
+  "description": "We've redesigned the Anthropic Console to serve as one place to build, test, and iterate on your AI deployment with Claude and your teammates. Developers can now share prompts to collaborate with teammates directly in the Anthropic Console . We've also added support for our latest model, Claude 3."
+}

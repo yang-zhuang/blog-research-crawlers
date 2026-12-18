@@ -1,0 +1,15 @@
+{
+  "slug": "interpreter-skills",
+  "url": "https://www.langchain.com/blog/interpreter-skills",
+  "title": "Building workflows for agents with Skills and Interpreters",
+  "authors": [
+    "Hunter Lovell"
+  ],
+  "date": "May 29, 2026",
+  "categories": [
+    "Agent Architecture",
+    "Deep Agents",
+    "Open Source"
+  ],
+  "read_time_min": "13"
+}

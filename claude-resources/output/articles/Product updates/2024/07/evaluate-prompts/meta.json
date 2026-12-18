@@ -1,0 +1,10 @@
+{
+  "slug": "evaluate-prompts",
+  "url": "https://claude.com/resources/articles/evaluate-prompts",
+  "title": "Evaluate prompts in the developer console",
+  "date": "2024-07-09",
+  "category": "Product updates",
+  "product": "Claude Platform",
+  "author": "",
+  "description": "Generate, test, and evaluate prompts directly in the Anthropic Console with automatic test case generation and side-by-side output comparison. When building AI-powered applications, prompt quality significantly impacts results."
+}

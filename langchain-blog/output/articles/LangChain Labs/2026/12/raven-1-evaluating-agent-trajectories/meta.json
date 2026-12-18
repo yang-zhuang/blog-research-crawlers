@@ -1,0 +1,15 @@
+{
+  "slug": "raven-1-evaluating-agent-trajectories",
+  "url": "https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories",
+  "title": "raven-1: a model for evaluating agent trajectories",
+  "authors": [
+    "Ankush Gola",
+    "Eugene Yurtsev",
+    "Nick Hollon"
+  ],
+  "date": "2026-12-16",
+  "categories": [
+    "LangChain Labs"
+  ],
+  "read_time_min": "6"
+}

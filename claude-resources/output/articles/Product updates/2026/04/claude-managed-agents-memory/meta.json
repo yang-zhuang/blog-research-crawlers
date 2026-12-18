@@ -1,0 +1,10 @@
+{
+  "slug": "claude-managed-agents-memory",
+  "url": "https://claude.com/resources/articles/claude-managed-agents-memory",
+  "title": "Built-in memory for Claude Managed Agents",
+  "date": "2026-04-23",
+  "category": "Product updates",
+  "product": "Claude Platform",
+  "author": "",
+  "description": "Memory for Claude Managed Agents is a built-in memory layer that lets agents learn across sessions, improve over time, and share what they've learned."
+}

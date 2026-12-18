@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Prompt Caching with Deep Agents</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.7 -apple-system, "Segoe UI", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+</style>
+</head>
+<body>
+<div class="text-rich-text-v2-blog-post google-next w-richtext" fs-toc-element="contents" fs-toc-offsettop="8rem"><p>A powerful lever in running agents cost-efficiently at scale is <strong>Prompt Caching</strong>, a feature offered by model providers that can <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="22b5978a-6789-e095-f763-d78aace3f25a" data-wf-native-id-path="22b5978a-6789-e095-f763-d78aace3f25a" href="https://arxiv.org/html/2601.06007v2">reduce the token cost of inference by 41-80%</a>. As <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="22b5978a-6789-e095-f763-d78aace3f25d" data-wf-native-id-path="22b5978a-6789-e095-f763-d78aace3f25d" href="https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus">Manus AI puts it</a> -</p><div class="w-embed"><style>
+.callout-link { color: #1a1917; text-decoration: underline; }
+.callout-link:hover { text-decoration: none; }
+</style>
+<div style="display: flex; align-items: center; gap: 10px; padding: 1.125rem; background: #dce9f5; border-radius: 4px; color: #1a1917;">
+<span>💡</span>
+<span><i>"If I had to choose just one metric, I'd argue that the KV-cache hit rate is the single most important metric for a production-stage AI agent."</i></span>
+</div></div><p>However, model providers support varied strategies for controlling caching, making provider-agnostic caching a trickier solve.</p><p><a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="22b5978a-6789-e095-f763-d78aace3f26c" data-wf-native-id-path="22b5978a-6789-e095-f763-d78aace3f26c" href="https://docs.langchain.com/oss/javascript/deepagents/overview">Deep Agents</a> is our general purpose, model-agnostic agent harness which supports prompt caching features across all major providers. We’re going to dig into how <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="22b5978a-6789-e095-f763-d78aace3f26f" data-wf-native-id-path="22b5978a-6789-e095-f763-d78aace3f26f" href="https://docs.langchain.com/oss/javascript/deepagents/overview">Deep Agents</a> uses prompt caching to cut API costs, but first let’s look at how prompt caching reduces token costs in a chat model conversation.</p><h2>TL;DR: prompt caching</h2><figure class="w-richtext-align-center w-richtext-figure-type-image"><div><img alt="" loading="lazy" src="https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a3ec034acbc7e9f0e6f1d1a_token_cost%20(1).svg"/></div></figure><p>The token cost of a chat model conversation grows quickly. For each new message, the model must reprocess every prior token in the conversation, including the:</p><ul role="list"><li>System prompt</li><li>Tool descriptions</li><li>Loaded skills</li><li>Message history</li><li>New message</li></ul><p>When we opt into prompt caching, the provider stores a snapshot of the model’s state after processing a prompt:</p><figure class="w-richtext-align-center w-richtext-figure-type-image"><div><img alt="" loading="lazy" src="https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a3ec0433aeadf781f763c17_token_cost_caching%20(3).svg"/></div></figure><p>On the next request, the model picks up from that snapshot and only processes new text.</p><p>However, loading a new skill or tool can modify our prompt <em>earlier</em> in the conversation, potentially causing a cache bust. Some model providers enable us to add explicit cache breakpoints earlier in the prompt, resulting in a cache hit on a subset of the prompt rather than a full cache bust. However, not all model providers support explicit cache breakpoints:</p><div class="w-embed"><div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Anthropic</th>
+<th>OpenAI</th>
+<th>Gemini</th>
+<th>AWS Bedrock</th>
+<th>Fireworks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Explicit Breakpoints</td>
+<td>✅</td>
+<td>❌</td>
+<td>✅</td>
+<td>Per-provider</td>
+<td>❌</td>
+</tr>
+</tbody>
+</table>
+</div></div><p>Explicit caching is also just one prompt caching feature with varied support among providers:</p><div class="w-embed"><div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Anthropic</th>
+<th>OpenAI</th>
+<th>Gemini</th>
+<th>AWS Bedrock</th>
+<th>Fireworks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Explicit Breakpoints</td>
+<td>✅</td>
+<td>❌</td>
+<td>✅</td>
+<td>Per-provider</td>
+<td>❌</td>
+</tr>
+<tr>
+<td>Configurable TTL</td>
+<td>✅</td>
+<td>Per-model</td>
+<td>✅</td>
+<td>Per-provider</td>
+<td>❌</td>
+</tr>
+<tr>
+<td>Cache Prewarm</td>
+<td>✅</td>
+<td>❌</td>
+<td>❌</td>
+<td>Anthropic</td>
+<td>❌</td>
+</tr>
+<tr>
+<td>Routing Key</td>
+<td>❌</td>
+<td>✅</td>
+<td>❌</td>
+<td>OpenAI</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+</div></div><p><em>The prompt caching feature support landscape changes quickly. Be sure to check model provider docs for reference on feature support.</em></p><p>Between differing prompt caching implementations and feature support among providers, it can be a challenge to achieve maximal cost savings across providers.</p><h2>How we’re solving this in Deep Agents</h2><p>The <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="22b5978a-6789-e095-f763-d78aace3f2bc" data-wf-native-id-path="22b5978a-6789-e095-f763-d78aace3f2bc" href="https://docs.langchain.com/oss/javascript/deepagents/overview">Deep Agents</a> harness makes a best-effort attempt at utilizing prompt caching features by automatically:</p><ol role="list"><li>Setting explicit cache breakpoints when supported</li><li>Opting in to provider-side implicit caching when explicit breakpoints aren’t supported</li><li>Structuring your prompt to maximize cache reads</li></ol><p>These strategies are supported for <strong>all major providers</strong>, so you’re able to switch provider at any time and still reap maximal token savings. To take advantage of provider-specific features, the harness detects the current model provider and delegates caching to <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="22b5978a-6789-e095-f763-d78aace3f2cb" data-wf-native-id-path="22b5978a-6789-e095-f763-d78aace3f2cb" href="https://docs.langchain.com/oss/javascript/langchain/middleware/built-in#provider-specific-middleware">provider-specific middleware</a>. You can also use the middleware in your own <code>createAgent()</code> to opt in to prompt caching savings:</p><pre class="w-code-block" contenteditable="false" style="display:block;overflow-x:auto;background:#2b2b2b;color:#f8f8f2;padding:0.5em"><code class="language-typescript" style="white-space:pre-wrap"><span><span style="color:#d4d0ab">// In Deep Agents you get prompt caching for free!</span><span>
+</span></span><span><span></span><span style="color:#dcc6e0">const</span><span> agent = createDeepAgent({ </span><span class="hljs-attr">model</span><span>: </span><span style="color:#abe338">'gpt-5.5'</span><span> });
+</span></span><span>
+</span><span><span></span><span style="color:#d4d0ab">// In LangChain, opt in via our middleware:</span><span>
+</span></span><span><span></span><span style="color:#dcc6e0">const</span><span> agent = createAgent({
+</span></span><span><span>  </span><span class="hljs-attr">model</span><span>: </span><span style="color:#abe338">'claude-haiku-4-5-20251001'</span><span>,
+</span></span><span><span>  </span><span class="hljs-attr">middleware</span><span>: [anthropicPromptCachingMiddleware()],
+</span></span><span>});</span></code></pre><p><code>‍</code>The Deep Agents harness also structures your prompt and explicit cache points to minimize cache degradation. Optimally the static prefix (your tool descriptions, skills, system prompt) in a model invocation remains static. It <em>can</em> however change when doing things like updating a memory or compacting a conversation, leading to a cache bust. Deep Agents minimizes the blast radius by structuring your prompt and explicit cache points such that if e.g. a memory is updated, you still get a cache read on a subset of your prompt.</p><h2>The real savings of prompt caching</h2><p>Feature tables tell us what's possible. To see what prompt caching actually saves, we ran the Deep Agents <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="22b5978a-6789-e095-f763-d78aace3f2ee" data-wf-native-id-path="22b5978a-6789-e095-f763-d78aace3f2ee" href="https://www.langchain.com/blog/how-we-build-evals-for-deep-agents">eval suite</a> across a mid-tier model from each of three providers: <code>claude-haiku-4-5</code>, <code>gpt-5.4-mini</code>, and <code>gemini-3.5-flash</code>. The result is the chart below. On real agent trajectories, prompt caching cut token cost by 49–80%.</p><figure class="w-richtext-align-center w-richtext-figure-type-image"><div><img alt="" loading="lazy" src="https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a3e6b82a73774ab2002bbe2_prompt_caching_chart.png"/></div></figure><ul role="list"><li><code>claude-haiku-4-5</code>: <strong>-77%</strong>. Using Anthropic's explicit breakpoints, we can keep a large portion of the prompt cached. This significantly reduced the token cost of each request.</li><li><code>gpt-5.4-mini</code>: <strong>-80%</strong>. OpenAI's automatic longest-prefix caching gives us a sizable 80%  cost reduction</li><li><code>gemini-3.5-flash</code>: <strong>-49%</strong>. Gemini's implicit caching makes <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="22b5978a-6789-e095-f763-d78aace3f312" data-wf-native-id-path="22b5978a-6789-e095-f763-d78aace3f312" href="https://ai.google.dev/gemini-api/docs/generate-content/caching">no explicit savings guarantee</a>, but we still see considerable savings</li></ul><p>It's also worth noting that caching pays off more the longer a conversation runs: the cached prefix is reused across every turn, so the long-horizon tasks are the ones that benefit most.</p><h2>Observability with LangSmith</h2><p>Cost savings from prompt caching are only as good as your ability to measure them. <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="22b5978a-6789-e095-f763-d78aace3f31b" data-wf-native-id-path="22b5978a-6789-e095-f763-d78aace3f31b" href="https://docs.langchain.com/langsmith/observability">LangSmith</a> offers visibility into API cost, cache reads, and token usage at a per-invocation and per-trajectory level:</p><figure class="w-richtext-align-center w-richtext-figure-type-image"><div><img alt="" loading="lazy" src="https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a3e6ba9f2a12c13c782219e_Screenshot_2026-06-25_blurred%20(2).png"/></div></figure><p>For each invocation you get time-to-first-token, total input tokens, cache-read tokens, and total output tokens rolled up to a per-trajectory aggregate. Because cache reads are itemized separately, you can see exactly how much of each prompt was served from cache rather than reprocessed.</p><p>This is also how we produced the numbers in this post:</p><ol role="list"><li>Run the Deep Agents eval suite against each agent configuration</li><li>Inspect trace data in the <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="78058c60-1b7b-29fa-c1fe-45b3e72a4aa8" data-wf-native-id-path="78058c60-1b7b-29fa-c1fe-45b3e72a4aa8" href="https://www.langchain.com/langsmith/observability">LangSmith dashboard</a> to verify run results</li><li>Pull the run data via the <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="749b82a1-c563-1f0b-c906-988958cfaa63" data-wf-native-id-path="749b82a1-c563-1f0b-c906-988958cfaa63" href="https://reference.langchain.com/python/langsmith">LangSmith Client SDK</a></li><li>Compute per-provider cost deltas by dropping the data into a Jupyter notebook (or have an agent use <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="749b82a1-c563-1f0b-c906-988958cfaa67" data-wf-native-id-path="749b82a1-c563-1f0b-c906-988958cfaa67" href="https://docs.langchain.com/langsmith/skills">LangSmith Skills</a> to help)</li></ol><p>LangSmith lets us disentangle savings from caching, trajectory length, and cheaper turns, which can inform how we optimize our agent. More on how to read and act on data in LangSmith <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="749b82a1-c563-1f0b-c906-988958cfaa6c" data-wf-native-id-path="749b82a1-c563-1f0b-c906-988958cfaa6c" href="https://www.langchain.com/blog/debugging-deep-agents-with-langsmith">here</a>.</p><h2>Next in prompt caching</h2><p>Model providers have yet to converge on a common feature set for prompt caching. Explicit breakpoints drove some savings above, but it’s only the start. A handful of other features - cache prewarm, routing keys, configurable TTL - stand to unlock further cost savings and  latency wins.</p><p>You can take advantage of the currently-supported features today by using <code>createDeepAgent</code> - no additional config needed. As model providers add additional feature support, we’ll continue to fold them into the existing harness.</p><p>‍</p></div>
+</body>
+</html>

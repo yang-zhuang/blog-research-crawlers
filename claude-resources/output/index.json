@@ -1,0 +1,3232 @@
+[
+  {
+    "slug": "1m-context",
+    "url": "https://claude.com/resources/articles/1m-context",
+    "title": "Claude Sonnet 4 now supports 1M tokens of context",
+    "date": "2025-08-12",
+    "category": "Product updates",
+    "product": "Claude apps",
+    "author": "",
+    "description": "Claude Sonnet 4 now supports up to 1 million tokens of context—a 5x increase that lets you process entire codebases, synthesize extensive document sets, and build agents that maintain coherence across hundreds of tool calls."
+  },
+  {
+    "slug": "1m-context-ga",
+    "url": "https://claude.com/resources/articles/1m-context-ga",
+    "title": "1M context is now generally available for Opus 4.6 and Sonnet 4.6",
+    "date": "2026-03-13",
+    "category": "Product updates",
+    "product": "Claude Platform, Claude Code",
+    "author": "",
+    "description": "Standard pricing now applies across the full 1M window for both models, with no long-context premium. Media limits expand to 600 images or PDF pages."
+  },
+  {
+    "slug": "a-field-guide-to-claude-fable-finding-your-unknowns",
+    "url": "https://claude.com/resources/articles/a-field-guide-to-claude-fable-finding-your-unknowns",
+    "title": "A field guide to Claude Fable 5: Finding your unknowns",
+    "date": "2026-07-06",
+    "category": "Best practices",
+    "product": "Claude Code",
+    "author": "",
+    "description": "Practical patterns for agentic coding with Claude Fable: how to find your unknowns before, during, and after implementation, from the team at Anthropic."
+  },
+  {
+    "slug": "a-guide-to-cost-visibility-and-control-in-claude",
+    "url": "https://claude.com/resources/articles/a-guide-to-cost-visibility-and-control-in-claude",
+    "title": "A guide to cost visibility and control in Claude",
+    "date": "2026-08-04",
+    "category": "Best practices",
+    "product": "Claude Enterprise",
+    "author": "",
+    "description": "How IT admins can see and manage Claude costs, including spend caps, model controls, usage analytics, and API features like prompt caching and batch processing."
+  },
+  {
+    "slug": "agent-capabilities-api",
+    "url": "https://claude.com/resources/articles/agent-capabilities-api",
+    "title": "New capabilities for building agents on the Anthropic API",
+    "date": "2025-05-22",
+    "category": "Product updates",
+    "product": "Claude Platform",
+    "author": "",
+    "description": "Claude now offers code execution, MCP server connections, file storage, and extended prompt caching through the API—giving developers powerful tools to build agents that analyze data, connect to external systems, and maintain context for longer periods of time."
+  },
+  {
+    "slug": "agent-identity-access-model",
+    "url": "https://claude.com/resources/articles/agent-identity-access-model",
+    "title": "Agent identity in Claude Tag: a new access model for autonomous, team-wide AI",
+    "date": "2026-06-24",
+    "category": "Best practices, Perspectives",
+    "product": "Claude Tag",
+    "author": "",
+    "description": "How Claude Tag’s agent identity access model works, and best practices for configuring it in your team’s workspace."
+  },
+  {
+    "slug": "agent-observability-on-the-claude-platform",
+    "url": "https://claude.com/resources/articles/agent-observability-on-the-claude-platform",
+    "title": "Agent observability on the Claude Platform",
+    "date": "2026-10-14",
+    "category": "Product updates",
+    "product": "",
+    "author": "",
+    "description": "Announcing OpenTelemetry traces from Claude Managed Agents, the Messages API, and Claude SDKs on the Claude Platform."
+  },
+  {
+    "slug": "agent-view-in-claude-code",
+    "url": "https://claude.com/resources/articles/agent-view-in-claude-code",
+    "title": "Agent view in Claude Code",
+    "date": "2026-05-11",
+    "category": "Product updates",
+    "product": "Claude Code",
+    "author": "",
+    "description": "Today we're introducing agent view in Claude Code: one place to manage all your Claude Code sessions. "
+  },
+  {
+    "slug": "agentic-coding-is-straining-ci-heres-how-we-scaled-test-impact-analysis-at-anthropic",
+    "url": "https://claude.com/resources/articles/agentic-coding-is-straining-ci-heres-how-we-scaled-test-impact-analysis-at-anthropic",
+    "title": "Agentic coding is straining CI. Here’s how we scaled test impact analysis at Anthropic",
+    "date": "2026-09-14",
+    "category": "Best practices, Perspectives",
+    "product": "Claude Code, Claude Enterprise, Claude Tag",
+    "author": "Sachin Malhotra",
+    "description": "Our CI job volume increased 25x over 6 months. We patched our test selection service three times before finding a sustainable solution."
+  },
+  {
+    "slug": "agents-you-can-coach-how-asana-builds-human-agent-teams-with-claude",
+    "url": "https://claude.com/resources/articles/agents-you-can-coach-how-asana-builds-human-agent-teams-with-claude",
+    "title": "Agents you can coach: how Asana builds human-agent teams with Claude",
+    "date": "2026-09-29",
+    "category": "Best practices, Perspectives",
+    "product": "Claude Platform",
+    "author": "",
+    "description": "Arnab Bose, Chief Product Officer at Asana, on how Asana runs Claude-powered AI agents as teammates with scoped roles, shared memory, and work that everyone can see. "
+  },
+  {
+    "slug": "ai-ci-cd-on-call",
+    "url": "https://claude.com/resources/articles/ai-ci-cd-on-call",
+    "title": "Claude on call: How Claude Tag serves as Anthropic’s first responder for CI/CD failures",
+    "date": "2026-08-18",
+    "category": "Best practices",
+    "product": "Claude Tag",
+    "author": "Sachin Malhotra",
+    "description": "How Anthropic runs AI incident response for CI/CD: an engineer on our Continuous Integration team walks through the Claude Tag agent that detects, triages, and resolves CI failures."
+  },
+  {
+    "slug": "ai-code-migration",
+    "url": "https://claude.com/resources/articles/ai-code-migration",
+    "title": "How Anthropic runs large-scale code migrations with Claude Code",
+    "date": "2026-07-16",
+    "category": "Best practices",
+    "product": "Claude Code",
+    "author": "",
+    "description": "How Anthropic runs large-scale AI code migrations with Claude Code: a six-step process and an open-source starter kit, from Bun's million-line Zig-to-Rust port."
+  },
+  {
+    "slug": "amazon-bedrock-general-availability",
+    "url": "https://claude.com/resources/articles/amazon-bedrock-general-availability",
+    "title": "Claude on Amazon Bedrock now available to every AWS customer",
+    "date": "2023-09-28",
+    "category": "Product updates",
+    "product": "Claude Platform",
+    "author": "",
+    "description": "Claude is now generally available on Amazon Bedrock. Claude is now generally available on Amazon Bedrock , the fully managed service that provides Amazon Web Services (AWS) customers with secure cloud access to foundation models and tools for building generative AI applications."
+  },
+  {
+    "slug": "analysis-tool",
+    "url": "https://claude.com/resources/articles/analysis-tool",
+    "title": "Introducing the analysis tool in Claude.ai",
+    "date": "2024-10-24",
+    "category": "Product updates",
+    "product": "Claude apps",
+    "author": "",
+    "description": "Claude can now write and run JavaScript code directly in Claude.ai through the analysis tool, enabling precise data analysis and real-time insights with mathematically accurate results."
+  },
+  {
+    "slug": "android-app",
+    "url": "https://claude.com/resources/articles/android-app",
+    "title": "Claude Android app",
+    "date": "2024-07-16",
+    "category": "Product updates",
+    "product": "Claude apps",
+    "author": "",
+    "description": "Claude is now available on Android with full vision, multilingual, and reasoning capabilities across web, iOS, and Android platforms. The new Claude Android app brings the power of Claude—including our most powerful model, Claude 3.5 Sonnet—to Android users."
+  },
+  {
+    "slug": "anthropics-approach-to-teaching-and-learning-ai",
+    "url": "https://claude.com/resources/articles/anthropics-approach-to-teaching-and-learning-ai",
+    "title": "Anthropic’s approach to teaching and learning AI",
+    "date": "2026-08-20",
+    "category": "Product updates",
+    "product": "",
+    "author": "",
+    "description": "Claude Academy gives users the educational tools they need to learn how to use AI effectively. In this post, we highlight why we’re launching it and how our own approach to teaching and learning influenced its development. "
+  },
+  {
+    "slug": "artifacts-in-claude-code",
+    "url": "https://claude.com/resources/articles/artifacts-in-claude-code",
+    "title": "Claude Code now supports artifacts",
+    "date": "2026-06-18",
+    "category": "Product updates",
+    "product": "Claude Code",
+    "author": "",
+    "description": "Preview your in-progress work in Claude Code as a live, interactive artifact—built from your full session context and shareable with your team."
+  },
+  {
+    "slug": "async-tools",
+    "url": "https://claude.com/resources/articles/async-tools",
+    "title": "Keep agents working while they wait for tools",
+    "date": "2026-12-09",
+    "category": "Product updates",
+    "product": "Claude Platform, Claude Managed Agents",
+    "author": "",
+    "description": "Async tools let Claude keep working while a tool runs. Generally available in the Messages API, and also available in Claude Managed Agents."
+  },
+  {
+    "slug": "auto-mode",
+    "url": "https://claude.com/resources/articles/auto-mode",
+    "title": "Auto mode for Claude Code",
+    "date": "2026-03-24",
+    "category": "Product updates",
+    "product": "Claude Code",
+    "author": "",
+    "description": "Auto mode lets Claude Code make permission decisions with built-in safeguards — fewer interruptions than default, less risk than skipping permissions."
+  },
+  {
+    "slug": "auto-mode-default-in-claude-code",
+    "url": "https://claude.com/resources/articles/auto-mode-default-in-claude-code",
+    "title": "Auto mode is now the default in Claude Code for Pro, Max, Ultra, and Team plans",
+    "date": "2026-08-07",
+    "category": "Product updates",
+    "product": "Claude Code",
+    "author": "",
+    "description": "Claude Code will soon run auto mode by default for Pro, Max, Ultra, and Team plans, enabling longer-running autonomous work, and catching more dangerous commands."
+  },
+  {
+    "slug": "auto-mode-in-production",
+    "url": "https://claude.com/resources/articles/auto-mode-in-production",
+    "title": "Running auto mode in production",
+    "date": "2026-08-07",
+    "category": "Best practices",
+    "product": "Claude Code",
+    "author": "Molly Vorwerck",
+    "description": "How customers like Nuro, Gusto, and Garner Health use auto mode to drive safer, longer running coding workflows. "
+  },
+  {
+    "slug": "auto-model-router",
+    "url": "https://claude.com/resources/articles/auto-model-router",
+    "title": "Introducing a model router for Claude Enterprise",
+    "date": "2026-12-14",
+    "category": "Product updates",
+    "product": "Claude Enterprise, Claude apps",
+    "author": "",
+    "description": "A model router for the unified Claude experience, which brings chat and Cowork together, is available today in beta for Claude Enterprise."
+  },
+  {
+    "slug": "automate-security-reviews-with-claude-code",
+    "url": "https://claude.com/resources/articles/automate-security-reviews-with-claude-code",
+    "title": "Automate security reviews with Claude Code",
+    "date": "2025-08-06",
+    "category": "Product updates",
+    "product": "Claude Code",
+    "author": "",
+    "description": "Meta Description (238 characters): \"Introducing automated security reviews in Claude Code. Use the new /security-review command and GitHub Actions integration to identify and fix vulnerabilities before they reach production. Catch SQL injection, XSS, and authentication flaws automatically."
+  },
+  {
+    "slug": "bain-company-joins-the-claude-partner-network-as-a-global-premier-partner",
+    "url": "https://claude.com/resources/articles/bain-company-joins-the-claude-partner-network-as-a-global-premier-partner",
+    "title": "Bain & Company joins the Claude Partner Network as a Global Premier partner",
+    "date": "2026-08-25",
+    "category": "Enterprise",
+    "product": "",
+    "author": "",
+    "description": "Anthropic and Bain & Company are partnering to help enterprises deploy AI, building on Bain's rollout of Claude to its 19,000 employees."
+  },
+  {
+    "slug": "behind-model-launch-what-customers-discovered-testing-claude-opus-4-6-early",
+    "url": "https://claude.com/resources/articles/behind-model-launch-what-customers-discovered-testing-claude-opus-4-6-early",
+    "title": "Behind the model launch: What customers discovered testing Claude Opus 4.6 early",
+    "date": "2026-02-09",
+    "category": "Perspectives",
+    "product": "",
+    "author": "",
+    "description": "Four customer teams tested Opus 4.6 before anyone else. See their testing approaches, technical breakthroughs, and the feedback that shaped the release."
+  },
+  {
+    "slug": "best-practices-for-computer-and-browser-use-with-claude",
+    "url": "https://claude.com/resources/articles/best-practices-for-computer-and-browser-use-with-claude",
+    "title": "Best practices for computer and browser use with Claude",
+    "date": "2026-05-13",
+    "category": "Best practices",
+    "product": "Claude Platform",
+    "author": "",
+    "description": "Practical guidance for developers building computer and browser use integrations with the Claude model family."
+  },
+  {
+    "slug": "best-practices-for-getting-started-with-claude-cowork",
+    "url": "https://claude.com/resources/articles/best-practices-for-getting-started-with-claude-cowork",
+    "title": "Best practices for getting started with Claude Cowork",
+    "date": "2026-06-03",
+    "category": "Best practices",
+    "product": "Claude Cowork",
+    "author": "",
+    "description": "When to use Claude Cowork instead of Claude Code or chat, how to decide what workflows to delegate, and concrete steps to get started."
+  },
+  {
+    "slug": "best-practices-for-prompt-engineering",
+    "url": "https://claude.com/resources/articles/best-practices-for-prompt-engineering",
+    "title": "Best practices for prompt engineering for 2026",
+    "date": "2025-11-10",
+    "category": "Best practices",
+    "product": "Claude apps",
+    "author": "",
+    "description": "Prompt engineering best practices for 2026 from Anthropic: structure, examples, and iteration techniques for writing prompts that get better results from Claude."
+  },
+  {
+    "slug": "best-practices-for-using-claude-opus-4-7-with-claude-code",
+    "url": "https://claude.com/resources/articles/best-practices-for-using-claude-opus-4-7-with-claude-code",
+    "title": "Best practices for using Claude Opus 4.7 with Claude Code",
+    "date": "2026-04-16",
+    "category": "Best practices",
+    "product": "Claude Code",
+    "author": "",
+    "description": "Learn how to use recalibrated effort levels, adaptive thinking, and new defaults to optimize your Claude Code setup with Opus 4.7."
+  },
+  {
+    "slug": "beyond-permission-prompts-making-claude-code-more-secure-and-autonomous",
+    "url": "https://claude.com/resources/articles/beyond-permission-prompts-making-claude-code-more-secure-and-autonomous",
+    "title": "Beyond permission prompts: making Claude Code more secure and autonomous",
+    "date": "2025-10-08",
+    "category": "Product updates",
+    "product": "Claude Code",
+    "author": "",
+    "description": "In Claude Code, Claude writes, tests, and debugs code alongside you, navigating your codebase, editing multiple files, and running commands to verify its work."
+  },
+  {
+    "slug": "bringing-claude-code-and-claude-cowork-to-government",
+    "url": "https://claude.com/resources/articles/bringing-claude-code-and-claude-cowork-to-government",
+    "title": "Bringing Claude Code and Claude Cowork to government",
+    "date": "2026-07-07",
+    "category": "Product updates",
+    "product": "Claude Code, Claude Cowork",
+    "author": "",
+    "description": "Claude Code and Claude Cowork from Anthropic are now available in public beta in Claude for Government Desktop"
+  },
+  {
+    "slug": "bringing-claude-mythos-5-to-more-defenders",
+    "url": "https://claude.com/resources/articles/bringing-claude-mythos-5-to-more-defenders",
+    "title": "Bringing the cybersecurity capabilities of Claude Mythos 5 to more defenders",
+    "date": "2026-08-21",
+    "category": "Product updates",
+    "product": "",
+    "author": "",
+    "description": "We’re sharing an update on our efforts to help more teams leverage frontier capabilities for cyber defense."
+  },
+  {
+    "slug": "bringing-mcp-2026-07-28-to-claude",
+    "url": "https://claude.com/resources/articles/bringing-mcp-2026-07-28-to-claude",
+    "title": "Bringing MCP 2026-07-28 to Claude",
+    "date": "2026-07-28",
+    "category": "Product updates",
+    "product": "Claude apps, Claude Platform",
+    "author": "",
+    "description": "The MCP 2026-07-28 spec is live, moving the Model Context Protocol to a stateless core with standardized extensions and hardened auth. Support is rolling out across Claude products soon. See what's new and how MCP is advancing in Claude."
+  },
+  {
+    "slug": "build-artifacts",
+    "url": "https://claude.com/resources/articles/build-artifacts",
+    "title": "Turn ideas into interactive AI-powered apps",
+    "date": "2025-06-25",
+    "category": "Product updates",
+    "product": "Claude apps",
+    "author": "",
+    "description": "Turn ideas into interactive AI-powered apps through conversation—no coding required—with artifacts. Update: Artifacts now support MCP and persistent storage. (October 21, 2025) Update: Now available on Team and Enterprise plans. (July 31, 2025) Update: Now available on iOS and Android apps."
+  },
+  {
+    "slug": "build-plugins-for-claude",
+    "url": "https://claude.com/resources/articles/build-plugins-for-claude",
+    "title": "Build plugins for Claude",
+    "date": "2026-09-25",
+    "category": "Product updates",
+    "product": "Claude apps",
+    "author": "",
+    "description": "Submit plugins to the Claude directory through a new directory submission portal. Package MCP connectors and Agent Skills, track your plugin through review, and see how it's used and found once it's live"
+  },
+  {
+    "slug": "build-responsive-web-layouts",
+    "url": "https://claude.com/resources/articles/build-responsive-web-layouts",
+    "title": "Build responsive web layouts",
+    "date": "2025-10-10",
+    "category": "Best practices",
+    "product": "Claude apps, Claude Code",
+    "author": "",
+    "description": "Generate responsive designs that work across all devices, without the trial and error. Responsive layouts often behave unpredictably across viewport sizes. A three-column card grid that displays perfectly on desktop can become illegible on tablets, with text overflowing containers and navigation..."
+  },
+  {
+    "slug": "building-agents-that-reach-production-systems-with-mcp",
+    "url": "https://claude.com/resources/articles/building-agents-that-reach-production-systems-with-mcp",
+    "title": "Building agents that reach production systems with MCP",
+    "date": "2026-04-22",
+    "category": "Best practices",
+    "product": "Claude Platform",
+    "author": "",
+    "description": "Patterns for building effective MCP integrations: server design, OAuth with CIMD and vaults, context-efficient clients, and skills. Plus where MCP fits alongside direct API calls and CLIs for connecting agents to your systems."
+  },
+  {
+    "slug": "building-agents-when-to-fold-subagents-into-your-main-agent-loop",
+    "url": "https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop",
+    "title": "Building agents: When to fold subagents into your main agent loop ",
+    "date": "2026-10-22",
+    "category": "Best practices, Perspectives",
+    "product": "Claude Platform",
+    "author": "Diane Sarkis",
+    "description": "When to consider using fewer subagents and how to migrate the into your main loop."
+  },
+  {
+    "slug": "building-agents-with-skills-equipping-agents-for-specialized-work",
+    "url": "https://claude.com/resources/articles/building-agents-with-skills-equipping-agents-for-specialized-work",
+    "title": "Building agents with Agent Skills: Equipping agents for specialized work",
+    "date": "2026-01-22",
+    "category": "Best practices",
+    "product": "Claude Code",
+    "author": "",
+    "description": "Agent Skills are folders of instructions, scripts, and resources that agents load on demand. Learn how they work and how to build one."
+  },
+  {
+    "slug": "building-agents-with-the-claude-agent-sdk",
+    "url": "https://claude.com/resources/articles/building-agents-with-the-claude-agent-sdk",
+    "title": "Building agents with the Claude Agent SDK",
+    "date": "2025-09-29",
+    "category": "Best practices",
+    "product": "Claude Code, Claude Platform",
+    "author": "",
+    "description": "How to get started with the Claude Agent SDK and best practices for using it."
+  },
+  {
+    "slug": "building-ai-agents-for-startups",
+    "url": "https://claude.com/resources/articles/building-ai-agents-for-startups",
+    "title": "Building AI agents for startups",
+    "date": "2025-11-03",
+    "category": "Best practices",
+    "product": "Claude Platform",
+    "author": "",
+    "description": "For resource-constrained startups, AI agents autonomously handle complex processes, reclaiming founder time, providing expert-level capabilities, and maintaining quality while moving fast."
+  },
+  {
+    "slug": "building-ai-agents-for-the-enterprise",
+    "url": "https://claude.com/resources/articles/building-ai-agents-for-the-enterprise",
+    "title": "Building AI agents for the enterprise",
+    "date": "2026-04-30",
+    "category": "Best practices",
+    "product": "Claude Cowork",
+    "author": "",
+    "description": "In this guide, we share how leading organizations are using agents to transform their work today, and how Claude Cowork brings these capabilities to every team."
+  },
+  {
+    "slug": "building-ai-agents-in-financial-services",
+    "url": "https://claude.com/resources/articles/building-ai-agents-in-financial-services",
+    "title": "Building AI agents for financial services",
+    "date": "2025-10-30",
+    "category": "Best practices",
+    "product": "Claude Platform",
+    "author": "",
+    "description": "Financial institutions are deploying autonomous AI systems to improve operations while navigating regulatory complexity and risk. Here's how. ‍ In financial services, AI agents are moving beyond pilot programs to deliver concrete business value."
+  },
+  {
+    "slug": "building-ai-agents-in-healthcare-and-life-sciences",
+    "url": "https://claude.com/resources/articles/building-ai-agents-in-healthcare-and-life-sciences",
+    "title": "Building AI agents for healthcare and life sciences",
+    "date": "2025-10-30",
+    "category": "Best practices",
+    "product": "Claude Platform",
+    "author": "",
+    "description": "AI agents are delivering measurable results in healthcare and life sciences while navigating the industry's unique regulatory complexity and safety standards. Here's how."
+  },
+  {
+    "slug": "building-always-on-agents",
+    "url": "https://claude.com/resources/articles/building-always-on-agents",
+    "title": "Building always-on agents",
+    "date": "2026-11-13",
+    "category": "Best practices",
+    "product": "Claude Platform",
+    "author": "William Hu",
+    "description": "Learn the agentic AI architecture behind always-on agents: an event inbox, timers, memory, permissions, and an outbox, and how they fit together in one cycle."
+  },
+  {
+    "slug": "building-an-ai-native-revenue-organization",
+    "url": "https://claude.com/resources/articles/building-an-ai-native-revenue-organization",
+    "title": "Building an AI-native revenue organization",
+    "date": "2026-09-15",
+    "category": "Best practices",
+    "product": "Claude Cowork",
+    "author": "",
+    "description": "In this guide, Anthropic shares how revenue leaders can roll out Claude across a sales organization, including the setup decisions, a three-phase rollout plan, and an ROI measurement framework."
+  },
+  {
+    "slug": "building-companies-with-claude-code",
+    "url": "https://claude.com/resources/articles/building-companies-with-claude-code",
+    "title": "How three YC startups built their companies with Claude Code",
+    "date": "2025-11-17",
+    "category": "Best practices",
+    "product": "Claude Code",
+    "author": "",
+    "description": "Learn how three YC startups use Claude Code to ship products faster, win government contracts, and scale AI-powered platforms with agentic coding workflows."
+  },
+  {
+    "slug": "building-effective-human-agent-teams",
+    "url": "https://claude.com/resources/articles/building-effective-human-agent-teams",
+    "title": "Building effective human-agent teams",
+    "date": "2026-06-24",
+    "category": "Perspectives",
+    "product": "Claude Tag",
+    "author": "",
+    "description": "The way we work with AI is evolving from a single-player to a multiplayer experience, where humans and agents work together as a team to achieve shared goals. The Anthropic team shares examples of this new way of working in action."
+  },
+  {
+    "slug": "building-multi-agent-systems-when-and-how-to-use-them",
+    "url": "https://claude.com/resources/articles/building-multi-agent-systems-when-and-how-to-use-them",
+    "title": "Building multi-agent systems: When and how to use them",
+    "date": "2026-01-23",
+    "category": "Best practices",
+    "product": "Claude Platform, Claude Code",
+    "author": "",
+    "description": "A multi-agent system runs several LLM agents with separate contexts. Learn the three cases where they beat a single agent, the costs, and how to build one."
+  },
+  {
+    "slug": "building-verification-loops-in-claude-code-with-skills",
+    "url": "https://claude.com/resources/articles/building-verification-loops-in-claude-code-with-skills",
+    "title": "Building verification loops in Claude Code with skills",
+    "date": "2026-07-22",
+    "category": "Best practices",
+    "product": "Claude Code",
+    "author": "Delba de Oliveira",
+    "description": "How Anthropic builds verification loops in Claude Code: turn your manual checks into skills so Claude tests, fixes, and verifies its own work."
+  },
+  {
+    "slug": "building-with-claude-managed-agents",
+    "url": "https://claude.com/resources/articles/building-with-claude-managed-agents",
+    "title": "The evolution of agentic surfaces: building with Claude Managed Agents",
+    "date": "2026-06-10",
+    "category": "Best practices, Perspectives",
+    "product": "Claude Platform",
+    "author": "",
+    "description": "Claude Managed Agents allows teams to build and deploy agents in production environments reliably at scale. Here’s why and how teams are using it. "
+  },
+  {
+    "slug": "carta-healthcare-clinical-abstractor",
+    "url": "https://claude.com/resources/articles/carta-healthcare-clinical-abstractor",
+    "title": "How Carta Healthcare gets AI to reason like a clinical abstractor",
+    "date": "2026-04-08",
+    "category": "Best practices",
+    "product": "Claude Platform",
+    "author": "",
+    "description": "How Carta Healthcare used Claude and context engineering to build Lighthouse, a clinical abstraction platform reaching 99% accuracy across 22,000 cases a year."
+  },
+  {
+    "slug": "ciso-guide-to-agentic-ai",
+    "url": "https://claude.com/resources/articles/ciso-guide-to-agentic-ai",
+    "title": "Zero risk isn't the job: a CISO's guide to agentic AI",
+    "date": "2026-07-17",
+    "category": "Best practices, Perspectives",
+    "product": "",
+    "author": "Jason Clinton",
+    "description": "Anthropic's Deputy CISO shares a four-question framework for assessing agentic AI risk, and walks through controls that keep agent deployments bounded and auditable."
+  },
+  {
+    "slug": "claude-2-1-prompting",
+    "url": "https://claude.com/resources/articles/claude-2-1-prompting",
+    "title": "Long context prompting for Claude 2.1",
+    "date": "2023-12-06",
+    "category": "Product updates",
+    "product": "Claude apps",
+    "author": "",
+    "description": "Claude 2.1 excels at retrieving information across its 200K context window, with a simple prompt adjustment improving accuracy from 27% to 98%. Claude 2.1’s performance when retrieving an individual sentence across its full 200K token context window."
+  },
+  {
+    "slug": "claude-2-amazon-bedrock",
+    "url": "https://claude.com/resources/articles/claude-2-amazon-bedrock",
+    "title": "Claude 2 on Amazon Bedrock",
+    "date": "2023-08-23",
+    "category": "Product updates",
+    "product": "Claude Platform",
+    "author": "",
+    "description": "Claude 2 is now available on Amazon Bedrock, helping enterprises like LexisNexis, Lonely Planet, and Ricoh USA build secure, scalable AI applications. We’re excited that Claude 2 is now available to customers on Amazon Bedrock."
+  },
+  {
+    "slug": "claude-and-slack",
+    "url": "https://claude.com/resources/articles/claude-and-slack",
+    "title": "Claude and Slack",
+    "date": "2025-10-01",
+    "category": "Product updates",
+    "product": "Claude Enterprise",
+    "author": "",
+    "description": "Access Claude directly in Slack so you can get help in channels and threads, or connect your Slack workspace to Claude for searching conversations and pulling context when you need it."
+  },
+  {
+    "slug": "claude-api-skill",
+    "url": "https://claude.com/resources/articles/claude-api-skill",
+    "title": "Claude API skill now in CodeRabbit, JetBrains, Resolve AI, and Warp",
+    "date": "2026-04-29",
+    "category": "Product updates",
+    "product": "Claude Enterprise, Claude Code",
+    "author": "",
+    "description": "Today, CodeRabbit, JetBrains, Resolve AI, and Warp are bundling the claude-api skill, giving developers production-ready Claude API code wherever they build. First introduced in Claude Code in March, the skill is now in more of the tools developers already use."
+  },
+  {
+    "slug": "claude-builds-visuals",
+    "url": "https://claude.com/resources/articles/claude-builds-visuals",
+    "title": "Claude now creates interactive charts, diagrams and visualizations",
+    "date": "2026-03-12",
+    "category": "Product updates",
+    "product": "Claude apps",
+    "author": "",
+    "description": "Ask Claude to explain a concept or analyze your data, and it can respond with interactive charts, diagrams, and visualizations — rendered inline as part of the conversation."
+  },
+  {
+    "slug": "claude-code-and-new-admin-controls-for-business-plans",
+    "url": "https://claude.com/resources/articles/claude-code-and-new-admin-controls-for-business-plans",
+    "title": "Claude Code and new admin controls for business plans",
+    "date": "2025-08-20",
+    "category": "Product updates",
+    "product": "Claude Platform",
+    "author": "",
+    "description": "Enterprise and Team customers can now access Claude Code through premium seats, with new admin controls, usage analytics, and a Compliance API for governance. "
+  },
+  {
+    "slug": "claude-code-and-slack",
+    "url": "https://claude.com/resources/articles/claude-code-and-slack",
+    "title": "Claude Code and Slack",
+    "date": "2025-12-08",
+    "category": "Product updates",
+    "product": "Claude Code",
+    "author": "",
+    "description": "Now you can tag @Claude in Slack to spin up Claude Code sessions automatically. Turn bug reports and feature requests into code fixes, get status updates in your thread, and open pull requests—all without leaving Slack."
+  },
+  {
+    "slug": "claude-code-desktop-redesign",
+    "url": "https://claude.com/resources/articles/claude-code-desktop-redesign",
+    "title": "Redesigning Claude Code on desktop for parallel agents",
+    "date": "2026-04-14",
+    "category": "Product updates",
+    "product": "Claude Code",
+    "author": "",
+    "description": "Today, we're releasing a redesign of the Claude Code desktop app, built to help you run more Claude Code tasks at once."
+  },
+  {
+    "slug": "claude-code-guide-for-startups",
+    "url": "https://claude.com/resources/articles/claude-code-guide-for-startups",
+    "title": "The Claude Code guide for startups",
+    "date": "2026-08-20",
+    "category": "Best practices, Perspectives",
+    "product": "Claude Code",
+    "author": "Michael Segner",
+    "description": "The five rules startups use with Claude Code to ship like teams 10x their size—Anthropic's guide to AI-native building, from everyone-ships culture to AI-native SDLCs."
+  },
+  {
+    "slug": "claude-code-mods",
+    "url": "https://claude.com/resources/articles/claude-code-mods",
+    "title": "Customize Claude Code with mods",
+    "date": "2026-10-01",
+    "category": "Product updates",
+    "product": "Claude Code",
+    "author": "",
+    "description": "Mods are small TypeScript functions that change how Claude Code works. Rewrite prompts, block risky commands, add custom UI, or replace built-in features. Write one yourself or ask Claude Code to write it, then share it as a plugin."
+  },
+  {
+    "slug": "claude-code-on-the-web",
+    "url": "https://claude.com/resources/articles/claude-code-on-the-web",
+    "title": "Claude Code on the web",
+    "date": "2025-10-20",
+    "category": "Product updates",
+    "product": "Claude Code",
+    "author": "",
+    "description": "Today, we're introducing Claude Code on the web, a new way to delegate coding tasks directly from your browser. Now in beta as a research preview, you can assign multiple coding tasks to Claude that run on Anthropic-managed cloud infrastructure, perfect for tackling bug backlogs, routine fixes, or..."
+  },
+  {
+    "slug": "claude-code-plugins",
+    "url": "https://claude.com/resources/articles/claude-code-plugins",
+    "title": "Customize Claude Code with plugins",
+    "date": "2025-10-09",
+    "category": "Product updates",
+    "product": "Claude Code",
+    "author": "",
+    "description": "Claude Code now supports plugins: custom collections of slash commands, agents, MCP servers, and hooks that install with a single command. Share your Claude Code setup with plugins Slash commands, agents, MCP servers, and hooks are all extension points you can use to customize your experience with..."
+  },
+  {
+    "slug": "claude-code-remote-mcp",
+    "url": "https://claude.com/resources/articles/claude-code-remote-mcp",
+    "title": "Remote MCP support in Claude Code",
+    "date": "2025-06-18",
+    "category": "Product updates",
+    "product": "Claude Platform",
+    "author": "",
+    "description": "Connect your favorite development tools and data sources securely to Claude Code through remote MCP servers. Today, we’re announcing support for remote MCP servers in Claude Code."
+  },
+  {
+    "slug": "claude-design-stays-on-brand-for-daily-work",
+    "url": "https://claude.com/resources/articles/claude-design-stays-on-brand-for-daily-work",
+    "title": "Claude Design now stays on brand for daily work",
+    "date": "2026-06-17",
+    "category": "Product updates",
+    "product": "Claude Design, Claude Code",
+    "author": "",
+    "description": "Claude Design now sticks to your design system across projects, works fluidly with Claude Code, lets you edit directly on the canvas, and connects to more tools you already use. It has a new home in the sidebar on the Claude desktop app; you can also find it at claude.ai/design."
+  },
+  {
+    "slug": "claude-duet",
+    "url": "https://claude.com/resources/articles/claude-duet",
+    "title": "Introducing Claude Duet",
+    "date": "2026-10-21",
+    "category": "Product updates",
+    "product": "",
+    "author": "",
+    "description": "Claude Duet is a new app where Claude works as a proactive agent. It’s now available on Pro, Max, Ultra, and Team plans in supported countries, with no waitlist."
+  },
+  {
+    "slug": "claude-duet-safety-privacy-and-security",
+    "url": "https://claude.com/resources/articles/claude-duet-safety-privacy-and-security",
+    "title": "Claude Duet safety, privacy, and security",
+    "date": "2026-10-23",
+    "category": "Product updates",
+    "product": "",
+    "author": "",
+    "description": "These are the protections we built into Claude Duet for working across your accounts and acting on your behalf. "
+  },
+  {
+    "slug": "claude-duet-waitlist-lifted",
+    "url": "https://claude.com/resources/articles/claude-duet-waitlist-lifted",
+    "title": "Work has a new rhythm with Claude Duet",
+    "date": "2026-12-10",
+    "category": "Product updates",
+    "product": "Claude Duet",
+    "author": "",
+    "description": "Claude Duet, a proactive agent for work, is out of research preview with no waitlist. It's available in 150+ countries on Pro, Max, Ultra, and Team plans."
+  },
+  {
+    "slug": "claude-enterprise-inference-hooks",
+    "url": "https://claude.com/resources/articles/claude-enterprise-inference-hooks",
+    "title": "Inference hooks: inline data loss prevention for Claude Enterprise",
+    "date": "2026-08-05",
+    "category": "Product updates",
+    "product": "Claude Enterprise, Claude apps, Claude Cowork, Claude Code",
+    "author": "",
+    "description": "Inference hooks lets your compliance team inspect and enforce policy on every prompt and tool call response before they reach Claude — across Claude Enterprise surfaces including chat, Claude Code, Claude Cowork, and more. "
+  },
+  {
+    "slug": "claude-enterprise-security-updates",
+    "url": "https://claude.com/resources/articles/claude-enterprise-security-updates",
+    "title": "More visibility and control over Claude Enterprise for security teams",
+    "date": "2026-11-05",
+    "category": "Product updates",
+    "product": "Claude Enterprise, Claude apps",
+    "author": "",
+    "description": "Claude Enterprise has new security and admin features, including a security center, inference hooks, centralized management, and additional access controls."
+  },
+  {
+    "slug": "claude-excel-powerpoint-updates",
+    "url": "https://claude.com/resources/articles/claude-excel-powerpoint-updates",
+    "title": "Advancing Claude for Excel and PowerPoint",
+    "date": "2026-03-11",
+    "category": "Product updates, Best practices, Insights",
+    "product": "Claude Enterprise",
+    "author": "",
+    "description": "Claude for Excel and PowerPoint now share full context across open files, and skills make any workflow instantly repeatable."
+  },
+  {
+    "slug": "claude-for-chrome",
+    "url": "https://claude.com/resources/articles/claude-for-chrome",
+    "title": "Piloting Claude in Chrome",
+    "date": "2025-08-25",
+    "category": "Product updates",
+    "product": "Claude apps",
+    "author": "",
+    "description": "We're piloting Claude in Chrome to test browser-based AI capabilities while addressing prompt injection risks and building the safety measures needed before wider release. ‍"
+  },
+  {
+    "slug": "claude-for-commerce-agents",
+    "url": "https://claude.com/resources/articles/claude-for-commerce-agents",
+    "title": "Building commerce agents with Claude",
+    "date": "2026-09-02",
+    "category": "Product updates, Best practices, Insights",
+    "product": "Claude Platform",
+    "author": "",
+    "description": "We're launching a blueprint to help build commerce agents on Claude. It contains the harnesses, patterns, and guardrails an engineering team needs to get a commerce agent running in days."
+  },
+  {
+    "slug": "claude-for-enterprise",
+    "url": "https://claude.com/resources/articles/claude-for-enterprise",
+    "title": "Claude for Enterprise",
+    "date": "2024-09-10",
+    "category": "Product updates",
+    "product": "Claude Enterprise",
+    "author": "",
+    "description": "The Claude for Enterprise plan helps organizations drive cross-functional collaboration with AI at scale. Today, we’re announcing the Claude Enterprise plan to help organizations securely collaborate with Claude using internal knowledge. Teams with more context do better work."
+  },
+  {
+    "slug": "claude-for-financial-advisors",
+    "url": "https://claude.com/resources/articles/claude-for-financial-advisors",
+    "title": "Claude for Financial Advisors",
+    "date": "2026-10-27",
+    "category": "Product updates",
+    "product": "",
+    "author": "",
+    "description": "Financial advisors can now connect Claude to the custodians, portfolio platforms, CRMs, and planning tools they depend on, along with new skills tailored to the daily work of a financial advisor."
+  },
+  {
+    "slug": "claude-for-foundation-models",
+    "url": "https://claude.com/resources/articles/claude-for-foundation-models",
+    "title": "Building intelligent apps for Apple platforms with Claude in the Foundation Models framework",
+    "date": "2026-06-08",
+    "category": "Product updates",
+    "product": "Claude Platform, Claude apps",
+    "author": "",
+    "description": "A new Swift package connects Apple's Foundation Models framework to Claude. Hand off complex reasoning from on-device models with typed Swift outputs."
+  },
+  {
+    "slug": "claude-for-government-is-now-generally-available",
+    "url": "https://claude.com/resources/articles/claude-for-government-is-now-generally-available",
+    "title": "Claude for Government is now generally available",
+    "date": "2026-09-30",
+    "category": "Product updates",
+    "product": "Claude Code",
+    "author": "",
+    "description": "Claude Code CLI and Claude for Microsoft 365 also now available in early access."
+  },
+  {
+    "slug": "claude-for-manufacturing",
+    "url": "https://claude.com/resources/articles/claude-for-manufacturing",
+    "title": "Introducing Claude for Manufacturing",
+    "date": "2026-11-12",
+    "category": "Product updates",
+    "product": "",
+    "author": "",
+    "description": "Claude for Manufacturing drafts quotes, quality reports, and supplier requests from your plant’s own records, for your team to review and approve."
+  },
+  {
+    "slug": "claude-for-microsoft-365-enterprise",
+    "url": "https://claude.com/resources/articles/claude-for-microsoft-365-enterprise",
+    "title": "Advancing Claude for Microsoft 365",
+    "date": "2026-12-16",
+    "category": "Product updates",
+    "product": "Claude Enterprise",
+    "author": "",
+    "description": "Claude for Outlook is now generally available on all paid plans, joining Claude for Excel, PowerPoint, and Word. "
+  },
+  {
+    "slug": "claude-for-small-business-launches-new-workflows-integrations-and-training-programs",
+    "url": "https://claude.com/resources/articles/claude-for-small-business-launches-new-workflows-integrations-and-training-programs",
+    "title": "Claude for Small Business launches new workflows, integrations, and training programs",
+    "date": "2026-09-15",
+    "category": "Product updates",
+    "product": "Claude for Small Business",
+    "author": "Michael Segner",
+    "description": "We’re releasing new Claude for Small Business workflows and integrations to help owners run and grow their business, and kicking off the next leg of our Claude SMB Tour."
+  },
+  {
+    "slug": "claude-for-teachers-now-available-for-schools-and-districts",
+    "url": "https://claude.com/resources/articles/claude-for-teachers-now-available-for-schools-and-districts",
+    "title": "Claude for Teachers, now available for U.S. K-12 schools and districts",
+    "date": "2026-08-28",
+    "category": "Product updates",
+    "product": "Claude apps",
+    "author": "",
+    "description": "Starting today, Claude for Teachers is available to U.S. K-12 schools and districts as a free Enterprise offering."
+  },
+  {
+    "slug": "claude-for-the-legal-industry",
+    "url": "https://claude.com/resources/articles/claude-for-the-legal-industry",
+    "title": "Claude for the legal industry",
+    "date": "2026-05-12",
+    "category": "Product updates, Best practices, Insights",
+    "product": "Claude Cowork",
+    "author": "",
+    "description": "We're releasing 20+ new MCP connectors that link Claude to the software that the legal industry runs on and 12 new plugins tailored specific legal work and practice areas. "
+  },
+  {
+    "slug": "claude-in-chrome-generally-available",
+    "url": "https://claude.com/resources/articles/claude-in-chrome-generally-available",
+    "title": "Claude in Chrome is generally available ",
+    "date": "2026-08-26",
+    "category": "Product updates",
+    "product": "Claude Cowork, Claude apps",
+    "author": "",
+    "description": "Claude in Chrome is now available on every paid plan and can work through browser tasks without approving each step, with a safety check on every action. Here's how we tested it against prompt injection."
+  },
+  {
+    "slug": "claude-in-microsoft-foundry",
+    "url": "https://claude.com/resources/articles/claude-in-microsoft-foundry",
+    "title": "Claude in Microsoft Foundry is now generally available",
+    "date": "2026-06-29",
+    "category": "Product updates",
+    "product": "Claude Platform",
+    "author": "",
+    "description": "Starting today, Claude models are generally available in Microsoft Foundry, hosted on Azure."
+  },
+  {
+    "slug": "claude-managed-agents",
+    "url": "https://claude.com/resources/articles/claude-managed-agents",
+    "title": "Claude Managed Agents: get to production 10x faster",
+    "date": "2026-04-08",
+    "category": "Product updates",
+    "product": "Claude Platform",
+    "author": "",
+    "description": "Claude Managed Agents is Anthropic's suite of composable APIs for building and deploying cloud-hosted agents at scale. See what's new and how to get started."
+  },
+  {
+    "slug": "claude-managed-agents-for-amazon-bedrock",
+    "url": "https://claude.com/resources/articles/claude-managed-agents-for-amazon-bedrock",
+    "title": "Claude Managed Agents for Amazon Bedrock is now available in public preview",
+    "date": "2026-12-02",
+    "category": "Product updates",
+    "product": "Claude Managed Agents",
+    "author": "",
+    "description": "Teams can build and deploy agents with Claude under the AWS governance controls they already use with Claude Managed Agents for Amazon Bedrock.\n"
+  },
+  {
+    "slug": "claude-managed-agents-memory",
+    "url": "https://claude.com/resources/articles/claude-managed-agents-memory",
+    "title": "Built-in memory for Claude Managed Agents",
+    "date": "2026-04-23",
+    "category": "Product updates",
+    "product": "Claude Platform",
+    "author": "",
+    "description": "Memory for Claude Managed Agents is a built-in memory layer that lets agents learn across sessions, improve over time, and share what they've learned."
+  },
+  {
+    "slug": "claude-managed-agents-updates",
+    "url": "https://claude.com/resources/articles/claude-managed-agents-updates",
+    "title": "New in Claude Managed Agents: self-hosted sandboxes and MCP tunnels",
+    "date": "2026-05-19",
+    "category": "Product updates",
+    "product": "Claude Platform",
+    "author": "",
+    "description": "Claude Managed Agents can now operate in a sandbox you control and connect to your private Model Context Protocol (MCP) servers"
+  },
+  {
+    "slug": "claude-marketplace",
+    "url": "https://claude.com/resources/articles/claude-marketplace",
+    "title": "Claude Marketplace: one place to discover plugins, agents, and services from our partners",
+    "date": "2026-09-23",
+    "category": "Product updates",
+    "product": "Claude Platform",
+    "author": "",
+    "description": "The Claude Marketplace brings plugins, connectors, agents, and service partners into one place. Find the tools and services to do more with Claude, or list what you've built to reach teams using Claude."
+  },
+  {
+    "slug": "claude-meetings",
+    "url": "https://claude.com/resources/articles/claude-meetings",
+    "title": "Introducing Claude Meetings",
+    "date": "2026-11-12",
+    "category": "Product updates",
+    "product": "",
+    "author": "",
+    "description": "Add Claude to your video calls to take notes, answer questions, and build docs and whiteboards while your team talks."
+  },
+  {
+    "slug": "claude-model-and-effort-level-in-claude-code",
+    "url": "https://claude.com/resources/articles/claude-model-and-effort-level-in-claude-code",
+    "title": "Choosing a Claude model and effort level in Claude Code",
+    "date": "2026-07-07",
+    "category": "Best practices",
+    "product": "Claude Code",
+    "author": "Lydia Hallie",
+    "description": "Anthropic's guide to the Claude Code effort level and model selection: when to raise or lower effort—low, medium, high, and max—and how to choose between Claude Fable, Opus, and Sonnet."
+  },
+  {
+    "slug": "claude-models-explained-choosing-the-best-model-for-your-use-case",
+    "url": "https://claude.com/resources/articles/claude-models-explained-choosing-the-best-model-for-your-use-case",
+    "title": "Claude models explained: choosing the best model for your use case",
+    "date": "2026-07-24",
+    "category": "Best practices",
+    "product": "Claude Code, Claude Cowork, Claude Design, Claude Enterprise, Claude Platform",
+    "author": "Michael Segner",
+    "description": "Anthropic's guide to choosing the best Claude model for your use case — how Fable, Opus, Sonnet, and Haiku differ in intelligence, speed, and cost, and when to use each."
+  },
+  {
+    "slug": "claude-models-on-google-cloud-anthropic-managed",
+    "url": "https://claude.com/resources/articles/claude-models-on-google-cloud-anthropic-managed",
+    "title": "The full Claude Platform, available on Google Cloud",
+    "date": "2026-10-22",
+    "category": "Product updates",
+    "product": "Claude Platform",
+    "author": "",
+    "description": "Use Claude Models on Google Cloud (Anthropic managed) to access Claude Platform features with Google Cloud authentication, billing, and commitment retirement."
+  },
+  {
+    "slug": "claude-mythos-5-2-in-aws-govcloud",
+    "url": "https://claude.com/resources/articles/claude-mythos-5-2-in-aws-govcloud",
+    "title": "Verified U.S. public sector cyber defenders can now find and fix hidden vulnerabilities with Claude Mythos in AWS GovCloud",
+    "date": "2026-11-30",
+    "category": "Product updates",
+    "product": "Claude Platform",
+    "author": "",
+    "description": "Verified public sector security teams can now use Claude Mythos 5.2, Opus 5.5, and Sonnet 5.5 for cyber defense, available in AWS GovCloud (US)."
+  },
+  {
+    "slug": "claude-now-available-in-microsoft-365-copilot",
+    "url": "https://claude.com/resources/articles/claude-now-available-in-microsoft-365-copilot",
+    "title": "Claude is now available in Microsoft 365 Copilot",
+    "date": "2025-09-24",
+    "category": "Product updates, Enterprise",
+    "product": "Claude apps",
+    "author": "",
+    "description": "Today, Microsoft announced that Claude models are now available in Microsoft 365 Copilot, bringing Claude to millions of enterprise users through Microsoft's productivity platform."
+  },
+  {
+    "slug": "claude-now-works-in-google-docs-sheets-and-slides",
+    "url": "https://claude.com/resources/articles/claude-now-works-in-google-docs-sheets-and-slides",
+    "title": "Claude now works with Google Docs, Sheets, and Slides",
+    "date": "2026-10-06",
+    "category": "Product updates",
+    "product": "Claude Enterprise",
+    "author": "",
+    "description": "With our new Claude for Google Workspace add-on and connectors (in beta), bring Claude into your Google files or work on your files directly from Claude. "
+  },
+  {
+    "slug": "claude-on-google-cloud-fedramp-high",
+    "url": "https://claude.com/resources/articles/claude-on-google-cloud-fedramp-high",
+    "title": "Claude on Google Cloud’s Vertex AI: FedRAMP High and IL2 Authorized",
+    "date": "2025-04-02",
+    "category": "Product updates",
+    "product": "Claude Platform",
+    "author": "",
+    "description": "Claude is now authorized for FedRAMP High and IL2 workloads on Google Cloud's Vertex AI, enabling federal agencies and defense organizations to use our models while meeting strict compliance requirements."
+  },
+  {
+    "slug": "claude-opus-5-5-built-for-coding-sessions-that-use-more-context",
+    "url": "https://claude.com/resources/articles/claude-opus-5-5-built-for-coding-sessions-that-use-more-context",
+    "title": "Coding sessions are longer and use more context. Claude Opus 5.5 is built with that in mind.",
+    "date": "2026-09-24",
+    "category": "Best practices, Perspectives, Insights",
+    "product": "Claude Code, Claude Enterprise",
+    "author": "Michael Segner",
+    "description": "Our latest Opus model is priced and trained to optimize costs for how developers code now."
+  },
+  {
+    "slug": "claude-platform-compliance-api",
+    "url": "https://claude.com/resources/articles/claude-platform-compliance-api",
+    "title": "Audit Claude Platform activity with the Compliance API",
+    "date": "2026-03-30",
+    "category": "Product updates",
+    "product": "Claude Platform",
+    "author": "",
+    "description": "The Compliance API gives admins programmatic access to audit logs across their Claude Platform organization."
+  },
+  {
+    "slug": "claude-platform-on-aws",
+    "url": "https://claude.com/resources/articles/claude-platform-on-aws",
+    "title": "Introducing the Claude Platform on AWS",
+    "date": "2026-05-11",
+    "category": "Product updates",
+    "product": "Claude Platform",
+    "author": "",
+    "description": "The Claude Platform on AWS is now generally available, offering a new way for AWS customers to access the full set of Claude platform features with AWS authentication, billing, and commitment retirement. "
+  },
+  {
+    "slug": "claude-powered-artifacts",
+    "url": "https://claude.com/resources/articles/claude-powered-artifacts",
+    "title": "Build and share AI-powered apps with Claude",
+    "date": "2025-07-25",
+    "category": "Product updates",
+    "product": "Claude apps",
+    "author": "",
+    "description": "Build and share AI-powered apps directly in Claude. ‍ Update: Now available on Team and Enterprise plans. (July 31, 2025) Update: Upload PDFs, images, and more into your artifact."
+  },
+  {
+    "slug": "claude-projects-beta-on-team-and-enterprise",
+    "url": "https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise",
+    "title": "Claude projects are now in beta on Team and Enterprise plans",
+    "date": "2026-11-30",
+    "category": "Product updates",
+    "product": "",
+    "author": "",
+    "description": "Claude projects are in beta on Team and Enterprise plans, so members can run bigger projects with Claude, from research and documents to code."
+  },
+  {
+    "slug": "claude-science-easier-to-use-and-share",
+    "url": "https://claude.com/resources/articles/claude-science-easier-to-use-and-share",
+    "title": "Making Claude Science easier to use and share",
+    "date": "2026-12-15",
+    "category": "Product updates",
+    "product": "Claude Science",
+    "author": "",
+    "description": "Researchers can now use Claude Science alongside their other projects and tools in Claude."
+  },
+  {
+    "slug": "claude-security-now-scans-continuously-and-tracks-fixes",
+    "url": "https://claude.com/resources/articles/claude-security-now-scans-continuously-and-tracks-fixes",
+    "title": "Claude Security now scans continuously and tracks fixes",
+    "date": "2026-10-21",
+    "category": "Product updates",
+    "product": "Claude Security",
+    "author": "",
+    "description": "Claude Security now watches your repositories as code changes, tracks findings until they’re fixed, learns from the context your team adds, and connects to your tools through an API and MCP. Available in public beta for Claude Enterprise customers."
+  },
+  {
+    "slug": "claude-security-public-beta",
+    "url": "https://claude.com/resources/articles/claude-security-public-beta",
+    "title": "Claude Security is now in public beta",
+    "date": "2026-04-30",
+    "category": "Product updates",
+    "product": "Claude Security",
+    "author": "",
+    "description": "Scan code for vulnerabilities and generate proposed fixes with Opus 4.7, on the Claude Platform, or through technology and services partners building with Claude."
+  },
+  {
+    "slug": "claude-tag-generally-available-in-slack",
+    "url": "https://claude.com/resources/articles/claude-tag-generally-available-in-slack",
+    "title": "Claude Tag is now generally available in Slack",
+    "date": "2026-12-08",
+    "category": "Product updates",
+    "product": "Claude Tag",
+    "author": "",
+    "description": "Claude Tag is now generally available in Slack, so teams can hand Claude work in a thread while admins control access, oversight, and spend."
+  },
+  {
+    "slug": "claude-tag-guide-for-startups",
+    "url": "https://claude.com/resources/articles/claude-tag-guide-for-startups",
+    "title": "The Claude Tag guide for startups",
+    "date": "2026-11-13",
+    "category": "Best practices",
+    "product": "Claude Tag",
+    "author": "",
+    "description": "Which Slack channels to tag Claude in first: use cases, starter instructions, and a rollout checklist from eight startups using Claude Tag."
+  },
+  {
+    "slug": "claude-tag-now-reads-even-more-of-the-room",
+    "url": "https://claude.com/resources/articles/claude-tag-now-reads-even-more-of-the-room",
+    "title": "Claude Tag now reads even more of the room",
+    "date": "2026-08-13",
+    "category": "Product updates",
+    "product": "Claude Tag",
+    "author": "",
+    "description": "Claude has more context to decide when to proactively collaborate in Slack (and when not to) "
+  },
+  {
+    "slug": "claude-tag-now-supports-personal-connectors-in-channels",
+    "url": "https://claude.com/resources/articles/claude-tag-now-supports-personal-connectors-in-channels",
+    "title": "Claude Tag now supports personal connectors in channels",
+    "date": "2026-09-24",
+    "category": "Product updates",
+    "product": "Claude Tag",
+    "author": "",
+    "description": "Claude Tag can now use your connectors for requests you make in a channel. Nobody else can use them, and you're in control of how to present the output. "
+  },
+  {
+    "slug": "claude-team-updates",
+    "url": "https://claude.com/resources/articles/claude-team-updates",
+    "title": "Updates to Claude Team",
+    "date": "2026-01-28",
+    "category": "Product updates",
+    "product": "Claude apps",
+    "author": "",
+    "description": "We're making the Claude Team plan more accessible for growing teams. We’re lowering prices and introducing an annual discount for premium seats. "
+  },
+  {
+    "slug": "claudes-memory-works-everywhere-and-you-decide-whats-in-it",
+    "url": "https://claude.com/resources/articles/claudes-memory-works-everywhere-and-you-decide-whats-in-it",
+    "title": "Claude's memory works everywhere, and you decide what's in it",
+    "date": "2026-08-25",
+    "category": "Product updates",
+    "product": "Claude Cowork",
+    "author": "",
+    "description": "Wherever you work with Claude from Anthropic, it starts from what it already knows about you."
+  },
+  {
+    "slug": "code-review",
+    "url": "https://claude.com/resources/articles/code-review",
+    "title": "Bringing Code Review to Claude Code",
+    "date": "2026-03-09",
+    "category": "Product updates",
+    "product": "Claude Code",
+    "author": "",
+    "description": "Claude Code now dispatches a team of agents on every PR to catch bugs that skims miss. Generally available for Team and Enterprise."
+  },
+  {
+    "slug": "code-review-is-now-generally-available",
+    "url": "https://claude.com/resources/articles/code-review-is-now-generally-available",
+    "title": "Code Review is now generally available",
+    "date": "2026-10-15",
+    "category": "Product updates",
+    "product": "Claude Code",
+    "author": "",
+    "description": "Catch more bugs before they reach production. Code Review is generally available for Claude Team and Enterprise organizations. "
+  },
+  {
+    "slug": "code-w-claude-london-2026-rethinking-how-we-build",
+    "url": "https://claude.com/resources/articles/code-w-claude-london-2026-rethinking-how-we-build",
+    "title": "Code w/ Claude London 2026: Rethinking how we build",
+    "date": "2026-05-26",
+    "category": "Product updates",
+    "product": "Claude Code, Claude Platform",
+    "author": "",
+    "description": "Couldn't make it to London? Check out our Code w/ Claude London event recap and watch our session recordings. "
+  },
+  {
+    "slug": "code-w-claude-sf-2026-sf",
+    "url": "https://claude.com/resources/articles/code-w-claude-sf-2026-sf",
+    "title": "Code w/ Claude SF 2026 recap: Building on the AI exponential ",
+    "date": "2026-05-12",
+    "category": "Product updates",
+    "product": "Claude Code, Claude Platform",
+    "author": "",
+    "description": "Check out our Code w/ Claude SF 2026 recap and product announcements, and watch the keynotes and sessions on YouTube. "
+  },
+  {
+    "slug": "code-with-claude-san-francisco-london-tokyo",
+    "url": "https://claude.com/resources/articles/code-with-claude-san-francisco-london-tokyo",
+    "title": "Code with Claude comes to San Francisco, London, and Tokyo",
+    "date": "2026-03-18",
+    "category": "Product updates",
+    "product": "Claude Code",
+    "author": "",
+    "description": "Technical sessions, live demos of new capabilities, and office hours with Anthropic engineers—watch live or apply to attend."
+  },
+  {
+    "slug": "collaborate-with-claude-across-excel-powerpoint-word-and-outlook",
+    "url": "https://claude.com/resources/articles/collaborate-with-claude-across-excel-powerpoint-word-and-outlook",
+    "title": "Collaborate with Claude across Excel, PowerPoint, Word and Outlook ",
+    "date": "2026-05-07",
+    "category": "Product updates",
+    "product": "Claude Enterprise",
+    "author": "",
+    "description": "Claude for Excel, PowerPoint, and Word are generally available, and Claude for Outlook is now available for all paid plans."
+  },
+  {
+    "slug": "common-workflow-patterns-for-ai-agents-and-when-to-use-them",
+    "url": "https://claude.com/resources/articles/common-workflow-patterns-for-ai-agents-and-when-to-use-them",
+    "title": "Common agentic design patterns for AI agent workflows—and when to use them",
+    "date": "2026-03-05",
+    "category": "Best practices",
+    "product": "Claude Platform",
+    "author": "",
+    "description": "Agentic design patterns for AI agent workflows: when to use sequential, parallel, and evaluator-optimizer patterns, plus routing and orchestrator-workers."
+  },
+  {
+    "slug": "complete-guide-to-building-skills-for-claude",
+    "url": "https://claude.com/resources/articles/complete-guide-to-building-skills-for-claude",
+    "title": "A complete guide to building skills for Claude",
+    "date": "2026-01-29",
+    "category": "Best practices",
+    "product": "Claude Code",
+    "author": "",
+    "description": "How to build skills that give Claude reusable context for your workflows. Covers technical requirements, testing approaches, and workflow patterns from early adopters."
+  },
+  {
+    "slug": "compliance-api-cowork-and-claude-code",
+    "url": "https://claude.com/resources/articles/compliance-api-cowork-and-claude-code",
+    "title": "Compliance API coverage extends to Claude Cowork and Claude Code",
+    "date": "2026-08-11",
+    "category": "Product updates",
+    "product": "Claude Enterprise, Claude apps, Claude Code, Claude Cowork",
+    "author": "",
+    "description": "Claude's Compliance API now covers Cowork across the desktop app, web, and mobile, as well as Claude Code in the CLI and desktop app. Coverage is in beta for Claude Enterprise customers."
+  },
+  {
+    "slug": "compliance-api-security-partners",
+    "url": "https://claude.com/resources/articles/compliance-api-security-partners",
+    "title": "Claude now works with more security and compliance tools",
+    "date": "2026-05-21",
+    "category": "Product updates",
+    "product": "Claude Enterprise, Claude Platform",
+    "author": "",
+    "description": "Today we're introducing integrations with notable security and compliance tools. Now IT and security teams can govern Claude across our platform and suite of products, the same way they govern other applications in their stack."
+  },
+  {
+    "slug": "computer-use-skills-api-files-api",
+    "url": "https://claude.com/resources/articles/computer-use-skills-api-files-api",
+    "title": "Build production agents with computer use, the Skills API, and the Files API",
+    "date": "2026-08-20",
+    "category": "Product updates",
+    "product": "Claude Platform",
+    "author": "",
+    "description": "Computer use, the Skills API, and the Files API are generally available on the Claude Platform today. Computer use also adds a new browser use tool for agents that work in web applications. Together they let you build agents that operate software, apply your team's expertise, and return finished files."
+  },
+  {
+    "slug": "connect-plugins-with-claude-account",
+    "url": "https://claude.com/resources/articles/connect-plugins-with-claude-account",
+    "title": "Let users sign up and connect to your plugin with their Claude account",
+    "date": "2026-12-16",
+    "category": "Product updates",
+    "product": "Claude apps",
+    "author": "",
+    "description": "Developers can now add Claude as a sign in option for their plugin. Available today in beta."
+  },
+  {
+    "slug": "connectors-directory",
+    "url": "https://claude.com/resources/articles/connectors-directory",
+    "title": "Discover tools that work with Claude",
+    "date": "2025-07-14",
+    "category": "Product updates",
+    "product": "Claude apps",
+    "author": "",
+    "description": "Browse and connect Claude to your favorite apps and tools with one click. ‍ Today, we are introducing a new directory of tools that connect to Claude, which you can explore and try with a single click."
+  },
+  {
+    "slug": "connectors-for-everyday-life",
+    "url": "https://claude.com/resources/articles/connectors-for-everyday-life",
+    "title": "New connectors in Claude for everyday life",
+    "date": "2026-04-23",
+    "category": "Product updates",
+    "product": "Claude apps",
+    "author": "",
+    "description": "Claude now connects to the apps you use every week, including AllTrails, Instacart, Audible, Booking.com, and TripAdvisor. Ask, and Claude brings in the right app."
+  },
+  {
+    "slug": "context-management",
+    "url": "https://claude.com/resources/articles/context-management",
+    "title": "Managing context on the Claude Developer Platform",
+    "date": "2025-09-29",
+    "category": "Product updates",
+    "product": "Claude Platform",
+    "author": "",
+    "description": "New context editing and memory tools enable Claude agents to handle long-running tasks without hitting context limits. "
+  },
+  {
+    "slug": "contribution-metrics",
+    "url": "https://claude.com/resources/articles/contribution-metrics",
+    "title": "Understand Claude Code’s impact with contribution metrics",
+    "date": "2026-01-29",
+    "category": "Product updates",
+    "product": "Claude Code",
+    "author": "",
+    "description": "Measure how Claude Code impacts your team's velocity. Track PRs shipped and code committed with GitHub integration—no extra tools required."
+  },
+  {
+    "slug": "cowork-built-in-browser",
+    "url": "https://claude.com/resources/articles/cowork-built-in-browser",
+    "title": "Claude gets its own browser in Cowork",
+    "date": "2026-08-26",
+    "category": "Product updates",
+    "product": "Claude Cowork, Claude apps",
+    "author": "",
+    "description": "Claude now has its own browser inside the Cowork desktop app. It opens sites, reads pages, and works in them while you keep working. No extension, and your own tabs and logins stay out of it."
+  },
+  {
+    "slug": "cowork-chrome-side-panel",
+    "url": "https://claude.com/resources/articles/cowork-chrome-side-panel",
+    "title": "The Claude in Chrome side panel is now Claude Cowork",
+    "date": "2026-08-12",
+    "category": "Product updates",
+    "product": "Claude Cowork, Claude apps",
+    "author": "",
+    "description": "The Claude in Chrome side panel is now a Claude Cowork session. Your conversations, skills, and connectors carry between the browser and the Claude apps."
+  },
+  {
+    "slug": "cowork-for-enterprise",
+    "url": "https://claude.com/resources/articles/cowork-for-enterprise",
+    "title": "Making Claude Cowork ready for enterprise",
+    "date": "2026-04-09",
+    "category": "Product updates",
+    "product": "Claude Enterprise",
+    "author": "",
+    "description": "Claude Cowork from Anthropic is now generally available on all paid plans. Within companies, Claude Cowork has become a key part of how teams operate: handling tasks, drafting project deliverables, and keeping teams up to date. "
+  },
+  {
+    "slug": "cowork-is-now-claude",
+    "url": "https://claude.com/resources/articles/cowork-is-now-claude",
+    "title": "Claude Cowork and chat are now one Claude",
+    "date": "2026-09-16",
+    "category": "Product updates",
+    "product": "Claude apps, Claude Cowork",
+    "author": "",
+    "description": "Starting today, Claude Cowork and chat are one Claude, rolling out on Pro, Max, and Ultra plans. Hand over the task and Claude does the work. You keep the final say."
+  },
+  {
+    "slug": "cowork-plugins",
+    "url": "https://claude.com/resources/articles/cowork-plugins",
+    "title": "Customize Cowork with plugins",
+    "date": "2026-01-30",
+    "category": "Product updates, Best practices, Insights",
+    "product": "Claude Enterprise",
+    "author": "",
+    "description": "With Cowork, you set the goal and Claude delivers finished, professional work. Plugins let you go further: tell Claude how you like work done, which tools and data to pull from, how to handle critical workflows, and what slash commands to expose so your team gets even better and more consistent outcomes."
+  },
+  {
+    "slug": "cowork-plugins-across-enterprise",
+    "url": "https://claude.com/resources/articles/cowork-plugins-across-enterprise",
+    "title": "Cowork and plugins for teams across the enterprise",
+    "date": "2026-02-24",
+    "category": "Product updates",
+    "product": "Claude Enterprise",
+    "author": "",
+    "description": "We're introducing Cowork and plugin updates that let enterprises customize Claude to how you work. Plugins turn Claude into specialized agents for every role and department. Now, you can build private marketplaces to distribute them across your organization."
+  },
+  {
+    "slug": "cowork-plugins-finance",
+    "url": "https://claude.com/resources/articles/cowork-plugins-finance",
+    "title": "Cowork and plugins for finance ",
+    "date": "2026-02-24",
+    "category": "Product updates, Best practices, Insights",
+    "product": "Claude Enterprise",
+    "author": "",
+    "description": "New plugins built for how finance actually works, plus cross-app workflows that move with you from Excel to PowerPoint to final deliverable."
+  },
+  {
+    "slug": "cowork-web-mobile",
+    "url": "https://claude.com/resources/articles/cowork-web-mobile",
+    "title": "Claude Cowork is coming to mobile and web",
+    "date": "2026-07-07",
+    "category": "Product updates",
+    "product": "Claude Cowork",
+    "author": "",
+    "description": "Claude Cowork from Anthropic is rolling out to web and mobile. Hand Claude a task, close the laptop, and the work keeps going, while every decision still comes to you."
+  },
+  {
+    "slug": "create-files",
+    "url": "https://claude.com/resources/articles/create-files",
+    "title": "Claude can now create and edit files",
+    "date": "2025-09-09",
+    "category": "Product updates",
+    "product": "Claude apps, Claude Enterprise",
+    "author": "",
+    "description": "Describe what you need and get back ready-to-use spreadsheets, documents, presentations, and PDFs instead of just text responses. Update: Now generally available for paid plans with net network and egress controls (October 21, 2025)."
+  },
+  {
+    "slug": "dashboards-and-motion",
+    "url": "https://claude.com/resources/articles/dashboards-and-motion",
+    "title": "Build live dashboards and animate explainers with Claude ",
+    "date": "2026-10-08",
+    "category": "Product updates",
+    "product": "Claude apps, Claude Design, Claude Cowork, Claude Code",
+    "author": "",
+    "description": "Claude Dashboards and Claude Motion are in beta. Docs, Slides, and Design are now on every plan, including Free."
+  },
+  {
+    "slug": "deploying-ai-from-pilot-to-production",
+    "url": "https://claude.com/resources/articles/deploying-ai-from-pilot-to-production",
+    "title": "Deploying AI from pilot to production",
+    "date": "2026-09-14",
+    "category": "Perspectives",
+    "product": "Claude Enterprise",
+    "author": "",
+    "description": "This guide by Anthropic and Accenture shares seven considerations for taking enterprise AI from pilot to production, and the decisions leadership needs to make before the program advances."
+  },
+  {
+    "slug": "deploying-claude-across-financial-services",
+    "url": "https://claude.com/resources/articles/deploying-claude-across-financial-services",
+    "title": "Deploying Claude across financial services",
+    "date": "2026-05-05",
+    "category": "Best practices",
+    "product": "Claude Cowork, Claude Enterprise",
+    "author": "",
+    "description": "In this guide, we share how financial services firms are using Claude to compress their most time-consuming work, including customer examples and a practical adoption roadmap."
+  },
+  {
+    "slug": "deploying-claude-across-the-legal-industry",
+    "url": "https://claude.com/resources/articles/deploying-claude-across-the-legal-industry",
+    "title": "Deploying Claude across the legal industry",
+    "date": "2026-05-15",
+    "category": "Best practices",
+    "product": "Claude Cowork",
+    "author": "",
+    "description": "A practical guide to using Claude for legal professionals, covering Claude products, connectors, practice-area plugins, and a three-phase adoption roadmap."
+  },
+  {
+    "slug": "dispatch-and-computer-use",
+    "url": "https://claude.com/resources/articles/dispatch-and-computer-use",
+    "title": "Put Claude to work on your computer",
+    "date": "2026-03-23",
+    "category": "Product updates",
+    "product": "Claude apps, Claude Code",
+    "author": "",
+    "description": "Claude now opens your apps, navigates your browser, and runs your dev tools to complete tasks. Assign from your phone with Dispatch. Research preview on macOS."
+  },
+  {
+    "slug": "dont-let-infrastructure-slow-down-your-agent-build",
+    "url": "https://claude.com/resources/articles/dont-let-infrastructure-slow-down-your-agent-build",
+    "title": "Don't let infrastructure slow down your agent build",
+    "date": "2026-12-14",
+    "category": "Best practices",
+    "product": "Claude Platform",
+    "author": "Alexander Bricken",
+    "description": "What to request before you build an enterprise AI agent: backend access, test data, an MCP gateway, an agent runtime, observability, and an evaluation harness."
+  },
+  {
+    "slug": "driving-ai-transformation-with-claude",
+    "url": "https://claude.com/resources/articles/driving-ai-transformation-with-claude",
+    "title": "How enterprises are driving AI transformation with Claude",
+    "date": "2025-10-01",
+    "category": "Perspectives",
+    "product": "Claude Enterprise",
+    "author": "",
+    "description": "As the leader in enterprise AI, Anthropic builds state-of-the-art models specializing in industries where precision matters, from coding and cybersecurity to financial services. Claude Sonnet 4."
+  },
+  {
+    "slug": "eight-trends-defining-how-software-gets-built-in-2026",
+    "url": "https://claude.com/resources/articles/eight-trends-defining-how-software-gets-built-in-2026",
+    "title": "Eight trends defining how software gets built in 2026",
+    "date": "2026-01-21",
+    "category": "Insights",
+    "product": "Claude Code",
+    "author": "",
+    "description": "How engineering teams are shifting from writing code to orchestrating agents. Eight trends, real-world case studies, and predictions for 2026."
+  },
+  {
+    "slug": "enterprise-guide-to-securing-coding-agents",
+    "url": "https://claude.com/resources/articles/enterprise-guide-to-securing-coding-agents",
+    "title": "The enterprise guide to securing coding agents",
+    "date": "2026-11-23",
+    "category": "Best practices",
+    "product": "Claude Code",
+    "author": "",
+    "description": "How security and technical leaders can scope and bound coding agent risk: AI-specific risks, Claude Code’s layered defenses, and centrally enforced policy."
+  },
+  {
+    "slug": "enterprise-managed-auth",
+    "url": "https://claude.com/resources/articles/enterprise-managed-auth",
+    "title": "Centrally manage authorization for MCP connectors ",
+    "date": "2026-06-18",
+    "category": "Product updates",
+    "product": "Claude Enterprise, Claude apps",
+    "author": "",
+    "description": "Admins can now provision MCP connectors for their whole organization through their identity provider, starting with Okta. Users get connector access automatically on first login, with authorization configured centrally by their organization."
+  },
+  {
+    "slug": "evaluate-prompts",
+    "url": "https://claude.com/resources/articles/evaluate-prompts",
+    "title": "Evaluate prompts in the developer console",
+    "date": "2024-07-09",
+    "category": "Product updates",
+    "product": "Claude Platform",
+    "author": "",
+    "description": "Generate, test, and evaluate prompts directly in the Anthropic Console with automatic test case generation and side-by-side output comparison. When building AI-powered applications, prompt quality significantly impacts results."
+  },
+  {
+    "slug": "expanding-claude-for-nonprofits",
+    "url": "https://claude.com/resources/articles/expanding-claude-for-nonprofits",
+    "title": "Expanding Claude for Nonprofits",
+    "date": "2026-10-26",
+    "category": "Product updates",
+    "product": "",
+    "author": "",
+    "description": "Anthropic's new Claude for Nonprofits plugin brings new skills to verified nonprofit organizations, taking the operational work that stretches small teams."
+  },
+  {
+    "slug": "explore-artifacts",
+    "url": "https://claude.com/resources/articles/explore-artifacts",
+    "title": "Find and build on artifacts your coworkers share",
+    "date": "2026-12-09",
+    "category": "Product updates",
+    "product": "Claude apps",
+    "author": "",
+    "description": "Explore helps your team find artifacts coworkers share and make their own version. It’s in beta on web and desktop, with a public page for new ideas."
+  },
+  {
+    "slug": "extending-claude-capabilities-with-skills-mcp-servers",
+    "url": "https://claude.com/resources/articles/extending-claude-capabilities-with-skills-mcp-servers",
+    "title": "Extending Claude’s capabilities with skills and MCP servers",
+    "date": "2025-12-19",
+    "category": "Best practices",
+    "product": "Claude apps, Claude Platform",
+    "author": "",
+    "description": "Learn how skills and MCP work together to build agents that follow your workflows and use external tools effectively. Best practices and real-world examples."
+  },
+  {
+    "slug": "fine-tune-claude-3-haiku",
+    "url": "https://claude.com/resources/articles/fine-tune-claude-3-haiku",
+    "title": "Fine-tune Claude 3 Haiku in Amazon Bedrock",
+    "date": "2024-07-10",
+    "category": "Product updates",
+    "product": "Claude Platform",
+    "author": "",
+    "description": "Claude 3 Haiku can now be fine-tuned in Amazon Bedrock with custom training data, enabling faster, more accurate performance at lower cost. Update: Fine-tuning Claude 3 Haiku in Amazon Bedrock is generally available."
+  },
+  {
+    "slug": "fix-software-bugs-faster-with-claude",
+    "url": "https://claude.com/resources/articles/fix-software-bugs-faster-with-claude",
+    "title": "Fix software bugs faster with Claude",
+    "date": "2025-10-28",
+    "category": "Best practices",
+    "product": "Claude Code",
+    "author": "",
+    "description": "Turn debugging from detective work into systematic problem-solving. Analyze errors, trace root causes, and implement fixes faster. Debugging code is time-consuming and tedious. And the hardest part isn't usually fixing the bug itself; it’s understanding why your code broke in the first place."
+  },
+  {
+    "slug": "four-role-based-claude-certifications",
+    "url": "https://claude.com/resources/articles/four-role-based-claude-certifications",
+    "title": "Four role-based certifications for the people who put Claude to work for customers",
+    "date": "2026-07-23",
+    "category": "Enterprise",
+    "product": "Claude apps, Claude Platform",
+    "author": "",
+    "description": "We're expanding the Claude Certification Program with three new role-based certifications that span the full team a customer needs to deploy AI."
+  },
+  {
+    "slug": "getting-started-with-loops",
+    "url": "https://claude.com/resources/articles/getting-started-with-loops",
+    "title": "Loop engineering: Getting started with loops",
+    "date": "2026-06-30",
+    "category": "Best practices, Perspectives",
+    "product": "Claude Code",
+    "author": "",
+    "description": "Loop engineering with Anthropic's Claude Code: design turn-based, goal, time, and proactive agent loops that run to a stop condition."
+  },
+  {
+    "slug": "giving-admins-more-visibility-and-control-over-claude-usage-and-spend",
+    "url": "https://claude.com/resources/articles/giving-admins-more-visibility-and-control-over-claude-usage-and-spend",
+    "title": "Giving admins more visibility and control over Claude spend",
+    "date": "2026-07-02",
+    "category": "Product updates",
+    "product": "Claude Enterprise",
+    "author": "",
+    "description": "Richer admin analytics, model-level entitlements, and spend alerts for Claude Enterprise so admins can track adoption, manage cost, and set guardrails that fit their org. "
+  },
+  {
+    "slug": "giving-companies-more-control-over-their-ai-agents-with-nvidia",
+    "url": "https://claude.com/resources/articles/giving-companies-more-control-over-their-ai-agents-with-nvidia",
+    "title": "A new approach to agent security with Claude Managed Agents and NVIDIA",
+    "date": "2026-09-28",
+    "category": "Product updates, Enterprise",
+    "product": "Claude Platform",
+    "author": "",
+    "description": "Anthropic has collaborated with NVIDIA to bring additional layers of security and control to the agent stack of its Open Agent Safety Platform."
+  },
+  {
+    "slug": "giving-defenders-the-advantage-in-the-ai-transition",
+    "url": "https://claude.com/resources/articles/giving-defenders-the-advantage-in-the-ai-transition",
+    "title": "Giving defenders the advantage in the AI transition",
+    "date": "2026-12-11",
+    "category": "Best practices",
+    "product": "Claude Enterprise",
+    "author": "Michael Moore",
+    "description": "Anthropic Cybersecurity Lead Michael Moore shares steps security teams can take now to defend against AI-enabled attacks, and why he thinks AI will favor defenders in the long run."
+  },
+  {
+    "slug": "harnessing-claudes-intelligence",
+    "url": "https://claude.com/resources/articles/harnessing-claudes-intelligence",
+    "title": "Agent Harness Design: 3 Patterns for Harnessing Claude's Intelligence",
+    "date": "2026-04-02",
+    "category": "Best practices",
+    "product": "Claude Platform",
+    "author": "",
+    "description": "Agent harness design is deciding what scaffolding your agent needs—and what it doesn't. Three patterns from Anthropic for building harnesses that improve as Claude does."
+  },
+  {
+    "slug": "hcltech-joins-claude-partner-network",
+    "url": "https://claude.com/resources/articles/hcltech-joins-claude-partner-network",
+    "title": "HCLTech joins the Claude Partner Network as a Global Premier partner",
+    "date": "2026-10-21",
+    "category": "Enterprise",
+    "product": "",
+    "author": "",
+    "description": "HCLTech is partnering with Anthropic to bring Claude and Claude Code into the IT systems it runs for banks, hospitals, telecoms, and manufacturers"
+  },
+  {
+    "slug": "how-a-non-technical-project-manager-built-and-shipped-a-stress-management-app-with-claude-code-in-six-weeks",
+    "url": "https://claude.com/resources/articles/how-a-non-technical-project-manager-built-and-shipped-a-stress-management-app-with-claude-code-in-six-weeks",
+    "title": "How a non-technical project manager built and shipped a stress management app with Claude Code in six weeks",
+    "date": "2026-05-01",
+    "category": "Best practices",
+    "product": "Claude Code",
+    "author": "",
+    "description": "Kostiantyn Vlasenko had never written a line of code when he set out to build Respiro. Just over a month later, his product was live on the App Store."
+  },
+  {
+    "slug": "how-abc-legal-turned-every-employee-into-a-builder-with-claude-managed-agents",
+    "url": "https://claude.com/resources/articles/how-abc-legal-turned-every-employee-into-a-builder-with-claude-managed-agents",
+    "title": "How ABC Legal turned every employee into a builder with Claude Managed Agents",
+    "date": "2026-08-17",
+    "category": "Best practices",
+    "product": "Claude Enterprise",
+    "author": "",
+    "description": "ABC Legal transformed their organization’s AI adoption from scattered experiments to a governed fleet of specialized agents with Claude from Anthropic."
+  },
+  {
+    "slug": "how-ai-helps-break-cost-barrier-cobol-modernization",
+    "url": "https://claude.com/resources/articles/how-ai-helps-break-cost-barrier-cobol-modernization",
+    "title": "COBOL Modernization with AI: Breaking the Cost Barrier",
+    "date": "2026-02-23",
+    "category": "Best practices, Perspectives",
+    "product": "Claude Code",
+    "author": "",
+    "description": "Anthropic's guide to AI-driven COBOL modernization: how Claude Code maps dependencies, documents lost logic, and cuts timelines from years to quarters."
+  },
+  {
+    "slug": "how-an-anthropic-field-marketer-uses-claude-code-to-send-weekly-personalized-updates-to-every-sales-rep",
+    "url": "https://claude.com/resources/articles/how-an-anthropic-field-marketer-uses-claude-code-to-send-weekly-personalized-updates-to-every-sales-rep",
+    "title": "How an Anthropic field marketer uses Claude Code to send weekly personalized updates to every sales rep",
+    "date": "2026-08-24",
+    "category": "Best practices",
+    "product": "Claude Code",
+    "author": "Adam Ward",
+    "description": "Adam Ward, on Anthropic’s marketing team, shares how he uses Claude to turn one weekly sales report into a personalized Monday briefing for every account executive he supports."
+  },
+  {
+    "slug": "how-an-anthropic-japan-business-development-representative-runs-his-day",
+    "url": "https://claude.com/resources/articles/how-an-anthropic-japan-business-development-representative-runs-his-day",
+    "title": "How an Anthropic BDR in Japan runs his day with Claude Managed Agents",
+    "date": "2026-10-16",
+    "category": "Best practices",
+    "product": "Claude Managed Agents",
+    "author": "Shahboz Ibragimov",
+    "description": "How one business development representative clears his inbound queue and drafts bilingual customer emails with Claude Managed Agents and Claude Tag."
+  },
+  {
+    "slug": "how-an-anthropic-sales-leader-uses-claude-cowork-to-run-a-4-000-account-book",
+    "url": "https://claude.com/resources/articles/how-an-anthropic-sales-leader-uses-claude-cowork-to-run-a-4-000-account-book",
+    "title": "How an Anthropic sales leader uses Claude Cowork to run a 4,000-account book",
+    "date": "2026-05-20",
+    "category": "Best practices, Perspectives",
+    "product": "Claude Cowork",
+    "author": "",
+    "description": "Travis Bryant, Head of US Mid-Market GTM at Anthropic, shares how he uses Claude Cowork to prepare customer briefs and weekly forecasts, and to run an overnight territory scoring that used to take cross-functional teams hundreds of hours."
+  },
+  {
+    "slug": "how-anthropic-employees-use-claude-tag",
+    "url": "https://claude.com/resources/articles/how-anthropic-employees-use-claude-tag",
+    "title": "How Anthropic employees use Claude Tag",
+    "date": "2026-08-28",
+    "category": "Best practices",
+    "product": "Claude Tag",
+    "author": "Aleksandra Todorova",
+    "description": "Producing customer-ready collateral, compiling weekly issue reports, and running legal review, all where the work already happens."
+  },
+  {
+    "slug": "how-anthropic-enables-self-service-data-analytics-with-claude",
+    "url": "https://claude.com/resources/articles/how-anthropic-enables-self-service-data-analytics-with-claude",
+    "title": "How Anthropic enables self-service data analytics with Claude",
+    "date": "2026-06-03",
+    "category": "Best practices",
+    "product": "Claude Code",
+    "author": "",
+    "description": "How Anthropic enables self-service data analytics with Claude: the governed data foundations, sources of truth, skills, and validation techniques that make AI-driven analytics trustworthy."
+  },
+  {
+    "slug": "how-anthropic-secures-its-ai-native-software-development-lifecycle",
+    "url": "https://claude.com/resources/articles/how-anthropic-secures-its-ai-native-software-development-lifecycle",
+    "title": "How Anthropic secures its AI-native software development lifecycle",
+    "date": "2026-07-21",
+    "category": "Best practices, Perspectives",
+    "product": "Claude Code, Claude Tag, Claude Enterprise",
+    "author": "Jason Clinton",
+    "description": "Anthropic Deputy CISO Jason Clinton details how the Security Engineering team secures an AI-native SDLC where AI authors 80% of merged code."
+  },
+  {
+    "slug": "how-anthropic-teams-use-claude-code",
+    "url": "https://claude.com/resources/articles/how-anthropic-teams-use-claude-code",
+    "title": "How Anthropic teams use Claude Code",
+    "date": "2025-07-24",
+    "category": "Best practices",
+    "product": "Claude Code",
+    "author": "",
+    "description": "Teams across Anthropic use Claude Code for everything from debugging production issues and navigating unfamiliar codebases to building custom automation tools. Here's how. ‍"
+  },
+  {
+    "slug": "how-anthropic-uses-claude-cybersecurity",
+    "url": "https://claude.com/resources/articles/how-anthropic-uses-claude-cybersecurity",
+    "title": "How Anthropic's cybersecurity team built a threat detection platform with Claude Code",
+    "date": "2026-05-12",
+    "category": "Best practices, Perspectives",
+    "product": "Claude Code",
+    "author": "",
+    "description": "Jackie Bow, technical lead for Anthropic's Detection Platform Engineering team, shares how her team uses Claude Code to build tools that automate alert triage, accelerate investigations, and transform how security analysts work."
+  },
+  {
+    "slug": "how-anthropic-uses-claude-gtm-engineering",
+    "url": "https://claude.com/resources/articles/how-anthropic-uses-claude-gtm-engineering",
+    "title": "How one Anthropic seller rebuilt his team's workflows with Claude Code",
+    "date": "2026-06-05",
+    "category": "Best practices",
+    "product": "Claude Code, Claude Cowork",
+    "author": "",
+    "description": "How one Anthropic account executive turned GTM product manager used Claude Code to save 10-15 hours per week on email and pre-call research. "
+  },
+  {
+    "slug": "how-anthropic-uses-claude-legal",
+    "url": "https://claude.com/resources/articles/how-anthropic-uses-claude-legal",
+    "title": "How Anthropic's legal team cut review times from days to hours with Claude",
+    "date": "2025-12-08",
+    "category": "Best practices",
+    "product": "Claude Enterprise",
+    "author": "",
+    "description": "Marketers spend hours creating ad variations and refreshing copy across platforms. Learn how Anthropic's growth team uses Claude Code to cut ad creation from 30 minutes to 30 seconds—no coding required."
+  },
+  {
+    "slug": "how-anthropic-uses-claude-marketing",
+    "url": "https://claude.com/resources/articles/how-anthropic-uses-claude-marketing",
+    "title": "How Anthropic's Growth Marketing team cut ad creation time from 30 minutes to 30 seconds with Claude Code",
+    "date": "2026-01-26",
+    "category": "Best practices",
+    "product": "Claude Enterprise",
+    "author": "",
+    "description": "Marketers spend hours creating ad variations and refreshing copy across platforms. Learn how Anthropic's growth team uses Claude Code to cut ad creation from 30 minutes to 30 seconds—no coding required."
+  },
+  {
+    "slug": "how-anthropics-business-development-team-uses-claude-to-run-inbound-and-outbound-at-scale",
+    "url": "https://claude.com/resources/articles/how-anthropics-business-development-team-uses-claude-to-run-inbound-and-outbound-at-scale",
+    "title": "How Anthropic's business development team uses Claude to run inbound and outbound at scale",
+    "date": "2026-08-07",
+    "category": "Best practices",
+    "product": "Claude Cowork",
+    "author": "John Albert",
+    "description": "A business development rep shares how his team uses Claude to research account books, draft customer replies, and handle ad-hoc data analysis requests. "
+  },
+  {
+    "slug": "how-anthropics-engineers-turn-ideas-into-ai-agents",
+    "url": "https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents",
+    "title": "How Anthropic's engineers turn ideas into AI agents",
+    "date": "2026-12-07",
+    "category": "Best practices",
+    "product": "Claude Platform",
+    "author": "Abby Sticha",
+    "description": "The process our forward deployed engineers use to get agents through use case intake, design, evals, and sign-off, and into production in large enterprises."
+  },
+  {
+    "slug": "how-anthropics-finance-team-uses-claude-to-shape-the-narrative-behind-the-numbers",
+    "url": "https://claude.com/resources/articles/how-anthropics-finance-team-uses-claude-to-shape-the-narrative-behind-the-numbers",
+    "title": "How Anthropic's finance team uses Claude to shape the narrative behind the numbers",
+    "date": "2026-05-22",
+    "category": "Best practices",
+    "product": "Claude apps",
+    "author": "",
+    "description": "Alice Fong, on the corporate finance and strategy team at Anthropic, shares how she uses Claude to maintain a single coherent financial narrative for the CFO and board, and free up 10 to 20 hours a week for higher-impact work."
+  },
+  {
+    "slug": "how-anthropics-marketing-operations-team-uses-claude-to-automate-reporting-and-campaign-builds",
+    "url": "https://claude.com/resources/articles/how-anthropics-marketing-operations-team-uses-claude-to-automate-reporting-and-campaign-builds",
+    "title": "How Anthropic's marketing operations team uses Claude to automate reporting and campaign builds",
+    "date": "2026-07-08",
+    "category": "Best practices",
+    "product": "Claude Enterprise",
+    "author": "Aleksandra Todorova",
+    "description": "How the marketing operations team at Anthropic uses Claude to automate marketing reporting and marketing campaign builds."
+  },
+  {
+    "slug": "how-anthropics-sales-team-rebuilt-inbound-with-claude-managed-agents",
+    "url": "https://claude.com/resources/articles/how-anthropics-sales-team-rebuilt-inbound-with-claude-managed-agents",
+    "title": "How Anthropic's sales team rebuilt inbound with Claude Managed Agents",
+    "date": "2026-09-30",
+    "category": "Best practices",
+    "product": "Claude Platform",
+    "author": "Carl Johnson",
+    "description": "How a Claude-powered buying agent now answers most inbound customers, and how that changed the way our sales team works"
+  },
+  {
+    "slug": "how-block-orchestrates-claude-fable-across-thousands-of-pull-requests",
+    "url": "https://claude.com/resources/articles/how-block-orchestrates-claude-fable-across-thousands-of-pull-requests",
+    "title": "How Block orchestrates Claude Fable across thousands of pull requests",
+    "date": "2026-10-08",
+    "category": "Perspectives",
+    "product": "Claude Enterprise",
+    "author": "",
+    "description": "Bradley Axen, Head of AI Capabilities at Block, on why safeguards are a critical part of deploying frontier intelligence responsibly."
+  },
+  {
+    "slug": "how-brex-improves-code-quality-and-productivity-with-claude-code",
+    "url": "https://claude.com/resources/articles/how-brex-improves-code-quality-and-productivity-with-claude-code",
+    "title": "How Brex improves code quality and productivity with Claude Code",
+    "date": "2025-10-30",
+    "category": "Best practices",
+    "product": "Claude Code",
+    "author": "",
+    "description": "Learn how Claude Code breaks down barriers between technical and non-technical teams by making programming easier and more accessible."
+  },
+  {
+    "slug": "how-claude-code-works-in-large-codebases-best-practices-and-where-to-start",
+    "url": "https://claude.com/resources/articles/how-claude-code-works-in-large-codebases-best-practices-and-where-to-start",
+    "title": "How Claude Code works in large codebases: Best practices and where to start",
+    "date": "2026-05-14",
+    "category": "Best practices",
+    "product": "Claude Code",
+    "author": "",
+    "description": "The most successful Claude Code deployments share a set of recognizable patterns across configurations, tooling, and org structure. This article is part of Claude Code at scale, a new series covering best practices for engineering organizations building with Claude Code at enterprise scale."
+  },
+  {
+    "slug": "how-coderabbit-power-digital-and-thoughtspot-scale-with-snowflake-and-vercel-on-claude-marketplace",
+    "url": "https://claude.com/resources/articles/how-coderabbit-power-digital-and-thoughtspot-scale-with-snowflake-and-vercel-on-claude-marketplace",
+    "title": "How CodeRabbit, Power Digital, and ThoughtSpot scale with Snowflake and Vercel on Claude Marketplace",
+    "date": "2026-09-23",
+    "category": "Enterprise",
+    "product": "Claude Platform",
+    "author": "",
+    "description": "CodeRabbit expanded its Vercel plan through Claude Marketplace, and Power Digital and ThoughtSpot put their Snowflake spend on their Anthropic commitment. See how companies building on Claude use budget they've already committed to pay for the tools they run on."
+  },
+  {
+    "slug": "how-coderabbit-used-claude-to-build-an-agent-orchestration-system",
+    "url": "https://claude.com/resources/articles/how-coderabbit-used-claude-to-build-an-agent-orchestration-system",
+    "title": "How CodeRabbit used Claude to build an agent orchestration system",
+    "date": "2026-05-27",
+    "category": "Best practices",
+    "product": "Claude Code",
+    "author": "",
+    "description": "CodeRabbit built a layer on Claude that sits between a coding request and a coding agent, producing a structured coding plan the team can review before any code gets generated."
+  },
+  {
+    "slug": "how-comcast-booz-allen-use-claude-mythos-to-secure-their-codebases",
+    "url": "https://claude.com/resources/articles/how-comcast-booz-allen-use-claude-mythos-to-secure-their-codebases",
+    "title": "How Comcast and Booz Allen use Claude Mythos to find exploit chains and secure their codebases",
+    "date": "2026-10-06",
+    "category": "Perspectives",
+    "product": "",
+    "author": "",
+    "description": "Security teams at Comcast and Booz Allen used Claude Mythos-class models through Project Glasswing to find, validate, and fix vulnerabilities their existing scanners missed."
+  },
+  {
+    "slug": "how-cresta-turned-cx-expertise-into-an-agent-builder-on-the-claude-agent-sdk",
+    "url": "https://claude.com/resources/articles/how-cresta-turned-cx-expertise-into-an-agent-builder-on-the-claude-agent-sdk",
+    "title": "How Cresta turned CX expertise into an agent builder on the Claude Agent SDK",
+    "date": "2026-10-05",
+    "category": "Best practices",
+    "product": "Claude Platform",
+    "author": "",
+    "description": "See how Cresta built Conductor, an agent that builds other agents, on the Claude Agent SDK, and how the team evaluates it with every new Claude model."
+  },
+  {
+    "slug": "how-curative-is-building-a-national-provider-network-with-agents-on-claude",
+    "url": "https://claude.com/resources/articles/how-curative-is-building-a-national-provider-network-with-agents-on-claude",
+    "title": "How Curative is building a national provider network with agents on Claude",
+    "date": "2026-11-10",
+    "category": "Best practices",
+    "product": "Claude Platform, Claude Code",
+    "author": "",
+    "description": "How Curative built a hierarchy of agents on Claude to sign provider contracts about 50 times faster than its team did in 2025."
+  },
+  {
+    "slug": "how-datadog-built-a-universal-machine-tool-for-claude-code",
+    "url": "https://claude.com/resources/articles/how-datadog-built-a-universal-machine-tool-for-claude-code",
+    "title": "How Datadog built a “universal machine tool” for Claude Code",
+    "date": "2026-07-21",
+    "category": "Best practices",
+    "product": "Claude Code",
+    "author": "Michael Segner",
+    "description": "Datadog has an agent write specifications for a deterministic kernel to write application code"
+  },
+  {
+    "slug": "how-enterprises-are-building-ai-agents-in-2026",
+    "url": "https://claude.com/resources/articles/how-enterprises-are-building-ai-agents-in-2026",
+    "title": "How enterprises are building AI agents in 2026",
+    "date": "2025-12-09",
+    "category": "Insights",
+    "product": "",
+    "author": "",
+    "description": "New research from 500+ technical leaders reveals how enterprises are deploying AI agents in 2026—and why 80% already report measurable ROI."
+  },
+  {
+    "slug": "how-healthcare-organizations-use-claude-tag",
+    "url": "https://claude.com/resources/articles/how-healthcare-organizations-use-claude-tag",
+    "title": "How healthcare organizations use Claude Tag",
+    "date": "2026-09-14",
+    "category": "Best practices",
+    "product": "Claude Tag",
+    "author": "",
+    "description": "How Insight Health, Tennr, and Medallion are building human-agent teams with Claude Tag."
+  },
+  {
+    "slug": "how-jetbrains-evaluates-and-deploys-claude-fable-5",
+    "url": "https://claude.com/resources/articles/how-jetbrains-evaluates-and-deploys-claude-fable-5",
+    "title": "Securing the frontier: How JetBrains evaluates and deploys Claude Fable 5",
+    "date": "2026-08-13",
+    "category": "Best practices",
+    "product": "",
+    "author": "",
+    "description": "How JetBrains uses Claude Fable 5 and why they view safeguards and data retention as central to working with frontier models."
+  },
+  {
+    "slug": "how-kepler-built-verifiable-ai-for-financial-services-with-claude",
+    "url": "https://claude.com/resources/articles/how-kepler-built-verifiable-ai-for-financial-services-with-claude",
+    "title": "How Kepler built verifiable AI for financial services with Claude",
+    "date": "2026-04-30",
+    "category": "Best practices",
+    "product": "Claude Platform",
+    "author": "",
+    "description": "Inside a platform that indexes 26M+ SEC filings, earnings call transcripts, IR presentations, consensus estimates, and private data across 14,000+ companies and 27 global markets, and how the team behind it built AI that validates every number to the exact filing, page, and line item."
+  },
+  {
+    "slug": "how-leading-retailers-are-turning-ai-pilots-into-enterprise-wide-transformation",
+    "url": "https://claude.com/resources/articles/how-leading-retailers-are-turning-ai-pilots-into-enterprise-wide-transformation",
+    "title": "How leading retailers are turning AI pilots into enterprise-wide transformation",
+    "date": "2026-01-28",
+    "category": "Best practices, Perspectives",
+    "product": "Claude Enterprise",
+    "author": "",
+    "description": "A practical guide for retail executives implementing AI at scale. Includes case studies from Shopify, L'Oréal, and Lotte Homeshopping with measurable results."
+  },
+  {
+    "slug": "how-monday-com-transformed-its-platform-into-an-agent-first-product-where-humans-and-agents-collaborate",
+    "url": "https://claude.com/resources/articles/how-monday-com-transformed-its-platform-into-an-agent-first-product-where-humans-and-agents-collaborate",
+    "title": "How monday.com transformed its platform into an agent-first product where humans and agents collaborate",
+    "date": "2026-08-20",
+    "category": "Best practices",
+    "product": "Claude Enterprise",
+    "author": "Aleksandra Todorova",
+    "description": "The monday team shares lessons from the transition to an agent-first product after they rebuilt the platform around Anthropic's Claude."
+  },
+  {
+    "slug": "how-our-partners-are-putting-opus-to-work-for-cybersecurity",
+    "url": "https://claude.com/resources/articles/how-our-partners-are-putting-opus-to-work-for-cybersecurity",
+    "title": "How our partners are putting Opus to work for cybersecurity",
+    "date": "2026-05-21",
+    "category": "Best practices, Enterprise",
+    "product": "Claude Security, Claude Platform",
+    "author": "",
+    "description": "Learn how companies like Wiz, Palo Alto Networks, and Accenture are using Claude Opus to find and fix vulnerabilities faster and deploy AI defense at scale."
+  },
+  {
+    "slug": "how-outtake-built-a-cyber-investigator-on-claude",
+    "url": "https://claude.com/resources/articles/how-outtake-built-a-cyber-investigator-on-claude",
+    "title": "How Outtake built a cyber investigator on Claude",
+    "date": "2026-07-22",
+    "category": "Best practices",
+    "product": "Claude Code, Claude Platform",
+    "author": "Michael Segner",
+    "description": "How Outtake ensures multi-hour agent sessions stay on track to uncover attack network operations"
+  },
+  {
+    "slug": "how-people-are-using-claude-cowork",
+    "url": "https://claude.com/resources/articles/how-people-are-using-claude-cowork",
+    "title": "How people are using Claude Cowork",
+    "date": "2026-07-07",
+    "category": "Perspectives, Insights",
+    "product": "Claude Cowork",
+    "author": "",
+    "description": "How are knowledge workers using AI? Anthropic's analysis of Claude Cowork sessions reveals the everyday tasks people delegate most—and what it means. "
+  },
+  {
+    "slug": "how-t-mobile-uses-claude",
+    "url": "https://claude.com/resources/articles/how-t-mobile-uses-claude",
+    "title": "How T-Mobile uses Claude to reimagine the customer experience",
+    "date": "2026-12-17",
+    "category": "Enterprise",
+    "product": "Claude Code",
+    "author": "",
+    "description": "T-Mobile's engineers use Claude to bring new features to T-Life faster, launch T-Mix in a few months, and find the root cause of software issues sooner."
+  },
+  {
+    "slug": "how-teams-evaluate-new-models",
+    "url": "https://claude.com/resources/articles/how-teams-evaluate-new-models",
+    "title": "How to evaluate new models: four best practices from six teams",
+    "date": "2026-12-17",
+    "category": "Best practices",
+    "product": "",
+    "author": "Sara Mote",
+    "description": "Real teams share best practices on building evals from real work and finding the right balance between quality and cost."
+  },
+  {
+    "slug": "how-the-claude-code-team-uses-artifacts",
+    "url": "https://claude.com/resources/articles/how-the-claude-code-team-uses-artifacts",
+    "title": "How the Claude Code team uses Artifacts",
+    "date": "2026-12-16",
+    "category": "Best practices",
+    "product": "",
+    "author": "Kevin Martin",
+    "description": "How the Claude Code team uses short-term, or ephemeral artifacts, and living artifacts that provide lasting value and are maintained or connected to live data."
+  },
+  {
+    "slug": "how-the-product-designer-who-built-claude-design-uses-it-to-explore-ideas-before-building-them",
+    "url": "https://claude.com/resources/articles/how-the-product-designer-who-built-claude-design-uses-it-to-explore-ideas-before-building-them",
+    "title": "How the product designer who built Claude Design uses it to explore ideas before building them",
+    "date": "2026-07-24",
+    "category": "Best practices",
+    "product": "Claude Design",
+    "author": "",
+    "description": "Nate Parrott, a product designer at Anthropic, shares how he uses Claude Design to explore, iterate on, and share visual ideas early, from product prototypes to slide decks and animations."
+  },
+  {
+    "slug": "how-to-configure-hooks",
+    "url": "https://claude.com/resources/articles/how-to-configure-hooks",
+    "title": "Claude Code power user customization: How to configure hooks",
+    "date": "2025-12-11",
+    "category": "Best practices",
+    "product": "Claude Code",
+    "author": "",
+    "description": "Learn how to configure Claude Code hooks to automate repetitive tasks, enforce project rules, and inject dynamic context into your coding sessions. "
+  },
+  {
+    "slug": "how-to-create-skills-key-steps-limitations-and-examples",
+    "url": "https://claude.com/resources/articles/how-to-create-skills-key-steps-limitations-and-examples",
+    "title": "How to create Skills: Key steps, limitations, and examples",
+    "date": "2025-11-19",
+    "category": "Best practices",
+    "product": "Claude apps",
+    "author": "",
+    "description": "Learn how to write custom skills that extend Claude's capabilities. Follow our 5-step guide with real examples to build specialized workflows for your tasks."
+  },
+  {
+    "slug": "how-to-manage-costs-and-demonstrate-roi-for-claude-code-on-google-cloud",
+    "url": "https://claude.com/resources/articles/how-to-manage-costs-and-demonstrate-roi-for-claude-code-on-google-cloud",
+    "title": "Manage costs and demonstrate ROI for Claude Code on Google Cloud",
+    "date": "2026-10-27",
+    "category": "Best practices",
+    "product": "Claude Code",
+    "author": "",
+    "description": "Best practices for managing costs and measuring return on investment for Anthropic's Claude Code on Google Cloud. "
+  },
+  {
+    "slug": "how-to-prepare-for-ai-driven-code-modernization-projects",
+    "url": "https://claude.com/resources/articles/how-to-prepare-for-ai-driven-code-modernization-projects",
+    "title": "How to prepare for AI-driven code modernization projects ",
+    "date": "2026-09-23",
+    "category": "Best practices, Perspectives",
+    "product": "Claude Code",
+    "author": "",
+    "description": "Agents can finish code modernizations in months, but change management still sets the pace. Six steps to define the target, certificate, and promotion policy."
+  },
+  {
+    "slug": "how-warp-builds-self-improving-agents-on-claude",
+    "url": "https://claude.com/resources/articles/how-warp-builds-self-improving-agents-on-claude",
+    "title": "How Warp builds self-improving agents on Claude",
+    "date": "2026-08-26",
+    "category": "Best practices",
+    "product": "Claude Platform",
+    "author": "Michael Segner",
+    "description": "How Warp devised a simple development pattern that anyone can use to create self-improving agents."
+  },
+  {
+    "slug": "idc-brings-quanta-into-claude-and-adopts-claude-across-the-company",
+    "url": "https://claude.com/resources/articles/idc-brings-quanta-into-claude-and-adopts-claude-across-the-company",
+    "title": "IDC brings Quanta into Claude and adopts Claude across the company",
+    "date": "2026-10-28",
+    "category": "Enterprise",
+    "product": "Claude Cowork, Claude Code, Claude Enterprise",
+    "author": "",
+    "description": "IDC integrated Claude as part of its Quanta platform, and it has rolled Claude out across its own business"
+  },
+  {
+    "slug": "improved-web-search-with-dynamic-filtering",
+    "url": "https://claude.com/resources/articles/improved-web-search-with-dynamic-filtering",
+    "title": "Increase web search accuracy and efficiency with dynamic filtering",
+    "date": "2026-02-17",
+    "category": "Product updates",
+    "product": "Claude Platform",
+    "author": "",
+    "description": "Claude's web search and web fetch tools now use code execution to dynamically filter results before they reach the context window. Benchmarks show accuracy gains averaging 11% while using 24% fewer input tokens. Available now on the API."
+  },
+  {
+    "slug": "improving-frontend-design-through-skills",
+    "url": "https://claude.com/resources/articles/improving-frontend-design-through-skills",
+    "title": "Improving frontend design through Skills",
+    "date": "2025-11-12",
+    "category": "Best practices",
+    "product": "Claude apps",
+    "author": "",
+    "description": "Best practices for building richer, more customized frontend design with Claude and Skills."
+  },
+  {
+    "slug": "improving-skill-creator-test-measure-and-refine-agent-skills",
+    "url": "https://claude.com/resources/articles/improving-skill-creator-test-measure-and-refine-agent-skills",
+    "title": "Improving skill-creator: Test, measure, and refine Agent Skills",
+    "date": "2026-03-03",
+    "category": "Product updates",
+    "product": "Claude Code",
+    "author": "",
+    "description": "Skill authors now have tools to verify their skills work, catch regressions, and improve descriptions—no coding required."
+  },
+  {
+    "slug": "install-as-app",
+    "url": "https://claude.com/resources/articles/install-as-app",
+    "title": "Turn artifacts into Mac and Windows apps",
+    "date": "2026-11-24",
+    "category": "Product updates",
+    "product": "Claude apps",
+    "author": "",
+    "description": "Open the artifacts you use every day like any other app, and let them do more on your computer. Rolling out in beta in Claude for Mac and Windows."
+  },
+  {
+    "slug": "integrate-apis-seamlessly",
+    "url": "https://claude.com/resources/articles/integrate-apis-seamlessly",
+    "title": "How to integrate APIs seamlessly",
+    "date": "2025-10-27",
+    "category": "Best practices",
+    "product": "Claude Code",
+    "author": "",
+    "description": "Build resilient API integrations from the start. Handle authentication, rate limits, and edge cases before they break production. API integration failures cost hours you can't afford. Authentication tokens expire during critical workflows, triggering 401 errors that cascade through your services."
+  },
+  {
+    "slug": "integrations",
+    "url": "https://claude.com/resources/articles/integrations",
+    "title": "Claude can now connect to your world",
+    "date": "2025-05-01",
+    "category": "Product updates",
+    "product": "Claude apps",
+    "author": "",
+    "description": "Claude can now connect to your apps and tools through Integrations, while advanced Research searches across the web, Google Workspace, and connected services to quickly deliver comprehensive reports."
+  },
+  {
+    "slug": "interactive-connectors-full-tool",
+    "url": "https://claude.com/resources/articles/interactive-connectors-full-tool",
+    "title": "Your apps can now open in Claude, and Claude can work in them",
+    "date": "2026-11-10",
+    "category": "Product updates",
+    "product": "Claude apps, MCP",
+    "author": "",
+    "description": "Interactive connectors can now open beside your chat or full screen, so you and Claude can work in the same tool, where the connector supports it."
+  },
+  {
+    "slug": "interactive-tools-in-claude",
+    "url": "https://claude.com/resources/articles/interactive-tools-in-claude",
+    "title": "Your favorite work tools are now interactive connectors inside Claude",
+    "date": "2026-01-26",
+    "category": "Product updates",
+    "product": "Claude apps",
+    "author": "",
+    "description": "MCP Apps bring interactive connectors to Claude. Interact with connectors with a live UI right in your conversation — no tab-switching required."
+  },
+  {
+    "slug": "introducing-artifacts-for-legal-work",
+    "url": "https://claude.com/resources/articles/introducing-artifacts-for-legal-work",
+    "title": "Introducing artifacts for legal work",
+    "date": "2026-10-28",
+    "category": "Product updates",
+    "product": "Claude Enterprise",
+    "author": "",
+    "description": "Anthropic's new legal artifacts and connectors help legal teams get work done with Claude."
+  },
+  {
+    "slug": "introducing-citations-api",
+    "url": "https://claude.com/resources/articles/introducing-citations-api",
+    "title": "Introducing Citations on the Anthropic API",
+    "date": "2025-06-23",
+    "category": "Product updates",
+    "product": "Claude apps",
+    "author": "",
+    "description": "Claude can now cite specific passages from your documents, delivering verifiable responses with built-in source tracking. Update: Now available in Amazon Bedrock. (June 30, 2025) Today, we're launching Citations, a new API feature that lets Claude ground its answers in source documents."
+  },
+  {
+    "slug": "introducing-claude-ship",
+    "url": "https://claude.com/resources/articles/introducing-claude-ship",
+    "title": "Introducing Claude Ship",
+    "date": "2026-11-23",
+    "category": "",
+    "product": "",
+    "author": "",
+    "description": "Open a pull request and get back to building. Claude can now review pull requests, fix them, and approve the ones that a team's policy allows."
+  },
+  {
+    "slug": "introducing-dynamic-workflows-in-claude-code",
+    "url": "https://claude.com/resources/articles/introducing-dynamic-workflows-in-claude-code",
+    "title": "Introducing dynamic workflows in Claude Code",
+    "date": "2026-05-28",
+    "category": "Product updates",
+    "product": "Claude Code",
+    "author": "",
+    "description": "Dynamic workflows in Claude Code let Claude tackle the most challenging tasks by executing across 10s to 100s of parallel subagents, and checking its work before anything reaches you."
+  },
+  {
+    "slug": "introducing-personal-finance-in-claude",
+    "url": "https://claude.com/resources/articles/introducing-personal-finance-in-claude",
+    "title": "Introducing Personal Finance in Claude",
+    "date": "2026-11-05",
+    "category": "Product updates",
+    "product": "",
+    "author": "",
+    "description": "Ask Claude about your money and get straight answers from the accounts you connect."
+  },
+  {
+    "slug": "introducing-reseller-program",
+    "url": "https://claude.com/resources/articles/introducing-reseller-program",
+    "title": "Introducing the reseller program for the Claude Partner Network",
+    "date": "2026-12-14",
+    "category": "Enterprise",
+    "product": "",
+    "author": "",
+    "description": "Anthropic's dedicated reseller program helps businesses work with authorized partners in their local languages and currencies."
+  },
+  {
+    "slug": "introducing-routines-in-claude-code",
+    "url": "https://claude.com/resources/articles/introducing-routines-in-claude-code",
+    "title": "Introducing routines in Claude Code",
+    "date": "2026-04-14",
+    "category": "Product updates",
+    "product": "Claude Code",
+    "author": "",
+    "description": "Define repeatable routines that work your backlog, review your PRs, and respond to events in the cloud."
+  },
+  {
+    "slug": "introducing-the-claude-apps-gateway",
+    "url": "https://claude.com/resources/articles/introducing-the-claude-apps-gateway",
+    "title": "Introducing the Claude apps gateway for Amazon Bedrock and Google Cloud",
+    "date": "2026-06-29",
+    "category": "Product updates",
+    "product": "Claude Code",
+    "author": "",
+    "description": "Connect Claude Code to Amazon Bedrock and Google Cloud with the new Claude apps gateway: corporate SSO login, centrally enforced policy, role-based access, per-user cost attribution, and spend caps—all from one stateless container on your infrastructure."
+  },
+  {
+    "slug": "introduction-to-agentic-coding",
+    "url": "https://claude.com/resources/articles/introduction-to-agentic-coding",
+    "title": "Introduction to agentic coding",
+    "date": "2025-10-30",
+    "category": "Best practices",
+    "product": "Claude Code",
+    "author": "",
+    "description": "Move from fragmented AI code snippets to deploying integrated features with agentic coding that understands your entire codebase. AI-assisted coding has evolved rapidly over the last few years. Tools that once suggested the next line now predict entire functions by analyzing patterns in your code."
+  },
+  {
+    "slug": "intuit-quickbooks-in-claude",
+    "url": "https://claude.com/resources/articles/intuit-quickbooks-in-claude",
+    "title": "Bringing QuickBooks Financial Platform into Claude",
+    "date": "2026-12-08",
+    "category": "Product updates",
+    "product": "Claude",
+    "author": "",
+    "description": "Meet your AI thinking partner. Tackle complex problems, analyze data, write code, and collaborate on challenging projects."
+  },
+  {
+    "slug": "j-crew-style-advisor-with-claude",
+    "url": "https://claude.com/resources/articles/j-crew-style-advisor-with-claude",
+    "title": "J.Crew brings its signature approach to styling to life with Claude",
+    "date": "2026-11-12",
+    "category": "Enterprise",
+    "product": "Claude Code",
+    "author": "",
+    "description": "J.Crew’s new Style Advisor uses Claude to help customers shop JCrew.com by complete outfit, drawing on looks created by J.Crew’s own stylists."
+  },
+  {
+    "slug": "jpmorganchase-expands-claude-code",
+    "url": "https://claude.com/resources/articles/jpmorganchase-expands-claude-code",
+    "title": "JPMorganChase expands Claude Code to more employees across the firm",
+    "date": "2026-11-09",
+    "category": "Enterprise",
+    "product": "Claude Code",
+    "author": "",
+    "description": "JPMorganChase is rolling out Claude across the firm, to more employees beyond engineers."
+  },
+  {
+    "slug": "key-benefits-transitioning-agentic-coding",
+    "url": "https://claude.com/resources/articles/key-benefits-transitioning-agentic-coding",
+    "title": "What are the key benefits of transitioning to agentic coding for software development?",
+    "date": "2025-12-01",
+    "category": "Best practices, Perspectives",
+    "product": "Claude Code",
+    "author": "",
+    "description": "Learn how agentic coding with Claude Code accelerates development timelines, simplifies onboarding, and helps teams ship better software faster."
+  },
+  {
+    "slug": "kpmg-todd-lohr-on-ai-when-your-data-is-also-your-clients-data",
+    "url": "https://claude.com/resources/articles/kpmg-todd-lohr-on-ai-when-your-data-is-also-your-clients-data",
+    "title": "KPMG's Todd Lohr on AI when your data is also your clients' data",
+    "date": "2026-11-23",
+    "category": "Perspectives",
+    "product": "Claude Enterprise",
+    "author": "",
+    "description": "Adopting frontier AI and building safeguards at the same time, and what that means for a firm that holds its clients' most sensitive data."
+  },
+  {
+    "slug": "linked-billing-on-claude-platform",
+    "url": "https://claude.com/resources/articles/linked-billing-on-claude-platform",
+    "title": "Linked billing on the Claude Platform",
+    "date": "2026-11-17",
+    "category": "Product updates",
+    "product": "Claude Platform",
+    "author": "",
+    "description": "Linked billing is now in beta on the Claude Platform. Third-party platforms can let customers pay for Claude API usage without sharing an API key."
+  },
+  {
+    "slug": "make-widgets",
+    "url": "https://claude.com/resources/articles/make-widgets",
+    "title": "Make your own phone widgets with Claude",
+    "date": "2026-12-14",
+    "category": "Product updates",
+    "product": "Claude apps",
+    "author": "",
+    "description": "You can now ask Claude to build custom widgets for your iPhone, iPad, or Android Home Screen. Available in beta on Pro, Max, and Ultra plans."
+  },
+  {
+    "slug": "making-claude-a-better-electrical-engineer",
+    "url": "https://claude.com/resources/articles/making-claude-a-better-electrical-engineer",
+    "title": "Making Claude a better electrical engineer",
+    "date": "2025-12-12",
+    "category": "Product updates",
+    "product": "Claude Enterprise",
+    "author": "",
+    "description": "Anthropic partnered with Diode Computers to improve Claude's ability to auto-generate PCB reference designs in the Zener language, with measurable gains in Sonnet 4.5."
+  },
+  {
+    "slug": "maximizing-the-value-of-your-claude-code-sessions",
+    "url": "https://claude.com/resources/articles/maximizing-the-value-of-your-claude-code-sessions",
+    "title": "Maximizing the value of your Claude Code sessions",
+    "date": "2026-08-14",
+    "category": "Best practices",
+    "product": "Claude Code",
+    "author": "Lydia Hallie",
+    "description": "Practical tips for how to run efficient sessions that get the most value from every token."
+  },
+  {
+    "slug": "meet-the-winners-of-built-with-opus-4-7-claude-code-hackathon",
+    "url": "https://claude.com/resources/articles/meet-the-winners-of-built-with-opus-4-7-claude-code-hackathon",
+    "title": "Meet the winners of the Built with Opus 4.7 Claude Code hackathon",
+    "date": "2026-06-15",
+    "category": "Product updates",
+    "product": "Claude Code",
+    "author": "",
+    "description": "We chatted with the winners of our Built with Opus 4.7 hackathon about their projects, tackling medical training, electronics repair, computer science education, interactive play, home repair, and factory maintenance. "
+  },
+  {
+    "slug": "meet-the-winners-of-our-built-with-opus-4-6-claude-code-hackathon",
+    "url": "https://claude.com/resources/articles/meet-the-winners-of-our-built-with-opus-4-6-claude-code-hackathon",
+    "title": "Meet the winners of our Built with Opus 4.6 Claude Code hackathon ",
+    "date": "2026-04-20",
+    "category": "Product updates",
+    "product": "Claude Code",
+    "author": "",
+    "description": "From a cardiologist to an electronic musician, get to know the winners of our Built with Opus 4.6 hackathon."
+  },
+  {
+    "slug": "meet-the-winners-of-our-claude-opus-4-8-build-day-hackathon",
+    "url": "https://claude.com/resources/articles/meet-the-winners-of-our-claude-opus-4-8-build-day-hackathon",
+    "title": "Meet the winners of our Claude Opus 4.8 Build Day hackathon",
+    "date": "2026-06-17",
+    "category": "Product updates",
+    "product": "Claude Code",
+    "author": "",
+    "description": "From reconstructing Tang Dynasty architecture to polling a synthetic San Francisco, see what the winners of our latest hackathon built with Claude Opus 4.8 in a day."
+  },
+  {
+    "slug": "memory",
+    "url": "https://claude.com/resources/articles/memory",
+    "title": "Bringing memory to Claude",
+    "date": "2025-09-11",
+    "category": "Product updates",
+    "product": "Claude Enterprise, Claude apps",
+    "author": "",
+    "description": "Today, we’re introducing memory to the Claude app, where Claude remembers you and your team’s projects and preferences, eliminating the need to re-explain context and keeping complex work moving forward."
+  },
+  {
+    "slug": "message-batches-api",
+    "url": "https://claude.com/resources/articles/message-batches-api",
+    "title": "Introducing the Message Batches API",
+    "date": "2024-10-08",
+    "category": "Product updates",
+    "product": "Claude Platform",
+    "author": "",
+    "description": "Claude now offers a Message Batches API that processes large volumes of queries asynchronously at lower cost. Update: The Message Batches API is Generally Available on the Anthropic API. Customers using Claude in Amazon Bedrock can use batch inference."
+  },
+  {
+    "slug": "message-threads",
+    "url": "https://claude.com/resources/articles/message-threads",
+    "title": "Make long-running agents faster with message threads",
+    "date": "2026-11-02",
+    "category": "Product updates",
+    "product": "Claude Platform",
+    "author": "",
+    "description": "New in the Messages API, send your conversation once, and the API receives only what’s new with every turn."
+  },
+  {
+    "slug": "microsoft-purview-sensitivity-labels",
+    "url": "https://claude.com/resources/articles/microsoft-purview-sensitivity-labels",
+    "title": "Claude Enterprise supports Microsoft Purview sensitivity labels (MIP)",
+    "date": "2026-12-09",
+    "category": "Product updates",
+    "product": "Claude Enterprise, Claude apps",
+    "author": "",
+    "description": "Apply the classification your company uses for files and email to how your employees use Claude."
+  },
+  {
+    "slug": "millennium-and-anthropic-are-building-a-digital-risk-analyst-with-claude",
+    "url": "https://claude.com/resources/articles/millennium-and-anthropic-are-building-a-digital-risk-analyst-with-claude",
+    "title": "Millennium and Anthropic are building a digital risk analyst with Claude ",
+    "date": "2026-08-06",
+    "category": "Enterprise",
+    "product": "Claude Enterprise",
+    "author": "",
+    "description": "Anthropic is working with Millennium to co-develop a digital risk analyst to surface new risk insights and form opinions on risk exposure across asset classes."
+  },
+  {
+    "slug": "more-ways-to-work-with-claude-sheets-whiteboards-and-interactive-connectors",
+    "url": "https://claude.com/resources/articles/more-ways-to-work-with-claude-sheets-whiteboards-and-interactive-connectors",
+    "title": "More ways to work with Claude: Sheets, Whiteboards, and Interactive Connectors",
+    "date": "2026-11-10",
+    "category": "Product updates",
+    "product": "Claude apps",
+    "author": "",
+    "description": "Anthropic introduces Claude Sheets and Claude Whiteboards, and an upgrade to interactive connectors. "
+  },
+  {
+    "slug": "multi-agent-coordination-patterns",
+    "url": "https://claude.com/resources/articles/multi-agent-coordination-patterns",
+    "title": "Multi-agent coordination patterns: Five approaches and when to use them",
+    "date": "2026-04-10",
+    "category": "Best practices",
+    "product": "Claude Platform",
+    "author": "",
+    "description": "Five multi-agent coordination patterns, their trade-offs, and when to evolve from one to another."
+  },
+  {
+    "slug": "new-agents-and-products-claude-marketplace",
+    "url": "https://claude.com/resources/articles/new-agents-and-products-claude-marketplace",
+    "title": "New agents and products for security, productivity, and creative work on Claude Marketplace",
+    "date": "2026-11-04",
+    "category": "Product updates",
+    "product": "",
+    "author": "",
+    "description": "Explore new agents and products on Claude Marketplace that help teams with security, developer infrastructure, creative work, and productivity."
+  },
+  {
+    "slug": "new-guide-deploying-claude-across-the-enterprise-with-claude-cowork",
+    "url": "https://claude.com/resources/articles/new-guide-deploying-claude-across-the-enterprise-with-claude-cowork",
+    "title": "Deploying agentic AI across the enterprise with Claude Cowork",
+    "date": "2026-04-29",
+    "category": "Best practices",
+    "product": "Claude Cowork",
+    "author": "",
+    "description": "Learn how organizations use Claude Cowork to transform their day-to-day work, including use cases and best practices from Anthropic’s own teams."
+  },
+  {
+    "slug": "new-in-claude-managed-agents",
+    "url": "https://claude.com/resources/articles/new-in-claude-managed-agents",
+    "title": "New in Claude Managed Agents: dreaming, outcomes, and multiagent orchestration",
+    "date": "2026-05-19",
+    "category": "Product updates",
+    "product": "Claude Platform",
+    "author": "",
+    "description": "Dreaming, outcomes, and multiagent orchestration are now available in Claude Managed Agents. Build agents that learn, meet a quality bar, and work in parallel."
+  },
+  {
+    "slug": "new-ways-to-build-with-claude-on-aws",
+    "url": "https://claude.com/resources/articles/new-ways-to-build-with-claude-on-aws",
+    "title": "New ways to build with Claude on AWS",
+    "date": "2026-12-02",
+    "category": "Enterprise",
+    "product": "Claude Managed Agents",
+    "author": "",
+    "description": "Claude Managed Agents for Amazon Bedrock and Claude via AWS AI Factories give AWS customers new options for where Claude runs and who operates it."
+  },
+  {
+    "slug": "observability-for-developers-building-connectors",
+    "url": "https://claude.com/resources/articles/observability-for-developers-building-connectors",
+    "title": "Observability for developers building connectors",
+    "date": "2026-06-08",
+    "category": "Product updates",
+    "product": "Claude apps",
+    "author": "",
+    "description": "Monitor connector performance across Claude, diagnose errors and latency, and submit your MCP server to the directory in-app. Public beta now live."
+  },
+  {
+    "slug": "offer-zero-data-retention-with-enterprise-frontier-safeguards",
+    "url": "https://claude.com/resources/articles/offer-zero-data-retention-with-enterprise-frontier-safeguards",
+    "title": "Offer zero data retention with Enterprise Frontier Safeguards to your eligible customers",
+    "date": "2026-12-17",
+    "category": "Product updates",
+    "product": "Claude Platform",
+    "author": "",
+    "description": "Companies building products on Claude can now offer eligible customers zero data retention with Enterprise Frontier Safeguards, in public beta."
+  },
+  {
+    "slug": "onboarding-claude-code-like-a-new-developer-lessons-from-17-years-of-development",
+    "url": "https://claude.com/resources/articles/onboarding-claude-code-like-a-new-developer-lessons-from-17-years-of-development",
+    "title": "Onboarding Claude Code like a new developer: Lessons from 17 years of development",
+    "date": "2026-04-28",
+    "category": "Best practices, Perspectives",
+    "product": "Claude Code",
+    "author": "",
+    "description": "The methodology that onboards new developers to MacCoss Lab's 700,000-line codebase works on Claude Code, too. Here's how Brendan MacLean, a Claude Developer Ambassador whose lab is part of our Claude for Open Source program, did it."
+  },
+  {
+    "slug": "optimize-code-performance-quickly",
+    "url": "https://claude.com/resources/articles/optimize-code-performance-quickly",
+    "title": "Optimize code performance quickly",
+    "date": "2025-10-06",
+    "category": "Best practices",
+    "product": "Claude Code",
+    "author": "",
+    "description": "Go from reactive profiling to proactive optimization. Find and fix bottlenecks in your codebase before they slow down production. Performance bottlenecks sneak up on you. Your API was fast last week, but now it's timing out. User dashboards that load instantly are suddenly crawling."
+  },
+  {
+    "slug": "opus-4-6-finance",
+    "url": "https://claude.com/resources/articles/opus-4-6-finance",
+    "title": "Advancing finance with Claude Opus 4.6",
+    "date": "2026-02-05",
+    "category": "Product updates",
+    "product": "Claude apps",
+    "author": "",
+    "description": "With Claude Opus 4.6, finance teams get better reasoning on complex analyses, cleaner first-pass deliverables, and new tools built for where analysts actually spend their time."
+  },
+  {
+    "slug": "organization-skills-and-directory",
+    "url": "https://claude.com/resources/articles/organization-skills-and-directory",
+    "title": "Skills for organizations, partners, the ecosystem",
+    "date": "2025-12-18",
+    "category": "Product updates",
+    "product": "Claude apps, Claude Enterprise",
+    "author": "",
+    "description": "In October, we introduced skills—a way to teach Claude repeatable workflows tailored to how you work. Today we're making skills easier to deploy, discover, and build: organization-wide management for admins; a directory of partner-built skills from Notion, Canva, Figma, Atlassian, and others; and an open standard so skills work across AI platforms."
+  },
+  {
+    "slug": "preparing-your-security-program-for-ai-accelerated-offense",
+    "url": "https://claude.com/resources/articles/preparing-your-security-program-for-ai-accelerated-offense",
+    "title": "Preparing your security program for AI-accelerated offense",
+    "date": "2026-04-10",
+    "category": "Best practices, Perspectives",
+    "product": "Claude Enterprise",
+    "author": "",
+    "description": "We share our initial set of recommendations to shore up your defenses based on our own findings and security practices."
+  },
+  {
+    "slug": "preview-review-and-merge-with-claude-code",
+    "url": "https://claude.com/resources/articles/preview-review-and-merge-with-claude-code",
+    "title": "Bringing automated preview, review, and merge to Claude Code on desktop",
+    "date": "2026-02-20",
+    "category": "Product updates",
+    "product": "Claude Code",
+    "author": "",
+    "description": "Preview running apps, auto-review diffs, and monitor PRs — all from Claude Code on desktop. Go from writing code to merging in one place."
+  },
+  {
+    "slug": "product-development-in-the-agentic-era",
+    "url": "https://claude.com/resources/articles/product-development-in-the-agentic-era",
+    "title": "Product development in the agentic era",
+    "date": "2026-04-29",
+    "category": "Best practices, Perspectives",
+    "product": "Claude Platform",
+    "author": "",
+    "description": "Jess Yan, Claude Managed Agents product manager, shares how she uses the product to unblock herself and free up time to hone her craft."
+  },
+  {
+    "slug": "productivity-platforms",
+    "url": "https://claude.com/resources/articles/productivity-platforms",
+    "title": "Claude and your productivity platforms",
+    "date": "2025-10-16",
+    "category": "Product updates",
+    "product": "Claude Enterprise",
+    "author": "",
+    "description": "Claude now integrates with Microsoft 365 and offers enterprise search across your connected tools. Claude works with the productivity tools you use every day, bringing context from your documents, emails, and calendar directly into your conversations."
+  },
+  {
+    "slug": "projects-redesigned",
+    "url": "https://claude.com/resources/articles/projects-redesigned",
+    "title": "Projects redesigned: from folder to conversation",
+    "date": "2026-09-17",
+    "category": "Product updates",
+    "product": "Claude Code",
+    "author": "",
+    "description": "A new experience for Claude projects, now available in beta in Claude Code"
+  },
+  {
+    "slug": "prompt-caching",
+    "url": "https://claude.com/resources/articles/prompt-caching",
+    "title": "Prompt caching with Claude",
+    "date": "2025-08-14",
+    "category": "Product updates",
+    "product": "Claude Platform",
+    "author": "",
+    "description": "Claude caches frequently used context between API calls, reducing costs and latency for long prompts. Update : Prompt caching is Generally Available on the Anthropic API. Prompt caching is also available in preview in Amazon Bedrock and on Google Cloud’s Vertex AI."
+  },
+  {
+    "slug": "prompt-generator",
+    "url": "https://claude.com/resources/articles/prompt-generator",
+    "title": "Generate better prompts in the developer console",
+    "date": "2024-05-20",
+    "category": "Product updates",
+    "product": "Claude Platform",
+    "author": "",
+    "description": "Claude now generates production-ready prompt templates, helping developers create effective prompts faster. You can now generate production-ready prompt templates in the Anthropic Console."
+  },
+  {
+    "slug": "prompt-improver",
+    "url": "https://claude.com/resources/articles/prompt-improver",
+    "title": "Improve your prompts in the developer console",
+    "date": "2024-10-14",
+    "category": "Product updates",
+    "product": "Claude Platform",
+    "author": "",
+    "description": "Claude can now automatically refine prompts in the developer console using techniques like chain-of-thought reasoning and example enrichment. ‍ Today, we're introducing the ability to improve prompts and manage examples directly in the Anthropic Console ."
+  },
+  {
+    "slug": "reducing-cost-and-improving-performance-with-claude-platform",
+    "url": "https://claude.com/resources/articles/reducing-cost-and-improving-performance-with-claude-platform",
+    "title": "Reducing cost and improving performance with Claude Platform",
+    "date": "2026-09-08",
+    "category": "Best practices",
+    "product": "Claude Platform",
+    "author": "Lance Martin",
+    "description": "Tuning prompt caching, instructions, and effort can reduce Claude's cost without sacrificing application performance."
+  },
+  {
+    "slug": "research",
+    "url": "https://claude.com/resources/articles/research",
+    "title": "Claude takes research to new places",
+    "date": "2025-04-15",
+    "category": "Product updates",
+    "product": "Claude apps",
+    "author": "",
+    "description": "Claude can now conduct in-depth Research by searching across the web and your Google Workspace to deliver comprehensive answers in minutes. Earlier this year, we introduced our vision for Claude as your collaborative partner that delivers hours of work in minutes."
+  },
+  {
+    "slug": "run-claude-code-sessions-on-your-own-compute",
+    "url": "https://claude.com/resources/articles/run-claude-code-sessions-on-your-own-compute",
+    "title": "Run Claude Code sessions on your own compute",
+    "date": "2026-08-06",
+    "category": "Product updates",
+    "product": "Claude Code",
+    "author": "",
+    "description": "Self-hosted environments are in public beta. Run Claude Code sessions on your own infrastructure, inside your network and next to your internal services."
+  },
+  {
+    "slug": "run-claude-on-premises-via-AWS-AI-factories",
+    "url": "https://claude.com/resources/articles/run-claude-on-premises-via-AWS-AI-factories",
+    "title": "Run Claude on premises via AWS AI Factories",
+    "date": "2026-12-02",
+    "category": "Product updates",
+    "product": "Claude Platform",
+    "author": "",
+    "description": "Access Claude’s family of models in your own data center, on infrastructure built and operated by AWS."
+  },
+  {
+    "slug": "running-an-ai-native-engineering-org",
+    "url": "https://claude.com/resources/articles/running-an-ai-native-engineering-org",
+    "title": "Running an AI-native engineering org",
+    "date": "2026-06-03",
+    "category": "Best practices, Perspectives",
+    "product": "Claude Code",
+    "author": "",
+    "description": "How the Claude Code engineering team’s processes and structure changed once agentic coding became the default way of working."
+  },
+  {
+    "slug": "salesforce-in-claude",
+    "url": "https://claude.com/resources/articles/salesforce-in-claude",
+    "title": "Bringing Salesforce into Claude",
+    "date": "2026-12-15",
+    "category": "Product updates, Enterprise",
+    "product": "Claude Enterprise",
+    "author": "",
+    "description": "Sellers can now research companies, prep for calls, review pipeline, and draft CRM updates with Anthropic's new Salesforce in Claude plugin."
+  },
+  {
+    "slug": "scaling-agentic-coding",
+    "url": "https://claude.com/resources/articles/scaling-agentic-coding",
+    "title": "How to scale agentic coding across your engineering organization",
+    "date": "2025-10-15",
+    "category": "Best practices, Perspectives",
+    "product": "Claude Code",
+    "author": "",
+    "description": "As Agentic coding tools mature, technical leaders are wrestling with a practical challenge: moving beyond isolated experiments to organization-wide adoption."
+  },
+  {
+    "slug": "self-hosted-claude-managed-agents",
+    "url": "https://claude.com/resources/articles/self-hosted-claude-managed-agents",
+    "title": "Operate Claude Managed Agents inside your security perimeter",
+    "date": "2026-11-12",
+    "category": "Product updates",
+    "product": "Claude Platform, Claude Managed Agents",
+    "author": "",
+    "description": "Introducing self-hosted Claude Managed Agents in private beta. Now you can run agents in your own environment, whether that’s in your own cloud or on-premise."
+  },
+  {
+    "slug": "self-serve-enterprise",
+    "url": "https://claude.com/resources/articles/self-serve-enterprise",
+    "title": "Claude Enterprise, now available self-serve",
+    "date": "2026-02-12",
+    "category": "Product updates",
+    "product": "Claude Enterprise",
+    "author": "",
+    "description": "Starting today, any organization can purchase Claude Enterprise directly on our website with no sales conversation required. Set up your workspace, configure SSO, and start inviting team members in minutes."
+  },
+  {
+    "slug": "self-service-data-analytics-in-slack-how-anthropic-deploys-claude-tag-for-ad-hoc-questions",
+    "url": "https://claude.com/resources/articles/self-service-data-analytics-in-slack-how-anthropic-deploys-claude-tag-for-ad-hoc-questions",
+    "title": "Self-service data analytics in Slack: how Anthropic deploys Claude Tag for ad-hoc questions",
+    "date": "2026-08-13",
+    "category": "Best practices",
+    "product": "Claude Tag",
+    "author": "",
+    "description": "How Anthropic's data team uses Claude Tag for self-service data analytics with the same governed definitions analysts use. "
+  },
+  {
+    "slug": "sheets-whiteboards-data",
+    "url": "https://claude.com/resources/articles/sheets-whiteboards-data",
+    "title": "Introducing Claude Whiteboards, Claude Sheets, and Claude Data",
+    "date": "2026-11-10",
+    "category": "Product updates",
+    "product": "Claude apps",
+    "author": "",
+    "description": "Brainstorm on a shared whiteboard, build a spreadsheet, and share dashboards with your team, all with Claude. Available today on all paid plans."
+  },
+  {
+    "slug": "skills",
+    "url": "https://claude.com/resources/articles/skills",
+    "title": "Introducing Agent Skills",
+    "date": "2025-10-16",
+    "category": "Product updates",
+    "product": "Claude Platform",
+    "author": "",
+    "description": "Claude can now use Skills to improve how it performs specific tasks. Skills are folders that include instructions, scripts, and resources that Claude can load when needed. Claude will only access a skill when it's relevant to the task at hand."
+  },
+  {
+    "slug": "skills-explained",
+    "url": "https://claude.com/resources/articles/skills-explained",
+    "title": "Skills explained: How Skills compares to prompts, Projects, MCP, and subagents ",
+    "date": "2026-03-05",
+    "category": "Best practices",
+    "product": "Claude apps, Claude Platform",
+    "author": "",
+    "description": "Skills are an increasingly powerful tool for creating custom AI workflows and agents, but where do they fit in the Claude stack? We explain what tool to use when - and how they all work together."
+  },
+  {
+    "slug": "skills-over-mcp-tasks-and-more",
+    "url": "https://claude.com/resources/articles/skills-over-mcp-tasks-and-more",
+    "title": "MCP servers can now ship skills, run tasks, and more with Claude",
+    "date": "2026-11-24",
+    "category": "Product updates",
+    "product": "Claude apps, Claude Platform",
+    "author": "",
+    "description": "Skills over MCP is in public beta in Claude, so MCP servers can ship skills alongside their tools. Tasks and Elicitation are now generally available, and File Uploads is rolling out soon."
+  },
+  {
+    "slug": "smart-reports-surveys-pooled-budgets",
+    "url": "https://claude.com/resources/articles/smart-reports-surveys-pooled-budgets",
+    "title": "Smart reports, surveys, and pooled group budgets for Claude Enterprise",
+    "date": "2026-10-28",
+    "category": "Product updates",
+    "product": "Claude Enterprise",
+    "author": "",
+    "description": "Smart reports show what work is happening and where, surveys capture feedback on it, and pooled group budgets give each team one shared budget."
+  },
+  {
+    "slug": "steering-claude-code-skills-hooks-rules-subagents-and-more",
+    "url": "https://claude.com/resources/articles/steering-claude-code-skills-hooks-rules-subagents-and-more",
+    "title": "Steering Claude Code: when to use CLAUDE.md, skills, hooks, and subagents",
+    "date": "2026-06-18",
+    "category": "Best practices",
+    "product": "Claude Code",
+    "author": "",
+    "description": "Seven ways to steer Claude Code—CLAUDE.md files, rules, skills, subagents, hooks, and more—and when to use each, based on context cost and authority."
+  },
+  {
+    "slug": "structured-outputs-on-the-claude-developer-platform",
+    "url": "https://claude.com/resources/articles/structured-outputs-on-the-claude-developer-platform",
+    "title": "Structured outputs on the Claude Developer Platform",
+    "date": "2025-11-14",
+    "category": "Product updates",
+    "product": "Claude Platform",
+    "author": "",
+    "description": "Structured outputs on the Claude Developer Platform guarantee API responses match your JSON schemas and tool definitions. Now in public beta for Sonnet 4.5 and Opus 4.1, this feature eliminates parsing errors and failed tool calls for production applications."
+  },
+  {
+    "slug": "subagents-in-claude-code",
+    "url": "https://claude.com/resources/articles/subagents-in-claude-code",
+    "title": "How and when to use subagents in Claude Code",
+    "date": "2026-04-07",
+    "category": "Best practices",
+    "product": "Claude Code",
+    "author": "",
+    "description": "When to delegate research, parallelize tasks, or get a fresh review with Claude Code subagents—and when to stick with the main session."
+  },
+  {
+    "slug": "t-rowe-price-brings-more-of-claude-to-its-investment-process",
+    "url": "https://claude.com/resources/articles/t-rowe-price-brings-more-of-claude-to-its-investment-process",
+    "title": "T. Rowe Price brings more of Claude to its investment process",
+    "date": "2026-09-10",
+    "category": "Enterprise",
+    "product": "Claude apps, Claude Code, Claude Cowork",
+    "author": "",
+    "description": "How T. Rowe Price is using Claude across the business, from driving fundamental research to building investment tools. "
+  },
+  {
+    "slug": "talk-instead-of-type",
+    "url": "https://claude.com/resources/articles/talk-instead-of-type",
+    "title": "Talk instead of type with Claude in more apps and languages",
+    "date": "2026-12-17",
+    "category": "Product updates",
+    "product": "Claude apps",
+    "author": "",
+    "description": "Dictate in almost any app on your computer, have Claude help you write, and translate conversations out loud."
+  },
+  {
+    "slug": "team-plan-and-ios",
+    "url": "https://claude.com/resources/articles/team-plan-and-ios",
+    "title": "Introducing the Claude Team plan and iOS app",
+    "date": "2024-05-01",
+    "category": "Product updates",
+    "product": "Claude apps",
+    "author": "",
+    "description": "Claude now offers a Team plan with increased usage and a free iOS app. Today, we’re announcing two updates for Claude: a new Team plan and an iOS app. The Team plan enables ambitious teams to create a workspace with increased usage for members and tools for managing users and billing."
+  },
+  {
+    "slug": "the-advisor-strategy",
+    "url": "https://claude.com/resources/articles/the-advisor-strategy",
+    "title": "The advisor strategy: Give agents an intelligence boost",
+    "date": "2026-04-09",
+    "category": "Product updates",
+    "product": "Claude Platform",
+    "author": "",
+    "description": "Pair Opus as an advisor with Sonnet or Haiku as an executor, and get Opus-level intelligence in your agents at a fraction of the cost."
+  },
+  {
+    "slug": "the-ai-native-sdlc-playbook",
+    "url": "https://claude.com/resources/articles/the-ai-native-sdlc-playbook",
+    "title": "The AI-native SDLC playbook",
+    "date": "2026-08-21",
+    "category": "Best practices",
+    "product": "Claude Enterprise, Claude Code, Claude Tag",
+    "author": "Louis Claxton",
+    "description": "Anthropic's stage-by-stage playbook for the AI-native SDLC: how teams plan, design, build, test, deploy, and maintain software with Claude."
+  },
+  {
+    "slug": "the-anatomy-of-effective-commerce-agents",
+    "url": "https://claude.com/resources/articles/the-anatomy-of-effective-commerce-agents",
+    "title": "A guide to the anatomy of effective commerce agents",
+    "date": "2026-09-02",
+    "category": "Best practices, Perspectives",
+    "product": "Claude Platform",
+    "author": "",
+    "description": "Agentic commerce runs on commerce agents. Learn the architecture, latency and cost techniques, safety rules, and evals for building them on Claude."
+  },
+  {
+    "slug": "the-claude-cowork-product-guide",
+    "url": "https://claude.com/resources/articles/the-claude-cowork-product-guide",
+    "title": "The Claude Cowork product guide",
+    "date": "2026-06-05",
+    "category": "Best practices",
+    "product": "Claude Cowork",
+    "author": "",
+    "description": "The Anthropic team shares how to get started with AnthriClaude Cowork, from setting up the tool to kicking off your first task."
+  },
+  {
+    "slug": "the-founders-playbook",
+    "url": "https://claude.com/resources/articles/the-founders-playbook",
+    "title": "The founder's playbook: Building an AI-native startup",
+    "date": "2026-05-14",
+    "category": "Best practices",
+    "product": "Claude Cowork, Claude Platform, Claude Code, Claude apps",
+    "author": "",
+    "description": "We share how AI-native founders are using Claude at every stage of the startup journey, with practical exercises, frameworks, and prompts. "
+  },
+  {
+    "slug": "the-full-claude-desktop-experience-on-aws-google-cloud-and-microsoft-foundry",
+    "url": "https://claude.com/resources/articles/the-full-claude-desktop-experience-on-aws-google-cloud-and-microsoft-foundry",
+    "title": "The full Claude Desktop experience on AWS, Google Cloud, and Microsoft Foundry",
+    "date": "2026-06-22",
+    "category": "Product updates",
+    "product": "Claude Enterprise",
+    "author": "",
+    "description": "Deploy the full Claude desktop experience - chat, Claude Cowork, and Claude Code - using inference on AWS, Google Cloud and Microsoft Foundry. Available today in beta."
+  },
+  {
+    "slug": "the-path-to-an-ai-native-sdlc-where-and-how-to-start",
+    "url": "https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start",
+    "title": "The path to an AI-native SDLC: where and how to start",
+    "date": "2026-12-17",
+    "category": "Best practices",
+    "product": "Claude Code",
+    "author": "",
+    "description": "How to start building an AI-native SDLC with Claude Code: the prerequisites, then three steps to set targets, find your longest wait, and fix one bottleneck."
+  },
+  {
+    "slug": "think-through-hard-problems-in-voice-mode",
+    "url": "https://claude.com/resources/articles/think-through-hard-problems-in-voice-mode",
+    "title": "Think through hard problems in voice mode",
+    "date": "2026-07-23",
+    "category": "Product updates",
+    "product": "Claude apps",
+    "author": "",
+    "description": "Starting today, voice mode runs on Anthropic's Claude Opus, Claude Sonnet, and Claude Haiku, reaches the tools you’ve connected, and speaks many more languages."
+  },
+  {
+    "slug": "token-saving-updates",
+    "url": "https://claude.com/resources/articles/token-saving-updates",
+    "title": "Token-saving updates on the Anthropic API",
+    "date": "2025-03-13",
+    "category": "Product updates",
+    "product": "Claude Platform",
+    "author": "",
+    "description": "Claude now offers cache-aware rate limits, simplified prompt caching, and token-efficient tool use to help developers increase throughput and cut costs. We've made several updates to the Anthropic API that let developers significantly increase throughput and reduce token usage with Claude 3."
+  },
+  {
+    "slug": "tool-use-ga",
+    "url": "https://claude.com/resources/articles/tool-use-ga",
+    "title": "Claude can now use tools",
+    "date": "2024-05-30",
+    "category": "Product updates",
+    "product": "Claude Platform",
+    "author": "",
+    "description": "Claude now connects with external tools and APIs to perform tasks, manipulate data, and deliver more accurate responses. Tool use, which enables Claude to interact with external tools and APIs, is now generally available across the entire Claude 3 model family on the Anthropic Messages API, Amazon..."
+  },
+  {
+    "slug": "trainium2-and-distillation",
+    "url": "https://claude.com/resources/articles/trainium2-and-distillation",
+    "title": "Claude 3.5 Haiku on AWS Trainium2 and model distillation in Amazon Bedrock",
+    "date": "2024-12-03",
+    "category": "Product updates",
+    "product": "Claude Enterprise",
+    "author": "",
+    "description": "We're bringing faster inference to Claude 3.5 Haiku through AWS Trainium2 optimization and enabling model distillation in Amazon Bedrock to help you achieve frontier-level performance at lower costs."
+  },
+  {
+    "slug": "turning-conversation-into-knowledge-how-slack-builds-human-agent-teams",
+    "url": "https://claude.com/resources/articles/turning-conversation-into-knowledge-how-slack-builds-human-agent-teams",
+    "title": "Turning conversation into knowledge: how Slack builds human-agent teams",
+    "date": "2026-08-19",
+    "category": "Best practices, Perspectives",
+    "product": "",
+    "author": "",
+    "description": "A conversation with Jaime DeLanghe, Chief Product Officer at Slack."
+  },
+  {
+    "slug": "uber-s-ciso-on-building-an-insider-threat-program-for-ai",
+    "url": "https://claude.com/resources/articles/uber-s-ciso-on-building-an-insider-threat-program-for-ai",
+    "title": "Uber's CISO on building an insider threat program for AI",
+    "date": "2026-10-13",
+    "category": "Perspectives",
+    "product": "",
+    "author": "",
+    "description": "The importance of monitoring and observability for AI agents, and how Uber's open-source tooling works alongside Anthropic's Enterprise Frontier Safeguards."
+  },
+  {
+    "slug": "understanding-the-business-value-of-claude-code",
+    "url": "https://claude.com/resources/articles/understanding-the-business-value-of-claude-code",
+    "title": "Understanding the business value of Claude Code",
+    "date": "2026-12-03",
+    "category": "Insights",
+    "product": "Claude Code",
+    "author": "",
+    "description": "Learn how four organizations measure the value of Claude Code across the software development lifecycle, with findings on time savings, delivery, and code modernization."
+  },
+  {
+    "slug": "unified-claude-enterprise",
+    "url": "https://claude.com/resources/articles/unified-claude-enterprise",
+    "title": "Claude Cowork and chat come together for Enterprise",
+    "date": "2026-10-23",
+    "category": "Product updates",
+    "product": "Claude Enterprise",
+    "author": "",
+    "description": "Chat and Cowork first came together for Pro and Max plans in September. The same unified experience is now generally available for Claude Enterprise plans."
+  },
+  {
+    "slug": "upgraded-anthropic-console",
+    "url": "https://claude.com/resources/articles/upgraded-anthropic-console",
+    "title": "Get to production faster with the upgraded Anthropic Console",
+    "date": "2025-03-06",
+    "category": "Product updates",
+    "product": "",
+    "author": "",
+    "description": "We've redesigned the Anthropic Console to serve as one place to build, test, and iterate on your AI deployment with Claude and your teammates. Developers can now share prompts to collaborate with teammates directly in the Anthropic Console . We've also added support for our latest model, Claude 3."
+  },
+  {
+    "slug": "using-claude-code-session-management-and-1m-context",
+    "url": "https://claude.com/resources/articles/using-claude-code-session-management-and-1m-context",
+    "title": "Using Claude Code: session management and 1M context",
+    "date": "2026-04-15",
+    "category": "Best practices",
+    "product": "Claude Code",
+    "author": "",
+    "description": "Learn how to manage context in Claude Code—when to continue, rewind, compact, or clear a session, and how subagents keep parent context clean."
+  },
+  {
+    "slug": "using-claude-md-files",
+    "url": "https://claude.com/resources/articles/using-claude-md-files",
+    "title": "Using CLAUDE.md files: Customizing Claude Code for your codebase",
+    "date": "2025-11-25",
+    "category": "Best practices",
+    "product": "Claude Code",
+    "author": "",
+    "description": "Learn how to use CLAUDE.md files to give Claude Code persistent context about your project structure, coding standards, and workflows."
+  },
+  {
+    "slug": "using-claude-opus-5-5-as-your-daily-driver-for-knowledge-work",
+    "url": "https://claude.com/resources/articles/using-claude-opus-5-5-as-your-daily-driver-for-knowledge-work",
+    "title": "Using Claude Opus 5.5 as your daily driver for knowledge work",
+    "date": "2026-11-12",
+    "category": "Best practices",
+    "product": "",
+    "author": "Aleksandra Todorova",
+    "description": "Here's Opus 5.5 compares with Anthropic's other models for daily work."
+  },
+  {
+    "slug": "using-llms-to-secure-source-code",
+    "url": "https://claude.com/resources/articles/using-llms-to-secure-source-code",
+    "title": "Using LLMs to secure source code",
+    "date": "2026-05-27",
+    "category": "Best practices",
+    "product": "",
+    "author": "",
+    "description": "We share best practices for how you can work with Claude Opus to build a threat model, discover vulnerabilities in your codebase, then verify, triage, and patch them."
+  },
+  {
+    "slug": "web-search",
+    "url": "https://claude.com/resources/articles/web-search",
+    "title": "Claude can now search the web",
+    "date": "2025-03-20",
+    "category": "Product updates",
+    "product": "Claude Platform",
+    "author": "",
+    "description": "Claude can now search the internet to provide up-to-date, cited responses on all plans worldwide. Get real-time insights for research, market analysis, and more."
+  },
+  {
+    "slug": "web-search-api",
+    "url": "https://claude.com/resources/articles/web-search-api",
+    "title": "Introducing web search on the Anthropic API",
+    "date": "2025-05-07",
+    "category": "Product updates",
+    "product": "Claude Platform",
+    "author": "",
+    "description": "Claude can now search the web through the API, giving users access to real-time information with citations for building up-to-date AI applications. Unknown block type \"latestUpdates\", specify a component for it in the `components."
+  },
+  {
+    "slug": "were-expanding-the-claude-startups-program-to-help-founders-build",
+    "url": "https://claude.com/resources/articles/were-expanding-the-claude-startups-program-to-help-founders-build",
+    "title": "We’re expanding the Claude Startups program to help founders build ",
+    "date": "2026-10-06",
+    "category": "Product updates",
+    "product": "",
+    "author": "",
+    "description": "A year of the Claude Team plan, API credits, special offers on tools that help with running an AI-native company, and more."
+  },
+  {
+    "slug": "what-1-000-small-business-owners-taught-us-about-ai",
+    "url": "https://claude.com/resources/articles/what-1-000-small-business-owners-taught-us-about-ai",
+    "title": "What 1,000 small business owners taught us about AI",
+    "date": "2026-09-10",
+    "category": "Perspectives",
+    "product": "Claude for Small Business",
+    "author": "Lina Ochman",
+    "description": "Lina Ochman, Head of U.S. SMB at Anthropic, shares what she learned during our Claude Small Business Tour, and what’s next for the program. "
+  },
+  {
+    "slug": "what-is-model-context-protocol",
+    "url": "https://claude.com/resources/articles/what-is-model-context-protocol",
+    "title": "What is Model Context Protocol? Connect AI to your world",
+    "date": "2025-10-31",
+    "category": "Best practices",
+    "product": "Claude apps",
+    "author": "",
+    "description": "Connect AI assistants to your tools without custom integrations using Model Context Protocol. AI models are only as good as the context provided to them. AI assistants like Claude can answer questions and perform an impressive range of tasks, but if they can't access the data or tools they need,..."
+  },
+  {
+    "slug": "whats-new-in-claude-managed-agents",
+    "url": "https://claude.com/resources/articles/whats-new-in-claude-managed-agents",
+    "title": "New in Claude Managed Agents: run agents on a schedule and store environment variables in vaults",
+    "date": "2026-06-09",
+    "category": "Product updates",
+    "product": "Claude Platform",
+    "author": "",
+    "description": "Claude Managed Agents now supports scheduled deployments and vaults: run agents on a cron schedule and securely authenticate CLI tools and other services. "
+  },
+  {
+    "slug": "working-at-the-frontier-cursor",
+    "url": "https://claude.com/resources/articles/working-at-the-frontier-cursor",
+    "title": "Working at the frontier: How Cursor knew Claude Fable 5 was ready for the hardest 1% of problems",
+    "date": "2026-07-17",
+    "category": "Best practices",
+    "product": "Claude Platform",
+    "author": "",
+    "description": "How Anthropic's Claude Fable 5 beat CursorBench and expanded what's possible for Cursor and agentic coding."
+  },
+  {
+    "slug": "working-at-the-frontier-how-balyasny-asset-management-evaluates-and-governs-claude-fable-5",
+    "url": "https://claude.com/resources/articles/working-at-the-frontier-how-balyasny-asset-management-evaluates-and-governs-claude-fable-5",
+    "title": "Working at the frontier: How Balyasny Asset Management evaluates and governs Claude Fable 5",
+    "date": "2026-09-17",
+    "category": "Best practices",
+    "product": "Claude Platform, Claude Code",
+    "author": "",
+    "description": "We spoke with BAM's Chief AI Officer about why the firm uses Claude Fable 5 and the role of safeguards in deploying frontier intelligence safely and reliably."
+  },
+  {
+    "slug": "working-at-the-frontier-how-cognition-trusts-claude-fable-5-to-work-through-the-night",
+    "url": "https://claude.com/resources/articles/working-at-the-frontier-how-cognition-trusts-claude-fable-5-to-work-through-the-night",
+    "title": "Working at the frontier: How Cognition trusts Claude Fable 5 to work through the night",
+    "date": "2026-07-10",
+    "category": "Best practices",
+    "product": "",
+    "author": "",
+    "description": "Cognition tested Claude Fable 5 in Devin, its AI software engineer. It's the first model its team trusts to run unattended for eight hours and deliver production-ready code."
+  },
+  {
+    "slug": "working-at-the-frontier-how-hebbia-builds-ai-for-financial-diligence-that-cant-miss-a-detail",
+    "url": "https://claude.com/resources/articles/working-at-the-frontier-how-hebbia-builds-ai-for-financial-diligence-that-cant-miss-a-detail",
+    "title": "Working at the frontier: How Hebbia builds AI for financial diligence that can't miss a detail",
+    "date": "2026-07-13",
+    "category": "Best practices",
+    "product": "",
+    "author": "",
+    "description": "How Anthropic's Claude Fable 5 beat Hebbia's finance-specific model evaluations, achieving their biggest accuracy gain yet."
+  },
+  {
+    "slug": "working-at-the-frontier-how-thomson-reuters-builds-ai-for-high--stakes-professional-work",
+    "url": "https://claude.com/resources/articles/working-at-the-frontier-how-thomson-reuters-builds-ai-for-high--stakes-professional-work",
+    "title": "Working at the frontier: How Thomson Reuters builds AI for high-stakes professional work",
+    "date": "2026-07-08",
+    "category": "Best practices",
+    "product": "Claude Platform, Claude Enterprise, Claude Code",
+    "author": "",
+    "description": "Why the team at Thomson Reuters considers Claude Fable 5 a critical evolution in what’s possible with AI for knowledge work.‍"
+  },
+  {
+    "slug": "working-at-the-frontier-rakuten",
+    "url": "https://claude.com/resources/articles/working-at-the-frontier-rakuten",
+    "title": "Working at the frontier: How Rakuten builds agents overnight with Claude Fable 5",
+    "date": "2026-07-20",
+    "category": "Best practices",
+    "product": "Claude Code, Claude Cowork, Claude Platform",
+    "author": "",
+    "description": "Why Rakuten thinks Claude Fable 5 is a step change in model intelligence, transforming how long-running work is done. "
+  },
+  {
+    "slug": "working-at-the-frontier-why-base44-trusts-claude-fable-5-with-their-most-challenging-engineering-work",
+    "url": "https://claude.com/resources/articles/working-at-the-frontier-why-base44-trusts-claude-fable-5-with-their-most-challenging-engineering-work",
+    "title": "Working at the frontier: Why Base44 trusts Claude Fable 5 with their most challenging engineering work",
+    "date": "2026-07-15",
+    "category": "Best practices",
+    "product": "Claude Platform",
+    "author": "",
+    "description": "Why Base44 trusts Anthropic's Claude Fable 5 with its most complex product and engineering tasks. "
+  },
+  {
+    "slug": "working-with-claude-fable-5-in-claude-cowork",
+    "url": "https://claude.com/resources/articles/working-with-claude-fable-5-in-claude-cowork",
+    "title": "Working with Claude Fable 5 in Claude Cowork",
+    "date": "2026-07-16",
+    "category": "Best practices",
+    "product": "Claude Cowork",
+    "author": "",
+    "description": "Anthropic's Claude Fable 5 can carry long, complex work on its own. Here's how to get the most out of it in Claude Cowork."
+  },
+  {
+    "slug": "workload-authorization-grant",
+    "url": "https://claude.com/resources/articles/workload-authorization-grant",
+    "title": "Workload Authorization Grant: an open standard for secure agent access",
+    "date": "2026-12-08",
+    "category": "Product updates",
+    "product": "Claude Managed Agents, Claude Tag",
+    "author": "",
+    "description": "WAG is an open standard built on OAuth that gives each agent its own traceable identity and scoped access to tools and systems."
+  },
+  {
+    "slug": "workload-identity-federation",
+    "url": "https://claude.com/resources/articles/workload-identity-federation",
+    "title": "Secure access to the Claude Platform with Workload Identity Federation",
+    "date": "2026-06-17",
+    "category": "Product updates",
+    "product": "Claude Platform",
+    "author": "",
+    "description": "WIF replaces static API keys with short-lived, scoped credentials issued at request time. WIF is compatible with any OIDC-compliant identity provider and covers all Claude API endpoints"
+  },
+  {
+    "slug": "workspaces",
+    "url": "https://claude.com/resources/articles/workspaces",
+    "title": "Workspaces in the Anthropic API Console",
+    "date": "2024-09-10",
+    "category": "Product updates",
+    "product": "Claude Platform",
+    "author": "",
+    "description": "Workspaces make it easier for developers to manage multiple Claude deployments at once. We're introducing Workspaces in the Anthropic API Console to help developers efficiently manage multiple Claude deployments."
+  },
+  {
+    "slug": "your-thinking-partner",
+    "url": "https://claude.com/resources/articles/your-thinking-partner",
+    "title": "What’s new in Claude: Turning Claude into your thinking partner",
+    "date": "2025-11-20",
+    "category": "Product updates",
+    "product": "Claude apps",
+    "author": "",
+    "description": "Your best work takes iteration. Claude now stays with you through the process—remembering context, talking through ideas, and turning them into real work."
+  },
+  {
+    "slug": "zero-data-retention-with-enterprise-frontier-safeguards",
+    "url": "https://claude.com/resources/articles/zero-data-retention-with-enterprise-frontier-safeguards",
+    "title": "Zero data retention with Enterprise Frontier Safeguards is now in beta",
+    "date": "2026-11-23",
+    "category": "Product updates",
+    "product": "Claude Platform",
+    "author": "",
+    "description": "Enterprise Frontier Safeguards is now in public beta, providing detection of sophisticated misuse while remaining compatible with zero data retention."
+  },
+  {
+    "slug": "zero-trust-for-ai-agents",
+    "url": "https://claude.com/resources/articles/zero-trust-for-ai-agents",
+    "title": "Zero Trust for AI agents",
+    "date": "2026-05-27",
+    "category": "Best practices",
+    "product": "Claude Security",
+    "author": "",
+    "description": "A Zero Trust framework for deploying autonomous AI agents in the enterprise, covering current threats, a tiered architecture, an eight-phase implementation workflow, and agentic SOAR."
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "slug": "how-we-built-langsmith-engine-our-agent-for-improving-agents",
+  "url": "https://www.langchain.com/blog/how-we-built-langsmith-engine-our-agent-for-improving-agents",
+  "title": "How We Built LangSmith Engine, Our Agent for Improving Agents",
+  "authors": [
+    "Palash Shah"
+  ],
+  "date": "May 19, 2026",
+  "categories": [
+    "LangSmith",
+    "Agent Architecture",
+    "Deep Agents",
+    "Tutorials & How-Tos"
+  ],
+  "read_time_min": "17"
+}

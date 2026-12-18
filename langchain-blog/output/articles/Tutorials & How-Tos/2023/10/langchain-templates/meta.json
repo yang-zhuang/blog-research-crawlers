@@ -1,0 +1,14 @@
+{
+  "slug": "langchain-templates",
+  "url": "https://www.langchain.com/blog/langchain-templates",
+  "title": "LangChain Templates",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "October 31, 2023",
+  "categories": [
+    "Agent Architecture",
+    "Tutorials & How-Tos"
+  ],
+  "read_time_min": "6"
+}

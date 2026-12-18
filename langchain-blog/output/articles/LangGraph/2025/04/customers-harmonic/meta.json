@@ -1,0 +1,15 @@
+{
+  "slug": "customers-harmonic",
+  "url": "https://www.langchain.com/blog/customers-harmonic",
+  "title": "How Harmonic built an investment agent with LangGraph and LangSmith— so VCs can focus on founders",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "April 13, 2025",
+  "categories": [
+    "Case Studies",
+    "LangGraph",
+    "LangSmith"
+  ],
+  "read_time_min": "5"
+}

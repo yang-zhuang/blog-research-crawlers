@@ -1,0 +1,6 @@
+- id: "L374"
+  priority: 1
+  reason: "致谢（Acknowledgements）段，方针 B5 判删——'谁撰写/谁贡献'的出处元数据，不属于作者的观点链条"
+- id: "L363"
+  priority: 2
+  reason: "文末 Additional resources 外链资源列表，服务性铺垫且与正文已注明的引用重复；按铁律 4（服务性铺垫归删）与教程三栏表'与操作无关内容删除'"

@@ -1,0 +1,10 @@
+{
+  "slug": "making-claude-a-better-electrical-engineer",
+  "url": "https://claude.com/resources/articles/making-claude-a-better-electrical-engineer",
+  "title": "Making Claude a better electrical engineer",
+  "date": "2025-12-12",
+  "category": "Product updates",
+  "product": "Claude Enterprise",
+  "author": "",
+  "description": "Anthropic partnered with Diode Computers to improve Claude's ability to auto-generate PCB reference designs in the Zener language, with measurable gains in Sonnet 4.5."
+}

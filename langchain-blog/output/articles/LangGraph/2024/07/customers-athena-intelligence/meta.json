@@ -1,0 +1,15 @@
+{
+  "slug": "customers-athena-intelligence",
+  "url": "https://www.langchain.com/blog/customers-athena-intelligence",
+  "title": "How Athena Intelligence optimized research reports with LangSmith, LangChain, and LangGraph",
+  "authors": [
+    "Ankush Gola"
+  ],
+  "date": "July 21, 2024",
+  "categories": [
+    "Case Studies",
+    "LangSmith",
+    "LangGraph"
+  ],
+  "read_time_min": "4"
+}

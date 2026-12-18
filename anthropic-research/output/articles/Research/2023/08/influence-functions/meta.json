@@ -1,0 +1,8 @@
+{
+  "slug": "influence-functions",
+  "url": "https://www.anthropic.com/research/influence-functions",
+  "title": "Tracing model outputs to the training data",
+  "date": "Aug 8, 2023",
+  "category": "Alignment, Research",
+  "section": "publication"
+}

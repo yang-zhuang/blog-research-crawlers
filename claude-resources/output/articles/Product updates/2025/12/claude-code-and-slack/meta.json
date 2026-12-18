@@ -1,0 +1,10 @@
+{
+  "slug": "claude-code-and-slack",
+  "url": "https://claude.com/resources/articles/claude-code-and-slack",
+  "title": "Claude Code and Slack",
+  "date": "2025-12-08",
+  "category": "Product updates",
+  "product": "Claude Code",
+  "author": "",
+  "description": "Now you can tag @Claude in Slack to spin up Claude Code sessions automatically. Turn bug reports and feature requests into code fixes, get status updates in your thread, and open pull requests—all without leaving Slack."
+}

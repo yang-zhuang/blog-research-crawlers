@@ -1,0 +1,10 @@
+{
+  "slug": "the-full-claude-desktop-experience-on-aws-google-cloud-and-microsoft-foundry",
+  "url": "https://claude.com/resources/articles/the-full-claude-desktop-experience-on-aws-google-cloud-and-microsoft-foundry",
+  "title": "The full Claude Desktop experience on AWS, Google Cloud, and Microsoft Foundry",
+  "date": "2026-06-22",
+  "category": "Product updates",
+  "product": "Claude Enterprise",
+  "author": "",
+  "description": "Deploy the full Claude desktop experience - chat, Claude Cowork, and Claude Code - using inference on AWS, Google Cloud and Microsoft Foundry. Available today in beta."
+}

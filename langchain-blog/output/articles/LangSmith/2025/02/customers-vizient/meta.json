@@ -1,0 +1,15 @@
+{
+  "slug": "customers-vizient",
+  "url": "https://www.langchain.com/blog/customers-vizient",
+  "title": "How Vizient empowers healthcare providers with reliable GenAI insights using LangGraph and LangSmith",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "February 10, 2025",
+  "categories": [
+    "Case Studies",
+    "LangGraph",
+    "LangSmith"
+  ],
+  "read_time_min": "3"
+}

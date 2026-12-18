@@ -1,0 +1,14 @@
+{
+  "slug": "langgraph-multi-agent-workflows",
+  "url": "https://www.langchain.com/blog/langgraph-multi-agent-workflows",
+  "title": "LangGraph: Multi-Agent Workflows",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "January 23, 2024",
+  "categories": [
+    "Agent Architecture",
+    "LangChain"
+  ],
+  "read_time_min": "6"
+}

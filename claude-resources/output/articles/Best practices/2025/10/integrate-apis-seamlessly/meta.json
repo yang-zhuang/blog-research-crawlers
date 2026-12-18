@@ -1,0 +1,10 @@
+{
+  "slug": "integrate-apis-seamlessly",
+  "url": "https://claude.com/resources/articles/integrate-apis-seamlessly",
+  "title": "How to integrate APIs seamlessly",
+  "date": "2025-10-27",
+  "category": "Best practices",
+  "product": "Claude Code",
+  "author": "",
+  "description": "Build resilient API integrations from the start. Handle authentication, rate limits, and edge cases before they break production. API integration failures cost hours you can't afford. Authentication tokens expire during critical workflows, triggering 401 errors that cascade through your services."
+}

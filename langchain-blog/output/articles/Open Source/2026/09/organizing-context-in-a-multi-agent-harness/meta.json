@@ -1,0 +1,16 @@
+{
+  "slug": "organizing-context-in-a-multi-agent-harness",
+  "url": "https://www.langchain.com/blog/organizing-context-in-a-multi-agent-harness",
+  "title": "Organizing Context in a Multi-Agent Harness",
+  "authors": [
+    "Thushanth Bengre",
+    "Chester Curme"
+  ],
+  "date": "September 8, 2026",
+  "categories": [
+    "Agent Architecture",
+    "Deep Agents",
+    "Open Source"
+  ],
+  "read_time_min": "6"
+}

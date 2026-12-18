@@ -1,0 +1,15 @@
+{
+  "slug": "reusable-langsmith-evaluator-templates",
+  "url": "https://www.langchain.com/blog/reusable-langsmith-evaluator-templates",
+  "title": "Reusable Evaluators and Evaluator Templates in LangSmith",
+  "authors": [
+    "Catherine Qiao",
+    "Jacob Talbot"
+  ],
+  "date": "April 16, 2026",
+  "categories": [
+    "Observability & Evals",
+    "LangSmith"
+  ],
+  "read_time_min": "4"
+}

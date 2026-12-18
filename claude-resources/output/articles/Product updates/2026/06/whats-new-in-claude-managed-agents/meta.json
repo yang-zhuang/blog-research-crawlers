@@ -1,0 +1,10 @@
+{
+  "slug": "whats-new-in-claude-managed-agents",
+  "url": "https://claude.com/resources/articles/whats-new-in-claude-managed-agents",
+  "title": "New in Claude Managed Agents: run agents on a schedule and store environment variables in vaults",
+  "date": "2026-06-09",
+  "category": "Product updates",
+  "product": "Claude Platform",
+  "author": "",
+  "description": "Claude Managed Agents now supports scheduled deployments and vaults: run agents on a cron schedule and securely authenticate CLI tools and other services. "
+}

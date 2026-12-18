@@ -1,0 +1,10 @@
+{
+  "slug": "claude-code-plugins",
+  "url": "https://claude.com/resources/articles/claude-code-plugins",
+  "title": "Customize Claude Code with plugins",
+  "date": "2025-10-09",
+  "category": "Product updates",
+  "product": "Claude Code",
+  "author": "",
+  "description": "Claude Code now supports plugins: custom collections of slash commands, agents, MCP servers, and hooks that install with a single command. Share your Claude Code setup with plugins Slash commands, agents, MCP servers, and hooks are all extension points you can use to customize your experience with..."
+}

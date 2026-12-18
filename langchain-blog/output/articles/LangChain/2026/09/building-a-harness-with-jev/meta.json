@@ -1,0 +1,16 @@
+{
+  "slug": "building-a-harness-with-jev",
+  "url": "https://www.langchain.com/blog/building-a-harness-with-jev",
+  "title": "Building a Harness with Jev",
+  "authors": [
+    "Sydney Runkle",
+    "Hunter Lovell"
+  ],
+  "date": "September 17, 2026",
+  "categories": [
+    "Open Source",
+    "Agent Architecture",
+    "LangChain"
+  ],
+  "read_time_min": "5"
+}

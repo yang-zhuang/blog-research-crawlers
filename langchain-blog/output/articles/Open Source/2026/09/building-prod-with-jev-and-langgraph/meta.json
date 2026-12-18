@@ -1,0 +1,16 @@
+{
+  "slug": "building-prod-with-jev-and-langgraph",
+  "url": "https://www.langchain.com/blog/building-prod-with-jev-and-langgraph",
+  "title": "Building Prod with Jev and LangGraph",
+  "authors": [
+    "Sydney Runkle",
+    "Hunter Lovell"
+  ],
+  "date": "September 25, 2026",
+  "categories": [
+    "Open Source",
+    "Agent Architecture",
+    "LangGraph"
+  ],
+  "read_time_min": "9"
+}

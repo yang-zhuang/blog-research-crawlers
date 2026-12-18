@@ -1,0 +1,15 @@
+{
+  "slug": "llms-and-sql",
+  "url": "https://www.langchain.com/blog/llms-and-sql",
+  "title": "LLMs and SQL",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "March 13, 2023",
+  "categories": [
+    "Tutorials & How-Tos",
+    "LangChain",
+    "Open Source"
+  ],
+  "read_time_min": "11"
+}

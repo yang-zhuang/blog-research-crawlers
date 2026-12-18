@@ -1,0 +1,10 @@
+{
+  "slug": "agent-identity-access-model",
+  "url": "https://claude.com/resources/articles/agent-identity-access-model",
+  "title": "Agent identity in Claude Tag: a new access model for autonomous, team-wide AI",
+  "date": "2026-06-24",
+  "category": "Best practices, Perspectives",
+  "product": "Claude Tag",
+  "author": "",
+  "description": "How Claude Tag’s agent identity access model works, and best practices for configuring it in your team’s workspace."
+}

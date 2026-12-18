@@ -1,0 +1,10 @@
+{
+  "slug": "extending-claude-capabilities-with-skills-mcp-servers",
+  "url": "https://claude.com/resources/articles/extending-claude-capabilities-with-skills-mcp-servers",
+  "title": "Extending Claude’s capabilities with skills and MCP servers",
+  "date": "2025-12-19",
+  "category": "Best practices",
+  "product": "Claude apps, Claude Platform",
+  "author": "",
+  "description": "Learn how skills and MCP work together to build agents that follow your workflows and use external tools effectively. Best practices and real-world examples."
+}

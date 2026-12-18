@@ -1,0 +1,10 @@
+{
+  "slug": "claude-for-foundation-models",
+  "url": "https://claude.com/resources/articles/claude-for-foundation-models",
+  "title": "Building intelligent apps for Apple platforms with Claude in the Foundation Models framework",
+  "date": "2026-06-08",
+  "category": "Product updates",
+  "product": "Claude Platform, Claude apps",
+  "author": "",
+  "description": "A new Swift package connects Apple's Foundation Models framework to Claude. Hand off complex reasoning from on-device models with typed Swift outputs."
+}

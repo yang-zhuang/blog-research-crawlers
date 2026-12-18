@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bringing MCP 2026-07-28 to Claude</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.7 -apple-system, "Segoe UI", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+</style>
+</head>
+<body>
+<div class="text-rich-text text-rich-text--article w-richtext"><p class="">See the <a href="https://blog.modelcontextprotocol.io/posts/2026-07-28/">MCP 2026-07-28 release announcement</a> for full details on the new spec.</p><h2 id="advancing-mcp-in-claude">‍<strong>Advancing MCP in Claude</strong>‍</h2><p class="">Claude now lists over 950 MCP servers in the <a href="https://claude.ai/directory/connectors">connectors directory</a>, used by millions of people every day. This year we shipped support for new protocol extensions alongside features that make MCP easier to build on and deploy:<br/><br/><a href="https://claude.com/resources/articles/interactive-tools-in-claude">MCP Apps</a> let servers render interactive UI directly in the conversation. Users can see what a connector is doing and work with it inline, without switching tabs.<br/><br/><a href="https://claude.com/resources/articles/enterprise-managed-auth">Enterprise-managed auth</a> lets admins provision MCP connectors for their whole organization through their identity provider. Admins authorize a connector once, users inherit access through their existing IdP groups, and it's connected on first login: zero-touch setup for the end user.</p><p class=""><a href="https://claude.com/resources/articles/observability-for-developers-building-connectors">Observability for developers building connectors</a> gives published connectors in our directory a dashboard showing how they perform across Claude product surfaces. Developers can use it to track adoption, diagnose errors and latency, and break down usage by product.</p><p class=""><a href="https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/overview">MCP tunnels (generally available on Claude Enterprise)</a> connect Claude to MCP servers inside a private network without exposing them to the public internet. Teams can bring internal tools to Claude with no inbound firewall rules, no public endpoints, and no IP allowlisting on the origin.<br/><br/>The stateless core, standardized extensions, and hardened auth in 2026-07-28 will help developers bring more applications to Claude, with a lower-friction, more consistent end-user experience. We'll continue investing in MCP as an open standard alongside the community, and in the Claude features that make MCP more accessible and effective in production.</p><h2 id="getting-started">‍<strong>Getting started</strong></h2><p class=""><strong>‍</strong>Explore the <a href="https://modelcontextprotocol.io/specification/2026-07-28/">spec</a> and <a href="https://modelcontextprotocol.io/docs/sdk">SDKs</a> to get started. Support is rolling out across Claude products soon. If you’re planning to submit your MCP server to Claude’s <a href="https://claude.ai/directory/connectors">connectors directory</a>, you can learn more <a href="https://claude.com/docs/connectors/building/submission">here</a>.</p></div>
+</body>
+</html>

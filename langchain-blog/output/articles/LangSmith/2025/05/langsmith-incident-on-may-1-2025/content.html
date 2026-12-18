@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LangSmith Incident on May 1, 2025</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.7 -apple-system, "Segoe UI", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+</style>
+</head>
+<body>
+<div class="text-rich-text-v2-blog-post google-next w-richtext" fs-toc-element="contents" fs-toc-offsettop="8rem"><p id="">Requests to the <a href="https://api.smith.langchain.com/redoc?ref=blog.langchain.com" id="">US LangSmith API</a> from both the <a href="https://smith.langchain.com/?ref=blog.langchain.com" id="">web application</a> and SDKs experienced an elevated error rate for 28 minutes on May 1, 2025 (starting at 14:35 UTC and ending at 15:03 UTC). During the incident window, approximately 55% of all API requests failed with a connection error. This impacted all endpoints accessible through the API, including endpoints for run ingestion and data fetching.</p><p id="">A conflicting DNS record was accidentally left over during a migration between certificate renewal automation technologies at the end of January. This conflicting record caused renewal to fail all attempts at rotation during the month of April. Once the certificate expired, the LangSmith UI showed "Your connection is not private" when loaded, and all new connection attempts to the LangSmith API failed if they verified SSL.</p><p id="">Once the root cause was identified, the conflicting DNS record was deleted and a manual SSL certificate renewal was triggered, which restored SSL connectivity.</p><p id="">This incident happened due to a combination of human error and lack of observability for cert renewal automation and SSL certificate expiry. The incident was not initially discovered with proactive monitoring - it was instead first reported by both internal and external users. This further pointed to observability gaps that needed closing.</p><h1 id="">Incident timeline</h1><p id="">💡</p><p id="">All timestamps are in UTC</p><div class="table-wrap"><table>
+<thead>
+<tr>
+<th><strong>Time</strong></th>
+<th><strong>Event</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>January 31, 2025 13:35</td>
+<td>Migration to new certificate renewal automation completed, new certificates issued</td>
+</tr>
+<tr>
+<td>January 31, 2025 16:07</td>
+<td>Conflicting DNS record created via dangling Terraform code</td>
+</tr>
+<tr>
+<td>April 1, 2025</td>
+<td>Certificate renewal automation begins failed attempts to renew</td>
+</tr>
+<tr>
+<td>May 1, 2025 14:35</td>
+<td>Certificate expired</td>
+</tr>
+<tr>
+<td>May 1, 2025 14:41</td>
+<td>Initial user report of certificate expiry error</td>
+</tr>
+<tr>
+<td>May 1, 2025 14:47</td>
+<td>Root cause identified.</td>
+</tr>
+<tr>
+<td>May 1, 2025 14:49</td>
+<td>Conflicting DNS record deleted. Manual request to renew certificate issued.</td>
+</tr>
+<tr>
+<td>May 1, 2025 14:54</td>
+<td>Public incident status page published.</td>
+</tr>
+<tr>
+<td>May 1, 2025 15:03</td>
+<td>New certificate issuance completed, availability restored.</td>
+</tr>
+</tbody>
+</table></div><h1 id="">Analysis</h1><p id="">The indicators of certificate renewal failures included a certificate resource stuck in "pending" status and error logs in the component managing the renewal.</p><h1 id="">Resolution</h1><p id="">Once we identified the root cause, we were able to restore availability quickly by deleting the conflicting DNS record and manually requesting certificate renewal.</p><h1 id="">Next Steps</h1><p id="">The human error component of this incident involved:</p><ul id=""><li id="">Missing deleting the conflicting Google-managed SSL certificate in Terraform code</li><li id="">An incorrect assumption that we had certificate expiry monitors in place that would remain valid after migration</li></ul><p id="">There were a few contributing factors to the duration of this incident and the slowness of our public response:</p><ul id=""><li id="">Recent change of log destinations for Kubernetes system components omitted the new component, so manual troubleshooting was required</li><li id="">Migration between status page providers in progress at the time - this delayed status page publishing</li></ul><p id="">With all of this in mind, we have taken steps to prevent this failure — and others like it — from happening again:</p><ol id=""><li id="">Added certificate expiry monitors for LangSmith domains</li><li id="">Added monitors for significant drops in run ingestion volume</li><li id="">Ensured all Kubernetes system component logs are ingested</li><li id=""><strong id="">In Progress</strong>: Monitor error logs from all Kubernetes system namespaces</li><li id=""><strong id="">In Progress</strong>: Building an internal dashboard for critical Kubernetes system workflows like certificate renewal</li></ol><p id="">We take the reliability of our platform seriously, and we will invest in this area and others to continue improving our incident response process and reliability.</p></div>
+</body>
+</html>

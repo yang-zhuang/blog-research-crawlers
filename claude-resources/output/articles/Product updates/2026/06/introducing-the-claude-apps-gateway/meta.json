@@ -1,0 +1,10 @@
+{
+  "slug": "introducing-the-claude-apps-gateway",
+  "url": "https://claude.com/resources/articles/introducing-the-claude-apps-gateway",
+  "title": "Introducing the Claude apps gateway for Amazon Bedrock and Google Cloud",
+  "date": "2026-06-29",
+  "category": "Product updates",
+  "product": "Claude Code",
+  "author": "",
+  "description": "Connect Claude Code to Amazon Bedrock and Google Cloud with the new Claude apps gateway: corporate SSO login, centrally enforced policy, role-based access, per-user cost attribution, and spend caps—all from one stateless container on your infrastructure."
+}

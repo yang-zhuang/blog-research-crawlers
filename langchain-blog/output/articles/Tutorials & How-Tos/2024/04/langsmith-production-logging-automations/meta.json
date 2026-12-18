@@ -1,0 +1,15 @@
+{
+  "slug": "langsmith-production-logging-automations",
+  "url": "https://www.langchain.com/blog/langsmith-production-logging-automations",
+  "title": "LangSmith: Production Monitoring & Automations",
+  "authors": [
+    "Ankush Gola"
+  ],
+  "date": "April 2, 2024",
+  "categories": [
+    "LangSmith",
+    "Tutorials & How-Tos",
+    "Observability & Evals"
+  ],
+  "read_time_min": "6"
+}

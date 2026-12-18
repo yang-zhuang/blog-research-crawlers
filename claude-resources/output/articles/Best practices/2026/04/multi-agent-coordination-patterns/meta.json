@@ -1,0 +1,10 @@
+{
+  "slug": "multi-agent-coordination-patterns",
+  "url": "https://claude.com/resources/articles/multi-agent-coordination-patterns",
+  "title": "Multi-agent coordination patterns: Five approaches and when to use them",
+  "date": "2026-04-10",
+  "category": "Best practices",
+  "product": "Claude Platform",
+  "author": "",
+  "description": "Five multi-agent coordination patterns, their trade-offs, and when to evolve from one to another."
+}

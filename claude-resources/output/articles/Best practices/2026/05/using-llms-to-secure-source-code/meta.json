@@ -1,0 +1,10 @@
+{
+  "slug": "using-llms-to-secure-source-code",
+  "url": "https://claude.com/resources/articles/using-llms-to-secure-source-code",
+  "title": "Using LLMs to secure source code",
+  "date": "2026-05-27",
+  "category": "Best practices",
+  "product": "",
+  "author": "",
+  "description": "We share best practices for how you can work with Claude Opus to build a threat model, discover vulnerabilities in your codebase, then verify, triage, and patch them."
+}

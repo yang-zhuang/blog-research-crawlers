@@ -1,0 +1,10 @@
+{
+  "slug": "1m-context",
+  "url": "https://claude.com/resources/articles/1m-context",
+  "title": "Claude Sonnet 4 now supports 1M tokens of context",
+  "date": "2025-08-12",
+  "category": "Product updates",
+  "product": "Claude apps",
+  "author": "",
+  "description": "Claude Sonnet 4 now supports up to 1 million tokens of context—a 5x increase that lets you process entire codebases, synthesize extensive document sets, and build agents that maintain coherence across hundreds of tool calls."
+}

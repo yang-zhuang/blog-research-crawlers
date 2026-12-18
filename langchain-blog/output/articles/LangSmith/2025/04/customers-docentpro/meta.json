@@ -1,0 +1,15 @@
+{
+  "slug": "customers-docentpro",
+  "url": "https://www.langchain.com/blog/customers-docentpro",
+  "title": "How DocentPro Built a Multi-Agent Travel Companion with LangGraph",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "April 29, 2025",
+  "categories": [
+    "Case Studies",
+    "LangGraph",
+    "LangSmith"
+  ],
+  "read_time_min": "3"
+}

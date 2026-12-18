@@ -1,0 +1,15 @@
+{
+  "slug": "customers-appfolio",
+  "url": "https://www.langchain.com/blog/customers-appfolio",
+  "title": "How AppFolio transformed property management workflows with Realm-X, built using LangGraph and LangSmith",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "December 16, 2024",
+  "categories": [
+    "Case Studies",
+    "LangGraph",
+    "LangSmith"
+  ],
+  "read_time_min": "4"
+}

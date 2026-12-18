@@ -1,0 +1,10 @@
+{
+  "slug": "enterprise-managed-auth",
+  "url": "https://claude.com/resources/articles/enterprise-managed-auth",
+  "title": "Centrally manage authorization for MCP connectors ",
+  "date": "2026-06-18",
+  "category": "Product updates",
+  "product": "Claude Enterprise, Claude apps",
+  "author": "",
+  "description": "Admins can now provision MCP connectors for their whole organization through their identity provider, starting with Okta. Users get connector access automatically on first login, with authorization configured centrally by their organization."
+}

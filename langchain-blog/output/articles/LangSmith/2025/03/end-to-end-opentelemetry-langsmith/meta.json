@@ -1,0 +1,14 @@
+{
+  "slug": "end-to-end-opentelemetry-langsmith",
+  "url": "https://www.langchain.com/blog/end-to-end-opentelemetry-langsmith",
+  "title": "Introducing End-to-End OpenTelemetry Support in LangSmith",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "March 26, 2025",
+  "categories": [
+    "Company Announcements",
+    "LangSmith"
+  ],
+  "read_time_min": "4"
+}

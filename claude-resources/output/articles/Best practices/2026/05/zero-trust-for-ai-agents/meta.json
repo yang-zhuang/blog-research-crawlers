@@ -1,0 +1,10 @@
+{
+  "slug": "zero-trust-for-ai-agents",
+  "url": "https://claude.com/resources/articles/zero-trust-for-ai-agents",
+  "title": "Zero Trust for AI agents",
+  "date": "2026-05-27",
+  "category": "Best practices",
+  "product": "Claude Security",
+  "author": "",
+  "description": "A Zero Trust framework for deploying autonomous AI agents in the enterprise, covering current threats, a tiered architecture, an eight-phase implementation workflow, and agentic SOAR."
+}

@@ -1,0 +1,15 @@
+{
+  "slug": "customers-monte-carlo",
+  "url": "https://www.langchain.com/blog/customers-monte-carlo",
+  "title": "Monte Carlo: Building Data + AI Observability Agents with LangGraph and LangSmith",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "September 10, 2025",
+  "categories": [
+    "Case Studies",
+    "LangGraph",
+    "LangSmith"
+  ],
+  "read_time_min": "5"
+}

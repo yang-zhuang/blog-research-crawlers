@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Building multi-agent systems: When and how to use them</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.7 -apple-system, "Segoe UI", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+</style>
+</head>
+<body>
+<div class="text-rich-text text-rich-text--article w-richtext"><h2 id="what-is-a-multi-agent-system">What is a multi-agent system?</h2><p class="">A multi-agent system is an architecture where multiple LLM instances run with separate conversation contexts, coordinated through code. Each agent handles a distinct slice of a task — a subagent researches while an orchestrator plans, for example — which protects context, enables parallel work, and allows specialization a single agent can't sustain.</p><aside class="ArticleBlocks-module-scss-module__bq-ZvW__tip"><div class="ArticleBlocks-module-scss-module__bq-ZvW__tipInner"><div class="ArticleBlocks-module-scss-module__bq-ZvW__tipEyebrow"><svg aria-hidden="true" fill="currentColor" height="20" viewbox="0 0 20 20" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M10 2.5C14.1421 2.5 17.5 5.85786 17.5 10C17.5 14.1421 14.1421 17.5 10 17.5C5.85786 17.5 2.5 14.1421 2.5 10C2.5 5.85786 5.85786 2.5 10 2.5ZM10 3.5C6.41015 3.5 3.5 6.41015 3.5 10C3.5 13.5899 6.41015 16.5 10 16.5C13.5899 16.5 16.5 13.5899 16.5 10C16.5 6.41015 13.5899 3.5 10 3.5ZM10.1006 9.00977C10.3286 9.05629 10.5 9.25829 10.5 9.5V12.5H11.5C11.7761 12.5 12 12.7239 12 13C12 13.2761 11.7761 13.5 11.5 13.5H8.5C8.22386 13.5 8 13.2761 8 13C8 12.7239 8.22386 12.5 8.5 12.5H9.5V10H8.5C8.22386 10 8 9.77614 8 9.5C8 9.22386 8.22386 9 8.5 9H10L10.1006 9.00977ZM10 6.5C10.4142 6.5 10.75 6.83579 10.75 7.25C10.75 7.66421 10.4142 8 10 8C9.58579 8 9.25 7.66421 9.25 7.25C9.25 6.83579 9.58579 6.5 10 6.5Z"></path></svg><span class="text-caption">In brief</span></div><div class="ArticleBlocks-module-scss-module__bq-ZvW__tipText"><h3 class="ArticleBlocks-module-scss-module__bq-ZvW__tipTitle text-headline-6-serif">How does a multi-agent system work?</h3><p class="ArticleBlocks-module-scss-module__bq-ZvW__tipParagraph text-body-3">A multi-agent system works by having a lead agent break a task into subtasks, hand each subtask to a subagent that works in its own context window, and combine the distilled results into one answer. Common examples of multi-agent systems include research assistants that search in parallel, coding agents that delegate searches to subagents, and analysis agents that process large batches at once.</p></div></div></aside><p class="">Multiple coordination patterns exist (agent swarms, capability-based systems, and message bus architectures), but this article focuses on the orchestrator-subagent pattern: a hierarchical model where a lead agent spawns and manages specialized subagents for specific subtasks. This pattern offers a straightforward coordination model and is a good starting point for teams new to multi-agent systems. We cover all five patterns in <a href="https://claude.com/resources/articles/multi-agent-coordination-patterns">Multi-agent coordination patterns: Five approaches and when to use them</a>, and summarize them below.</p><p class="">Today, multi-agent systems are often applied in situations where a single agent would perform better, though this calculus continues to evolve as models improve. At Anthropic, we’ve seen teams invest months building elaborate multi-agent architectures only to discover that improved prompting on a single agent achieved equivalent results.</p><p class="">After building multi-agent systems and working with teams deploying them in production, we've identified three situations where multiple agents consistently outperform a single agent: when context pollution degrades performance, when tasks can run in parallel, and when specialization improves tool selection or task focus. Outside these situations, the coordination costs typically exceed the benefits. See <a href="https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop">when to fold subagents back into the main agent loop</a>.<br/><br/>In this article, we share how to recognize single-agent limits, identify the three scenarios where multi-agent systems excel, and avoid common implementation mistakes.</p><h2 id="the-case-for-starting-with-a-single-agent">The case for starting with a single agent</h2><p class="">A single-agent system runs one LLM in one context window with all the tools; a multi-agent system splits the work across several agents with separate contexts, which adds capacity but costs more tokens and coordination. <!-- -->A well-designed single agent with appropriate tools can accomplish far more than many developers expect.</p><p class="">Multi-agent systems introduce overhead. Every additional agent represents another potential point of failure, another set of prompts to maintain, and another source of unexpected behavior.</p><p class="">We've observed teams build elaborate multi-agent systems with separate agents for planning, execution, review, and iteration, only to discover that they suffered from lost context at each handoff and spent more tokens coordinating than executing. In our testing, multi-agent implementations typically use 3-10x more tokens than single-agent approaches for equivalent tasks. This overhead stems from duplicating context across agents, coordination messages between agents, and summarizing results for handoffs.</p><h2 id="when-should-you-use-a-multi-agent-system">When should you use a multi-agent system?</h2><p class="">Use a multi-agent system when one of three constraints holds: context from one subtask pollutes another, independent subtasks can run in parallel, or specialized tools and prompts would conflict inside one agent. <!-- -->This means multi-agent architectures should be reserved for cases where they provide clear benefits that justify the additional cost. Managed infrastructure can also handle this for you (see <a href="https://claude.com/resources/articles/new-in-claude-managed-agents">multiagent orchestration in Claude Managed Agents)</a>.</p><p class="">The patterns below represent cases where we consistently observe positive returns on this investment.</p><h3>Context protection</h3><p class="">Large language models have finite context windows, and response quality can degrade as context grows. When an agent's context accumulates information from one subtask that is irrelevant to subsequent subtasks, context pollution occurs. Subagents provide isolation, with each operating in its own clean context focused on its specific task.</p><p class="">Consider a customer support agent that needs to retrieve order history while diagnosing technical issues. If every order lookup adds thousands of tokens to the context, the agent's ability to reason about the technical problem degrades.</p><p class="">‍</p><p class=""><strong>The single-agent approach:</strong></p><div class="CodeBlock-module-scss-module__aqLerq__block" data-cta-ignore=""><button aria-label="Copy code" class="Button-module-scss-module__1SItCG__button Button-module-scss-module__1SItCG__variant-secondary Button-module-scss-module__1SItCG__size-small Button-module-scss-module__1SItCG__hasTrailingIcon text-caption CodeBlock-module-scss-module__aqLerq__copy">Copy<span class="Button-module-scss-module__1SItCG__icon"><div class="_base-module-scss-module__SsgDWW__wrapper" style="width:16px;height:16px"><svg aria-hidden="true" class="_base-module-scss-module__SsgDWW__vector" fill="currentColor" height="20" viewbox="0 0 20 20" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M12.5 3C13.3284 3 14 3.67157 14 4.5V6H15.5C16.3284 6 17 6.67157 17 7.5V15.5C17 16.3284 16.3284 17 15.5 17H7.5C6.67157 17 6 16.3284 6 15.5V14H4.5C3.67157 14 3 13.3284 3 12.5V4.5C3 3.67157 3.67157 3 4.5 3H12.5ZM14 12.5C14 13.3284 13.3284 14 12.5 14H7V15.5C7 15.7761 7.22386 16 7.5 16H15.5C15.7761 16 16 15.7761 16 15.5V7.5C16 7.22386 15.7761 7 15.5 7H14V12.5ZM4.5 4C4.22386 4 4 4.22386 4 4.5V12.5C4 12.7761 4.22386 13 4.5 13H12.5C12.7761 13 13 12.7761 13 12.5V4.5C13 4.22386 12.7761 4 12.5 4H4.5Z"></path></svg></div></span></button><pre class="CodeBlock-module-scss-module__aqLerq__pre"><code class="CodeBlock-module-scss-module__aqLerq__code language-javascript"># Single agent accumulates everything in context
+conversation_history = [
+    {"role": "user", "content": "My order #12345 isn't working"},
+    {"role": "assistant", "content": "Let me check your order..."},
+    # Tool result adds 2000+ tokens of order history
+    {"role": "user", "content": "... (order details, past purchases, shipping info) ..."},
+    {"role": "assistant", "content": "Now let me diagnose the technical issue..."},
+    # Context is now polluted with order details the agent doesn't need
+]</code></pre></div><p class="">The agent must reason about the technical issue while maintaining 2000+ tokens of irrelevant order history in context, diluting attention and reducing response quality.</p><p class="">‍</p><p class=""><strong>The multi-agent approach:</strong></p><div class="CodeBlock-module-scss-module__aqLerq__block" data-cta-ignore=""><button aria-label="Copy code" class="Button-module-scss-module__1SItCG__button Button-module-scss-module__1SItCG__variant-secondary Button-module-scss-module__1SItCG__size-small Button-module-scss-module__1SItCG__hasTrailingIcon text-caption CodeBlock-module-scss-module__aqLerq__copy">Copy<span class="Button-module-scss-module__1SItCG__icon"><div class="_base-module-scss-module__SsgDWW__wrapper" style="width:16px;height:16px"><svg aria-hidden="true" class="_base-module-scss-module__SsgDWW__vector" fill="currentColor" height="20" viewbox="0 0 20 20" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M12.5 3C13.3284 3 14 3.67157 14 4.5V6H15.5C16.3284 6 17 6.67157 17 7.5V15.5C17 16.3284 16.3284 17 15.5 17H7.5C6.67157 17 6 16.3284 6 15.5V14H4.5C3.67157 14 3 13.3284 3 12.5V4.5C3 3.67157 3.67157 3 4.5 3H12.5ZM14 12.5C14 13.3284 13.3284 14 12.5 14H7V15.5C7 15.7761 7.22386 16 7.5 16H15.5C15.7761 16 16 15.7761 16 15.5V7.5C16 7.22386 15.7761 7 15.5 7H14V12.5ZM4.5 4C4.22386 4 4 4.22386 4 4.5V12.5C4 12.7761 4.22386 13 4.5 13H12.5C12.7761 13 13 12.7761 13 12.5V4.5C13 4.22386 12.7761 4 12.5 4H4.5Z"></path></svg></div></span></button><pre class="CodeBlock-module-scss-module__aqLerq__pre"><code class="CodeBlock-module-scss-module__aqLerq__code language-javascript">from anthropic import Anthropic
+
+client = Anthropic()
+
+class OrderLookupAgent:
+    def lookup_order(self, order_id: str) -&gt; dict:
+        # Separate agent with its own context
+        messages = [
+            {"role": "user", "content": f"Get essential details for order {order_id}"}
+        ]
+        response = client.messages.create(
+            model="claude-sonnet-5-5",
+            max_tokens=1024,
+            messages=messages,
+            tools=[get_order_details_tool]
+        )
+        # Returns only essential information
+        return extract_summary(response)
+
+class SupportAgent:
+    def handle_issue(self, user_message: str):
+        if needs_order_info(user_message):
+            order_id = extract_order_id(user_message)
+            # Get only what's needed, not full history
+            order_summary = OrderLookupAgent().lookup_order(order_id)
+            # Inject compact summary, not full context
+            context = f"Order {order_id}: {order_summary['status']}, purchased {order_summary['date']}"
+        
+        # Main agent context stays clean
+        messages = [
+            {"role": "user", "content": f"{context}\n\nUser issue: {user_message}"}
+        ]
+        response = client.messages.create(
+            model="claude-sonnet-5-5",
+            max_tokens=2048,
+            messages=messages
+        )
+        return response</code></pre></div><p class="">The order lookup agent processes the full order history and extracts a summary. The main agent receives only the 50-100 tokens it actually needs, keeping context focused.</p><p class="">Context isolation is most effective when subtasks generate high context volume (more than 1000 tokens) but most of that information is irrelevant to the main task, when the subtask is well-defined with clear criteria for what information to extract, and for lookup or retrieval operations that require filtering before use.</p><h3>Parallelization</h3><p class="">Running multiple agents in parallel allows you to explore a larger search space than a single agent can cover. This pattern has proven particularly valuable for search and research tasks.</p><p class="">Anthropic's research team documented this in <a href="https://www.anthropic.com/research/multi-agent-research-system">how we built our multi-agent research system</a>. A lead agent analyzes a query and spawns multiple subagents to investigate different facets in parallel. Each subagent searches independently, then returns distilled findings. Multi-agent search has shown substantial accuracy improvements over single-agent approaches by allowing exploration across larger information spaces.</p><p class="">The core implementation decomposes a question into independent facets, runs subagents concurrently, then synthesizes the results.</p><div class="CodeBlock-module-scss-module__aqLerq__block" data-cta-ignore=""><button aria-label="Copy code" class="Button-module-scss-module__1SItCG__button Button-module-scss-module__1SItCG__variant-secondary Button-module-scss-module__1SItCG__size-small Button-module-scss-module__1SItCG__hasTrailingIcon text-caption CodeBlock-module-scss-module__aqLerq__copy">Copy<span class="Button-module-scss-module__1SItCG__icon"><div class="_base-module-scss-module__SsgDWW__wrapper" style="width:16px;height:16px"><svg aria-hidden="true" class="_base-module-scss-module__SsgDWW__vector" fill="currentColor" height="20" viewbox="0 0 20 20" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M12.5 3C13.3284 3 14 3.67157 14 4.5V6H15.5C16.3284 6 17 6.67157 17 7.5V15.5C17 16.3284 16.3284 17 15.5 17H7.5C6.67157 17 6 16.3284 6 15.5V14H4.5C3.67157 14 3 13.3284 3 12.5V4.5C3 3.67157 3.67157 3 4.5 3H12.5ZM14 12.5C14 13.3284 13.3284 14 12.5 14H7V15.5C7 15.7761 7.22386 16 7.5 16H15.5C15.7761 16 16 15.7761 16 15.5V7.5C16 7.22386 15.7761 7 15.5 7H14V12.5ZM4.5 4C4.22386 4 4 4.22386 4 4.5V12.5C4 12.7761 4.22386 13 4.5 13H12.5C12.7761 13 13 12.7761 13 12.5V4.5C13 4.22386 12.7761 4 12.5 4H4.5Z"></path></svg></div></span></button><pre class="CodeBlock-module-scss-module__aqLerq__pre"><code class="CodeBlock-module-scss-module__aqLerq__code language-javascript">import asyncio
+from anthropic import AsyncAnthropic
+
+client = AsyncAnthropic()
+
+async def research_topic(query: str) -&gt; dict:
+    # Lead agent breaks query into research facets
+    facets = await lead_agent.decompose_query(query)
+    
+    # Spawn subagents to research each facet in parallel
+    tasks = [
+        research_subagent(facet) 
+        for facet in facets
+    ]
+    results = await asyncio.gather(*tasks)
+    
+    # Lead agent synthesizes findings
+    return await lead_agent.synthesize(results)
+
+async def research_subagent(facet: str) -&gt; dict:
+    """Each subagent has its own context window"""
+    messages = [
+        {"role": "user", "content": f"Research: {facet}"}
+    ]
+    response = await client.messages.create(
+        model="claude-sonnet-5-5",
+        max_tokens=4096,
+        messages=messages,
+        tools=[web_search, read_document]
+    )
+    return extract_findings(response)</code></pre></div><p class="">This improved coverage comes at a cost. Multi-agent systems typically consume 3 to 10 times more tokens than single-agent approaches for equivalent tasks. This happens because each agent needs its own context, agents must exchange messages to coordinate, and results must be summarized when passed between agents. While parallelism helps reduce total execution time compared to running all that work sequentially, multi-agent systems often take longer overall than single-agent systems because of the sheer increase in total computation.</p><p class="">The primary benefit of parallelization is thoroughness, not speed. When you need to search across a large information space or investigate many angles of a complex question, parallel agents can cover more ground than a single agent working within its context limits. The tradeoff is higher token usage and often longer total execution time in exchange for more comprehensive results.</p><h3>Specialization</h3><p class="">Different tasks sometimes benefit from different tool sets, system prompts, or domains of expertise. Rather than providing a single agent with access to dozens of tools, specialized agents with focused toolsets matched to their responsibilities can improve reliability.</p><h4><strong>Tool set specialization</strong></h4><p class="">When an agent has access to too many tools, performance suffers. Three signals indicate tool specialization would help:</p><ol><li><strong>Quantity.</strong> An agent with too many tools (often 20+) struggles to select the appropriate one.</li><li><strong>Domain confusion.</strong> When tools span multiple unrelated domains (database operations, API calls, file system operations), the agent confuses which domain applies to a given task.</li><li><strong>Degraded performance.</strong> Adding new tools degrades performance on existing tasks, suggesting the agent has reached its capacity for tool management.</li></ol><h4><strong>System prompt specialization</strong></h4><p class="">Different tasks sometimes require different personas, constraints, or instructions that conflict when combined. A customer support agent needs to be empathetic and patient; a code review agent needs to be precise and critical. A compliance-checking agent needs rigid rule-following; a brainstorming agent needs creative flexibility. When a single agent must switch between conflicting behavioral modes, separating into specialized agents with tailored system prompts produces more consistent results.</p><p class="">Each specialized agent is only as good as its instructions — the same <a href="https://claude.com/resources/articles/best-practices-for-prompt-engineering">prompt engineering best practices</a> that improve a single agent's outputs apply to every subagent's system prompt.</p><h4><strong>Domain expertise specialization</strong></h4><p class="">Some tasks benefit from deep domain context that would overwhelm a generalist agent. A legal analysis agent might need extensive context about case law and regulatory frameworks. A medical research agent might need specialized knowledge about clinical trial methodology. Rather than loading all domain context into a single agent, specialized agents can carry focused expertise relevant to their specific responsibilities.</p><p class=""><strong>Example: Multi-platform integration.</strong> Consider an integration system where agents need to work across CRM, marketing automation, and messaging platforms. Each platform has 10-15 relevant API endpoints. A single agent with 40+ tools often struggles to select correctly, confusing similar operations across platforms. Splitting into specialized agents with focused toolsets and tailored prompts resolves selection errors.</p><div class="CodeBlock-module-scss-module__aqLerq__block" data-cta-ignore=""><button aria-label="Copy code" class="Button-module-scss-module__1SItCG__button Button-module-scss-module__1SItCG__variant-secondary Button-module-scss-module__1SItCG__size-small Button-module-scss-module__1SItCG__hasTrailingIcon text-caption CodeBlock-module-scss-module__aqLerq__copy">Copy<span class="Button-module-scss-module__1SItCG__icon"><div class="_base-module-scss-module__SsgDWW__wrapper" style="width:16px;height:16px"><svg aria-hidden="true" class="_base-module-scss-module__SsgDWW__vector" fill="currentColor" height="20" viewbox="0 0 20 20" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M12.5 3C13.3284 3 14 3.67157 14 4.5V6H15.5C16.3284 6 17 6.67157 17 7.5V15.5C17 16.3284 16.3284 17 15.5 17H7.5C6.67157 17 6 16.3284 6 15.5V14H4.5C3.67157 14 3 13.3284 3 12.5V4.5C3 3.67157 3.67157 3 4.5 3H12.5ZM14 12.5C14 13.3284 13.3284 14 12.5 14H7V15.5C7 15.7761 7.22386 16 7.5 16H15.5C15.7761 16 16 15.7761 16 15.5V7.5C16 7.22386 15.7761 7 15.5 7H14V12.5ZM4.5 4C4.22386 4 4 4.22386 4 4.5V12.5C4 12.7761 4.22386 13 4.5 13H12.5C12.7761 13 13 12.7761 13 12.5V4.5C13 4.22386 12.7761 4 12.5 4H4.5Z"></path></svg></div></span></button><pre class="CodeBlock-module-scss-module__aqLerq__pre"><code class="CodeBlock-module-scss-module__aqLerq__code language-javascript">from anthropic import Anthropic
+
+client = Anthropic()
+
+# Specialized agents with focused toolsets and tailored prompts
+class CRMAgent:
+    """Handles customer relationship management operations"""
+    system_prompt = """You are a CRM specialist. You manage contacts, 
+    opportunities, and account records. Always verify record ownership 
+    before updates and maintain data integrity across related records."""
+    tools = [
+        crm_get_contacts,
+        crm_create_opportunity,
+        # 8-10 CRM-specific tools
+    ]
+
+class MarketingAgent:
+    """Handles marketing automation operations"""
+    system_prompt = """You are a marketing automation specialist. You 
+    manage campaigns, lead scoring, and email sequences. Prioritize 
+    data hygiene and respect contact preferences."""
+    tools = [
+        marketing_get_campaigns,
+        marketing_create_lead,
+        # 8-10 marketing-specific tools
+    ]
+
+class OrchestratorAgent:
+    """Routes requests to specialized agents"""
+    def execute(self, user_request: str):
+        response = client.messages.create(
+            model="claude-sonnet-5-5",
+            max_tokens=1024,
+            system="""You coordinate platform integrations. Route requests to the appropriate specialist:
+- CRM: Contact records, opportunities, accounts, sales pipeline
+- Marketing: Campaigns, lead nurturing, email sequences, scoring
+- Messaging: Notifications, alerts, team communication""",
+            messages=[
+                {"role": "user", "content": user_request}
+            ],
+            tools=[delegate_to_crm, delegate_to_marketing, delegate_to_messaging]
+        )
+        return response</code></pre></div><p class="">This pattern mirrors effective professional collaboration, where specialists with tools matched to their roles collaborate more effectively than generalists attempting to maintain expertise across all domains. However, specialization introduces routing complexity. The orchestrator must correctly classify requests and delegate to the right agent, and misrouting leads to poor results. Maintaining multiple specialized agents also increases prompt maintenance overhead. Specialization works best when domains are clearly separable and routing decisions are unambiguous.</p><h2 id="outgrowing-single-agent-architectures">Outgrowing single-agent architectures</h2><p class="">Three signals show a single agent has been outgrown: it approaches its context limits, it manages too many tools, or its work splits into parallelizable subtasks.</p><p class=""><strong>Approaching context limits.</strong> If an agent routinely uses large amounts of context and performance is degrading, context pressure may be the bottleneck. Note that recent advances in context management (<a href="https://platform.claude.com/cookbook/tool-use-automatic-context-compaction">such as compaction</a>) are reducing this limitation, allowing single agents to maintain effective memory across much longer horizons.</p><p class=""><strong>Managing many tools.</strong> When an agent has 15-20+ tools, the model spends significant context and attention understanding its options. Before adopting a multi-agent architecture, consider using the<a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool"> Tool Search Tool</a>, which lets Claude dynamically discover tools on-demand rather than loading all definitions upfront. This can <a href="https://www.anthropic.com/research/advanced-tool-use">reduce token usage by up to 85%</a> while improving tool selection accuracy.</p><p class=""><strong>Parallelizable subtasks.</strong> When tasks naturally decompose into independent pieces (research across multiple sources, tests for multiple components), parallel subagents can provide substantial speedups.</p><p class="">These thresholds will shift as models improve. Current limits represent practical guidelines, not fundamental constraints.</p><h2 id="context-centric-decomposition">Context-centric decomposition</h2><p class="">Context-centric decomposition means dividing work between agents by the context each piece needs, not by the type of work. <!-- -->When adopting a multi-agent architecture, the most important design decision is how to divide work between agents. We've observed that teams frequently make this choice incorrectly, leading to coordination overhead that negates the benefits of multi-agent design.</p><p class="">The key insight is to adopt a <strong>context-centric view</strong> rather than a problem-centric view when decomposing work.</p><p class=""><strong>Problem-centric decomposition (often counterproductive).</strong> Dividing by type of work (one agent writes features, another writes tests, a third reviews code) creates constant coordination overhead. Each handoff loses context. The test-writing agent lacks knowledge of why certain implementation decisions were made and the code reviewer lacks the context of exploration and iteration.</p><p class=""><strong>Context-centric decomposition (usually effective).</strong> Dividing by context boundaries means an agent handling a feature should also handle its tests, because it already possesses the necessary context. Work should only be split when context can be truly isolated.</p><p class="">This principle emerges from observing failure modes in multi-agent systems. When agents are split by problem type, they engage in a "telephone game," passing information back and forth with each handoff degrading fidelity. In one experiment with agents specialized by software development role (planner, implementer, tester, reviewer), the subagents spent more tokens on coordination than on actual work.</p><p class=""><strong>Effective decomposition boundaries include:</strong></p><ul><li><strong>Independent research paths.</strong> Investigating "market trends in Asia" versus "market trends in Europe" can proceed in parallel with no shared context.</li><li><strong>Separate components with clean interfaces.</strong> With a well-defined API contract, frontend and backend work can proceed in parallel.</li><li><strong>Blackbox verification.</strong> A verifier that only needs to run tests and report results does not require implementation context.</li></ul><p class=""><strong>Problematic decomposition boundaries include:</strong></p><ul><li><strong>Sequential phases of the same work.</strong> Planning, implementation, and testing of the same feature share too much context.</li><li><strong>Tightly coupled components.</strong> Components requiring constant back-and-forth belong in the same agent.</li><li><strong>Work requiring shared state.</strong> Agents that would need to frequently synchronize understanding should remain together.</li></ul><h2 id="what-are-the-main-multi-agent-architecture-patterns">What are the main multi-agent architecture patterns?</h2><p class="">Most multi-agent architectures follow one of <a href="https://claude.com/resources/articles/multi-agent-coordination-patterns">five coordination patterns</a>: generator-verifier, orchestrator-subagent, agent teams, message bus, and shared state.</p><div class="DataTable-module-scss-module__1wNx5a__wrap DataTable-module-scss-module__1wNx5a__fullWidth DataTable-module-scss-module__1wNx5a__wide" data-article-wide="true"><div class="DataTable-module-scss-module__1wNx5a__scroll"><table class="DataTable-module-scss-module__1wNx5a__table"><thead><tr><th class="DataTable-module-scss-module__1wNx5a__cell DataTable-module-scss-module__1wNx5a__headerCell text-body-2-serif" scope="col"><span class="DataTable-module-scss-module__1wNx5a__cellBlock">Pattern</span></th><th class="DataTable-module-scss-module__1wNx5a__cell DataTable-module-scss-module__1wNx5a__headerCell text-body-2-serif" scope="col"><span class="DataTable-module-scss-module__1wNx5a__cellBlock">How it coordinates</span></th><th class="DataTable-module-scss-module__1wNx5a__cell DataTable-module-scss-module__1wNx5a__headerCell text-body-2-serif" scope="col"><span class="DataTable-module-scss-module__1wNx5a__cellBlock">Use when</span></th></tr></thead><tbody><tr><td class="DataTable-module-scss-module__1wNx5a__cell text-body-3"><span class="DataTable-module-scss-module__1wNx5a__cellBlock"><strong>Generator-verifier</strong></span></td><td class="DataTable-module-scss-module__1wNx5a__cell text-body-3"><span class="DataTable-module-scss-module__1wNx5a__cellBlock">A generator and a verifier loop until the output is accepted.</span></td><td class="DataTable-module-scss-module__1wNx5a__cell text-body-3"><span class="DataTable-module-scss-module__1wNx5a__cellBlock">Quality-critical output with explicit evaluation criteria.</span></td></tr><tr><td class="DataTable-module-scss-module__1wNx5a__cell text-body-3"><span class="DataTable-module-scss-module__1wNx5a__cellBlock"><strong>Orchestrator-subagent</strong></span></td><td class="DataTable-module-scss-module__1wNx5a__cell text-body-3"><span class="DataTable-module-scss-module__1wNx5a__cellBlock">A lead agent plans and delegates, and each subagent ends after one bounded task.</span></td><td class="DataTable-module-scss-module__1wNx5a__cell text-body-3"><span class="DataTable-module-scss-module__1wNx5a__cellBlock">The task breaks down clearly.</span></td></tr><tr><td class="DataTable-module-scss-module__1wNx5a__cell text-body-3"><span class="DataTable-module-scss-module__1wNx5a__cellBlock"><strong>Agent teams</strong></span></td><td class="DataTable-module-scss-module__1wNx5a__cell text-body-3"><span class="DataTable-module-scss-module__1wNx5a__cellBlock">A coordinator assigns work to teammates that persist across assignments.</span></td><td class="DataTable-module-scss-module__1wNx5a__cell text-body-3"><span class="DataTable-module-scss-module__1wNx5a__cellBlock">Parallel, independent, long-running subtasks.</span></td></tr><tr><td class="DataTable-module-scss-module__1wNx5a__cell text-body-3"><span class="DataTable-module-scss-module__1wNx5a__cellBlock"><strong>Message bus</strong></span></td><td class="DataTable-module-scss-module__1wNx5a__cell text-body-3"><span class="DataTable-module-scss-module__1wNx5a__cellBlock">Agents publish and subscribe through a router.</span></td><td class="DataTable-module-scss-module__1wNx5a__cell text-body-3"><span class="DataTable-module-scss-module__1wNx5a__cellBlock">Event-driven pipelines with a growing set of agents.</span></td></tr><tr><td class="DataTable-module-scss-module__1wNx5a__cell text-body-3"><span class="DataTable-module-scss-module__1wNx5a__cellBlock"><strong>Shared state</strong></span></td><td class="DataTable-module-scss-module__1wNx5a__cell text-body-3"><span class="DataTable-module-scss-module__1wNx5a__cellBlock">Agents read and write a shared store directly, with no central coordinator.</span></td><td class="DataTable-module-scss-module__1wNx5a__cell text-body-3"><span class="DataTable-module-scss-module__1wNx5a__cellBlock">Collaborative work where agents build on each other's findings.</span></td></tr></tbody></table></div></div><h2 id="the-verification-subagent-pattern">The verification subagent pattern</h2><p class="">One multi-agent pattern that consistently works well across domains is the <strong>verification subagent</strong>. This is a dedicated agent whose sole responsibility is testing or validating the main agent's work.</p><p class="">It's worth noting that more capable orchestrator models (like Claude Opus 4.5) are increasingly able to evaluate subagent work directly without a separate verification step. However, verification subagents remain valuable when using less capable orchestrators, when verification requires specialized tools, or when you want to enforce explicit verification checkpoints in your workflow.</p><p class="">Verification subagents succeed because they sidestep the telephone game problem. Verification requires minimal context transfer by nature, so a verifier can blackbox-test a system without needing the full history of how it was built.</p><h3>Implementing a verification subagent</h3><p class="">The main agent completes a unit of work. Before proceeding, it spawns a verification subagent with the artifact to verify, clear success criteria, and tools to perform verification.</p><p class="">The verifier does not need to understand why the artifact was built as it was. It only needs to determine whether the artifact meets the specified criteria.</p><div class="CodeBlock-module-scss-module__aqLerq__block" data-cta-ignore=""><button aria-label="Copy code" class="Button-module-scss-module__1SItCG__button Button-module-scss-module__1SItCG__variant-secondary Button-module-scss-module__1SItCG__size-small Button-module-scss-module__1SItCG__hasTrailingIcon text-caption CodeBlock-module-scss-module__aqLerq__copy">Copy<span class="Button-module-scss-module__1SItCG__icon"><div class="_base-module-scss-module__SsgDWW__wrapper" style="width:16px;height:16px"><svg aria-hidden="true" class="_base-module-scss-module__SsgDWW__vector" fill="currentColor" height="20" viewbox="0 0 20 20" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M12.5 3C13.3284 3 14 3.67157 14 4.5V6H15.5C16.3284 6 17 6.67157 17 7.5V15.5C17 16.3284 16.3284 17 15.5 17H7.5C6.67157 17 6 16.3284 6 15.5V14H4.5C3.67157 14 3 13.3284 3 12.5V4.5C3 3.67157 3.67157 3 4.5 3H12.5ZM14 12.5C14 13.3284 13.3284 14 12.5 14H7V15.5C7 15.7761 7.22386 16 7.5 16H15.5C15.7761 16 16 15.7761 16 15.5V7.5C16 7.22386 15.7761 7 15.5 7H14V12.5ZM4.5 4C4.22386 4 4 4.22386 4 4.5V12.5C4 12.7761 4.22386 13 4.5 13H12.5C12.7761 13 13 12.7761 13 12.5V4.5C13 4.22386 12.7761 4 12.5 4H4.5Z"></path></svg></div></span></button><pre class="CodeBlock-module-scss-module__aqLerq__pre"><code class="CodeBlock-module-scss-module__aqLerq__code language-javascript">from anthropic import Anthropic
+
+client = Anthropic()
+
+class CodingAgent:
+    def implement_feature(self, requirements: str) -&gt; dict:
+        """Main agent implements the feature"""
+        messages = [
+            {"role": "user", "content": f"Implement: {requirements}"}
+        ]
+        response = client.messages.create(
+            model="claude-sonnet-5-5",
+            max_tokens=4096,
+            messages=messages,
+            tools=[read_file, write_file, list_directory]
+        )
+        return {
+            "code": response.content,
+            "files_changed": extract_files(response)
+        }
+
+class VerificationAgent:
+    def verify_implementation(self, requirements: str, files_changed: list) -&gt; dict:
+        """Separate agent verifies the work"""
+        messages = [
+            {"role": "user", "content": f"""
+Requirements: {requirements}
+Files changed: {files_changed}
+
+Run the test suite and verify:
+1. All existing tests pass
+2. New functionality works as specified
+3. No obvious errors or security issues
+
+You MUST run the complete test suite before marking as passed.
+Do not mark as passing after only running a few tests.
+Run: pytest --verbose
+Only mark as PASSED if ALL tests pass with no failures.
+"""}
+        ]
+        response = client.messages.create(
+            model="claude-sonnet-5-5",
+            max_tokens=4096,
+            messages=messages,
+            tools=[run_tests, execute_code, read_file]
+        )
+        return {
+            "passed": extract_pass_fail(response),
+            "issues": extract_issues(response)
+        }
+
+def implement_with_verification(requirements: str, max_attempts: int = 3):
+    for attempt in range(max_attempts):
+        result = CodingAgent().implement_feature(requirements)
+        verification = VerificationAgent().verify_implementation(
+            requirements,
+            result['files_changed']
+        )
+        
+        if verification['passed']:
+            return result
+        
+        requirements += f"\n\nPrevious attempt failed: {verification['issues']}"
+    
+    raise Exception(f"Failed verification after {max_attempts} attempts")</code></pre></div><h3>Where verification subagents work</h3><p class="">Verification subagents are effective for:</p><ul><li><strong>Quality assurance.</strong> Running test suites, linting code, validating outputs against schemas.</li><li><strong>Compliance checking.</strong> Verifying documents meet policy requirements, checking outputs against rules.</li><li><strong>Output validation.</strong> Confirming generated content meets specifications before delivery.</li><li><strong>Factual verification.</strong> Having a separate agent verify claims or citations in generated content.</li></ul><h3>The early victory problem</h3><p class="">The most significant failure mode for verification subagents is marking outputs as passing without thorough testing. The verifier runs one or two tests, observes them pass, and declares success.</p><p class="">Mitigation strategies include:</p><ul><li><strong>Concrete criteria.</strong> Specify "Run the full test suite and report all failures" rather than "make sure it works."</li><li><strong>Comprehensive checks.</strong> Require the verifier to test multiple scenarios and edge cases.</li><li><strong>Negative tests.</strong> Direct the verifier to attempt inputs that should fail and confirm they do.</li><li><strong>Explicit instructions.</strong> The instruction "You MUST run the complete test suite before marking as passed" is essential. Without explicit requirements for comprehensive validation, verification agents take shortcuts.</li></ul><h2 id="choosing-between-single-agent-and-multi-agent-systems">Choosing between single-agent and multi-agent systems</h2><p class="">Multi-agent systems are powerful, but not universally appropriate. Before adding the complexity of multiple coordinated agents, confirm that:</p><ol><li><strong>Genuine constraints exist</strong> that multi-agent solves, such as context limits, parallelization opportunities, or need for specialization.</li><li><strong>Decomposition follows context, not problem type.</strong> Group work by what context it requires, not by what kind of work it is.</li><li><strong>Clear verification points exist</strong> where subagents can validate work without requiring full context.</li></ol><p class="">Our advice? Start with the simplest approach that works, and add complexity only when evidence supports it.</p><p class=""><em>This is the first in a series of posts on multi-agent systems. For more on single-agent patterns, see <a href="https://www.anthropic.com/research/building-effective-agents">Building effective agents</a>. For context management strategies, see <a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a>. For a deep dive into how we built our multi-agent research system, see <a href="https://www.anthropic.com/research/multi-agent-research-system">How we built our multi-agent research system</a>.</em></p><h2 id="acknowledgements">Acknowledgements</h2><p class="">Written by Cara Phillips, with contributions from Paul Chen, Andy Schumeister, Brad Abrams, and Theo Chu.</p></div>
+</body>
+</html>

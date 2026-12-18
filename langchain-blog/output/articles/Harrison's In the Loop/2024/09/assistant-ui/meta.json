@@ -1,0 +1,15 @@
+{
+  "slug": "assistant-ui",
+  "url": "https://www.langchain.com/blog/assistant-ui",
+  "title": "Build stateful conversational AI agents with LangGraph and assistant-ui",
+  "authors": [
+    "Harrison Chase"
+  ],
+  "date": "September 11, 2024",
+  "categories": [
+    "Harrison's In the Loop",
+    "Company Announcements",
+    "LangGraph"
+  ],
+  "read_time_min": "4"
+}

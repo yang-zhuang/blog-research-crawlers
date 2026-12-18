@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tuning Deep Agents to Work Well with Different Models</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.7 -apple-system, "Segoe UI", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+</style>
+</head>
+<body>
+<div class="text-rich-text-v2-blog-post google-next w-richtext" fs-toc-element="contents" fs-toc-offsettop="8rem"><p>Until today, <code>deepagents</code> shipped with a single set of prompts, tools, and middleware aimed to work well across <em>all</em> Large Language Models. Builders could swap in different models or extend the harness with additional tools extensions to the system prompt. But the base prompts, tools, and middleware were fixed and not optimized per model.</p><p>As of today, we’re excited to launch <strong>harness profiles</strong> as a way to control these parameters on a per-model basis. This matters because:</p><ul role="list"><li><strong>Prompting guides differ per model.</strong> OpenAI's <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="7dc0da0a-c84d-ae82-f8ca-5077b5d4bc1c" data-wf-native-id-path="7dc0da0a-c84d-ae82-f8ca-5077b5d4bc1c" href="https://developers.openai.com/codex/prompting" target="_blank">Codex Prompting Guide</a> prescribes specific tool implementations and names (<code>apply_patch</code>, <code>shell_command</code>) that move the needle on Codex models. Anthropic's <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="7dc0da0a-c84d-ae82-f8ca-5077b5d4bc25" data-wf-native-id-path="7dc0da0a-c84d-ae82-f8ca-5077b5d4bc25" href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" target="_blank">Claude prompting guidance</a> emphasizes a different set of conventions. Even within a family, the Opus 4.6 → 4.7 migration guide flags prompt-level changes worth making.</li><li><strong>Eval leaderboards show that the same model in a different harness can yield much different performance.</strong> <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="7dc0da0a-c84d-ae82-f8ca-5077b5d4bc2c" data-wf-native-id-path="7dc0da0a-c84d-ae82-f8ca-5077b5d4bc2c" href="https://www.tbench.ai/leaderboard/terminal-bench/2.0" target="_blank">Terminal-Bench 2.0</a> is the cleanest public example. The <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="7dc0da0a-c84d-ae82-f8ca-5077b5d4bc2f" data-wf-native-id-path="7dc0da0a-c84d-ae82-f8ca-5077b5d4bc2f" href="https://www.tbench.ai/leaderboard/terminal-bench/2.0?models=Claude+Opus+4.6" target="_blank">Claude Code harness ranks last</a> among Opus 4.6 submissions.  We saw similar effects of careful harness engineering in previous work: <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="7dc0da0a-c84d-ae82-f8ca-5077b5d4bc32" data-wf-native-id-path="7dc0da0a-c84d-ae82-f8ca-5077b5d4bc32" href="https://www.langchain.com/blog/improving-deep-agents-with-harness-engineering" target="_blank">Improving Deep Agents with harness engineering</a>. Here we took <code>gpt-5.2-codex</code> from 52.8% to 66.5% on Terminal-Bench 2.0 (Top 30 → Top 5 at the time of publishing) <em>just by applying harness layer changes</em> like prompts and middleware hooks.</li></ul><p>A single harness can't be optimal for every model. So we make it easy to support varying the harness per model.</p><p>How much does this matter?</p><h2>Results on measuring the effect of profiles</h2><p>In order to judge how much this matters, we measured performance on a subset of <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="1c952913-4476-220e-436e-bd3b18e5bb5e" data-wf-native-id-path="1c952913-4476-220e-436e-bd3b18e5bb5e" href="https://github.com/sierra-research/tau2-bench" target="_blank">tau2-bench</a> (multi-turn tool use + instruction following). We use a curated subset of more difficult tasks that frontier models haven’t yet saturated so we can better measure the impacts of harness level changes on agents.</p><div class="w-embed"><div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Base Deep Agents Harness</th>
+<th>With Custom Profile</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPT 5.3 Codex</td>
+<td>33%</td>
+<td>53%</td>
+</tr>
+<tr>
+<td>Claude Opus 4.7</td>
+<td>43%</td>
+<td>53%</td>
+</tr>
+</tbody>
+</table>
+</div></div><h3>What changed per model</h3><p>We use the <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="ca0c935f-0682-59fd-dd25-90bf65630db8" data-wf-native-id-path="ca0c935f-0682-59fd-dd25-90bf65630db8" href="https://developers.openai.com/cookbook/examples/gpt-5/codex_prompting_guide" target="_blank">Codex</a> and <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="ca0c935f-0682-59fd-dd25-90bf65630dbb" data-wf-native-id-path="ca0c935f-0682-59fd-dd25-90bf65630dbb" href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" target="_blank">Claude</a> prompting guides as the source for what changes we applied per profile.</p><p>For Codex the main changes included:</p><ul role="list"><li><strong>Tool changes:</strong> overriding the default<code> edit_file</code> implementation in <code>deepagents</code> with the recommended <code>apply_patch</code> tool, and aliasing the <code>execute</code> tool name in <code>deepagents</code> as <code>shell_command</code></li><li><strong>Prompt changes:</strong> largely around tool calling and planning using details from the prompting guide</li></ul><blockquote>Before any tool call, decide ALL files and resources you will need. Batch reads, searches, and other independent operations into parallel tool calls instead of issuing them one at a time.</blockquote><p>For Opus the main changes were all prompting focused on tool usage and planning. For example, below are two snippets that were added to the prompt.</p><blockquote>&lt;tool_result_reflection&gt;<br/>After receiving tool results, carefully reflect on their quality and determine optimal next steps before proceeding. Use your thinking to plan and iterate based on this new information, and then take the best next action.<br/>&lt;/tool_result_reflection&gt;</blockquote><blockquote>&lt;tool_usage&gt;<br/>When a task depends on the state of files, tests, or system output, use tools to observe that state directly rather than reasoning from memory about what it probably contains. Read files before describing them. Run tests before claiming they pass. Search the codebase before asserting a symbol does or does not exist. Active investigation with tools is the default mode of working, not a fallback.<br/>&lt;/tool_usage&gt;</blockquote><p>Our takeaway is that exposing an interface for customizing the harness per model is a helpful primitive for builders to manage profiles per agent, version them, and easily test differences in configurations.</p><h2>Try it today</h2><p>To use this today, simply start using:</p><pre class="w-code-block" contenteditable="false" style="display:block;overflow-x:auto;background:#2b2b2b;color:#f8f8f2;padding:0.5em"><code class="language-javascript" style="white-space:pre-wrap"><span><span>deepagents: uv add deepagents</span></span></code></pre><pre class="w-code-block" contenteditable="false" style="display:block;overflow-x:auto;background:#2b2b2b;color:#f8f8f2;padding:0.5em"><code class="language-bash" style="white-space:pre-wrap"><span><span>agent = create_deep_agent(
+</span></span><span><span>    model=</span><span style="color:#abe338">"google_genai:gemini-3.1-pro-preview"</span><span>,
+</span></span><span>    tools=[internet_search],
+</span><span>    system_prompt=research_instructions,
+</span><span>)</span></code></pre><p>The profiles will be automatically applied for supported models. If you want to look into the details of what each default profile looks like today, you can inspect the code in the <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="964d2305-a57a-1c03-ee0a-ac1a41f4fb5c" data-wf-native-id-path="964d2305-a57a-1c03-ee0a-ac1a41f4fb5c" href="https://github.com/langchain-ai/deepagents" target="_blank">repo</a>. To learn how to register your own profile, keep reading.</p><h3>How profiles work under the hood</h3><p>A harness profile is a declarative override layer for the parts of the harness that vary per model: system prompt prefix/suffix, tool inclusion and naming, middleware selection, subagent configuration, and skills. You register a profile for a model or provider (or load a preexisting one from YAML), and <code>create_deep_agent</code> adapts when you swap the model. Importantly, your call site doesn't change.</p><p>We ship defaults for OpenAI, Anthropic, and Google models. You can override them, layer your own on top, or distribute profiles as plugins.</p><pre class="w-code-block" contenteditable="false" style="display:block;overflow-x:auto;background:#2b2b2b;color:#f8f8f2;padding:0.5em"><code class="language-python" style="white-space:pre-wrap"><span><span style="color:#dcc6e0">from</span><span> deepagents </span><span style="color:#dcc6e0">import</span><span> (
+</span></span><span>    HarnessProfile,
+</span><span>    register_harness_profile,
+</span><span>)
+</span><span>
+</span><span>register_harness_profile(
+</span><span><span>    </span><span style="color:#abe338">"openai:gpt-5.4"</span><span>,
+</span></span><span>    HarnessProfile(
+</span><span><span>        system_prompt_suffix=</span><span style="color:#abe338">"Respond in under 100 words."</span><span>,
+</span></span><span><span>        excluded_tools={</span><span style="color:#abe338">"execute"</span><span>},
+</span></span><span><span>        excluded_middleware={</span><span style="color:#abe338">"SummarizationMiddleware"</span><span>},
+</span></span><span>    ),
+</span><span>)</span></code></pre><p>Or declare a profile in YAML: </p><pre class="w-code-block" contenteditable="false" style="display:block;overflow-x:auto;background:#2b2b2b;color:#f8f8f2;padding:0.5em"><code class="language-yaml" style="white-space:pre-wrap"><span><span style="color:#d4d0ab"># openai.yaml</span><span>
+</span></span><span><span></span><span class="hljs-attr">base_system_prompt:</span><span> </span><span style="color:#abe338">You</span><span> </span><span style="color:#abe338">are</span><span> </span><span style="color:#abe338">helpful.</span><span>
+</span></span><span><span></span><span class="hljs-attr">system_prompt_suffix:</span><span> </span><span style="color:#abe338">Respond</span><span> </span><span style="color:#abe338">briefly.</span><span>
+</span></span><span><span></span><span class="hljs-attr">excluded_tools:</span><span>
+</span></span><span><span>  </span><span style="color:#abe338">-</span><span> </span><span style="color:#abe338">execute</span><span>
+</span></span><span><span>  </span><span style="color:#abe338">-</span><span> </span><span style="color:#abe338">grep</span><span>
+</span></span><span><span></span><span class="hljs-attr">excluded_middleware:</span><span>
+</span></span><span><span>  </span><span style="color:#abe338">-</span><span> </span><span style="color:#abe338">SummarizationMiddleware</span><span>
+</span></span><span><span>  </span><span style="color:#abe338">-</span><span> </span><span style="color:#abe338">my_pkg.middleware:TelemetryMiddleware</span><span>
+</span></span><span><span></span><span class="hljs-attr">general_purpose_subagent:</span><span>
+</span></span><span><span>  </span><span class="hljs-attr">enabled:</span><span> </span><span style="color:#f5ab35">false</span></span></code></pre><p>For more custom details read the <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="f929bb31-d975-98e5-d3f6-f4cc700285a9" data-wf-native-id-path="f929bb31-d975-98e5-d3f6-f4cc700285a9" href="https://docs.langchain.com/oss/python/deepagents/profiles" target="_blank">Profiles docs</a> for the full field surface, merge semantics, and plugin packaging. Register a profile at startup for the models you use, or rely on the built-in profiles we ship.</p><p>If you're building on Deep Agents and want to share a profile, <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="f929bb31-d975-98e5-d3f6-f4cc700285ae" data-wf-native-id-path="f929bb31-d975-98e5-d3f6-f4cc700285ae" href="https://github.com/langchain-ai/deepagents" target="_blank">open a PR</a> or <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="f929bb31-d975-98e5-d3f6-f4cc700285b1" data-wf-native-id-path="f929bb31-d975-98e5-d3f6-f4cc700285b1" href="https://docs.langchain.com/oss/python/deepagents/profiles#ship-a-profile-as-a-plugin" target="_blank">distribute it as a plugin</a> via entry points. We'll keep extending the profile surface across models. The goal is that whichever model you reach choose, Deep Agents gives you the tools and defaults to create the best harness for your task. We’ll be releasing more information and walkthroughs showing how builders can customize their agent harness for their tasks.</p></div>
+</body>
+</html>

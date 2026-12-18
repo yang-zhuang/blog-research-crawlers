@@ -1,0 +1,10 @@
+{
+  "slug": "building-with-claude-managed-agents",
+  "url": "https://claude.com/resources/articles/building-with-claude-managed-agents",
+  "title": "The evolution of agentic surfaces: building with Claude Managed Agents",
+  "date": "2026-06-10",
+  "category": "Best practices, Perspectives",
+  "product": "Claude Platform",
+  "author": "",
+  "description": "Claude Managed Agents allows teams to build and deploy agents in production environments reliably at scale. Here’s why and how teams are using it. "
+}

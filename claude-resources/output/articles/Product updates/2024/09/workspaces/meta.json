@@ -1,0 +1,10 @@
+{
+  "slug": "workspaces",
+  "url": "https://claude.com/resources/articles/workspaces",
+  "title": "Workspaces in the Anthropic API Console",
+  "date": "2024-09-10",
+  "category": "Product updates",
+  "product": "Claude Platform",
+  "author": "",
+  "description": "Workspaces make it easier for developers to manage multiple Claude deployments at once. We're introducing Workspaces in the Anthropic API Console to help developers efficiently manage multiple Claude deployments."
+}

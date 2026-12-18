@@ -1,0 +1,10 @@
+{
+  "slug": "workload-identity-federation",
+  "url": "https://claude.com/resources/articles/workload-identity-federation",
+  "title": "Secure access to the Claude Platform with Workload Identity Federation",
+  "date": "2026-06-17",
+  "category": "Product updates",
+  "product": "Claude Platform",
+  "author": "",
+  "description": "WIF replaces static API keys with short-lived, scoped credentials issued at request time. WIF is compatible with any OIDC-compliant identity provider and covers all Claude API endpoints"
+}

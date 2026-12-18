@@ -1,0 +1,10 @@
+{
+  "slug": "skills-explained",
+  "url": "https://claude.com/resources/articles/skills-explained",
+  "title": "Skills explained: How Skills compares to prompts, Projects, MCP, and subagents ",
+  "date": "2026-03-05",
+  "category": "Best practices",
+  "product": "Claude apps, Claude Platform",
+  "author": "",
+  "description": "Skills are an increasingly powerful tool for creating custom AI workflows and agents, but where do they fit in the Claude stack? We explain what tool to use when - and how they all work together."
+}

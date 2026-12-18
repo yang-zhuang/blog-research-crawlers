@@ -1,0 +1,14 @@
+{
+  "slug": "neo4j-x-langchain-new-vector-index",
+  "url": "https://www.langchain.com/blog/neo4j-x-langchain-new-vector-index",
+  "title": "Neo4j x LangChain: Deep dive into the new Vector index implementation",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "September 7, 2023",
+  "categories": [
+    "Partner",
+    "LangChain"
+  ],
+  "read_time_min": "6"
+}

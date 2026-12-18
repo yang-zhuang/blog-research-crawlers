@@ -1,0 +1,10 @@
+{
+  "slug": "observability-for-developers-building-connectors",
+  "url": "https://claude.com/resources/articles/observability-for-developers-building-connectors",
+  "title": "Observability for developers building connectors",
+  "date": "2026-06-08",
+  "category": "Product updates",
+  "product": "Claude apps",
+  "author": "",
+  "description": "Monitor connector performance across Claude, diagnose errors and latency, and submit your MCP server to the directory in-app. Public beta now live."
+}

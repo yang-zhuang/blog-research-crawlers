@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Open Models have crossed a threshold</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.7 -apple-system, "Segoe UI", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+</style>
+</head>
+<body>
+<div class="text-rich-text-v2-blog-post google-next w-richtext" fs-toc-element="contents" fs-toc-offsettop="8rem"><p>Over the past few weeks, we’ve been running open weight Large Language Models through <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="b9537c17-fbd7-503a-e3d9-ba99260fd2f3" data-wf-native-id-path="b9537c17-fbd7-503a-e3d9-ba99260fd2f3" href="https://github.com/langchain-ai/deepagents?ref=blog.langchain.com"><strong>Deep Agents</strong></a> harness evaluations, and the initial results show they are a viable option to use instead of, and alongside, closed frontier models. GLM-5 (<a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="b9537c17-fbd7-503a-e3d9-ba99260fd2f7" data-wf-native-id-path="b9537c17-fbd7-503a-e3d9-ba99260fd2f7" href="http://z.ai/?ref=blog.langchain.com"><strong>z.ai</strong></a>) and <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="b9537c17-fbd7-503a-e3d9-ba99260fd2fb" data-wf-native-id-path="b9537c17-fbd7-503a-e3d9-ba99260fd2fb" href="https://www.minimax.io/models/text/m27?ref=blog.langchain.com"><strong>MiniMax</strong></a> M2.7 each score similarly to closed frontier models on core agent tasks such as file operations, tool use, and instruction following.</p><p>This isn’t surprising if you’ve been following open model progress via the large set of open benchmarks such as <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="b9537c17-fbd7-503a-e3d9-ba99260fd301" data-wf-native-id-path="b9537c17-fbd7-503a-e3d9-ba99260fd301" href="https://swe-rebench.com/?ref=blog.langchain.com"><strong>SWE-Rebench</strong></a> and <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="b9537c17-fbd7-503a-e3d9-ba99260fd305" data-wf-native-id-path="b9537c17-fbd7-503a-e3d9-ba99260fd305" href="https://www.tbench.ai/leaderboard/terminal-bench/2.0?ref=blog.langchain.com"><strong>Terminal Bench 2.0</strong></a>. Tool calling is reliable and instruction following is consistent. For developers deploying agents in production, open models now offer a level of consistency and predictability that makes real-world workflows much more viable.</p><h2>Why open models</h2><p>When exploring open models, builders and customers tend to focus on a few key factors: <strong>cost, latency,</strong> and <strong>task performance</strong>.</p><p>In the limit, it would be great to use the smartest frontier model at the highest reasoning level for every task. In practice, two constraints make that unworkable: cost and latency. Closed frontier models can run 8–10x more expensive for high-throughput workloads, and they're often too slow for the response times users expect in interactive products.</p><div class="w-embed"><div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Type</th>
+<th>Input ($/M tokens)</th>
+<th>Output ($/M tokens)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude Opus 4.6 (Anthropic)</td>
+<td>Closed</td>
+<td>$5.00</td>
+<td>$25.00</td>
+</tr>
+<tr>
+<td>Claude Sonnet 4.6 (Anthropic)</td>
+<td>Closed</td>
+<td>$3.00</td>
+<td>$15.00</td>
+</tr>
+<tr>
+<td>GPT-5.4 (OpenAI)</td>
+<td>Closed</td>
+<td>$2.50</td>
+<td>$15.00</td>
+</tr>
+<tr>
+<td>GLM-5 (Baseten)</td>
+<td>Open</td>
+<td>$0.95</td>
+<td>$3.15</td>
+</tr>
+<tr>
+<td>MiniMax M2.7 (OpenRouter)</td>
+<td>Open</td>
+<td>$0.30</td>
+<td>$1.20</td>
+</tr>
+</tbody>
+</table>
+</div></div><p><em>To put the pricing in context: an application outputting 10M tokens/day costs roughly $250/day on Opus 4.6 versus ~$12/day for MiniMax M2.7. That's about a $87k annual difference.</em></p><p>Open models tend to be smaller than closed frontier models, and can be accelerated on specialized inference infrastructure — providers like <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="88deec82-b843-67c2-1dbd-976d23c406ad" data-wf-native-id-path="88deec82-b843-67c2-1dbd-976d23c406ad" href="https://groq.com/?ref=blog.langchain.com"><strong>Groq</strong></a>, <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="88deec82-b843-67c2-1dbd-976d23c406b1" data-wf-native-id-path="88deec82-b843-67c2-1dbd-976d23c406b1" href="https://fireworks.ai/?ref=blog.langchain.com"><strong>Fireworks</strong></a>, and <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="88deec82-b843-67c2-1dbd-976d23c406b5" data-wf-native-id-path="88deec82-b843-67c2-1dbd-976d23c406b5" href="https://www.baseten.co/?ref=blog.langchain.com"><strong>Baseten</strong></a> optimize for latency and throughput far beyond what most teams could achieve on their own. <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="88deec82-b843-67c2-1dbd-976d23c406b9" data-wf-native-id-path="88deec82-b843-67c2-1dbd-976d23c406b9" href="https://openrouter.ai/z-ai/glm-5/performance?ref=blog.langchain.com"><strong>OpenRouter data</strong></a> show GLM-5 on Baseten averaging 0.65s latency and 70 tokens/second, compared to 2.56s and 34 tokens/second for Claude Opus 4.6. For latency-sensitive products, that gap is hard to engineer around.</p><h2>How we evaluated</h2><p>We've written about our eval methodology in depth in <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="88deec82-b843-67c2-1dbd-976d23c406c1" data-wf-native-id-path="88deec82-b843-67c2-1dbd-976d23c406c1" href="https://blog.langchain.com/how-we-build-evals-for-deep-agents/"><strong>How we build evals for Deep Agents</strong></a>. We run evals using hosted inference providers, but Deep Agents can be run using fully local and private models via Ollama, vLLM, etc.</p><p>For open models, we ran seven eval categories: file operations, tool use, retrieval, conversation, memory, summarization, and “unit tests”. These cover tasks that exercise fundamentals: can the model reliably call tools, follow structured instructions, and operate on files? These are the capabilities that gate whether a model is usable in an agentic harness at all.</p><p>Each eval case defines success assertions (hard-fail checks that determine correctness) and efficiency assertions (soft checks that measure how the model got there). We report four metrics:</p><ul role="list"><li><strong>Correctness</strong> — the fraction of tests the model solved: <code>passed / total</code>. A score of 0.68 means 68% of test cases were solved correctly. This is the primary quality signal.</li><li><strong>Solve rate</strong> — a combined measure of accuracy and speed. For each test, we compute <code>expected_steps / wall_clock_seconds</code>; failed tests contribute zero. The final score is the average across all tests. Higher is better — a model that solves tasks both correctly and quickly scores highest.</li><li><strong>Step ratio</strong> — how many agentic steps the model actually took compared to how many we expected, aggregated across all tests: <code>total_actual_steps / total_expected_steps</code>. A value of 1.0 means the model used exactly the expected number of steps. Above 1.0 means it needed more (less efficient); below 1.0 means it needed fewer steps than initially expected.</li><li><strong>Tool call ratio</strong> — same idea as step ratio, but counting individual tool calls instead of steps. 1.0 is on-budget, above is over-budget, below is under-budget.</li></ul><p>Step ratio and tool call ratio are <em>efficiency</em> metrics. They don't affect whether a test passes, but they reveal how economically a model reaches the answer. A model that solves a task in 2 steps instead of the expected 5 is both correct <em>and</em> efficient.</p><h2>Findings from our evals</h2><p>These are early results; we’re actively maintaining and expanding our eval set. You can view recent runs in realtime both <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="88deec82-b843-67c2-1dbd-976d23c406ef" data-wf-native-id-path="88deec82-b843-67c2-1dbd-976d23c406ef" href="https://github.com/langchain-ai/deepagents/actions/workflows/evals.yml?ref=blog.langchain.com"><strong>in our GitHub repo</strong></a> and at <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="88deec82-b843-67c2-1dbd-976d23c406f3" data-wf-native-id-path="88deec82-b843-67c2-1dbd-976d23c406f3" href="https://smith.langchain.com/public/d4245855-4e15-48dc-a39d-8631780a9aeb/d?ref=blog.langchain.com"><strong>this shared LangSmith project</strong></a>.</p><h3><strong>Open models</strong></h3><p><a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="88deec82-b843-67c2-1dbd-976d23c406fb" data-wf-native-id-path="88deec82-b843-67c2-1dbd-976d23c406fb" href="https://github.com/langchain-ai/deepagents/actions/runs/23872647281?ref=blog.langchain.com"><strong>View CI run</strong></a> (click model names to view individual evals)</p><div class="w-embed"><div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Correctness</th>
+<th>Passed</th>
+<th>Solve Rate</th>
+<th>Step Ratio</th>
+<th>Tool Call Ratio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>baseten:zai-org/GLM-5</td>
+<td>0.64</td>
+<td>94 of 138</td>
+<td>1.17</td>
+<td>1.02</td>
+<td>1.06</td>
+</tr>
+<tr>
+<td>ollama:minimax-m2.7</td>
+<td>0.57</td>
+<td>85 of 138</td>
+<td>0.27</td>
+<td>1.02</td>
+<td>1.04</td>
+</tr>
+</tbody>
+</table>
+</div></div><figure class="w-richtext-align-fullwidth w-richtext-figure-type-image" style="max-width:1475pxpx"><div><img alt="" loading="lazy" src="https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/69d77e082ccb246b42da75e1_image.png"/></div></figure><p>Per-category correctness:</p><div class="w-embed"><div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Conversation</th>
+<th>File Ops</th>
+<th>Memory</th>
+<th>Retrieval</th>
+<th>Summarization</th>
+<th>Tool Use</th>
+<th>Unit Test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>baseten:zai-org/GLM-5</td>
+<td>0.38</td>
+<td>1</td>
+<td>0.44</td>
+<td>1</td>
+<td>0.6</td>
+<td>0.82</td>
+<td>1</td>
+</tr>
+<tr>
+<td>ollama:minimax-m2.7:cloud</td>
+<td>0.14</td>
+<td>0.92</td>
+<td>0.38</td>
+<td>0.8</td>
+<td>0.6</td>
+<td>0.87</td>
+<td>0.92</td>
+</tr>
+</tbody>
+</table>
+</div></div><h3>Frontier models</h3><p><a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="7bf31b99-7a0d-c95e-ec06-fe929d9305af" data-wf-native-id-path="7bf31b99-7a0d-c95e-ec06-fe929d9305af" href="https://github.com/langchain-ai/deepagents/actions/runs/23871631742?ref=blog.langchain.com"><strong>View CI run</strong></a> (click model names to view individual evals)</p><div class="w-embed"><div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Correctness</th>
+<th>Passed</th>
+<th>Solve Rate</th>
+<th>Step Ratio</th>
+<th>Tool Call Ratio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>anthropic:claude-opus-4-6</td>
+<td>0.68</td>
+<td>100 of 138</td>
+<td>0.38</td>
+<td>0.99</td>
+<td>1.02</td>
+</tr>
+<tr>
+<td>google_genai:gemini-3.1-pro-preview</td>
+<td>0.65</td>
+<td>96 of 138</td>
+<td>0.26</td>
+<td>0.99</td>
+<td>1.01</td>
+</tr>
+<tr>
+<td>openai:gpt-5.4</td>
+<td>0.61</td>
+<td>91 of 138</td>
+<td>0.61</td>
+<td>1.05</td>
+<td>1.15</td>
+</tr>
+</tbody>
+</table>
+</div></div><figure class="w-richtext-align-fullwidth w-richtext-figure-type-image" style="max-width:1475pxpx"><div><img alt="" loading="lazy" src="https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/69d77e082ccb246b42da75de_2image.png"/></div></figure><p>Per-category correctness:</p><div class="w-embed"><div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Conversation</th>
+<th>File Ops</th>
+<th>Memory</th>
+<th>Retrieval</th>
+<th>Summarization</th>
+<th>Tool Use</th>
+<th>Unit Test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>anthropic:claude-opus-4-6</td>
+<td>0.05</td>
+<td>1</td>
+<td>0.67</td>
+<td>1</td>
+<td>1</td>
+<td>0.87</td>
+<td>1</td>
+</tr>
+<tr>
+<td>google_genai:gemini-3.1-pro-preview</td>
+<td>0.24</td>
+<td>0.92</td>
+<td>0.62</td>
+<td>1</td>
+<td>0.8</td>
+<td>0.79</td>
+<td>0.92</td>
+</tr>
+<tr>
+<td>openai:gpt-5.4</td>
+<td>0.29</td>
+<td>1</td>
+<td>0.44</td>
+<td>1</td>
+<td>0.8</td>
+<td>0.76</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+</div></div><p>‍<em>For each model, we opt to use the provider’s default thinking level.</em>‍<em>For Gemini 3+, this is <code>high</code></em>‍<em>For OpenAI, this is <code>medium</code></em>‍<em>For Claude, this is without extended thinking</em></p><h4><strong>DIY: Run Deep Agent evals locally</strong></h4><p>Our CI runs the same evaluation suite across 52 models organized into groups — including an <code>open</code> group (<code>baseten:zai-org/GLM-5</code>, <code>ollama:minimax-m2.7:cloud</code>, <code>ollama:nemotron-3-super</code>) that runs on every eval workflow. You can target any model group:</p><pre class="w-code-block" contenteditable="false" style="display:block;overflow-x:auto;background:#2b2b2b;color:#f8f8f2;padding:0.5em"><code class="language-python" style="white-space:pre-wrap"><span><span style="color:#d4d0ab"># Run evals against all open models</span><span>
+</span></span><span><span>pytest tests/evals --model-group </span><span style="color:#f5ab35">open</span><span>
+</span></span><span>
+</span><span><span></span><span style="color:#d4d0ab"># Run against a specific model </span><span>
+</span></span><span><span>pytest tests/evals --model baseten:zai-org/GLM-</span><span style="color:#f5ab35">5</span></span></code></pre><p>This makes it straightforward to compare open models against each other and against closed frontier models on the same tasks, using the same grading criteria.</p><h2>Using open models in Deep Agents SDK</h2><p>Swapping to an open model is a one-line change:</p><p>GLM-5:</p><pre class="w-code-block" contenteditable="false" style="display:block;overflow-x:auto;background:#2b2b2b;color:#f8f8f2;padding:0.5em"><code class="language-python" style="white-space:pre-wrap"><span><span style="color:#d4d0ab"># pip install langchain-baseten</span><span>
+</span></span><span><span></span><span style="color:#dcc6e0">from</span><span> deepagents </span><span style="color:#dcc6e0">import</span><span> create_deep_agent
+</span></span><span>
+</span><span><span>agent = create_deep_agent(model=</span><span style="color:#abe338">"baseten:zai-org/GLM-5"</span><span>)</span></span></code></pre><p>MiniMax M2.7:</p><pre class="w-code-block" contenteditable="false" style="display:block;overflow-x:auto;background:#2b2b2b;color:#f8f8f2;padding:0.5em"><code class="language-python" style="white-space:pre-wrap"><span><span style="color:#d4d0ab"># pip install langchain-openrouter</span><span>
+</span></span><span><span></span><span style="color:#dcc6e0">from</span><span> deepagents </span><span style="color:#dcc6e0">import</span><span> create_deep_agent
+</span></span><span>
+</span><span><span>agent = create_deep_agent(model=</span><span style="color:#abe338">"openrouter:minimax/minimax-m2.7"</span><span>)</span></span></code></pre><p>That's it. The harness handles the rest — it detects the model's context window size, disables unsupported modalities, and injects the right identity into the system prompt so the agent knows what it's working with.</p><p>The same open model is often available through multiple providers. Pick the one that matches your constraints. For example, GLM-5 is available as <code>baseten:zai-org/GLM-5</code>, <code>fireworks:fireworks/glm-5</code>, or <code>ollama:glm-5</code> for self-hosted. Same model, same harness, different infrastructure.</p><p>LangChain provides support for the most popular open model providers. The providers we have tested for this release are: Baseten, Fireworks, Groq, OpenRouter, and Ollama (cloud).</p><h3>Harness-level adjustments for your model</h3><p>Open models have different context windows, different tool-calling formats, and different failure modes than closed frontier models. The Deep Agents harness absorbs these differences so you don't have to:</p><ul role="list"><li><strong>Model identity injection</strong> — the system prompt is patched at runtime with the model's name, provider, context limit, and supported modalities. The agent knows what it is and what it can do.</li><li><strong>Context management</strong> — compression, offloading, and summarization thresholds adapt to the model's actual context window, not a hardcoded default. A model with a 4K context gets more aggressive compaction than Opus with 1M.</li></ul><h3>Deep Agents CLI</h3><p>Each model is also available in the Deep Agents CLI. The <a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="ddefb84f-ad18-ac5e-7c27-7b8d4844dc59" data-wf-native-id-path="ddefb84f-ad18-ac5e-7c27-7b8d4844dc59" href="https://github.com/langchain-ai/deepagents/tree/main/libs/cli?ref=blog.langchain.com"><strong>Deep Agents CLI</strong></a> is our open-source coding agent and alternative to Claude Code.</p><p>In addition to all the capabilities in Deep Agents SDK, the CLI supports <strong>Runtime model swapping.</strong> We introduced a new middleware (<a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="ddefb84f-ad18-ac5e-7c27-7b8d4844dc62" data-wf-native-id-path="ddefb84f-ad18-ac5e-7c27-7b8d4844dc62" href="https://github.com/langchain-ai/deepagents/blob/8be4a2ee3878a3e15c15d56fd64ba8db248a6328/libs/cli/deepagents_cli/configurable_model.py?ref=blog.langchain.com#L145"><strong><code>ConfigurableModelMiddleware</code></strong></a> ) to enable switching models mid-session without restarting the agent. This enables patterns like using a frontier model for planning and an open model for execution.</p><p>You can switch models mid-session with the <code>/model</code> slash command. This enables patterns like starting a task with a frontier model for planning, then switching to a cheaper open model for execution.</p><h2>What’s next</h2><p>Some things we’re excited to share soon:</p><ul role="list"><li>Documenting harness tuning patterns for specific open model families</li><li>Testing multi-model subagent configurations (ex: frontier closed model orchestrator + open model subagents)</li></ul><p>Open models work for agents today. We want to show the design patterns that help us engineer a good harness and build targeted evals that measure what matters for your task.</p><p><a data-wf-ao-click-engagement-tracking="true" data-wf-element-id="ddefb84f-ad18-ac5e-7c27-7b8d4844dc7b" data-wf-native-id-path="ddefb84f-ad18-ac5e-7c27-7b8d4844dc7b" href="https://github.com/langchain-ai/deepagents?ref=blog.langchain.com"><strong>Deep Agents</strong></a> is open source. Try it with your preferred open model and come build great evals and agents with us.</p></div>
+</body>
+</html>

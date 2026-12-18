@@ -1,0 +1,15 @@
+{
+  "slug": "how-minimal-built-a-multi-agent-customer-support-system-with-langgraph-langsmith",
+  "url": "https://www.langchain.com/blog/how-minimal-built-a-multi-agent-customer-support-system-with-langgraph-langsmith",
+  "title": "How Minimal built a multi-agent customer support system with LangGraph & LangSmith",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "January 20, 2025",
+  "categories": [
+    "Case Studies",
+    "LangGraph",
+    "LangSmith"
+  ],
+  "read_time_min": "4"
+}

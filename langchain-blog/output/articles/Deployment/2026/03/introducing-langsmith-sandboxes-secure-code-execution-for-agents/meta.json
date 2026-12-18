@@ -1,0 +1,15 @@
+{
+  "slug": "introducing-langsmith-sandboxes-secure-code-execution-for-agents",
+  "url": "https://www.langchain.com/blog/introducing-langsmith-sandboxes-secure-code-execution-for-agents",
+  "title": "Introducing LangSmith Sandboxes: Secure Code Execution for Agents",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "March 17, 2026",
+  "categories": [
+    "Company Announcements",
+    "LangSmith",
+    "Deployment"
+  ],
+  "read_time_min": "3"
+}

@@ -1,0 +1,14 @@
+{
+  "slug": "tracing",
+  "url": "https://www.langchain.com/blog/tracing",
+  "title": "Tracing",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "January 29, 2023",
+  "categories": [
+    "LangSmith",
+    "Observability & Evals"
+  ],
+  "read_time_min": "2"
+}

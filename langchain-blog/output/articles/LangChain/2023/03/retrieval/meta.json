@@ -1,0 +1,14 @@
+{
+  "slug": "retrieval",
+  "url": "https://www.langchain.com/blog/retrieval",
+  "title": "Retrieval",
+  "authors": [
+    "The LangChain Team"
+  ],
+  "date": "March 23, 2023",
+  "categories": [
+    "Agent Architecture",
+    "LangChain"
+  ],
+  "read_time_min": "6"
+}

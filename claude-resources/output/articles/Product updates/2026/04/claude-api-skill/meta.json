@@ -1,0 +1,10 @@
+{
+  "slug": "claude-api-skill",
+  "url": "https://claude.com/resources/articles/claude-api-skill",
+  "title": "Claude API skill now in CodeRabbit, JetBrains, Resolve AI, and Warp",
+  "date": "2026-04-29",
+  "category": "Product updates",
+  "product": "Claude Enterprise, Claude Code",
+  "author": "",
+  "description": "Today, CodeRabbit, JetBrains, Resolve AI, and Warp are bundling the claude-api skill, giving developers production-ready Claude API code wherever they build. First introduced in Claude Code in March, the skill is now in more of the tools developers already use."
+}
