@@ -10,7 +10,7 @@
   {
     "slug": "2026-midterms",
     "url": "https://www.anthropic.com/research/2026-midterms",
-    "title": "Looking back on the 2026 midterms",
+    "title": "2026 midterms",
     "date": "2026-12-03",
     "category": "",
     "section": "publication"
@@ -58,7 +58,7 @@
   {
     "slug": "acceleration-in-ai-capabilities",
     "url": "https://www.anthropic.com/research/acceleration-in-ai-capabilities",
-    "title": "Understanding the acceleration in AI capabilities",
+    "title": "acceleration in ai capabilities",
     "date": "2026-12-10",
     "category": "",
     "section": "publication"
@@ -298,7 +298,7 @@
   {
     "slug": "building-strong-safety-evaluations",
     "url": "https://www.anthropic.com/research/building-strong-safety-evaluations",
-    "title": "Building strong safety evaluations",
+    "title": "building strong safety evaluations",
     "date": "2026-11-13",
     "category": "",
     "section": "publication"
@@ -370,7 +370,7 @@
   {
     "slug": "claude-black-hole-physics",
     "url": "https://www.anthropic.com/research/claude-black-hole-physics",
-    "title": "Claude solves two open problems in the physics of black holes",
+    "title": "claude black hole physics",
     "date": "2026-11-17",
     "category": "",
     "section": "publication"
@@ -426,7 +426,7 @@
   {
     "slug": "claude-electronics-design",
     "url": "https://www.anthropic.com/research/claude-electronics-design",
-    "title": "Testing Claude on real-world electronics design",
+    "title": "claude electronics design",
     "date": "2026-11-09",
     "category": "",
     "section": "publication"
@@ -562,7 +562,7 @@
   {
     "slug": "coordinated-vulnerability-disclosure-timelines",
     "url": "https://www.anthropic.com/research/coordinated-vulnerability-disclosure-timelines",
-    "title": "Updating our coordinated vulnerability disclosure policy timelines",
+    "title": "coordinated vulnerability disclosure timelines",
     "date": "2026-11-16",
     "category": "",
     "section": "publication"
@@ -714,7 +714,7 @@
   {
     "slug": "economic-index-data-release-december-2026",
     "url": "https://www.anthropic.com/research/economic-index-data-release-december-2026",
-    "title": "Anthropic Economic Index data release : December 2026",
+    "title": "economic index data release december 2026",
     "date": "2026-12-15",
     "category": "",
     "section": "publication"
@@ -722,7 +722,7 @@
   {
     "slug": "economic-index-december-2026-report",
     "url": "https://www.anthropic.com/research/economic-index-december-2026-report",
-    "title": "Anthropic Economic Index report : Undercurrents",
+    "title": "economic index december 2026 report",
     "date": "2026-12-15",
     "category": "",
     "section": "publication"
@@ -938,7 +938,7 @@
   {
     "slug": "finding-logic-bugs",
     "url": "https://www.anthropic.com/research/finding-logic-bugs",
-    "title": "Finding logic bugs without general-purpose bug oracles",
+    "title": "finding logic bugs",
     "date": "2026-12-02",
     "category": "",
     "section": "publication"
@@ -1002,7 +1002,7 @@
   {
     "slug": "honeytokens",
     "url": "https://www.anthropic.com/research/honeytokens",
-    "title": "Containing AI agents with honeytokens",
+    "title": "honeytokens",
     "date": "2026-12-03",
     "category": "",
     "section": "publication"
@@ -1218,7 +1218,7 @@
   {
     "slug": "measuring-capabilities-pacing-frontier",
     "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
-    "title": "Measuring model capabilities for pacing the frontier",
+    "title": "measuring capabilities pacing frontier",
     "date": "2026-12-04",
     "category": "",
     "section": "publication"
@@ -1250,7 +1250,7 @@
   {
     "slug": "migrating-api-to-rust",
     "url": "https://www.anthropic.com/research/migrating-api-to-rust",
-    "title": "Migrating our Messages API to Rust",
+    "title": "migrating api to rust",
     "date": "2026-11-25",
     "category": "",
     "section": "publication"
@@ -1258,7 +1258,7 @@
   {
     "slug": "multi-agent-governance",
     "url": "https://www.anthropic.com/research/multi-agent-governance",
-    "title": "The political economy of multi-agent governance",
+    "title": "multi agent governance",
     "date": "2026-12-09",
     "category": "",
     "section": "publication"
@@ -1306,7 +1306,7 @@
   {
     "slug": "new-dwarf-planet-hidden-in-public-data",
     "url": "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data",
-    "title": "A new dwarf planet, hidden in public data",
+    "title": "new dwarf planet hidden in public data",
     "date": "2026-12-08",
     "category": "",
     "section": "publication"
@@ -1397,6 +1397,14 @@
     "title": "probes catch sleeper agents",
     "date": "Apr 23, 2024",
     "category": "Alignment, Interpretability",
+    "section": "publication"
+  },
+  {
+    "slug": "progress-on-flashprove",
+    "url": "https://www.anthropic.com/research/progress-on-flashprove",
+    "title": "Progress on FlashProve : New features and improved efficiency",
+    "date": "2026-12-17",
+    "category": "",
     "section": "publication"
   },
   {
@@ -1562,7 +1570,7 @@
   {
     "slug": "server-firmware-vulnerability",
     "url": "https://www.anthropic.com/research/server-firmware-vulnerability",
-    "title": "Finding and fixing an 18-year-old vulnerability in server firmware",
+    "title": "server firmware vulnerability",
     "date": "2026-11-30",
     "category": "",
     "section": "publication"
@@ -1602,7 +1610,7 @@
   {
     "slug": "social-science-rct",
     "url": "https://www.anthropic.com/research/social-science-rct",
-    "title": "Can coding agents accelerate social science?",
+    "title": "social science rct",
     "date": "2026-12-07",
     "category": "",
     "section": "publication"
@@ -1786,7 +1794,7 @@
   {
     "slug": "wellbeing-ai-use",
     "url": "https://www.anthropic.com/research/wellbeing-ai-use",
-    "title": "Wellbeing and AI use : A study of 2,000 Claude users",
+    "title": "wellbeing ai use",
     "date": "2026-12-02",
     "category": "",
     "section": "publication"
@@ -1802,7 +1810,7 @@
   {
     "slug": "2026-01",
     "url": "https://www.anthropic.com/research/working-papers/2026-01",
-    "title": "An evidence review of worker retraining",
+    "title": "2026 01",
     "date": "2026-08-12",
     "category": "",
     "section": "publication"
@@ -1810,7 +1818,7 @@
   {
     "slug": "2026-02",
     "url": "https://www.anthropic.com/research/working-papers/2026-02",
-    "title": "Economic scenarios for transformative AI",
+    "title": "2026 02",
     "date": "2026-09-09",
     "category": "",
     "section": "publication"
@@ -1818,7 +1826,7 @@
   {
     "slug": "2026-03",
     "url": "https://www.anthropic.com/research/working-papers/2026-03",
-    "title": "Coding agents in the social sciences",
+    "title": "2026 03",
     "date": "2026-12-07",
     "category": "",
     "section": "publication"
@@ -1826,15 +1834,23 @@
   {
     "slug": "2026-04",
     "url": "https://www.anthropic.com/research/working-papers/2026-04",
-    "title": "Recursive self-improvement and the pace of AI progress",
+    "title": "2026 04",
     "date": "2026-12-10",
+    "category": "",
+    "section": "publication"
+  },
+  {
+    "slug": "2026-05",
+    "url": "https://www.anthropic.com/research/working-papers/2026-05",
+    "title": "AI for scientific discovery: How researchers use Claude",
+    "date": "2026-12-16",
     "category": "",
     "section": "publication"
   },
   {
     "slug": "working-with-ai",
     "url": "https://www.anthropic.com/research/working-with-ai",
-    "title": "Working with AI",
+    "title": "working with ai",
     "date": "2026-11-23",
     "category": "",
     "section": "publication"

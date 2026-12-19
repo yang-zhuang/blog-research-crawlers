@@ -2430,6 +2430,16 @@
     "description": "Anthropic introduces Claude Sheets and Claude Whiteboards, and an upgrade to interactive connectors. "
   },
   {
+    "slug": "morgan-stanley-works-with-claude",
+    "url": "https://claude.com/resources/articles/morgan-stanley-works-with-claude",
+    "title": "Morgan Stanley works with Claude to investigate financial differences and help fund administration",
+    "date": "2026-12-18",
+    "category": "Enterprise",
+    "product": "",
+    "author": "",
+    "description": "Morgan Stanley worked with Anthropic to create agents that trace information and investigate exceptions, giving finance and fund specialists more time for work that requires their judgment."
+  },
+  {
     "slug": "multi-agent-coordination-patterns",
     "url": "https://claude.com/resources/articles/multi-agent-coordination-patterns",
     "title": "Multi-agent coordination patterns: Five approaches and when to use them",
@@ -2680,6 +2690,16 @@
     "description": "Sellers can now research companies, prep for calls, review pipeline, and draft CRM updates with Anthropic's new Salesforce in Claude plugin."
   },
   {
+    "slug": "salesforce-meir-amiel-on-why-safeguards-belong-in-architecture",
+    "url": "https://claude.com/resources/articles/salesforce-meir-amiel-on-why-safeguards-belong-in-architecture",
+    "title": "Salesforce’s Meir Amiel on why safeguards belong in architecture",
+    "date": "2026-12-18",
+    "category": "Perspectives",
+    "product": "",
+    "author": "",
+    "description": "Salesforce's Chief Trust and Infrastructure Officer on the questions security leaders should ask before running frontier AI."
+  },
+  {
     "slug": "scaling-agentic-coding",
     "url": "https://claude.com/resources/articles/scaling-agentic-coding",
     "title": "How to scale agentic coding across your engineering organization",
@@ -2718,6 +2738,16 @@
     "product": "Claude Tag",
     "author": "",
     "description": "How Anthropic's data team uses Claude Tag for self-service data analytics with the same governed definitions analysts use. "
+  },
+  {
+    "slug": "seven-security-projects-defenders-start-now",
+    "url": "https://claude.com/resources/articles/seven-security-projects-defenders-start-now",
+    "title": "Seven security projects for defenders to start now",
+    "date": "2026-12-18",
+    "category": "Best practices",
+    "product": "Claude Enterprise",
+    "author": "Michael Moore",
+    "description": "Anthropic Cybersecurity Lead Michael Moore shares seven longer-term projects that security teams should start now to keep hardening against AI-enabled attacks."
   },
   {
     "slug": "sheets-whiteboards-data",
