@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Getting started with Claude Code mods</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.7 -apple-system, "Segoe UI", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+</style>
+</head>
+<body>
+<p>A mod is a small JavaScript or TypeScript file that runs inside your <a href="https://claude.com/product/claude-code">Claude Code</a> session. It can watch what's happening, change what Claude Code does, or draw its own UI, in the terminal or the desktop app. You don't need to learn the API to try one. Run <code>claude</code>, then describe the mod you want. Allow hot reload when it asks, and the mod shows up when the turn ends.</p>
+<p>Claude Code already lets you change a lot about how it behaves: settings, permission rules, slash commands, skills and a status line. Mods go further: they can rewrite or replace what Claude Code does, and draw custom UI. Under the hood, mods are hooks that ship inside plugins, and each one sees every event in your session as it happens.</p>
+<p>That makes mods a way to fit Claude Code to how you work. You can add a readout you check all the time, put a guard in front of the commands that make you nervous, or build a review view for how you like to read changes.</p>
+<p>This guide builds one mod from an empty folder, <strong>Token Weather</strong>, a live forecast of the context window drawn above the prompt. It's about 80 lines. Then it tours two larger mods, <strong>Blast Radius</strong> and <strong>Replay Theater</strong>, to show what else the API can do. The finished code for all three is in <a href="https://github.com/anthropics/claude-code-playground/tree/main/claude-code/mods">anthropics/claude-code-playground</a>.</p>
+<p><a href="https://claude.dev/media/a4e8983c1c68c9549dbf74a7478c8e2b7932e65d881a978d51a5191e2c7ce5ac.mp4">Video (Terminal): Token Weather, Blast Radius and Replay Theater, one after another, in a terminal session</a> — Title cards between three demos in a dark terminal: Token Weather's band climbing from Clear at 18% to Storm at 81%, Blast Radius holding rm -rf build with the 9 files it would delete, and Replay Theater stepping through a rename of greet to welcome.</p>
+<p><a href="https://claude.dev/media/22d3a880ab0b467434221682c05a569487d8d5c5adb91de208ef24242d36662d.mp4">Video (Desktop): Token Weather, Blast Radius and Replay Theater, one after another, in Claude Code on desktop</a> — Title cards between the same three demos in the light Code tab of the Claude desktop app: Token Weather's band climbing from Clear at 10% to Storm at 77%, a Blast Radius card listing the 9 files rm -rf build would delete, and Replay Theater stepping through a rename of greet to welcome.</p>
+<p><a href="https://claude.dev/media/1ee841af92c8762c69891048acf16f04442067349d5ae9715970324039765ca0.mp4">Video: Token Weather's band as the context window fills: Clear at 18%, Showers at 67%, Storm at 81%</a> — A one-line terminal band cycling through three forecasts, a yellow sun for Clear, a blue umbrella for Showers and a pink lightning bolt for Storm, each with its token count out of 200k and a small bar chart of recent turns.</p>
+<p><strong>Claude Code 2.1.287 or later.</strong> Mods are on by default, so there's nothing to turn on. Each time Claude Code loads a mod, it writes the type declarations for your build into the mod's <code>.claude-plugin/types/</code> folder, and those are the authority for your version.</p>
+<h2 id="how-a-mod-works">How a mod works</h2>
+<p>A mod is a Claude Code plugin whose behavior lives in a JavaScript or TypeScript module:</p>
+<ul>
+<li>The folder is a normal plugin, with a <code>.claude-plugin/plugin.json</code> manifest.</li>
+<li><code>hooks/hooks.json</code> names one module under <code>modules</code>.</li>
+<li>The module exports <code>register(on, options)</code>. Inside it, <code>on(event, matcher?, hook)</code> adds a hook.</li>
+</ul>
+<p>Every hook has the same shape:</p>
+<pre><code class="language-javascript">on(&quot;tool.call&quot;, { tool: &quot;Bash&quot; }, async ($, e, next) =&gt; {
+  // $    the mods API: ui, session, state, store, fs, process, clock, http, tool, command, model, ...
+  // e    this event's input, as plain data
+  // next passes e to the other plugins and then to Claude Code's own behavior
+  return next(e);
+});
+</code></pre>
+<p>Hooks form a chain, like middleware. Yours runs, <code>next(e)</code> hands the event to the next plugin, and at the bottom Claude Code does what it would have done anyway. A hook can do one of three things:</p>
+<p><em>Figure: An event passes through your hook, then other plugins, then Claude Code. Each calls next(e) to pass it on, and the result flows back. A hook that answers returns without calling next.</em></p>
+<table>
+<thead>
+<tr>
+<th>Move</th>
+<th>How</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Observe</strong></td>
+<td><code>const r = await next(e); /* look */ return r</code></td>
+<td>Record every file edit. Take a reading after each turn.</td>
+</tr>
+<tr>
+<td><strong>Rewrite</strong></td>
+<td><code>return next({ ...e, command: safer })</code></td>
+<td>Change what the rest of the chain sees.</td>
+</tr>
+<tr>
+<td><strong>Answer</strong></td>
+<td><code>return { deny: "…" }</code> without calling <code>next</code></td>
+<td>Refuse a tool call. Serve a command or a tool yourself.</td>
+</tr>
+</tbody>
+</table>
+<p>The events cover tool calls, the prompt as submitted, turns starting and finishing, the session starting and ending, slash commands, and <code>ui.render</code>: every piece of the interface as it's drawn. The module runs in a sandbox of its own, with no DOM and no Node, so everything outside it goes through <code>$</code>.</p>
+<p><strong>How this differs from settings hooks.</strong> <a href="https://claude.com/resources/articles/how-to-configure-hooks">A settings hook</a> runs a shell command for each event and passes JSON over stdin and stdout. A mod is loaded once and stays in the session. It can keep state, draw UI that updates as events happen, and call back into Claude Code: open a pane, run a process, register a slash command, or register a tool the model can call.</p>
+<p><strong>Claude Code uses them itself.</strong> Some of Claude Code's own features are built as mods, including AGENTS.md support and the <code>/diff</code> pane beside the conversation. Their source, with tests, is in the public <a href="https://github.com/anthropics/claude-code">anthropics/claude-code</a> repository under <code>mods/</code>, so you can read how the team builds them.</p>
+<h2 id="build-your-first-mod-token-weather">Build your first mod: Token Weather</h2>
+<p>Token Weather reads how full the context window is after each turn and draws one line above the prompt: a weather icon, the percentage, the tokens used out of the window, a small chart of recent turns, and how much the last turn added.</p>
+<table>
+<thead>
+<tr>
+<th>Used</th>
+<th>Forecast</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>under 25%</td>
+<td>☀ Clear</td>
+</tr>
+<tr>
+<td>25–49%</td>
+<td>☁ Cloudy</td>
+</tr>
+<tr>
+<td>50–74%</td>
+<td>☂ Showers</td>
+</tr>
+<tr>
+<td>75–89%</td>
+<td>☇ Storm</td>
+</tr>
+<tr>
+<td>90% and up</td>
+<td>↯ Compact soon</td>
+</tr>
+</tbody>
+</table>
+<p>Here it is in a real session. Each turn reads more files, and the band fills from ☀ Clear to ☂ Showers to ☇ Storm:</p>
+<p><a href="https://claude.dev/media/eccd73c962a5b22578cf5bfd4fa214f6ecd9e602a1cb8df519db737b99932f05.mp4">Video (Terminal): Token Weather in a full terminal session over three turns: 18%, then 67%, then 81% of a 200k window</a> — A dark terminal window where each turn asks Claude to read more Python files, while the band above the prompt turns from yellow Clear to blue Showers to pink Storm.</p>
+<p><a href="https://claude.dev/media/96e98ae4d0f6fe3369dbd264e7764764e7b288eeab5b5c246b2acf8c414c235a.mp4">Video (Desktop): Token Weather in Claude Code on desktop over three turns: 10%, then 54%, then 77% of a 200k window</a> — The light Code tab of the Claude desktop app, where each turn asks Claude to read more of a weather-station service, its logs and readings, then its tests, while the band above the prompt box turns from yellow Clear to blue Showers to pink Storm.</p>
+<h3 id="the-shortcut-let-claude-build-it">The shortcut: let Claude build it</h3>
+<p>You can skip the six steps. Claude Code knows how to write mods, so you can describe the one you want and let it do the work. Start a session with <code>claude</code> and paste the prompt below:</p>
+<pre><code class="language-text">Make me a Claude Code mod called token-weather: a live forecast of my context window, shown in the band above the prompt.
+
+What it should show, on one line:
+- A weather icon and word for how full the context window is: under 25% ☀ Clear (yellow), 25–49% ☁ Cloudy (cyan), 50–74% ☂ Showers (blue), 75–89% ☇ Storm (magenta), 90% and up ↯ Compact soon (red).
+- The percentage used, then the tokens used out of the window, like &quot;134.4k / 200k&quot;.
+- A small chart of the last 12 turns, drawn with ▁▂▃▄▅▆▇█.
+- How much the last turn added, like &quot;▲ +98.3k last turn&quot;.
+
+It should update after every turn.
+</code></pre>
+<p>Claude asks once whether to turn on hot reloading for the session. Allow it, and the band appears above the prompt when Claude's turn ends. From then on, every change reloads in place, so you can keep asking for tweaks ("make Storm start at 70%", "add the dollar cost at the end") and watch the band change. The mod loads only in this session, and its folder is cleaned up later, so to keep it, copy the folder out and install it like any plugin (<a href="https://claude.dev/blog/getting-started-with-claude-code-mods/#step-6-share-it">Step 6</a>).</p>
+<p>Notice that the prompt only describes what you want to see. You don't need to know the API to write one. Claude Code's built-in guide for writing mods covers the how: where to keep state so it survives a reload, how to check the plugin with <code>claude plugin validate</code>, and which events to hook. Change the "What it should show" lines and it's your mod, not ours.</p>
+<p>If you'd rather see how it's put together first, or want to check what Claude wrote, read on.</p>
+<h3 id="step-1-create-the-folder">Step 1: Create the folder</h3>
+<p>Check that your Claude Code is new enough:</p>
+<pre><code class="language-shell">claude --version   # 2.1.287 or later
+</code></pre>
+<p>Create this layout:</p>
+<pre><code class="language-text">token-weather/
+├── .claude-plugin/
+│   ├── plugin.json
+│   └── types/            (written by Claude Code when it loads the mod)
+├── hooks/
+│   ├── hooks.json
+│   └── token-weather.mjs
+├── types/
+│   └── index.d.ts        (added in step 3)
+└── tests/
+    └── token-weather.test.ts   (added in step 5)
+</code></pre>
+<p><code>.claude-plugin/plugin.json</code> is a standard plugin manifest:</p>
+<pre><code class="language-json">{
+  &quot;name&quot;: &quot;token-weather&quot;,
+  &quot;version&quot;: &quot;0.1.0&quot;,
+  &quot;description&quot;: &quot;A live forecast of the context window, drawn above the prompt.&quot;,
+  &quot;author&quot;: { &quot;name&quot;: &quot;You&quot; }
+}
+</code></pre>
+<p><code>hooks/hooks.json</code> points at the module. A mod has exactly one:</p>
+<pre><code class="language-json">{
+  &quot;modules&quot;: [&quot;./token-weather.mjs&quot;]
+}
+</code></pre>
+<h3 id="step-2-draw-something">Step 2: Draw something</h3>
+<p>The band directly above the prompt is a component called <code>AbovePrompt</code>. Claude Code draws nothing there itself, so it's a good first target. Hook its <code>ui.render</code> event and return a tree of elements:</p>
+<pre><code class="language-javascript">// hooks/token-weather.mjs
+export function register(on) {
+  on(&quot;ui.render&quot;, { component: &quot;AbovePrompt&quot; }, ($, e, next) =&gt; {
+    const { Box, Text } = $.ui.resolve(e);
+    return Box({
+      paddingX: 1,
+      children: [Text({ color: &quot;yellow&quot;, bold: true, children: &quot;☀  Clear skies&quot; })],
+    });
+  });
+}
+</code></pre>
+<p>The elements aren't globals. <code>$.ui.resolve(e)</code> returns the constructors for the surface being drawn, because each surface Claude Code draws on supports a slightly different set. JSX works too, with <code>h</code> as the factory.</p>
+<p>Start a session with the plugin loaded:</p>
+<pre><code class="language-shell">claude --plugin-dir ./token-weather
+</code></pre>
+<p>"☀ Clear skies" appears above the prompt. Keep the session open. The folder is watched, so every save reloads the module in place, with no restart. That quick feedback loop is most of what makes mods fun to write.</p>
+<p><strong>Tip:</strong> Once you know the shape, describe the next mod to Claude the way <a href="https://claude.dev/blog/getting-started-with-claude-code-mods/#the-shortcut-let-claude-build-it">the shortcut</a> does. It writes the plugin to a folder that hot-reloads in the same session.</p>
+<h3 id="step-3-read-real-numbers-and-keep-them-in-state">Step 3: Read real numbers and keep them in <code>$.state</code></h3>
+<p><code>$.session.usage()</code> returns the same figures as the status line. <code>context.tokens</code> is the input the last response was answered over, <code>context.window</code> is the model's window, and <code>context.percent</code> is one over the other. The call is free: it only sends a token-count request if you ask for a <code>breakdown</code>.</p>
+<p>Take a reading when the session starts and after every turn:</p>
+<pre><code class="language-javascript">on(&quot;session.start&quot;, async ($, e, next) =&gt; {
+  const result = await next(e);
+  await takeReading($);
+  return result;
+});
+
+on(&quot;turn.complete&quot;, async ($, e, next) =&gt; {
+  const result = await next(e);
+  if (!e.agentId) {
+    await takeReading($); // main-loop turns only, not subagents
+  }
+  return result;
+});
+</code></pre>
+<p>Both hooks call <code>next(e)</code> first and then observe. Neither one changes what happens.</p>
+<p><strong>Where to keep the readings.</strong> A module-level <code>let readings = []</code> looks like the obvious choice, but a hot reload is a fresh load: <code>register</code> runs again, <code>session.start</code> fires again, and module variables start over. Put the history in <code>$.state</code> instead. It holds named values in the host for the whole session, and they survive reloads.</p>
+<pre><code class="language-javascript">// Held by the host, so the history survives a hot reload of this file.
+const readings = { plugin: &quot;token-weather&quot;, key: &quot;readings&quot; };
+
+async function takeReading($) {
+  const { context } = await $.session.usage();
+  if (!context?.window) return;
+  const tokens = context.tokens ?? 0;
+  const percent = context.percent ?? Math.round((tokens / context.window) * 100);
+  const { value: history = [] } = await $.state.get(readings);
+  await $.state.set(readings, [...history, { tokens, window: context.window, percent }].slice(-HISTORY));
+}
+</code></pre>
+<p>A state value is declared in the plugin's <strong>type contract</strong>, which is a small <code>.d.ts</code> file the manifest points to. Add <code>types/index.d.ts</code>:</p>
+<pre><code class="language-typescript">export type TokenWeatherReading = { tokens: number; window: number; percent: number };
+
+declare module &quot;claude-code&quot; {
+  interface PluginState {
+    &quot;token-weather&quot;: { readings: TokenWeatherReading[] };
+  }
+}
+</code></pre>
+<p>Then add <code>"types": "./types/index.d.ts"</code> to <code>plugin.json</code>. If you skip this step, <code>claude plugin validate</code> stops you with an error that names the fix: <code>token-weather.readings is not declared: the manifest's types contract must name it in interface PluginState { … }</code>.</p>
+<p>In return, you get redraws for free. A <code>$.state.get</code> made while a render hook runs subscribes that drawing, so every later <code>$.state.set</code> redraws the band. You never call <code>$.ui.invalidate</code>.</p>
+<h3 id="step-4-draw-the-forecast">Step 4: Draw the forecast</h3>
+<p>Here is the whole module:</p>
+<pre><code class="language-javascript">// Token Weather: a live forecast of the context window, above the prompt.
+
+const HISTORY = 12;
+const BARS = &quot;▁▂▃▄▅▆▇█&quot;;
+const FORECAST = [
+  { upTo: 25, icon: &quot;☀&quot;, word: &quot;Clear&quot;, color: &quot;yellow&quot; },
+  { upTo: 50, icon: &quot;☁&quot;, word: &quot;Cloudy&quot;, color: &quot;cyan&quot; },
+  { upTo: 75, icon: &quot;☂&quot;, word: &quot;Showers&quot;, color: &quot;blue&quot; },
+  { upTo: 90, icon: &quot;☇&quot;, word: &quot;Storm&quot;, color: &quot;magenta&quot; },
+  { upTo: Infinity, icon: &quot;↯&quot;, word: &quot;Compact soon&quot;, color: &quot;red&quot; },
+];
+
+// Held by the host, so the history survives a hot reload of this file.
+const readings = { plugin: &quot;token-weather&quot;, key: &quot;readings&quot; };
+
+export function register(on) {
+  on(&quot;session.start&quot;, async ($, e, next) =&gt; {
+    const result = await next(e);
+    await takeReading($);
+    return result;
+  });
+
+  on(&quot;turn.complete&quot;, async ($, e, next) =&gt; {
+    const result = await next(e);
+    if (!e.agentId) {
+      await takeReading($); // main-loop turns only, not subagents
+    }
+    return result;
+  });
+
+  on(&quot;ui.render&quot;, { component: &quot;AbovePrompt&quot; }, async ($, e, next) =&gt; {
+    const { value: history = [] } = await $.state.get(readings);
+    if (e.props.hasSurvey || history.length === 0) {
+      return next(e);
+    }
+    const { Box, Text } = $.ui.resolve(e);
+    return band(Box, Text, history, e.props.bodyColumns);
+  });
+}
+
+async function takeReading($) {
+  const { context } = await $.session.usage();
+  if (!context?.window) return;
+  const tokens = context.tokens ?? 0;
+  const percent = context.percent ?? Math.round((tokens / context.window) * 100);
+  const { value: history = [] } = await $.state.get(readings);
+  await $.state.set(readings, [...history, { tokens, window: context.window, percent }].slice(-HISTORY));
+}
+
+function band(Box, Text, history, columns) {
+  const now = history[history.length - 1];
+  const f = FORECAST.find((b) =&gt; now.percent &lt; b.upTo);
+  const parts = [
+    Text({ color: f.color, bold: true, children: `${f.icon}  ${f.word}` }),
+    Text({ children: `  ${now.percent}% of context` }),
+    Text({ dimColor: true, children: `  ${short(now.tokens)} / ${short(now.window)}` }),
+  ];
+  if (columns &gt;= 60) {
+    parts.push(Text({ dimColor: true, children: &quot;   last turns &quot; }));
+    parts.push(Text({ color: f.color, children: sparkline(history) }));
+    if (history.length &gt; 1) {
+      parts.push(Text({ dimColor: true, children: trend(history) }));
+    }
+  }
+  return Box({ flexDirection: &quot;row&quot;, paddingX: 1, children: parts });
+}
+
+function sparkline(history) {
+  const top = Math.max(...history.map((r) =&gt; r.tokens), 1);
+  return history.map((r) =&gt; BARS[Math.floor((r.tokens / top) * (BARS.length - 1))]).join(&quot;&quot;);
+}
+
+function trend(history) {
+  const delta = history[history.length - 1].tokens - history[history.length - 2].tokens;
+  if (delta === 0) return &quot;  steady&quot;;
+  return delta &gt; 0 ? `  ▲ +${short(delta)} last turn` : `  ▼ ${short(-delta)} last turn`;
+}
+
+function short(n) {
+  if (n &gt;= 1_000_000) return `${+(n / 1_000_000).toFixed(1)}M`;
+  if (n &gt;= 1_000) return `${+(n / 1_000).toFixed(1)}k`;
+  return String(n);
+}
+</code></pre>
+<p>Three details are worth copying into your own mods:</p>
+<ul>
+<li><strong>The component's props are on <code>e.props</code>.</strong> <code>hasSurvey</code> tells you a survey wants the band, so the hook yields to it with <code>next(e)</code>. <code>bodyColumns</code> is the band's real width, which is narrower than the terminal while a pane is docked beside the transcript. Size the tree to it. Only <code>e.component</code>, <code>e.surface</code>, <code>e.requestId</code> and <code>e.viewport</code> sit at the top level of <code>e</code>.</li>
+<li><strong>Pass when you have nothing to draw.</strong> Returning <code>next(e)</code> gives the band back to Claude Code and to other mods.</li>
+<li><strong>Use single-width symbols, not emoji.</strong> ☀ ☁ ☂ ☇ ↯ line up in every terminal font.</li>
+</ul>
+<p>Save the file and the running session picks it up. After a few turns that read large files, the band moves from Clear to Showers to Storm, as in the recording at the start of this section.</p>
+<h3 id="step-5-validate-and-test">Step 5: Validate and test</h3>
+<p><code>claude plugin validate</code> reads the manifest and the module's source the same way Claude Code will, and reports what the module hooks and calls:</p>
+<pre><code class="language-text">$ claude plugin validate ./token-weather
+  &gt; types ./types/index.d.ts declares state: token-weather.readings
+  &gt; ./token-weather.mjs hooks: session.start, turn.complete, ui.render{component=AbovePrompt}
+  &gt; ./token-weather.mjs calls: $.session.usage (via takeReading), $.state.get, $.state.set (via takeReading), $.ui.resolve
+  &gt; ./token-weather.mjs state writes: token-weather.readings
+  &gt; ./token-weather.mjs state reads: token-weather.readings
+√ Validation passed
+</code></pre>
+<p><code>claude plugin test</code> runs the plugin's <code>*.test.ts</code> files against the real Claude Code runtime. Hooks that a test registers with <code>on</code> run <em>after</em> the mod in the chain and stub what Claude Code would answer, so you control exactly what <code>$.session.usage()</code> returns:</p>
+<pre><code class="language-typescript">// tests/token-weather.test.ts
+import { describe, expect, test } from &quot;claude-code/testing&quot;;
+
+describe(&quot;token-weather&quot;, () =&gt; {
+  test(&quot;the band follows the context window&quot;, async ($, on) =&gt; {
+    // Hooks registered here run after the mod and stub what Claude Code would answer.
+    let tokens = 36_100;
+    on(&quot;session.start&quot;, ($, e) =&gt; ({ cwd: e.cwd }));
+    on(&quot;session.usage&quot;, () =&gt; ({
+      value: { startedAt: 0, rateLimits: [], context: { tokens, window: 200_000, percent: Math.round(tokens / 2_000) } },
+    }));
+    on(&quot;turn.complete&quot;, () =&gt; ({ text: &quot;&quot; }));
+
+    await $.session.start({ surface: &quot;terminal&quot;, isInteractive: true, cwd: &quot;/work&quot; } as any);
+    const ui = await $.ui.mount({
+      plugin: &quot;token-weather&quot;,
+      surface: &quot;terminal&quot;,
+      component: &quot;AbovePrompt&quot;,
+      props: { hasSurvey: false, isWorking: false, maxRows: 10, bodyColumns: 120 },
+    } as any);
+    expect(await ui.find({ type: &quot;Text&quot;, text: /Clear/ })).toBeDefined();
+
+    tokens = 134_400;
+    await $.turn.complete({ reason: &quot;answer&quot;, answer: &quot;ok&quot;, durationMs: 1 } as any);
+    expect(await ui.find({ type: &quot;Text&quot;, text: /Showers/ })).toBeDefined();
+    expect(await ui.find({ type: &quot;Text&quot;, text: /67% of context/ })).toBeDefined();
+    expect(await ui.find({ type: &quot;Text&quot;, text: /▲ \+98\.3k last turn/ })).toBeDefined();
+    await ui.unmount();
+  });
+});
+</code></pre>
+<pre><code class="language-text">$ claude plugin test ./token-weather
+(pass) token-weather &gt; the band follows the context window
+ 1 pass
+ 0 fail
+</code></pre>
+<p>The test also checks the redraw behavior from step 3. The band updates after <code>turn.complete</code> without the mod ever asking for a redraw.</p>
+<h3 id="step-6-share-it">Step 6: Share it</h3>
+<p>A mod is a plugin, so it ships the same way. Put it in a marketplace, which can be as simple as a folder with a <code>.claude-plugin/marketplace.json</code>:</p>
+<pre><code class="language-json">{
+  &quot;name&quot;: &quot;my-mods&quot;,
+  &quot;owner&quot;: { &quot;name&quot;: &quot;You&quot; },
+  &quot;plugins&quot;: [{ &quot;name&quot;: &quot;token-weather&quot;, &quot;source&quot;: &quot;./token-weather&quot; }]
+}
+</code></pre>
+<pre><code class="language-shell">claude plugin marketplace add ./my-mods
+claude plugin install token-weather@my-mods --scope user
+</code></pre>
+<p>To compare your version with a finished one, see <a href="https://github.com/anthropics/claude-code-playground/tree/main/claude-code/mods/token-weather">the complete Token Weather mod</a> in anthropics/claude-code-playground.</p>
+<h2 id="sharing-your-mod">Sharing your mod</h2>
+<p>A mod is a Claude Code plugin, so you share it the same way as any other plugin, and there's nothing new to learn. Put the mod in a GitHub repo with a marketplace file and that repo becomes your marketplace. Anyone can install from it, and you can update it with a normal push.</p>
+<p>Installing takes three commands in Claude Code:</p>
+<pre><code class="language-text">/plugin marketplace add your-org/my-mods
+/plugin install token-weather@my-mods
+/reload-plugins
+</code></pre>
+<p>The mod starts when you reload. If it doesn't show up, restart Claude Code.</p>
+<p>A mod is code that runs inside Claude Code on your machine, with the same access Claude Code has, and it's written by its publisher, not Anthropic. So install mods the way you'd install a package: read the repo first and only install from people you trust. Nothing gets installed until you run the command.</p>
+<p>The Claude directory accepts plugins that include mods, and you can submit yours at <a href="https://claude.ai/directory/manage">claude.ai/directory/manage</a>, so people can find it without a link from you.</p>
+<h2 id="two-more-mods">Two more mods</h2>
+<p>Token Weather only watches and draws. The next two mods step into events, open panes, and take input.</p>
+<p>The complete code for both is in anthropics/claude-code-playground: <a href="https://github.com/anthropics/claude-code-playground/tree/main/claude-code/mods/blast-radius">Blast Radius</a> and <a href="https://github.com/anthropics/claude-code-playground/tree/main/claude-code/mods/replay-theater">Replay Theater</a>, each with a README that explains how it was built.</p>
+<h3 id="blast-radius-see-what-a-risky-command-would-change-before-it-runs">Blast Radius: see what a risky command would change before it runs</h3>
+<p>When Claude calls Bash with <code>rm -rf</code>, <code>git reset --hard</code>, <code>git clean</code>, a force push, or a database migration, Blast Radius holds the call. It works out what the command would touch and opens a pane with <strong>Proceed</strong> and <strong>Cancel</strong>. Press <code>2</code> and Claude gets a refusal with the reason. Press <code>1</code> and the command runs as written.</p>
+<p><a href="https://claude.dev/media/75748f2aa5232025acdbe254ddea99a0b573152035fd289437d2953b8f6061e7.mp4">Video (Terminal): Blast Radius holds rm -rf build and lists the 9 files (1.1 MB) it would delete. Cancel refuses it; on the second try, Proceed runs it.</a> — A dark terminal where Claude is asked to delete the build folder, and a yellow-bordered Blast Radius pane names the command, lists the files under build/ it would delete, and offers numbered Proceed and Cancel choices.</p>
+<p><a href="https://claude.dev/media/3a6c6f96319a339b88ae1221b1269daab8c9f01c71184630235abed7aa91ef23.mp4">Video (Desktop): On desktop, Blast Radius holds rm -rf build and lists the 9 files (498 KB) it would delete. Cancel refuses it; on the second try, Proceed runs it.</a> — The light Code tab of the Claude desktop app, where Claude is asked to clear out the old build output, and a yellow-bordered Blast Radius card names the command, lists the files under build/ it would delete, and offers numbered Proceed and Cancel choices.</p>
+<p>It uses three hooks: <code>tool.call</code> on Bash, and <code>ui.render</code> on <code>Pane</code> and on <code>AbovePrompt</code>. The core of it is the "answer" move from the table above:</p>
+<pre><code class="language-javascript">on(&quot;tool.call&quot;, { tool: &quot;Bash&quot; }, async ($, e, next) =&gt; {
+  const risk = classify(String(e.command ?? &quot;&quot;));
+  if (risk === null) return next(e);                 // everything else runs as normal
+
+  const report = await measure($, risk, await $.session.cwd());  // git status, git clean -n, du, ...
+  held = { command: e.command, risk, report, decision: null };
+  const opened = await $.ui.open({ id: &quot;blast-radius&quot;, title: &quot;Blast Radius&quot;, focus: true });
+  if (!opened.isPlaced) held.where = &quot;band&quot;;         // too narrow for a pane: draw above the prompt
+
+  while (held.decision === null &amp;&amp; !next.signal.aborted) {
+    await $.process.run([&quot;sleep&quot;, &quot;0.25&quot;]);          // time inside $ calls doesn't count against the hook's time limit
+  }
+  if (held.decision === &quot;proceed&quot;) return next(e);   // let it run
+  return { deny: `Blast Radius held this command: the user pressed Cancel. It would have: ${report.summary}.` };
+});
+</code></pre>
+<p>What it teaches:</p>
+<ul>
+<li><strong><code>$.process.run</code> for dry runs.</strong> The report comes from the tools' own commands: <code>git status --porcelain</code>, <code>git clean -n</code>, <code>git log HEAD..origin/main</code>, <code>showmigrations</code>. Arguments go in as an argv array, so nothing in a path is run as shell code.</li>
+<li><strong>Holding a call.</strong> A hook gets 10 seconds of its own time per dispatch, but time spent waiting inside a <code>$</code> call doesn't count. The loop waits on short <code>sleep</code> processes until a button's <code>onPress</code> sets the decision, and it gives up when <code>next.signal</code> aborts (you pressed Esc).</li>
+<li><strong>Buttons with hotkeys.</strong> <code>Button({ label: "Proceed", hotkey: "1", onPress })</code> works by click, by Tab and Enter, or by the digit.</li>
+<li><strong>Degrade to the band.</strong> The terminal docks a pane beside the transcript when it's wide enough. When <code>$.ui.open</code> answers <code>isPlaced: false</code>, the same report is drawn above the prompt:</li>
+</ul>
+<p><img alt="A terminal with no side pane: a yellow-bordered box above the prompt shows the command, the two files with uncommitted changes it would discard, and numbered Proceed and Cancel choices." src="https://claude.dev/media/ac53d89fc2dbe36603c30639b12fdc7edcfba5072b9b417e656a65a2d196cc37.png" /></p>
+<p><em>At 120 columns, Blast Radius draws its report for git reset --hard in the band above the prompt</em></p>
+<p>It's a safety net, not a permission system. It reads the command text, so <code>$(…)</code>, aliases and scripts that call <code>rm</code> get past it. Use permission rules for a hard block.</p>
+<h3 id="replay-theater-step-through-the-last-turns-edits">Replay Theater: step through the last turn's edits</h3>
+<p>While a turn runs, Replay Theater records every Edit and Write call: the file, plus the text before and after. When the turn ends, a hint appears above the prompt. Press <code>r</code> (or type <code>/replay</code>) and a pane walks through the edits one diff at a time, with a strip of numbered steps and <strong>Prev</strong>, <strong>Next</strong> and <strong>Close</strong> buttons.</p>
+<p><a href="https://claude.dev/media/e616623b87187bf2439108f0f566448fa74f8cfee6fd5b4c5d8703da2ce4e331.mp4">Video (Terminal): Replay Theater: the hint after a 5-edit rename across 3 files, then steps 1 to 5 in a pane</a> — A dark terminal transcript of red and green diffs renaming greet to welcome, with a magenta Replay hint above the prompt, then a magenta-bordered pane that steps through the edits one diff at a time, with Prev, Next and Close buttons.</p>
+<p><a href="https://claude.dev/media/3cda5555b57901647c1c4001055481b38482816c883a68ea3a5245e5a4bf8fad.mp4">Video (Desktop): Replay Theater on desktop: the hint after a 6-edit rename across 4 files, then steps 1 to 6 in a pane</a> — The light Code tab of the Claude desktop app, where Claude renames greet to welcome across four files, a magenta Replay hint with a Replay button appears above the prompt box, then a magenta-bordered pane steps through the edits one diff at a time, with Prev, Next and Close buttons.</p>
+<p>It never blocks or changes an edit. It observes:</p>
+<pre><code class="language-javascript">on(&quot;tool.call&quot;, async ($, e, next) =&gt; {
+  if (EDIT_TOOLS.has(e.tool)) state.pending.push(...(await stepsFor($, e)));  // old/new text → diff
+  return next(e);                                                              // the edit runs untouched
+});
+
+on(&quot;turn.start&quot;, ($, e, next) =&gt; { if (!e.agentId) state.pending = []; return next(e); });
+
+on(&quot;turn.complete&quot;, async ($, e, next) =&gt; {
+  const r = await next(e);
+  if (!e.agentId &amp;&amp; state.pending.length) state.replay = state.pending;       // one replay per turn
+  return r;
+});
+
+on(&quot;session.start&quot;, async ($, e, next) =&gt; {
+  const r = await next(e);
+  await $.command.register({ name: &quot;replay&quot;, description: &quot;Step through the last turn's file edits&quot; });
+  return r;
+});
+on(&quot;command.run&quot;, { command: &quot;replay&quot; }, async ($, e) =&gt; ({ text: (await openReplay($)) ? &quot;Replaying&quot; : &quot;No edits&quot; }));
+</code></pre>
+<p>What it teaches:</p>
+<ul>
+<li><strong>Pairing events.</strong> <code>turn.start</code> and <code>turn.complete</code> bracket the edits into one replay per turn, and <code>e.agentId</code> keeps subagent turns out of the grouping.</li>
+<li><strong>Registering a slash command.</strong> <code>$.command.register</code> in <code>session.start</code>, then answer it on <code>command.run</code>.</li>
+<li><strong>Reading files.</strong> For a Write, <code>$.fs.read</code> gets the old contents just before the write lands, so the diff is real.</li>
+<li><strong>Placement is the surface's job.</strong> In fullscreen the pane docks on the right. At 80 columns it opens inline above the prompt. The mod draws the same tree either way.</li>
+</ul>
+<p><img alt="A tall terminal window with a magenta-bordered box above the prompt: a numbered step strip, the file greet.js, a one-line diff, and Prev, Next and Close buttons." src="https://claude.dev/media/bb2b908077c752f4e43672b5d5e7b0d262756bf27303d0884634cd142487f996.png" /></p>
+<p><em>Replay Theater at 80 columns, drawn inline above the prompt</em></p>
+<h2 id="four-habits-worth-keeping">Four habits worth keeping</h2>
+<ul>
+<li><strong>Lean on the types Claude Code writes for you.</strong> Each time it loads your mod, Claude Code writes the declarations for your build into the mod's <code>.claude-plugin/types/</code> folder, so your editor and <code>tsc -p</code> work with no extra step. They're the reference for every event, every method on <code>$</code> and every element's props.</li>
+<li><strong>Read props from <code>e.props</code>.</strong> <code>hasSurvey</code>, <code>bodyColumns</code> and the rest live there, not on <code>e</code> itself.</li>
+<li><strong>Plan for hot reload.</strong> Every save runs <code>register</code> and <code>session.start</code> again, so keep data in <code>$.state</code>, not in module variables.</li>
+<li><strong>When a drawing doesn't show, read the log.</strong> Run <code>claude --debug</code> and look for a line saying a hook returned a tree that does not validate.</li>
+</ul>
+<h2 id="what-will-you-mod">What will you mod?</h2>
+<p>The three mods here came from one question each: <em>how full is my context?</em>, <em>what is this command about to delete?</em>, and <em>what did Claude just change?</em> Your questions will be different, and that's the point. Some ideas to start from:</p>
+<ul>
+<li>A cost or rate-limit meter from <code>$.session.usage()</code>, as a status line with <code>$.ui.status</code></li>
+<li>A <code>prompt.submit</code> hook that adds your team's conventions to every prompt</li>
+<li>A pane that lists the files Claude read this session, as a live map of what it has seen</li>
+<li>A focus timer that sends a toast with <code>$.ui.toast</code> when a long turn finishes</li>
+<li>A <code>tool.call</code> guard tuned to your stack, such as production kubectl contexts or <code>terraform apply</code></li>
+</ul>
+<h3 id="share-what-you-build">Share what you build</h3>
+<p>Made a mod you now use every day? Post it on X or LinkedIn with a GIF or a screenshot of it running, so other developers can see what's possible. Put the plugin in a marketplace (<a href="https://claude.dev/blog/getting-started-with-claude-code-mods/#sharing-your-mod">Sharing your mod</a>) and link to it, so anyone who likes it can install it with three commands.</p>
+</body>
+</html>

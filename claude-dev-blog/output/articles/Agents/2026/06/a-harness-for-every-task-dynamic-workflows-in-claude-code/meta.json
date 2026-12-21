@@ -1,0 +1,10 @@
+{
+  "slug": "a-harness-for-every-task-dynamic-workflows-in-claude-code",
+  "url": "https://claude.dev/blog/a-harness-for-every-task-dynamic-workflows-in-claude-code",
+  "title": "A harness for every task: dynamic workflows in Claude Code",
+  "date": "2026-06-02",
+  "category": "Agents",
+  "author": "Thariq Shihipar and Sid Bidasaria",
+  "description": "Claude Code can now write and orchestrate its own multi-agent harness on the fly. Here's how dynamic workflows work, and the patterns that get the most out of them.",
+  "reading_time_min": 11
+}

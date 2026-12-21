@@ -1,0 +1,10 @@
+{
+  "slug": "claude-code-in-the-cloud",
+  "url": "https://claude.dev/blog/claude-code-in-the-cloud",
+  "title": "Claude Code in the cloud: a field guide to cloud sessions",
+  "date": "2026-10-06",
+  "category": "Playbooks",
+  "author": "Addy Osmani",
+  "description": "What changes when Claude Code runs on its own machine, the workflows where that pays off, and how to connect GitHub on the first try.",
+  "reading_time_min": 18
+}

@@ -14,6 +14,7 @@
 | Lilian Weng 博客 | GitHub Pages / Jekyll | 无分页，单页长列表 | Jekyll 生成的 `article` 正文 |
 | Anthropic Research | 自研站（CSS modules） | 无翻页，列表 = 首页 + sitemap.xml | 首页 `<a><time>` 条目 + 详情页正文 |
 | Claude Resources | Next.js + CSS modules | 列表 = sitemap.xml（英文 articles 323 篇）；分区页有 `?page=N` | 详情页 `article .w-richtext`，元数据在侧栏 label/value |
+| Claude Dev Blog | 自建站 | 列表 = sitemap.xml（24 篇，带 lastmod）；列表页 `/page/N/` 混视频故不用 | 每篇有官方 `.md` 全文源 `blog/<slug>.md`，元数据在 JSON-LD |
 | 苏剑林博客 (spaces.ac.cn) | 自建站 | 403 cookie 挑战 + 分类目录页 `/category/<slug>/<N>/` | `div.PostContent`（含 MathJax 公式） |
 | felixrieseberg.com | Ghost 6.71 | 无翻页，列表 = sitemap-posts.xml（42 篇） | `div.gh-content` |
 | OpenAI / Meta AI / MSR 等 | 各不相同（部分有反爬，见各子目录 README） | 待逐站探明 | 待逐站探明 |
@@ -37,9 +38,13 @@ G:/Code/blog-research-crawlers/
     crawl_anthropic_research.py    # 爬虫脚本（首页 featured + sitemap 全量 publications）
     README.md                      # 该站点的机制说明与用法（含 featured/publication 分类口径）
     output/
-  claude-resources/                # Claude Resources（claude.com/resources，只抓英文 articles）
-    crawl_claude_resources.py      # 爬虫脚本（sitemap 全量清单 + 详情页侧栏补分类）
+  claude-com-resources/            # Claude Resources（claude.com/resources，只抓英文 articles）
+    crawl_claude_com_resources.py  # 爬虫脚本（sitemap 全量清单 + 详情页侧栏补分类）
     README.md                      # 该站点的机制说明与用法（含日期规范化说明）
+    output/                        # articles/<分类>/<年>/<月>/<slug>/
+  claude-dev-blog/                 # Claude Dev Blog（claude.dev/blog，24 篇）
+    crawl_claude_dev_blog.py       # 爬虫脚本（sitemap 全量清单 + 官方 .md 源转正文）
+    README.md                      # 该站点的机制说明与用法（含 .md 源与 JSON-LD 元数据）
     output/                        # articles/<分类>/<年>/<月>/<slug>/
   sujianlin-blog/                  # 苏剑林科学空间（spaces.ac.cn），按中文分类目录存储
     crawl_sujianlin_blog.py        # 爬虫脚本（10 个分类目录页翻页 + 403 cookie 挑战重试）
@@ -66,7 +71,7 @@ output/
 
 | 站点 | 分层 | 多分类处理 |
 |------|------|-----------|
-| anthropic-research / langchain-blog / claude-resources | `<分类>/<年>/<月>/<slug>/` | 每个分类各存一份完整副本 |
+| anthropic-research / langchain-blog / claude-com-resources / claude-dev-blog | `<分类>/<年>/<月>/<slug>/` | 每个分类各存一份完整副本 |
 | sujianlin-blog | `<中文分类>/<年>/<月>/<slug>/` | 每个命中分类各一份副本 |
 | lilianweng-posts / felixrieseberg-blog | `<年>/<月>/<slug>/`（无分类字段） | — |
 

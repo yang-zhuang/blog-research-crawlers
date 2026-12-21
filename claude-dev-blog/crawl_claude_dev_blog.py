@@ -1,45 +1,43 @@
 # -*- coding: utf-8 -*-
 """
-Claude Resources 文章爬虫（https://claude.com/resources/articles/<slug>）
+claude.dev Blog 文章爬虫（https://claude.dev/blog/<slug>/）
 
-覆盖范围与列表来源（2026-12-18 实测站点结构）：
-1. 全量英文文章清单来自 https://claude.com/sitemap.xml，正则只保留
-   https://claude.com/resources/articles/<slug>，实测 323 篇。
-   sitemap 条目没有 <lastmod>，标题/日期/分类全部从详情页补齐。
-2. 不用 /resources/articles/rss.xml 当清单：实测只有 49 条、<link> 为空、
-   且缺少最新文章（如 talk-instead-of-type）。
-3. 五个分区页（product-updates / best-practices / perspectives / insights /
-   enterprise-announcements）有服务端渲染的 ?page=N 分页，但 sitemap 已覆盖全量，
-   因此不爬列表页；分类从详情页侧栏读取。
-4. 本期只抓 articles。guides 无 <article>、无 published_time；webinars 是活动页；
-   多语言版本是英文副本且 slug 重复，均不纳入。
+覆盖范围与列表来源（2026-12-20 实测站点结构）：
+1. 全量文章清单来自 https://claude.dev/sitemap.xml，正则只保留
+   https://claude.dev/blog/<slug>/，实测 24 篇；每个 <url> 带 <lastmod>（ISO 日期）。
+2. 列表页 /blog + /page/2/ + /page/3/ 共 24 篇，但第 3 页混入视频卡片，
+   所以不靠翻页取清单，只用 sitemap。
+3. 每篇文章都有官方 Markdown 源：https://claude.dev/blog/<slug>.md，
+   头部是 '# 标题' + description + '- Author:' / '- Published:' / '- URL:'，
+   第 8 行是 '---'，其下是完整正文（含表格/代码块/链接）。正文用 .md 源，
+   比其他站的 HTML DOM 解析更稳定。
+4. 分类（CATEGORY / JSON-LD articleSection）、阅读时长来自 HTML 详情页；
+   该站分类是单值（Playbooks / Agents 等），但沿用多分类副本约定以备将来。
 
-元数据提取（详情页）：
-- title：JSON-LD BlogPosting.headline -> <h1> -> slug
-- date：meta[article:published_time] -> JSON-LD datePublished -> 侧栏 Date 显示日期
-       日期会做合法性校验，非法时回退到侧栏显示日期（如 October 15, 2026）
-- category / product / author：侧栏 li[class*=DetailSidebar][class*=item] 的
-       label/value 文本对，value 里是链接时取全部链接文本并以 ", " 连接
-- description：meta[og:description] -> JSON-LD description
-
-正文提取：文章页取 article 内唯一的 .w-richtext（实测 15/15 命中）；
-没有则退回 <article>，再退回 <main>。相对路径图片/链接转绝对地址。
+元数据提取：
+- title：md 首行 '# ' -> JSON-LD headline -> <h1> -> slug
+- date：md '- Published:' -> sitemap <lastmod> -> meta[article:published_time]
+        统一校验成 YYYY-MM-DD；非法进 _无日期/
+- category：HTML div.meta 里 CATEGORY 的值（或 JSON-LD articleSection）
+- author：md '- Author:'（去掉括号里的职称）-> JSON-LD author.name
+- description：md 第 3 行 -> meta[og:description] -> JSON-LD description
+- reading_time_min：HTML #mTime 里的数字
 
 输出目录结构（相对本脚本所在目录）：
   output/
-    index.json                                      # 全量索引，323 条唯一文章
+    index.json                                      # 全量索引，24 条唯一文章
     articles/<分类>/<年>/<月>/<slug>/meta.json      # 单篇元数据
-    articles/<分类>/<年>/<月>/<slug>/content.html   # 自包含 HTML（内嵌基础 CSS）
+    articles/<分类>/<年>/<月>/<slug>/content.html   # .md 正文转成的自包含 HTML
   多分类文章在每个分类目录下各存一份完整副本；无分类进 _未分类/；
-  无日期进 _无日期/。同一篇只请求一次网络，落盘时复制到所有分类目录。
+  无日期进 _无日期/。同一篇只请求 .md + 详情页各一次，落盘时复制到所有分类目录。
 
 增量可重跑：按 slug 扫描磁盘上是否已有 content.html，存在即跳过（不依赖
-分类目录路径，因为分类是抓完详情页才知道的）。refresh 会先清理旧副本再写入。
+分类目录路径，因为分类要请求详情页才知道）。refresh 会先清理旧副本再写入。
 
 用法：
-  全量抓取:   python crawl_claude_resources.py
-  限制篇数:   python crawl_claude_resources.py 5
-  强制重抓:   python crawl_claude_resources.py refresh
+  全量抓取:   python crawl_claude_dev_blog.py
+  限制篇数:   python crawl_claude_dev_blog.py 5
+  强制重抓:   python crawl_claude_dev_blog.py refresh
 """
 
 import html
@@ -48,24 +46,24 @@ import re
 import shutil
 import sys
 import time
-import warnings
 from datetime import date, datetime
 from pathlib import Path
-from urllib.parse import urljoin
 
+import markdown
 import requests
 from bs4 import BeautifulSoup
 
 try:
     from bs4 import XMLParsedAsHTMLWarning
+    import warnings
     warnings.filterwarnings("ignore", category=XMLParsedAsHTMLWarning)
 except ImportError:
     pass
 
 # ---------- 配置 ----------
-BASE = "https://claude.com"
+BASE = "https://claude.dev"
 SITEMAP_URL = f"{BASE}/sitemap.xml"
-ARTICLE_URL_RE = re.compile(r"^https://claude\.com/resources/articles/[^/]+/?$")
+ARTICLE_URL_RE = re.compile(r"^https://claude\.dev/blog/[^/]+/?$")
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/126.0 Safari/537.36")
 DELAY = 0.4
@@ -103,19 +101,19 @@ __CONTENT__
 </html>
 """
 
-SIDEBAR_ITEM_SEL = "[class*=DetailSidebar][class*=item]"
-LABEL_KEYS = {"category": "category", "product": "product", "author": "author",
-              "date": "date_display"}
-
 
 def http_get(url):
-    """带重试的 GET，返回 text；彻底失败抛异常。"""
+    """带重试的 GET，返回按 UTF-8 解码的 text；彻底失败抛异常。
+
+    该站响应未声明 charset，requests 默认按 ISO-8859-1 解出 'Hereâs' 这种乱码，
+    所以这里一律用 content.decode('utf-8')。
+    """
     last_err = None
     for attempt in range(1, RETRIES + 1):
         try:
             resp = requests.get(url, headers={"User-Agent": UA}, timeout=TIMEOUT)
             resp.raise_for_status()
-            return resp.text
+            return resp.content.decode("utf-8")
         except Exception as exc:  # noqa: BLE001
             last_err = exc
             print(f"  [warn] 第 {attempt}/{RETRIES} 次请求失败: {url} -> {exc}")
@@ -130,7 +128,7 @@ def safe_dirname(name):
 
 
 def split_categories(category_text):
-    """'Best practices, Perspectives' -> ['Best practices', 'Perspectives']。"""
+    """'Playbooks, Agents' -> ['Playbooks', 'Agents']；空值进 _未分类/。"""
     parts = [p.strip() for p in (category_text or "").split(",")]
     parts = [p for p in parts if p]
     return parts or [NO_CATEGORY_DIR]
@@ -168,70 +166,35 @@ def remove_stale_copies(slug, keep_dirs):
 
 
 def crawl_listing():
-    """从 sitemap.xml 取全量英文 /resources/articles/<slug>，按 slug 去重。"""
+    """从 sitemap.xml 取全量 /blog/<slug>，按 slug 去重，date 取 lastmod。"""
     xml = http_get(SITEMAP_URL)
     soup = BeautifulSoup(xml, "html.parser")
     articles, seen = [], set()
-    for loc in soup.find_all("loc"):
-        url = loc.get_text(strip=True)
+    for url_el in soup.find_all("loc"):
+        url = url_el.get_text(strip=True)
         if not ARTICLE_URL_RE.match(url):
             continue
-        slug = url.rstrip("/").rsplit("/", 1)[-1]
+        clean_url = url.rstrip("/")
+        slug = clean_url.rsplit("/", 1)[-1]
         if not slug or slug in seen:
             continue
         seen.add(slug)
+        # lastmod 与 <loc> 同属一个 <url> 块
+        block = url_el.parent
+        mod_el = block.find("lastmod") if block else None
+        lastmod = mod_el.get_text(strip=True) if mod_el else ""
         articles.append({
             "slug": slug,
-            "url": f"{BASE}/resources/articles/{slug}",
+            "url": clean_url,
             "title": "",
-            "date": "",
+            "date": normalize_date(lastmod),
             "category": "",
-            "product": "",
             "author": "",
             "description": "",
+            "reading_time_min": 0,
         })
-    print(f" sitemap 英文文章: {len(articles)} 篇")
+    print(f" sitemap 文章: {len(articles)} 篇")
     return articles
-
-
-def parse_sidebar(soup):
-    """读详情页侧栏的 label/value 对，返回 {字段: 文本}。"""
-    values = {}
-    for item in soup.select(SIDEBAR_ITEM_SEL):
-        label_el = item.select_one("[class*=label]")
-        value_el = item.select_one("[class*=value]")
-        if not label_el or not value_el:
-            continue
-        label = label_el.get_text(" ", strip=True).lower()
-        key = LABEL_KEYS.get(label)
-        if not key:
-            continue
-        links = value_el.select("a[href]")
-        if links:
-            text = ", ".join(dict.fromkeys(
-                a.get_text(" ", strip=True) for a in links if a.get_text(strip=True)))
-        else:
-            text = value_el.get_text(" ", strip=True)
-        values[key] = text
-    return values
-
-
-def parse_ld(soup):
-    """从 JSON-LD 里取 BlogPosting 的 headline / datePublished / description。"""
-    for script in soup.select('script[type="application/ld+json"]'):
-        try:
-            data = json.loads(script.get_text(strip=True))
-        except Exception:  # noqa: BLE001
-            continue
-        nodes = data.get("@graph", [data]) if isinstance(data, dict) else data
-        for node in nodes:
-            if isinstance(node, dict) and node.get("@type") == "BlogPosting":
-                return {
-                    "headline": node.get("headline", ""),
-                    "datePublished": node.get("datePublished", ""),
-                    "description": node.get("description", ""),
-                }
-    return {}
 
 
 def normalize_date(raw):
@@ -251,52 +214,107 @@ def normalize_date(raw):
     return ""
 
 
-def extract_article_content(soup, page_url):
-    """正文优先 article 内 .w-richtext，其次 article，最后 main。"""
-    article = soup.select_one("article")
-    rich = article.select(".w-richtext") if article else []
-    if rich:
-        node = max(rich, key=lambda n: len(n.get_text(" ", strip=True)))
-    else:
-        node = article or soup.select_one("main")
-    if not node:
-        return ""
-    for tag in node.select("img[src], a[href]"):
-        attr = "src" if tag.has_attr("src") else "href"
-        if not tag[attr].lower().startswith(("http://", "https://", "data:", "#")):
-            tag[attr] = urljoin(page_url, tag[attr])
-    return str(node)
+def parse_md(md_text):
+    """解析官方 .md 源：头部元数据 + '---' 之后的正文。"""
+    lines = md_text.splitlines()
+    info = {"title": "", "description": "", "author": "", "date": "", "url": ""}
+    body_start = 0
+    for i, line in enumerate(lines):
+        stripped = line.strip()
+        if stripped == "---":
+            body_start = i + 1
+            break
+        if i == 0 and stripped.startswith("# "):
+            info["title"] = stripped[2:].strip()
+        elif stripped.startswith("- Author:"):
+            info["author"] = stripped[len("- Author:"):].strip()
+        elif stripped.startswith("- Published:"):
+            info["date"] = normalize_date(stripped[len("- Published:"):].strip())
+        elif stripped.startswith("- URL:"):
+            info["url"] = stripped[len("- URL:"):].strip().strip("<>")
+        elif i == 2 and stripped and not info["description"]:
+            info["description"] = stripped
+    # 作者去掉括号里的职称：'Lydia Hallie (Member of Technical Staff)' -> 'Lydia Hallie'
+    info["author"] = re.sub(r"\s*\([^)]*\)\s*$", "", info["author"]).strip()
+    body = "\n".join(lines[body_start:]).strip()
+    return info, body
+
+
+def parse_ld(soup):
+    """从 JSON-LD 里取 headline / datePublished / description /
+    articleSection / author.name。"""
+    for script in soup.select('script[type="application/ld+json"]'):
+        try:
+            data = json.loads(script.get_text(strip=True))
+        except Exception:  # noqa: BLE001
+            continue
+        nodes = data.get("@graph", [data]) if isinstance(data, dict) else data
+        for node in nodes:
+            if isinstance(node, dict) and node.get("@type") == "BlogPosting":
+                author = node.get("author", {})
+                if isinstance(author, dict):
+                    author = author.get("name", "")
+                section = node.get("articleSection", "")
+                if isinstance(section, list):
+                    section = ", ".join(str(x) for x in section)
+                return {
+                    "headline": node.get("headline", ""),
+                    "datePublished": node.get("datePublished", ""),
+                    "description": node.get("description", ""),
+                    "category": section,
+                    "author": author if isinstance(author, str) else "",
+                }
+    return {}
+
+
+def parse_detail_meta(html_text):
+    """从详情页 HTML 取分类和阅读时长（md 源里没有这两项）。"""
+    soup = BeautifulSoup(html_text, "html.parser")
+    ld = parse_ld(soup)
+    category = ld.get("category", "")
+    cat_el = soup.select_one("#mCat")
+    if cat_el and cat_el.get_text(strip=True):
+        category = cat_el.get_text(" ", strip=True)
+    reading = 0
+    time_el = soup.select_one("#mTime")
+    if time_el:
+        m = re.search(r"\d+", time_el.get_text(" ", strip=True))
+        if m:
+            reading = int(m.group())
+    if not ld.get("headline"):
+        h1 = soup.select_one("h1")
+        ld["headline"] = h1.get_text(" ", strip=True) if h1 else ""
+    og = soup.select_one('meta[property="og:description"]')
+    if og and og.get("content"):
+        ld["description"] = og["content"]
+    meta_time = soup.select_one('meta[property="article:published_time"]')
+    if meta_time and meta_time.get("content"):
+        ld["datePublished"] = meta_time.get("content")
+    ld["category"] = category
+    ld["reading_time_min"] = reading
+    return ld
 
 
 def fetch_article(art, refresh=False):
-    """抓单篇（仅一次网络请求），解析后按分类/日期写入所有副本目录。"""
-    html_text = http_get(art["url"])
-    soup = BeautifulSoup(html_text, "html.parser")
-    sidebar = parse_sidebar(soup)
-    ld = parse_ld(soup)
+    """抓单篇（.md + 详情页各一次），解析后按分类/日期写入所有副本目录。"""
+    md_text = http_get(f"{BASE}/blog/{art['slug']}.md")
+    md_info, md_body = parse_md(md_text)
+    detail = parse_detail_meta(http_get(art["url"]))
 
-    h1 = soup.select_one("h1")
-    art["title"] = (ld.get("headline") or
-                    (h1.get_text(" ", strip=True) if h1 else "") or art["slug"])
-    art["description"] = ld.get("description") or ""
-    og = soup.select_one('meta[property="og:description"]')
-    if og and og.get("content"):
-        art["description"] = og["content"]
+    art["title"] = md_info["title"] or detail.get("headline") or art["slug"]
+    art["description"] = md_info["description"] or detail.get("description", "")
+    art["author"] = md_info["author"] or detail.get("author", "")
+    art["date"] = (md_info["date"] or normalize_date(detail.get("datePublished", ""))
+                   or art.get("date", ""))
+    art["category"] = detail.get("category", "")
+    art["reading_time_min"] = detail.get("reading_time_min", 0)
 
-    meta_time = soup.select_one('meta[property="article:published_time"]')
-    raw_date = (meta_time.get("content", "") if meta_time else "") or ld.get("datePublished", "")
-    art["date"] = normalize_date(raw_date)
-    if not art["date"]:
-        art["date"] = normalize_date(sidebar.get("date_display", ""))
-        if art["date"]:
-            print(f"  [info] {art['slug']}: meta 日期无效({raw_date})，已回退侧栏日期")
-    for key in ("category", "product", "author"):
-        art[key] = sidebar.get(key, "")
-
-    content = extract_article_content(soup, art["url"])
+    # Markdown 正文 -> HTML（tables / fenced_code / toc 扩展）
+    body_html = markdown.markdown(
+        md_body, extensions=["tables", "fenced_code", "toc"])
     page = (STANDALONE_TEMPLATE
             .replace("__TITLE__", html.escape(art["title"]))
-            .replace("__CONTENT__", content))
+            .replace("__CONTENT__", body_html))
     meta_text = json.dumps(art, ensure_ascii=False, indent=2)
     dirs = article_dirs(art)
     if refresh:
@@ -306,19 +324,19 @@ def fetch_article(art, refresh=False):
         (folder / "meta.json").write_text(meta_text, encoding="utf-8")
         (folder / "content.html").write_text(page, encoding="utf-8")
     time.sleep(DELAY)
-    if not content:
-        print(f"  [warn] 未找到正文容器: {art['url']}（已存空 content.html）")
-    return bool(content)
+    if not md_body:
+        print(f"  [warn] md 正文为空: {art['slug']}（已存空 content.html）")
+    return bool(md_body)
 
 
 def main():
-    # 用法: crawl_claude_resources.py [limit] [refresh]
+    # 用法: crawl_claude_dev_blog.py [limit] [refresh]
     args = sys.argv[1:]
     limit = int(args[0]) if args and args[0].isdigit() else None
     refresh = "refresh" in args
     ARTICLES_DIR.mkdir(parents=True, exist_ok=True)
 
-    print("== 第 1 步: 从 sitemap.xml 取全量英文文章 ==")
+    print("== 第 1 步: 从 sitemap.xml 取全量文章 ==")
     articles = crawl_listing()
     old_index = []
     if INDEX_PATH.exists():
@@ -344,7 +362,7 @@ def main():
         except Exception as exc:  # noqa: BLE001
             failed.append(art["slug"])
             print(f"  [error] {art['slug']}: {exc}")
-        if idx % 20 == 0 or idx == len(todo):
+        if idx % 10 == 0 or idx == len(todo):
             print(f" 进度 {idx}/{len(todo)} (成功 {ok}, 空正文 {empty}, 失败 {len(failed)})")
 
     print("== 完成 ==")
@@ -355,7 +373,7 @@ def main():
         if not paths:
             continue
         meta = json.loads(paths[0].read_text(encoding="utf-8"))
-        for key in ("title", "date", "category", "product", "author", "description"):
+        for key in ("title", "date", "category", "author", "description", "reading_time_min"):
             if not art.get(key) and meta.get(key):
                 art[key] = meta[key]
     # 站点撤下/改版后不再出现在列表里的历史文章仍留在磁盘上，补进 index

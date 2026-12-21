@@ -1,0 +1,10 @@
+{
+  "slug": "safely-scaling-multi-agent-teams-with-fable-5-2",
+  "url": "https://claude.dev/blog/safely-scaling-multi-agent-teams-with-fable-5-2",
+  "title": "Safely scaling multi-agent teams with Claude Fable 5.2",
+  "date": "2026-11-09",
+  "category": "Agents",
+  "author": "Barry Zhang, Tianyi Peng, Elle Najt, Keller Scholl, and Lance Martin",
+  "description": "How a team of 1,000 agents running an early version of Claude Fable 5.2 reproduced a formal proof of Fermat's Last Theorem with general tools, a shared database, and layered safety controls.",
+  "reading_time_min": 12
+}

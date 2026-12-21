@@ -1,0 +1,10 @@
+{
+  "slug": "how-the-claude-code-team-thinks-about-verification",
+  "url": "https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification",
+  "title": "How the Claude Code team thinks about verification",
+  "date": "2026-11-16",
+  "category": "Engineering",
+  "author": "Addy Osmani",
+  "description": "How end-to-end, property and differential tests let coding agents verify their work with evidence, and what the Claude Code team does to keep its verifiers honest.",
+  "reading_time_min": 10
+}

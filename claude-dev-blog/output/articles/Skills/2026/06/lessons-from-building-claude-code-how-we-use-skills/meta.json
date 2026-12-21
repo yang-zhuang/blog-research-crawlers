@@ -1,0 +1,10 @@
+{
+  "slug": "lessons-from-building-claude-code-how-we-use-skills",
+  "url": "https://claude.dev/blog/lessons-from-building-claude-code-how-we-use-skills",
+  "title": "Lessons from building Claude Code: How we use skills",
+  "date": "2026-06-03",
+  "category": "Skills",
+  "author": "Thariq Shihipar",
+  "description": "What we learned building and scaling hundreds of skills internally at Anthropic.",
+  "reading_time_min": 11
+}

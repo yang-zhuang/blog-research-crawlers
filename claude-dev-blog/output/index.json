@@ -1,0 +1,242 @@
+[
+  {
+    "slug": "rethinking-claude-code-best-practices",
+    "url": "https://claude.dev/blog/rethinking-claude-code-best-practices",
+    "title": "Rethinking Claude Code best practices",
+    "date": "2026-12-16",
+    "category": "Playbooks",
+    "author": "Lydia Hallie",
+    "description": "Our best practices moved from the prompt to your setup. Here’s how to set up long-running sessions that are more secure, stay on task, and end up with code that passes your checks.",
+    "reading_time_min": 38
+  },
+  {
+    "slug": "unhobbling-agent-harnesses",
+    "url": "https://claude.dev/blog/unhobbling-agent-harnesses",
+    "title": "Unhobbling agent harnesses",
+    "date": "2026-12-08",
+    "category": "Playbooks",
+    "author": "Lance Martin",
+    "description": "Common anti-patterns to avoid.",
+    "reading_time_min": 8
+  },
+  {
+    "slug": "our-prs-doubled-every-45-days",
+    "url": "https://claude.dev/blog/our-prs-doubled-every-45-days",
+    "title": "Our PRs doubled every 45 days. Here's how code review kept up.",
+    "date": "2026-12-08",
+    "category": "Engineering",
+    "author": "Mohamed Hegazy",
+    "description": "From June to October, across the Claude Code CLI and the Claude web, desktop, and mobile apps, the rate at which we revert changes went down by about two thirds, while we landed more than seven times as many changes.",
+    "reading_time_min": 13
+  },
+  {
+    "slug": "the-work-after-you-open-a-pr",
+    "url": "https://claude.dev/blog/the-work-after-you-open-a-pr",
+    "title": "A practical guide to shipping with Claude Code",
+    "date": "2026-11-24",
+    "category": "Playbooks",
+    "author": "Addy Osmani",
+    "description": "After you open a pull request, hand the follow up to Claude Code using /ship. Here's how to dial in your preferences to stay in flow.",
+    "reading_time_min": 16
+  },
+  {
+    "slug": "chaos-loop-claude-docs-launch",
+    "url": "https://claude.dev/blog/chaos-loop-claude-docs-launch",
+    "title": "Using a \"chaos loop\" to harden the Claude Docs launch: 60 server errors across billions of requests",
+    "date": "2026-11-17",
+    "category": "Engineering",
+    "author": "Vivek Nair",
+    "description": "Claude Docs is a doc editor that you, your teammates, and Claude all work in together. The interesting part is that a Claude session anywhere, from chat to Claude Code, can open the same doc and read, write, and comment in it live, right next to you. We released Docs on September 16, 2026. This post is about the service that runs underneath it.",
+    "reading_time_min": 9
+  },
+  {
+    "slug": "how-the-claude-code-team-thinks-about-verification",
+    "url": "https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification",
+    "title": "How the Claude Code team thinks about verification",
+    "date": "2026-11-16",
+    "category": "Engineering",
+    "author": "Addy Osmani",
+    "description": "How end-to-end, property and differential tests let coding agents verify their work with evidence, and what the Claude Code team does to keep its verifiers honest.",
+    "reading_time_min": 10
+  },
+  {
+    "slug": "which-claude-model-should-you-build-with",
+    "url": "https://claude.dev/blog/which-claude-model-should-you-build-with",
+    "title": "Which Claude model should you build with? Fable, Opus, Sonnet, or Haiku",
+    "date": "2026-11-09",
+    "category": "Playbooks",
+    "author": "Addy Osmani",
+    "description": "Which Claude model to pick, what they cost, and how to use them together.",
+    "reading_time_min": 15
+  },
+  {
+    "slug": "safely-scaling-multi-agent-teams-with-fable-5-2",
+    "url": "https://claude.dev/blog/safely-scaling-multi-agent-teams-with-fable-5-2",
+    "title": "Safely scaling multi-agent teams with Claude Fable 5.2",
+    "date": "2026-11-09",
+    "category": "Agents",
+    "author": "Barry Zhang, Tianyi Peng, Elle Najt, Keller Scholl, and Lance Martin",
+    "description": "How a team of 1,000 agents running an early version of Claude Fable 5.2 reproduced a formal proof of Fermat's Last Theorem with general tools, a shared database, and layered safety controls.",
+    "reading_time_min": 12
+  },
+  {
+    "slug": "solving-code-review-at-anthropic",
+    "url": "https://claude.dev/blog/solving-code-review-at-anthropic",
+    "title": "How the Claude Code team does code review",
+    "date": "2026-10-15",
+    "category": "Engineering",
+    "author": "Addy Osmani, Morgan Westlee Lunt, and Qing Wang",
+    "description": "How do you review code at the volume agents produce it? On the Claude Code team, once we had high coverage and deep reviews, we started optimizing for the minimum amount of human review time that doesn't raise reverts or incidents.",
+    "reading_time_min": 14
+  },
+  {
+    "slug": "building-effective-agent-automations",
+    "url": "https://claude.dev/blog/building-effective-agent-automations",
+    "title": "Building effective agent automations",
+    "date": "2026-10-08",
+    "category": "Agents",
+    "author": "Lance Martin and CJ Avilla",
+    "description": "A reference implementation walkthrough with common failure modes",
+    "reading_time_min": 9
+  },
+  {
+    "slug": "claude-code-in-the-cloud",
+    "url": "https://claude.dev/blog/claude-code-in-the-cloud",
+    "title": "Claude Code in the cloud: a field guide to cloud sessions",
+    "date": "2026-10-06",
+    "category": "Playbooks",
+    "author": "Addy Osmani",
+    "description": "What changes when Claude Code runs on its own machine, the workflows where that pays off, and how to connect GitHub on the first try.",
+    "reading_time_min": 18
+  },
+  {
+    "slug": "getting-started-with-claude-code-mods",
+    "url": "https://claude.dev/blog/getting-started-with-claude-code-mods",
+    "title": "Getting started with Claude Code mods",
+    "date": "2026-10-01",
+    "category": "Tutorials",
+    "author": "Addy Osmani",
+    "description": "Build your first Claude Code mod from an empty folder, then see what else the API can do.",
+    "reading_time_min": 11
+  },
+  {
+    "slug": "building-with-claude-sonnet-5-5",
+    "url": "https://claude.dev/blog/building-with-claude-sonnet-5-5",
+    "title": "Building with Claude Sonnet 5.5",
+    "date": "2026-09-28",
+    "category": "Playbooks",
+    "author": "Addy Osmani",
+    "description": "When to choose Sonnet over Opus, what it costs, and how to tune it.",
+    "reading_time_min": 9
+  },
+  {
+    "slug": "automating-eval-design-and-hillclimbing",
+    "url": "https://claude.dev/blog/automating-eval-design-and-hillclimbing",
+    "title": "Automating eval design and hillclimbing with Claude",
+    "date": "2026-09-28",
+    "category": "Playbooks",
+    "author": "Lance Martin",
+    "description": "Principles for designing evals and hillclimbing against them without fooling yourself, and how the claude-api skill's build-eval and hillclimb commands put them to work.",
+    "reading_time_min": 12
+  },
+  {
+    "slug": "what-a-task-costs-on-opus-5-5",
+    "url": "https://claude.dev/blog/what-a-task-costs-on-opus-5-5",
+    "title": "What a task costs on Opus 5.5",
+    "date": "2026-09-25",
+    "category": "Playbooks",
+    "author": "Addy Osmani",
+    "description": "Opus 5.5 costs less per token than Opus 5.",
+    "reading_time_min": 21
+  },
+  {
+    "slug": "spending-your-effort",
+    "url": "https://claude.dev/blog/spending-your-effort",
+    "title": "Using Claude Code: Spending your effort",
+    "date": "2026-09-25",
+    "category": "Engineering",
+    "author": "Thariq Shihipar",
+    "description": "What effort really is and when to use which level in Claude Code, from my own tests of three builds and a deep dive into Terminal-Bench 3.0 on Opus 5.5 and Fable 5.1.",
+    "reading_time_min": 8
+  },
+  {
+    "slug": "how-we-made-claude-ai-faster",
+    "url": "https://claude.dev/blog/how-we-made-claude-ai-faster",
+    "title": "How we made claude.ai 3x faster in two weeks",
+    "date": "2026-09-24",
+    "category": "Engineering",
+    "author": "Raymond Wang, Sam Attard, and Issac G.",
+    "description": "Once Claude can measure something, it can make it faster. So we kept finding more things to measure.",
+    "reading_time_min": 15
+  },
+  {
+    "slug": "getting-the-most-out-of-opus-5-5",
+    "url": "https://claude.dev/blog/getting-the-most-out-of-opus-5-5",
+    "title": "Getting the most out of Opus 5.5 in Claude and Claude Code",
+    "date": "2026-09-24",
+    "category": "Playbooks",
+    "author": "Addy Osmani",
+    "description": "How to prompt Opus 5.5, steer a long run, and check your results in Claude apps and Claude Code.",
+    "reading_time_min": 9
+  },
+  {
+    "slug": "the-new-rules-of-context-engineering-for-claude-5-generation-models",
+    "url": "https://claude.dev/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models",
+    "title": "The new rules of context engineering for Claude 5 generation models",
+    "date": "2026-09-24",
+    "category": "Engineering",
+    "author": "Thariq Shihipar",
+    "description": "We removed over 80% of Claude Code's system prompt for more advanced models. How to apply the lessons we learned to your own context engineering in Claude Code and with your own agents.",
+    "reading_time_min": 7
+  },
+  {
+    "slug": "lessons-from-building-claude-code-how-we-use-skills",
+    "url": "https://claude.dev/blog/lessons-from-building-claude-code-how-we-use-skills",
+    "title": "Lessons from building Claude Code: How we use skills",
+    "date": "2026-09-24",
+    "category": "Skills",
+    "author": "Thariq Shihipar",
+    "description": "What we learned building and scaling hundreds of skills internally at Anthropic.",
+    "reading_time_min": 11
+  },
+  {
+    "slug": "a-harness-for-every-task-dynamic-workflows-in-claude-code",
+    "url": "https://claude.dev/blog/a-harness-for-every-task-dynamic-workflows-in-claude-code",
+    "title": "A harness for every task: dynamic workflows in Claude Code",
+    "date": "2026-09-24",
+    "category": "Agents",
+    "author": "Thariq Shihipar and Sid Bidasaria",
+    "description": "Claude Code can now write and orchestrate its own multi-agent harness on the fly. Here's how dynamic workflows work, and the patterns that get the most out of them.",
+    "reading_time_min": 11
+  },
+  {
+    "slug": "using-claude-code-the-unreasonable-effectiveness-of-html",
+    "url": "https://claude.dev/blog/using-claude-code-the-unreasonable-effectiveness-of-html",
+    "title": "Using Claude Code: The unreasonable effectiveness of HTML",
+    "date": "2026-09-24",
+    "category": "Playbooks",
+    "author": "Thariq Shihipar",
+    "description": "How and why members of the Claude Code team use HTML instead of Markdown to produce richer, more readable, and easily shareable outputs.",
+    "reading_time_min": 9
+  },
+  {
+    "slug": "lessons-from-building-claude-code-prompt-caching-is-everything",
+    "url": "https://claude.dev/blog/lessons-from-building-claude-code-prompt-caching-is-everything",
+    "title": "Lessons from building Claude Code: Prompt caching is everything",
+    "date": "2026-09-24",
+    "category": "Engineering",
+    "author": "Thariq Shihipar",
+    "description": "Best practices for optimizing prompt caching in Claude Code, including how to most effectively structure your prompt, use tools, and layer on compaction.",
+    "reading_time_min": 6
+  },
+  {
+    "slug": "seeing-like-an-agent",
+    "url": "https://claude.dev/blog/seeing-like-an-agent",
+    "title": "Seeing like an agent: how we design tools in Claude Code",
+    "date": "2026-09-24",
+    "category": "Agents",
+    "author": "Thariq Shihipar",
+    "description": "Learn how the Claude Code team designs, tests, and evolves tools by thinking from the model's point of view.",
+    "reading_time_min": 7
+  }
+]

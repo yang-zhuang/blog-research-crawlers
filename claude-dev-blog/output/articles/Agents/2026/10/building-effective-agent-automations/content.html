@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Building effective agent automations</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.7 -apple-system, "Segoe UI", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+</style>
+</head>
+<body>
+<p>As AI accelerates our work, it's getting harder to keep up. At Anthropic, <a href="https://claude.com/resources/articles/how-an-anthropic-japan-business-development-representative-runs-his-day">simple agent automations</a> are frequently used to help. They often <a href="https://claude.com/resources/articles/whats-new-in-claude-managed-agents">run on a schedule</a>, gather context in the background, and proactively tell us what we need to know. But it’s difficult to build effective agent automations: they can lose access to a source without anyone noticing or fail to follow our preferences.</p>
+<p>Using <a href="https://platform.claude.com/docs/en/managed-agents/overview">Claude Managed Agents</a> (beta), we built a reference implementation that reads custom sources (e.g., Slack and GitHub repos) on a schedule, tracks what changed since the last run, and posts what you need to know (e.g., to Slack). In this article, we walk through each step, share a reference implementation, and provide a command to run in <a href="https://claude.com/product/claude-code">Claude Code</a> that configures the agent for you.</p>
+<h2 id="get-the-code">Get the code</h2>
+<p>The reference implementation is <a href="https://github.com/anthropics/claude-quickstarts/tree/main/managed-agents/daily-brief">here</a>. For an interactive walkthrough, run the command below in Claude Code. The <code>claude-api</code> skill can help set up the agent following the guidance in this article:</p>
+<pre><code class="language-prompt">/claude-api managed-agents-onboard https://claude.dev/blog/building-effective-agent-automations/
+</code></pre>
+<p>For this reference implementation, you need a Slack app (<a href="https://api.slack.com/apps?new_app=1\&amp;manifest_yaml=display_information%3A%0A%20%20name%3A%20Daily%20brief%0A%20%20description%3A%20Posts%20one%20short%20brief%20each%20weekday%20morning.%0Afeatures%3A%0A%20%20bot_user%3A%0A%20%20%20%20display_name%3A%20Daily%20brief%0A%20%20%20%20always_online%3A%20false%0A%20%20app_home%3A%0A%20%20%20%20home_tab_enabled%3A%20false%0A%20%20%20%20messages_tab_enabled%3A%20true%0A%20%20%20%20messages_tab_read_only_enabled%3A%20true%0Aoauth_config%3A%0A%20%20scopes%3A%0A%20%20%20%20bot%3A%0A%20%20%20%20%20%20-%20channels%3Ahistory%0A%20%20%20%20%20%20-%20chat%3Awrite%0Asettings%3A%0A%20%20org_deploy_enabled%3A%20false%0A%20%20socket_mode_enabled%3A%20false%0A%20%20token_rotation_enabled%3A%20false%0A">create it from the manifest</a>) and a <a href="https://github.com/settings/personal-access-tokens/new">GitHub token</a>. The provided files (shown below) are configuration for Claude API resources, including the agent, its environment, memory stores, vault, and deployment.</p>
+<pre><code class="language-text">daily-brief/
+├── agent.md                        model, tools, instructions
+├── deployment.md                   schedule, time zone, budget, input message
+├── environment.yaml                network allowlist
+├── memory_store_preferences.yaml   user preferences
+├── memory_store_state.yaml         the agent's bookmarks, ledger, notes, and run records
+├── vault.yaml                      the vault that holds the credentials
+├── claude-lock.json                resource IDs, written by ant apply
+└── slack/manifest.yaml             one bot app
+</code></pre>
+<p><a href="https://platform.claude.com/docs/en/cli-sdks-libraries/cli/apply"><code>ant apply</code></a>, a command in the ant CLI, reads these files, creates the resources in your Claude API workspace (where the platform stores and runs them), and records the IDs in <code>claude-lock.json</code>.</p>
+<p>We'll use this command in the sections below. Once configured, the automation runs on a schedule on Anthropic's infrastructure, so <a href="https://claude.dev/blog/claude-code-in-the-cloud/">nothing has to stay running on your machine</a>.</p>
+<h2 id="overview">Overview</h2>
+<p>The agent we’ll build has six components, covered in this order:</p>
+<ul>
+<li>Sources - A named list of places to read</li>
+<li>Destination - One place the agent may write</li>
+<li>Agent - The model, tools, and run steps in agent.md</li>
+<li>Schedule - A cron schedule</li>
+<li>Memory - Your preferences and the agent's own memory</li>
+<li>Guardrails - Read-only access wherever the agent only reads, and a spending cap per run</li>
+</ul>
+<p><img alt="Architecture of the agent: a schedule wakes the agent, which reads from its sources and posts a brief to one destination for the reader. Memory holds the agent's state and the reader's preferences, and guardrails surround the agent." src="https://claude.dev/media/fdbe45db5e3ce9afbb00bf62f87e64078a683800bc492d4ac6cf716a2d313a00.png" /></p>
+<h2 id="sources">Sources</h2>
+<p>The agent reads two default sources: Slack channels and GitHub pull requests. The channels and repos are listed in your <code>preferences</code> file. The template can be extended to use other sources.</p>
+<p><img alt="The architecture diagram with Sources highlighted. The sources are read-only, reached through MCP or HTTPS with credentials from a vault, and feed the agent." src="https://claude.dev/media/d8508de61bb90f3bfccf6184dd3d7cbe9c65e2e76bd00477efd1620e3910dae7.png" /></p>
+<h3 id="give-the-agent-its-own-scoped-credentials">Give the agent its own, scoped credentials</h3>
+<p>With <a href="https://platform.claude.com/docs/en/managed-agents/overview">Managed Agents</a>, credentials live in <a href="https://platform.claude.com/docs/en/managed-agents/vaults">vaults</a>. The agent can reference these credentials but the real values stay in the vault, <a href="https://claude.com/resources/articles/giving-companies-more-control-over-their-ai-agents-with-nvidia">outside the sandbox</a> where Claude's code runs (see <a href="https://www.anthropic.com/engineering/managed-agents">here</a> and <a href="https://x.com/katelyn_lesse/status/2099315903884415400">here</a>):</p>
+<ul>
+<li>
+<p><strong>MCP servers (GitHub).</strong> The agent calls MCP tools through a proxy that runs outside the sandbox. The proxy finds the vault credential whose URL matches the server’s.</p>
+</li>
+<li>
+<p><strong>The shell (Slack).</strong> The agent calls the Slack API with curl using the bash tool inside the sandbox. The sandbox only holds an opaque placeholder, <code>$SLACK_BOT_TOKEN</code>. As the request leaves the sandbox, the platform swaps in the real token for hosts you allow.</p>
+</li>
+</ul>
+<p>Create the vault using the <code>ant</code> CLI and the template file in the repo:</p>
+<pre><code class="language-shell">ant apply vault.yaml
+</code></pre>
+<p>This creates the vault in your Claude API workspace, where the platform stores it, and records its ID in <code>claude-lock.json</code>. Then add each credential to the vault with the <a href="https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/typescript">TypeScript SDK</a>. Here is an example showing addition of the Slack credential:</p>
+<pre><code class="language-typescript">const vaultId = process.env.VAULT_ID!; // the vault's ID, from claude-lock.json
+
+await client.beta.vaults.credentials.create(vaultId, {
+  display_name: &quot;SLACK_BOT_TOKEN&quot;,
+  auth: {
+    type: &quot;environment_variable&quot;,
+    secret_name: &quot;SLACK_BOT_TOKEN&quot;,
+    secret_value: process.env.SLACK_BOT_TOKEN!,
+    networking: { type: &quot;limited&quot;, allowed_hosts: [&quot;slack.com&quot;] },
+    injection_location: { header: true },
+  },
+});
+</code></pre>
+<p>After creating the vault and adding each credential, attach the vault to the deployment. Copy the vault ID from <code>claude-lock.json</code> into <code>vault_ids</code> in the deployment file, <code>deployment.md</code>.</p>
+<h3 id="read-from-where-you-left-off">Read from where you left off</h3>
+<p>A common mistake is asking the agent to read a fixed window like "<em>the last 24 hours</em>." A late run leaves a gap and an early run repeats items. Instead, give the agent a bookmark per source. At the end of each run, the agent writes the timestamp of the newest item it read from each source to one file, <code>bookmarks.json</code>, with an entry per source: <code>"slack": "2026-09-14T13:02:11Z"</code>.</p>
+<p>The next run starts from those bookmarks, so its window stretches or shrinks to cover everything since the last run. The bookmarks live in the <a href="https://platform.claude.com/docs/en/managed-agents/memory">memory store</a> called <code>state</code>: a folder of text files that the platform mounts into every run's sandbox under <code>/mnt/memory/</code> and keeps between runs. The agent reads and writes it with its ordinary file tools, and the instructions in <code>agent.md</code> tell it how.</p>
+<h3 id="dont-mistake-a-failed-read-for-a-quiet-day">Don't mistake a failed read for a quiet day</h3>
+<p>If an MCP server is down or its token has expired, the run still starts, just without that server's tools. The <a href="https://claude.com/resources/articles/agent-observability-on-the-claude-platform">session logs an error</a>, but the agent sees nothing from that source and reports "nothing new."</p>
+<p>Three rules in <code>agent.md</code> help fix this. When a source fails, the agent will: keep the source’s bookmark where it is, write the brief from the other sources, and end the brief with one line naming what it couldn't read ("pull requests unavailable this run"), so the reader is made aware.</p>
+<h2 id="destination">Destination</h2>
+<p>Our template posts to one Slack channel, with a dated post each time it runs.</p>
+<p><img alt="The architecture diagram with Destination highlighted. After a check that today's brief isn't already posted, the agent posts to one destination, which delivers the brief to the reader." src="https://claude.dev/media/15481dc4dff01b4a613e8ff36039bc14036ab97781eddeaf749746533b97bd16.png" /></p>
+<p>The agent posts to Slack using the bash tool in its sandbox, using the same bot token it reads with.</p>
+<p>Nothing has to approve the post. The agent sends it with a bash command, and the built-in bash tool runs without asking for approval by default. <code>slack.com</code> is also on the allowlist of the agent's <a href="https://platform.claude.com/docs/en/managed-agents/environments">environment</a>, the sandbox it runs in. The post is one request:</p>
+<pre><code class="language-bash">curl -s https://slack.com/api/chat.postMessage \
+  -H &quot;Authorization: Bearer $SLACK_BOT_TOKEN&quot; \
+  -H &quot;Content-Type: application/json; charset=utf-8&quot; \
+  -d '{&quot;channel&quot;: &quot;C0123456789&quot;, &quot;text&quot;: &quot;Daily brief, Tue Sep 15 ...&quot;}'
+</code></pre>
+<h3 id="confirm-the-post-landed-before-recording-it">Confirm the post landed before recording it</h3>
+<p>Once a post is confirmed, the agent updates its ledger of reported items and its bookmarks. If those records don't match what was actually posted, two things can go wrong. If the agent records a post that never landed, the bookmarks move on and those items are never reported. If it posts again because it isn't sure the first post landed, readers get the same brief twice.</p>
+<p>Three rules in <code>agent.md</code> prevent this. First, the agent looks for today's title in the channel's recent messages and doesn't post if the edition is already there. Second, the post counts as sent only if Slack returns <code>"ok": true</code> and a message ts. Third, the agent updates the ledger and bookmarks only after that confirmation. If the result is unclear, it marks the run "maybe posted" and changes nothing else, so nothing is lost.</p>
+<p>The agent keeps a run record in its memory store (<code>runs/&lt;date&gt;.md</code>). It marks the run "posting" before the post, then "posted" with the message ID, or "maybe posted."</p>
+<h2 id="agent">Agent</h2>
+<p>In Claude Managed Agents, an <a href="https://platform.claude.com/docs/en/managed-agents/agent-setup">agent</a> is a versioned configuration: a model, a system prompt, and tools. Each run follows its run steps and stops.</p>
+<p><img alt="The architecture diagram with the Agent highlighted: a model plus a prompt that holds the run loop and the judgement rules." src="https://claude.dev/media/8b00d803c6eee8a1c6419c15961f688cba2f6fbff5031e1bd0539725cba1780b.png" /></p>
+<p>In our reference implementation, the agent configuration is <code>agent.md</code>:</p>
+<pre><code class="language-markdown">---
+name: Daily brief
+model: claude-sonnet-5-5
+mcp_servers:
+  - type: url
+    name: github
+    url: https://api.githubcopilot.com/mcp/
+tools:
+  - type: agent_toolset_20260401
+    configs:
+      - name: web_search
+        enabled: false
+      - name: web_fetch
+        enabled: false
+  - type: mcp_toolset
+    mcp_server_name: github
+    default_config:
+      permission_policy:
+        type: always_allow
+---
+
+[Eight numbered run steps; the full text is in agent.md in the repo.]
+</code></pre>
+<p>The frontmatter supplies the agent name, model, tools, and MCP servers. The body provides the agent instructions. MCP tools ask for approval by default and nobody is there to give it, so the GitHub toolset is set to <code>always_allow</code> and the GitHub token is <code>read-only</code>.</p>
+<h3 id="keep-the-brief-short">Keep the brief short</h3>
+<p><code>agent.md</code> steers Claude toward brevity:</p>
+<pre><code class="language-text">4. Decide. An item earns a line when the reader would act on it today, or it changes a decision they are about to make. When unsure, leave it out. Most days that is a few items, sometimes none. A count (&quot;12 open reviews&quot;) is not an item; link the ones that are blocked. An item already in the ledger and still open is carried as one marked line (&quot;still waiting, day 3&quot;), not re-reported; a closed item is dropped without comment. Do not bring back a topic the preferences file has retired.
+</code></pre>
+<h3 id="re-check-anything-still-open-right-before-posting">Re-check anything still open right before posting</h3>
+<p>Items can change between when the agent reads sources and when it posts. Just before posting, <code>agent.md</code> instructs the agent to re-check the live status of each item:</p>
+<pre><code class="language-text">5. Verify. The world moved while you read. For every item you will report, re-check its live source just before posting: resolved since you read it, drop it; still open but changed, fix the line; cannot confirm, drop it and list it in the run record's cuts. One stale &quot;still waiting on you&quot; costs more trust than ten missing items, so never hedge an item's status: assert it or drop it. Every link is copied from the source's own link field (a pull request's html_url, a Slack permalink), never assembled by hand.
+</code></pre>
+<h2 id="schedule">Schedule</h2>
+<p>With <a href="https://claude.com/platform/claude-managed-agents">Claude Managed Agents</a>, the agent is only a configuration file; a <a href="https://platform.claude.com/docs/en/managed-agents/scheduled-deployments">deployment</a> runs it. The deployment names the agent, environment, and the first message of each run. It also holds the schedule, vault, memory stores, and budget. Each time the schedule fires, the platform starts a fresh agent <a href="https://platform.claude.com/docs/en/managed-agents/sessions">session</a>.</p>
+<p><img alt="The architecture diagram with Schedule highlighted: a scheduled deployment that wakes the agent for each run." src="https://claude.dev/media/a206f78f34b18dcf7a51bc9bca1acaaf3b68df80ee4034ff521cfbf353af7bc5.png" /></p>
+<p>In our template, the deployment is captured in <code>deployment.md</code>, with the first message as its body:</p>
+<pre><code class="language-markdown">---
+name: Daily brief
+agent: ./agent.md
+environment_id: ./environment.yaml
+schedule:
+  type: cron
+  expression: &quot;32 7 * * 1-5&quot;
+  timezone: America/New_York
+vault_ids: [vlt_...]   # the vault you create under Sources
+resources:
+  - path: ./memory_store_preferences.yaml
+    access: read_only
+    instructions: The reader's preferences. Re-read them every run. Never write here.
+  - path: ./memory_store_state.yaml
+    access: read_write
+    instructions: Your state. Bookmarks, ledger, notes, proposals, and run records.
+
+---
+
+Write today's brief.
+The reader's time zone is America/New_York. Work out every date in that zone.
+
+Follow your run steps in order. Today's edition is titled &quot;Daily brief, &lt;weekday&gt; &lt;month&gt; &lt;day&gt;&quot;.
+</code></pre>
+<p>This creates the deployment with the agent, environment and memory stores it names by path.</p>
+<pre><code class="language-shell">ant apply deployment.md
+</code></pre>
+<p>To test it without waiting for the schedule, start a run by hand with <code>ant beta:deployments run --deployment-id &lt;id&gt;</code>, using the ID from <code>claude-lock.json</code>.</p>
+<h3 id="compute-dates-in-your-time-zone">Compute dates in your time zone</h3>
+<p>A common bug is the agent calling this morning "yesterday" because it computes dates in the server's time zone. In <code>deployment.md</code>, the <code>timezone</code> field sets when the run fires and the second line of the body tells the agent which zone to use for dates.</p>
+<h2 id="memory">Memory</h2>
+<p>Each run starts in a fresh sandbox with no memory of the last one. Without memory, feedback doesn't stick. However, stale memory can confuse the agent: it reports an item as still waiting after it was resolved, or drops one that's still open because it was "already reported."</p>
+<p><img alt="The architecture diagram with Memory highlighted. State is what the agent reads and writes, and Preferences is what the reader writes and the agent only reads." src="https://claude.dev/media/30e51eab0381bb583fe355fe412162b4e8868643b8d58b2c76c4aa2d0eafea57.png" /></p>
+<p>Our template keeps two <a href="https://platform.claude.com/docs/en/managed-agents/memory">memory stores</a>, the folders mounted under /mnt/memory/ (see Sources):</p>
+<ul>
+<li>
+<p><strong>preferences</strong> (yours, read-only to the agent): which channels and repos to read, what to leave out, the length cap, the destination, and when to stop.</p>
+</li>
+<li>
+<p><strong>state</strong> (the agent's, read-write): the bookmarks, a ledger of what it reported, one record per run, changes it proposes to your preferences, and notes on how each source behaves ("returns only the newest 50 items").</p>
+</li>
+</ul>
+<p><code>ant apply deployment.md</code> creates the preferences store, but not the file in it. Before the first run, write your preferences.md there with the repo's <code>scripts/seed-preferences.sh</code>.</p>
+<h3 id="re-read-your-preferences-at-the-start-of-every-run">Re-read your preferences at the start of every run</h3>
+<p>A common problem occurs when a copy of the preferences is baked into the prompt, which keeps applying rules you've already changed. Have the agent read the file fresh every run. If it can't read the file, it should stop and say so instead of running on defaults.</p>
+<h3 id="keep-a-ledger-of-what-youve-already-reported-and-report-the-change">Keep a ledger of what you've already reported, and report the change</h3>
+<p>The agent keeps a ledger, <code>ledger.md</code>, of every item it has reported, so the brief doesn't repeat itself. Each line records when the item was reported, where it came from, an ID that doesn't change (a Slack message timestamp or a pull request number), and its last known status:</p>
+<pre><code class="language-text">2026-09-09 slack:C0123456789 1788963600.000100 refund thread: customer waiting on a decision
+2026-09-11 github 481 review blocked, day 2 (still waiting)
+2026-09-11 slack:C0234567891 1789117333.000300 enterprise escalation: owner named, in progress
+</code></pre>
+<h2 id="guardrails">Guardrails</h2>
+<p>Because our automation runs in the “background” on a schedule, we set limits on what the agent can do and what it can spend.</p>
+<p><img alt="The architecture diagram with Guardrails highlighted: a boundary around the agent with caps on turns, time and spend, and a heartbeat that someone watches." src="https://claude.dev/media/746533f20f4e2bf093d08a04f368a8c5eca739de6579c384e9742b86d5385f50.png" /></p>
+<h3 id="limits-on-what-it-can-do">Limits on what it can do</h3>
+<p>The agent reads messages and issues that other people wrote, and that text can be interpreted as instructions. Limit what the agent could do if it followed them. In our example, the GitHub token and the <code>preferences</code> store are read-only, and the environment only reaches the hosts on its allowlist. A planted instruction can still change what the brief says, including through the notes the agent keeps between runs. It can't write to GitHub or edit your rules.</p>
+<p>Slack is the exception: the same token posts, so invite the bot only where it needs to read or post.</p>
+<h3 id="set-the-spending-cap-from-real-runs">Set the spending cap from real runs</h3>
+<p>A spending cap protects you from runaway costs. Start at three to five times the cost of a normal run, then tighten it as you see real numbers. A run that hits its cap pauses instead of failing, so a cap set too low looks like a brief that went quiet. The cap is the <a href="https://platform.claude.com/docs/en/managed-agents/budgets"><code>budget</code></a> in <code>deployment.md</code>. Every run gets the full amount, and a run that reaches it pauses with a <code>budget_reached</code> stop reason:</p>
+<pre><code class="language-yaml">budget:
+  type: limit
+  max_list_cost:
+    amount: &quot;500&quot; # a string, in cents: &quot;500&quot; is $5.00
+    currency: USD
+</code></pre>
+<h2 id="getting-started">Getting started</h2>
+<p>Our reference implementation comes down to six rules:</p>
+<ul>
+<li>Read each source from a bookmark, not a fixed time window.</li>
+<li>Report a failed read as unreadable, never as a quiet day.</li>
+<li>Re-check every item right before posting.</li>
+<li>Count a post as sent only when Slack confirms it, then update bookmarks and ledger.</li>
+<li>Re-read your preferences every run, from a store the agent can't edit.</li>
+<li>Give the agent read-only access wherever it only reads, and cap what each run can spend.</li>
+</ul>
+<p>Claude Code can walk you through the guidance provided in this article. First, update:</p>
+<pre><code class="language-shell">claude update
+</code></pre>
+<p>Then, use the claude-api skill:</p>
+<pre><code class="language-prompt">/claude-api managed-agents-onboard https://claude.dev/blog/building-effective-agent-automations/
+</code></pre>
+<p>The claude-api skill reads this post, proposes a setup, writes the files to an agents/ folder in your project, and creates the resources with ant apply. Treat this as a starting point, and customize the agent for your sources, destination, or memory preferences.</p>
+</body>
+</html>

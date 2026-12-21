@@ -1,0 +1,10 @@
+{
+  "slug": "the-work-after-you-open-a-pr",
+  "url": "https://claude.dev/blog/the-work-after-you-open-a-pr",
+  "title": "A practical guide to shipping with Claude Code",
+  "date": "2026-11-24",
+  "category": "Playbooks",
+  "author": "Addy Osmani",
+  "description": "After you open a pull request, hand the follow up to Claude Code using /ship. Here's how to dial in your preferences to stay in flow.",
+  "reading_time_min": 16
+}

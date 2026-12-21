@@ -1,0 +1,10 @@
+{
+  "slug": "automating-eval-design-and-hillclimbing",
+  "url": "https://claude.dev/blog/automating-eval-design-and-hillclimbing",
+  "title": "Automating eval design and hillclimbing with Claude",
+  "date": "2026-09-28",
+  "category": "Playbooks",
+  "author": "Lance Martin",
+  "description": "Principles for designing evals and hillclimbing against them without fooling yourself, and how the claude-api skill's build-eval and hillclimb commands put them to work.",
+  "reading_time_min": 12
+}

@@ -1,0 +1,10 @@
+{
+  "slug": "our-prs-doubled-every-45-days",
+  "url": "https://claude.dev/blog/our-prs-doubled-every-45-days",
+  "title": "Our PRs doubled every 45 days. Here's how code review kept up.",
+  "date": "2026-12-08",
+  "category": "Engineering",
+  "author": "Mohamed Hegazy",
+  "description": "From June to October, across the Claude Code CLI and the Claude web, desktop, and mobile apps, the rate at which we revert changes went down by about two thirds, while we landed more than seven times as many changes.",
+  "reading_time_min": 13
+}

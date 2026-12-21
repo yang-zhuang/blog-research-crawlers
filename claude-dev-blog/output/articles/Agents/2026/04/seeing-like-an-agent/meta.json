@@ -1,0 +1,10 @@
+{
+  "slug": "seeing-like-an-agent",
+  "url": "https://claude.dev/blog/seeing-like-an-agent",
+  "title": "Seeing like an agent: how we design tools in Claude Code",
+  "date": "2026-04-10",
+  "category": "Agents",
+  "author": "Thariq Shihipar",
+  "description": "Learn how the Claude Code team designs, tests, and evolves tools by thinking from the model's point of view.",
+  "reading_time_min": 7
+}

@@ -1,4 +1,6 @@
-# claude-resources — Claude Resources 文章爬虫
+# claude-com-resources — Claude Resources 文章爬虫（claude.com）
+
+爬的是 `claude.com`，不是 `claude.dev/blog`（后者是另一个开发者博客，见仓库根 README）。目录名带 `com` 就是为了和将来的 `claude-dev-blog/` 区分。
 
 ## 这是什么
 
@@ -32,13 +34,13 @@ C:/Users/18372/.workbuddy/binaries/python/versions/3.13.12/python.exe -m pip ins
 
 ```bash
 # 全量抓取 / 增量更新（只补没有正文的文章）
-C:/Users/18372/.workbuddy/binaries/python/versions/3.13.12/python.exe D:/Code/blog-research-crawlers/claude-resources/crawl_claude_resources.py
+C:/Users/18372/.workbuddy/binaries/python/versions/3.13.12/python.exe D:/Code/blog-research-crawlers/claude-com-resources/crawl_claude_com_resources.py
 
 # 限制篇数（小样验证）
-C:/Users/18372/.workbuddy/binaries/python/versions/3.13.12/python.exe D:/Code/blog-research-crawlers/claude-resources/crawl_claude_resources.py 5
+C:/Users/18372/.workbuddy/binaries/python/versions/3.13.12/python.exe D:/Code/blog-research-crawlers/claude-com-resources/crawl_claude_com_resources.py 5
 
 # 强制重抓（改过字段解析后用它刷新已有文章）
-C:/Users/18372/.workbuddy/binaries/python/versions/3.13.12/python.exe D:/Code/blog-research-crawlers/claude-resources/crawl_claude_resources.py refresh
+C:/Users/18372/.workbuddy/binaries/python/versions/3.13.12/python.exe D:/Code/blog-research-crawlers/claude-com-resources/crawl_claude_com_resources.py refresh
 ```
 
 不带参数时按 sitemap 顺序逐篇请求，单篇间隔 0.4 秒；按 slug 扫描磁盘，已有 `content.html` 的文章自动跳过（不依赖目录路径，因为分类是抓完详情页才知道的）。`refresh` 会先清理该 slug 的旧副本再按当前分类写入。失败的文章会在末尾单独列出 slug。

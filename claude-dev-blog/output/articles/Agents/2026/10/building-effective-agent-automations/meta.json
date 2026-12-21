@@ -1,0 +1,10 @@
+{
+  "slug": "building-effective-agent-automations",
+  "url": "https://claude.dev/blog/building-effective-agent-automations",
+  "title": "Building effective agent automations",
+  "date": "2026-10-08",
+  "category": "Agents",
+  "author": "Lance Martin and CJ Avilla",
+  "description": "A reference implementation walkthrough with common failure modes",
+  "reading_time_min": 9
+}

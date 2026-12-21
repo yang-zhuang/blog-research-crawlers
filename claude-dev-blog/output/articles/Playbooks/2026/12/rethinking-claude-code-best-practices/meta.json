@@ -1,0 +1,10 @@
+{
+  "slug": "rethinking-claude-code-best-practices",
+  "url": "https://claude.dev/blog/rethinking-claude-code-best-practices",
+  "title": "Rethinking Claude Code best practices",
+  "date": "2026-12-16",
+  "category": "Playbooks",
+  "author": "Lydia Hallie",
+  "description": "Our best practices moved from the prompt to your setup. Here’s how to set up long-running sessions that are more secure, stay on task, and end up with code that passes your checks.",
+  "reading_time_min": 38
+}

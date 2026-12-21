@@ -1,0 +1,10 @@
+{
+  "slug": "the-new-rules-of-context-engineering-for-claude-5-generation-models",
+  "url": "https://claude.dev/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models",
+  "title": "The new rules of context engineering for Claude 5 generation models",
+  "date": "2026-07-24",
+  "category": "Engineering",
+  "author": "Thariq Shihipar",
+  "description": "We removed over 80% of Claude Code's system prompt for more advanced models. How to apply the lessons we learned to your own context engineering in Claude Code and with your own agents.",
+  "reading_time_min": 7
+}

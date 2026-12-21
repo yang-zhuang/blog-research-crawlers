@@ -1,0 +1,10 @@
+{
+  "slug": "lessons-from-building-claude-code-prompt-caching-is-everything",
+  "url": "https://claude.dev/blog/lessons-from-building-claude-code-prompt-caching-is-everything",
+  "title": "Lessons from building Claude Code: Prompt caching is everything",
+  "date": "2026-04-30",
+  "category": "Engineering",
+  "author": "Thariq Shihipar",
+  "description": "Best practices for optimizing prompt caching in Claude Code, including how to most effectively structure your prompt, use tools, and layer on compaction.",
+  "reading_time_min": 6
+}

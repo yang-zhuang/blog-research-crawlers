@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Unhobbling agent harnesses</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.7 -apple-system, "Segoe UI", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+</style>
+</head>
+<body>
+<p>Agent harnesses need to balance <em>adding structure</em> with <em>getting out of Claude’s way</em>.</p>
+<p>Harness engineering often involves <em>adding structure</em>, such as prescriptive instructions, to patch model limitations or fix observed agent failures. But, as Claude gets more capable, it’s important to <em>get out of Claude’s way</em> by removing structure that is no longer helpful (Figure 1).</p>
+<p>This article identifies several harness anti-patterns that hobble frontier models. We also share two commands, <a href="https://claude.dev/blog/unhobbling-agent-harnesses/#applying-this-guidance">harness-audit and prompt-audit</a>, in the <a href="https://github.com/anthropics/skills/tree/main/skills/claude-api">claude-api skill</a> to help you find and fix them.</p>
+<p><a href="https://claude.dev/media/ed673d996eff9552dbc1d0c6153c8fd47d3117c597fa7895be4d9cc88924e1a7.mp4">Video: The “goldilocks” zone of harness structure changes from model to model.</a> — A conceptual plot of performance against harness structure. A newer model’s curve peaks higher and at less structure than an earlier model’s, so the harness that was just right for the earlier model now over-constrains the newer one.</p>
+<h2 id="patching-a-gap-that-claude-no-longer-has">Patching a gap that Claude no longer has</h2>
+<p>Claude has gotten better at checking its work and longer-horizon tasks, which has turned yesterday’s best practices into today’s anti-patterns. The patches below now often add cost without adding any performance gains.</p>
+<h3 id="verification-rituals">Verification rituals</h3>
+<p>Earlier Claude models <a href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents">would call work completed without checking it</a>. To address this, harnesses added structure in the form of prescriptive instructions like “double-check your work.”</p>
+<p>More advanced models, starting with the Opus 5 release, began to check their own work without being asked. We now recommend in our documentation to <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5#task-scope-and-over-verification">remove these types of verification ritual instructions</a>.</p>
+<p>To demonstrate the negative effects, we used a verification ritual on a toy support-desk benchmark. When we injected a ritual telling Claude Opus 5.5 to look an order up again after any refund or escalation, we saw cost increase \~23% due to unnecessary lookups without any gain in performance (Figure 2).</p>
+<p><img alt="An agent loop in which a double-check line in the prompt adds a repeat order lookup. A bar chart shows cost per ticket rising 23%, from 1.59¢ without the ritual to 1.95¢ with it." src="https://claude.dev/media/fbc53c0bfb80918044c8b98c55bfa81508b3c8929aa96e10f5ab575d0bac8a46.png" /></p>
+<p><em>On a support-desk benchmark, a verification ritual telling the agent to look the order up again after any refund or escalation raised cost by \~23% per ticket on average across all 44 tickets.</em></p>
+<h3 id="redundant-review-steps">Redundant review steps</h3>
+<p>Earlier Claude models were less reliable at long-horizon tasks. This could be mitigated with harnesses that added structure such as prompting Claude to review <em>intermediate</em> actions or work stages to steer its next decision. For example, when building a game maker with Claude Opus 4.5, <a href="https://www.anthropic.com/engineering/harness-design-long-running-apps">we added an evaluator agent</a> to test the app after each build stage.</p>
+<p>With Claude Opus 4.6, we moved this evaluator from the intermediate build stages to a single work completion check of the final application. Now you can use harness features, such as <a href="https://code.claude.com/docs/en/goal"><code>/goal</code></a> in Claude Code and <a href="https://platform.claude.com/docs/en/managed-agents/workflow-runs">dynamic workflows</a> in Claude Managed Agents (beta), to do those final completion checks.</p>
+<p>On our support-desk benchmark, a reviewer that checks every tool call raised cost per ticket by \~89% and didn’t improve accuracy (Figure 3).</p>
+<p><img alt="An agent loop in which a reviewer model checks every tool call before it reaches the tools. A bar chart shows cost per ticket rising 89%, from 1.81¢ without the reviewer to 3.42¢ with it." src="https://claude.dev/media/4ffaa369fd941d892651004b70f10d8c18b522f423e166ba43e8d024b20b9266.png" /></p>
+<p><em>On our support-desk benchmark, a reviewer model checking every tool call raised cost \~89% per ticket on average over the baseline harness.</em></p>
+<h3 id="reasoning-scaffolds">Reasoning scaffolds</h3>
+<p>Before built-in thinking, Claude could only reason in its visible output. Harnesses added structure that told Claude to think out loud or brainstorm in specific <code>&lt;brainstorm&gt;</code> tags. Later, harnesses also could use dedicated <a href="https://www.anthropic.com/engineering/claude-think-tool">“think” tools</a> to enable thinking between tool calls.</p>
+<p>Starting with Claude 4 models, <a href="https://platform.claude.com/docs/en/build-with-claude/extended-thinking">interleaved thinking</a> let Claude reason between tool calls natively, and dedicated think tools became unnecessary in most cases. With <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5">Opus 5.5</a>, instructions that ask Claude to write out its reasoning may even cause a request to be declined.</p>
+<h2 id="telling-claude-how-to-solve-problems">Telling Claude how to solve problems</h2>
+<p>Structure can prescribe how Claude solves a problem, but now Claude can often find a better solution on its own (Figure 4).</p>
+<p><a href="https://claude.dev/media/be194e02c6999b9f745be927c743ef70c5516f51234b81de6518c56cbce82017.mp4">Video: Harnesses can constrain Claude by specifying a particular way to solve problems</a> — An agent loop with a “Fixed steps” box on the tool call. Beside it, a long five-step route and Claude’s shorter two-step path both lead from Start to Done.</p>
+<h3 id="fixed-process-guidance">Fixed process guidance</h3>
+<p>Earlier Claude models often needed guidance on how to do a task. Harnesses added this structure in code, such as a <a href="https://www.anthropic.com/research/building-effective-agents">workflow</a> with a fixed order of steps, or as rules. In our game maker, Claude Opus 4.5 needed <a href="https://www.anthropic.com/engineering/harness-design-long-running-apps">long builds split into sprints</a> to stay coherent, and Claude Code used rules to prevent mistakes such as deleting files.</p>
+<p>For models like Claude Opus 5 and Claude Fable 5, Claude Code removed <a href="https://claude.dev/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models/">over 80% of its system prompt</a>, including many fixed rules, with no measurable loss on coding evaluations. The change moved judgment from the prompt to Claude.</p>
+<p>For example, the old Claude Code system prompt told Claude to avoid comments by default. That rule was decided in advance, so it could be wrong for a codebase with detailed docstrings. The prompt that replaced it told Claude to match the surrounding code’s “comment density, naming, and idiom,” so Claude decided based on the codebase context.</p>
+<p>Our formalizations of <a href="https://claude.dev/blog/safely-scaling-multi-agent-teams-with-fable-5-2/">Fermat’s Last Theorem</a> (FLT) show a similar shift. In our <a href="https://www.anthropic.com/research/formalizing-fermats-last-theorem">first formalization</a>, agents lost track of the project in several early attempts. We added structure by switching to Prove2Me, a platform that organized how agents split and tracked the work. An internal research model roughly comparable to Claude Fable 5.1 then completed the proof. In a <a href="https://claude.dev/blog/safely-scaling-multi-agent-teams-with-fable-5-2/">later run</a>, we replaced Prove2Me with general tools, like git and a SQL database. An early version of Fable 5.2 chose how to coordinate the team (Figure 5). Starting with parts of the earlier proof, the team finished faster and used one-third of the output tokens.</p>
+<p><a href="https://claude.dev/media/996a30494cb2f3ede1c24e67fe2c93f6e9129a71e844fe732131edd6a2acaf38.mp4">Video: For the formalization of FLT, we gave Claude a database but did not tell Claude how to use it. The lead agent set up tables that the 1,000-agent team wrote to (red) and read from (green).</a> — Animation of a 30-hour run. A database starts empty. The lead agent sets up tables called announce, assign, notes, subtasks and landed, and other tables follow. A team of 1,000 agents writes to the tables, shown as red lines running down from the team to each table, and reads from them, shown as green lines running down from each table to the same team. By hour 30 the count is 36,612 writes and 311,734 reads. Notes is the busiest table, with 20,625 writes and 177,177 reads.</p>
+<h3 id="narrow-tools">Narrow tools</h3>
+<p>Tools shape how Claude solves a problem by determining which actions it can take. Narrow tools can help less capable models by making a specific action easy to find and use. For example, a messaging tool gives agents a clear way to communicate.</p>
+<p>But as Claude gets more capable, <a href="https://claude.dev/blog/seeing-like-an-agent/">a narrow tool can become a ceiling</a> because its author decides in advance what it can do. More capable models can make better use of general tools, which often pair a simple interface Claude understands well with a wide range of uses.</p>
+<p>In our <a href="https://claude.dev/blog/safely-scaling-multi-agent-teams-with-fable-5-2/">FLT</a> work, we gave agents a shared SQL database instead of a messaging tool. Claude created database tables for announcements, assignments, notes, subtasks, and finished work (Figure 5).</p>
+<h3 id="mis-calibrated-sub-agents">Mis-calibrated sub-agents</h3>
+<p>Harnesses can also shape how Claude solves problems by dividing the work. With earlier models, harnesses sometimes added structure that split context across pre-defined sub-agent roles and enforced sub-agent delegation decisions.</p>
+<p>Claude has gotten better at context management and <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#subagent-orchestration">delegates to sub-agents without being told</a>. Across several enterprise deployments, we <a href="https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop">found</a> that a single agent using skills to manage its context often outperformed a pre-defined team of specialist sub-agents.</p>
+<p>On our support-desk benchmark, requiring Claude to send fact-finding to a specialist, rather than just making one available, raised cost per ticket by \~55%. The specialist ran its own lookups, and Claude often looked up the same order anyway (Figure 6).</p>
+<p><img alt="An agent loop in which a must-delegate line in the prompt sends work to a specialist agent that runs its own lookups, while Claude’s own lookups continue. A bar chart shows cost per ticket rising 55%, from 1.63¢ without the mandate to 2.52¢ with it." src="https://claude.dev/media/1b63d7d7ed649d4c7c889027c7753d56e502d66fd4c7e447df8554612f9aa46c.png" /></p>
+<p><em>On our support-desk benchmark, a mandate to delegate fact-finding to a specialist raised average cost per ticket \~55% over the same harness with the specialist offered but not required.</em></p>
+<h2 id="hiding-or-distorting-resource-signals">Hiding or distorting resource signals</h2>
+<p>To decide how to solve a problem, Claude often benefits from knowing how much time it has, how much it can spend, and how hard to work. Harnesses can hide or distort these signals (Figure 7).</p>
+<p><a href="https://claude.dev/media/9dba267cb8c0784bcc275a54cac28d852db79741caf18053a2f1eaf6b43e43b1.mp4">Video: Claude can’t plan around a limit it can’t see, and a limit that’s too small stops the work early</a> — Three paths from Claude to Done. A hidden limit cuts the work off, a visible limit that is too small makes Claude wrap up early, and a visible limit sized to the work lets it finish.</p>
+<h3 id="undersized-token-budgets">Undersized token budgets</h3>
+<p>Harnesses can add structure that limits Claude’s work output, such as a fixed token budget. Token use varies by model and a budget sized for one model may be too small for another.</p>
+<p>For example, thinking, which can increase output <a href="https://platform.claude.com/docs/en/models/opus-5-5/migration-guide">tokens per request</a>, was off by default with Claude Opus 4.8 and earlier Opus models. With Opus 5.5, it’s always on.</p>
+<p>When a budget is too small for the task, Claude may stop before the work is done. On our support-desk benchmark, we gave Claude a 6,000-token budget for a shift of 12 tickets and showed it a countdown.</p>
+<p>Nothing enforced the limit, but as the countdown ran low, Claude stopped and wrote hand-off notes that nothing picked up. It resolved only 41% of the last five tickets in each shift, compared with 100% for a 40,000-token budget (Figure 8).</p>
+<p><img alt="An agent loop in which a 6,000-token countdown arrives with tool results and Claude writes a hand-off note that nothing picks up. A bar chart shows late-shift tickets resolved falling 59 points, from 100% with a 40,000-token budget to 41% with a 6,000-token budget." src="https://claude.dev/media/86ac4a3cbcd02a37894a06307736601a5238ccab6f9a39c66dbcd6bc27839c13.png" /></p>
+<p><em>On our toy support-desk benchmark, a 6,000-token budget for a shift of 12 tickets left 37 of 90 late-shift tickets resolved (41%), against 90 of 90 with the same countdown from 40,000 tokens. Late shift means the last five tickets, over 18 shifts.</em></p>
+<h3 id="no-sense-of-time">No sense of time</h3>
+<p>Harnesses can add structure that limits how long Claude can work, such as a timeout. Without a clock that shows elapsed time against that limit, Claude can misjudge how long it has worked. It may start work it can’t finish before the timeout, or stop when it still has time to check its work.</p>
+<p>Opus 5.5 is <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5#time-signals-for-multi-agent-harnesses">highly responsive to elapsed time</a> when a harness shows it. This is useful for managing sub-agents, where Claude has to make decisions about how to use its allotted time. With a time budget, Claude can pace its work and keep more sub-agents working in parallel to finish sooner.</p>
+<h3 id="boosters">Boosters</h3>
+<p>Earlier models were less responsive to instructions. Harnesses added structure to elicit effort from Claude, including instruction boosters like IMPORTANT, MUST, or CRITICAL.</p>
+<p>Claude has since become <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#tool-usage">more responsive</a> to the system prompt, and you can use the <a href="https://platform.claude.com/docs/en/build-with-claude/effort">effort parameter</a> to control how much work it does. Boosters are now a secondary, uncalibrated effort signal. In our support-desk benchmark, “be extra careful on every ticket” added a check of the customer’s refund history on refund tickets, raising cost about 11% (Figure 9).</p>
+<p><img alt="An agent loop in which a be-extra-careful line in the prompt adds a refund-history check. A bar chart shows cost per ticket rising 11%, from 1.59¢ without the booster to 1.77¢ with it." src="https://claude.dev/media/51df205dfbd50998dd82112ce4bb80eca5065849fb908c0acce8e404f4d9db61.png" /></p>
+<p><em>On our support-desk benchmark, a booster telling the agent to be extra careful on every ticket raised cost 11% per ticket on average.</em></p>
+<h2 id="adding-and-removing-structure">Adding and removing structure</h2>
+<h3 id="overall-guidance">Overall guidance</h3>
+<p>Here is our current guidance for how to resolve and avoid these anti-patterns.</p>
+<p><strong>Verification</strong></p>
+<ul>
+<li><a href="https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/">Run checks</a> on finished work against clear completion criteria.</li>
+<li>Send specific verification failures back to Claude, and limit retries.</li>
+<li>Avoid redundant verification instructions or intermediate quality review steps.</li>
+</ul>
+<p><strong>Effort</strong></p>
+<ul>
+<li>Control how hard Claude works with <a href="https://platform.claude.com/docs/en/build-with-claude/effort">effort</a>.</li>
+<li>Avoid boosters (IMPORTANT, MUST, CRITICAL) and scripted reasoning.</li>
+<li>If work looks shallow, try higher effort before adding instructions.</li>
+</ul>
+<p><strong>Process guidance</strong></p>
+<ul>
+<li>Give Claude the goal, <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#add-context-to-improve-performance">the reasons behind it</a>, and completion criteria.</li>
+<li>Avoid prescribing steps unless their order or completeness matters.</li>
+<li>Remove outdated rules.</li>
+<li>For the rules you keep, say when they apply and why.</li>
+</ul>
+<p><strong>Tool design</strong></p>
+<ul>
+<li>Give Claude general tools with simple interfaces (e.g., shell or SQL).</li>
+<li>Avoid overlapping, single-purpose tools.</li>
+<li>Keep narrow tools that enforce a boundary or that testing shows are useful.</li>
+</ul>
+<p><strong>Multi-agent</strong></p>
+<ul>
+<li>Tell Claude <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5#controlling-subagent-spawning">when sub-agent delegation is worthwhile</a>.</li>
+<li>Avoid mandatory delegation.</li>
+<li>Let Claude <a href="https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop">divide work by the context each part needs</a>.</li>
+<li>Avoid fixed sub-agent roles (e.g., roles that mirror your org chart).</li>
+</ul>
+<p><strong>Resource signals and persistence</strong></p>
+<ul>
+<li>Show Claude the real time and token limits it should plan around.</li>
+<li>Say whether to finish quickly or use the resources available.</li>
+<li>If Claude <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2">stops early</a>, name the kinds of stops to avoid, but keep required approvals.</li>
+<li>Avoid resource limits that are too small for the task, but keep hard limits as backstops.</li>
+</ul>
+<h3 id="applying-this-guidance">Applying this guidance</h3>
+<p>We also capture this guidance in a <a href="https://github.com/anthropics/skills/tree/main/skills/claude-api">skill</a> that can be run in Claude Code. To audit your Claude Code instructions, such as <code>CLAUDE.md</code> and skills, update in your terminal, run this in a session:</p>
+<pre><code class="language-text">$ claude update
+$ claude
+&gt; /doctor prompt-audit
+</code></pre>
+<p>For custom harnesses built on <a href="https://platform.claude.com/">Claude Platform</a>, run the following commands in your agent’s working directory to check prompts, tool descriptions, or skills:</p>
+<pre><code class="language-text">$ claude update
+$ claude
+&gt; /claude-api prompt-audit
+</code></pre>
+<p>You can also check the harness code itself for anti-patterns:</p>
+<pre><code class="language-text">&gt; /claude-api harness-audit
+</code></pre>
+<p>We planted eight anti-patterns in our support-desk benchmark one at a time and ran the matching audit on each. On average, the audit commands reduced cost per ticket by about 23% (Figure 10). We planted these patterns ourselves, so treat this as illustrative.</p>
+<p><img alt="Two bar charts. Cost per ticket is 2.23 cents with the anti-patterns and 1.72 cents after the audits, down 23%. Accuracy is 99.1% with the anti-patterns and 99.9% after the audits, up 0.8 points." src="https://claude.dev/media/ead32ed2119e1177324bddc8d671a485b83983c76fd2e916a39c7930a767d292.png" /></p>
+<p><em>On our support-desk benchmark, the audits cut cost per ticket by about 23% and accuracy rose around 0.8 points. Each bar averages five prompt and three harness patterns, each injected and measured separately.</em></p>
+<p>We’ve found these guidelines to be generally useful, but they may not apply to every harness. To measure the effect on your own harness, run evals before and after applying the audits’ suggested changes, and compare score and cost. To find problems with your harness outside the scope of the guidance here, let Claude tell you.</p>
+<p>In unattended runs, give Claude a tool to report problems with its task or environment, such as a missing file, a credential that doesn’t work, or a tool that fails without an error. These reports can reveal harness problems you might otherwise miss. <code>/claude-api harness-audit</code> suggests adding this tool to unattended harnesses that don’t have one. If your project keeps the reports, the audit uses them as evidence.</p>
+<p>Over time, this guidance and the “goldilocks” zone of harness structure change as Claude gets more capable. These commands are updated to capture our best, current guidance, so you can continue to use these commands to calibrate your prompts and harnesses to Claude’s capabilities.</p>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "slug": "spending-your-effort",
+  "url": "https://claude.dev/blog/spending-your-effort",
+  "title": "Using Claude Code: Spending your effort",
+  "date": "2026-09-25",
+  "category": "Engineering",
+  "author": "Thariq Shihipar",
+  "description": "What effort really is and when to use which level in Claude Code, from my own tests of three builds and a deep dive into Terminal-Bench 3.0 on Opus 5.5 and Fable 5.1.",
+  "reading_time_min": 8
+}

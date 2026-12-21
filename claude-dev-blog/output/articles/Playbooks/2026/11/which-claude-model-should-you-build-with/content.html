@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Which Claude model should you build with? Fable, Opus, Sonnet, or Haiku</title>
+<style>
+ body { max-width: 800px; margin: 40px auto; padding: 0 16px; font: 16px/1.7 -apple-system, "Segoe UI", sans-serif; color: #222; }
+ img { max-width: 100%; height: auto; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; vertical-align: top; }
+ th { background: #f2f2f2; }
+ pre { background: #f6f8fa; padding: 12px; overflow-x: auto; border-radius: 6px; }
+ code { font-family: Consolas, monospace; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+ pre code { background: none; padding: 0; }
+ h1, h2, h3 { line-height: 1.3; }
+ blockquote { border-left: 4px solid #ccc; margin: 0; padding-left: 16px; color: #555; }
+</style>
+</head>
+<body>
+<p>The current Claude lineup has four generally available models: Claude Haiku 5.5, Claude Sonnet 5.5, Claude Opus 5.5 and Claude Fable 5.2. Claude Mythos 5.2 is our most capable model for cybersecurity and life sciences research, available through our verification programs.</p>
+<p>If you build on the Claude Platform or work in <a href="https://claude.com/product/claude-code">Claude Code</a>, you may be wondering which model to use for your common tasks. This article will help answer that question and how to think about the trade-offs.</p>
+<p><a href="https://claude.dev/media/c5d7df0a1f47ff734b6d8c6e050bbb99217ca37684b34f154e6939b14c06c99d.mp4">Video: One photo of an alley, rendered in code by Claude Haiku 5.5, Sonnet 5.5, Opus 5.5 and Fable 5.2. Each image is a Python program the model wrote, calling a drawing engine it also wrote, shown from first layer to finished. Demo by Lance Martin.</a> — One photo of a narrow alley at night beside four renderings of it in code by Haiku 5.5, Sonnet 5.5, Opus 5.5 and Fable 5.2, each built up from first layer to finished.</p>
+<h2 id="tldr">TL;DR</h2>
+<p>The quick answer is that you should start most work on Opus 5.5 at its default effort level, <code>medium</code>.</p>
+<p>There's a reason it's the default model in Claude Code. It costs half as much per input and output token as Fable 5.2, and it's the model we recommend starting with for most coding and knowledge work.</p>
+<p>From there:</p>
+<ul>
+<li>Move down to Sonnet 5.5 for well-scoped everyday work, like a bug fix or a feature built against a spec. Just because you have a clear spec doesn't mean you should use Sonnet, though. A migration or a performance optimization can have clear specs and still be difficult enough to warrant Opus 5.5, or Fable 5.2 for a major one.</li>
+<li>Move further down to Haiku 5.5 for the simplest high-volume work, such as classification, routing, and extraction. Haiku 5.5 is also good to use with subagents that work on a larger model's side tasks.</li>
+<li>Move up to Claude Fable 5.2 for the hardest technical projects in coding, finance and the sciences. Also move up when Opus 5.5 at <code>high</code> still falls short, or for <a href="https://claude.dev/blog/safely-scaling-multi-agent-teams-with-fable-5-2/">long unattended runs</a>.</li>
+</ul>
+<p>Before you move models, try adjusting your effort level. It's a finer dial for both cost and capability. Past <code>high</code>, one more effort level can cost as much as a bigger model, so compare both on your own work. If you're past <code>high</code>, test the next model up at a lower effort instead. Conversely, one level down can get you the result you need at a lower rate.</p>
+<p>Higher effort helps when the model needs to think longer, call more tools, or check its own work more. Just keep in mind that it also adds latency. Additionally, moving to a higher effort level won't give a model knowledge or skill it doesn't have. For that, you still need to move up a model.</p>
+<h2 id="pick-a-model-by-task">Pick a model by task</h2>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Starting model</th>
+<th>Starting effort</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Everyday engineering and debugging. Multi-PR feature work</td>
+<td>Opus 5.5</td>
+<td><code>medium</code> (default), then <code>high</code></td>
+<td>Balance of cost and capability for everyday tasks.</td>
+</tr>
+<tr>
+<td>Classification, routing, tagging, and high volume extraction</td>
+<td>Haiku 5.5</td>
+<td><code>medium</code> (default)</td>
+<td>Lowest cost and latency in the model family.</td>
+</tr>
+<tr>
+<td>Subagents that search files, read logs, or summarize</td>
+<td>Haiku 5.5 or Sonnet 5.5</td>
+<td>The model's default</td>
+<td>Wrong answers are cheap to spot, and the main model has the judgment calls anyway.</td>
+</tr>
+<tr>
+<td>Chat and interactive sessions</td>
+<td>Sonnet 5.5 (or Haiku 5.5 for simple chat at volume)</td>
+<td><code>low</code> or <code>medium</code></td>
+<td>Sonnet 5.5 is fast, especially on <code>low</code> or <code>medium</code> effort.</td>
+</tr>
+<tr>
+<td>Well-scoped coding, like bug fixes, feature iteration, and spec driven work</td>
+<td>Sonnet 5.5</td>
+<td><code>medium</code>, then <code>high</code> for harder tasks</td>
+<td>It handles scoped tasks well at half the Opus 5.5 token price.</td>
+</tr>
+<tr>
+<td>Everyday documents, slides, and spreadsheets</td>
+<td>Sonnet 5.5</td>
+<td><code>high</code> (default; <code>medium</code> in Claude Code)</td>
+<td>It iterates fast and has a strong eye for design. For a complex financial model, or a document built from a large pile of source material, start on Opus 5.5.</td>
+</tr>
+<tr>
+<td>Agent tasks you run repeatedly such as investigation, review, or drafting</td>
+<td>Sonnet 5.5</td>
+<td><code>medium</code></td>
+<td>Well-defined, repeated tasks rarely need a bigger model.</td>
+</tr>
+<tr>
+<td>Computer use and vision-heavy workflows</td>
+<td>Opus 5.5</td>
+<td><code>medium</code></td>
+<td>These runs are long agentic loops over many screenshots and images, the kind of long-running agentic work Opus 5.5 is built for.</td>
+</tr>
+<tr>
+<td>Major refactors and migrations, architecture planning, and leading many subagents</td>
+<td>Fable 5.2</td>
+<td><code>medium</code>, then <code>high</code> (the API default is <code>high</code>)</td>
+<td>It's Anthropic's most capable generally available model for technical fields.</td>
+</tr>
+<tr>
+<td>Deep research, and scientific or quantitative analysis</td>
+<td>Fable 5.2</td>
+<td><code>medium</code>, then <code>high</code> (the API default is <code>high</code>)</td>
+<td>It's built for the hardest technical projects in coding, finance and the sciences.</td>
+</tr>
+<tr>
+<td>You aren't sure yet</td>
+<td>Opus 5.5</td>
+<td><code>medium</code> (default)</td>
+<td>Claude Code uses it by default on Pro, Max, Ultra, Team, Enterprise and the Anthropic API, and the platform docs recommend it as the starting point.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-four-models-side-by-side">The four models side by side</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Haiku 5.5</th>
+<th>Sonnet 5.5</th>
+<th>Opus 5.5</th>
+<th>Fable 5.2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Built for</strong></td>
+<td>High-volume, cost-sensitive tasks</td>
+<td>Fast, capable help with well-scoped tasks</td>
+<td>Our daily driver for complex coding and knowledge work</td>
+<td>The most ambitious, open-ended technical work</td>
+</tr>
+<tr>
+<td><strong>Relative latency</strong></td>
+<td>Fastest</td>
+<td>Fast</td>
+<td>Moderate</td>
+<td>Moderate</td>
+</tr>
+<tr>
+<td><strong>Input / output, per million tokens</strong></td>
+<td>$0.10 / $0.50 for prompts up to 100K tokens, $0.50 / $2.50 over 100K</td>
+<td>$2 / $10</td>
+<td>$4 / $20</td>
+<td>$8 / $40</td>
+</tr>
+<tr>
+<td><strong>Cache reads, per million tokens</strong></td>
+<td>$0.01 up to 100K, $0.05 over 100K</td>
+<td>$0.10</td>
+<td>$0.20</td>
+<td>$0.20</td>
+</tr>
+<tr>
+<td><strong>Context window</strong></td>
+<td>1M tokens</td>
+<td>1M tokens</td>
+<td>1M tokens</td>
+<td>1M tokens</td>
+</tr>
+<tr>
+<td><strong>Max output</strong></td>
+<td>128K tokens</td>
+<td>128K tokens</td>
+<td>128K tokens</td>
+<td>128K tokens</td>
+</tr>
+<tr>
+<td><strong>Thinking on the API</strong></td>
+<td>Adaptive, on by default, and you can turn it off</td>
+<td>Adaptive, on by default; <code>between_tools</code> skips upfront thinking</td>
+<td>Adaptive, always on</td>
+<td>Adaptive, always on</td>
+</tr>
+<tr>
+<td><strong>Default effort on the API</strong> (Claude Code can differ; <code>/effort status</code> shows yours)</td>
+<td><code>medium</code></td>
+<td><code>high</code> (<code>medium</code> in Claude Code)</td>
+<td><code>medium</code></td>
+<td><code>high</code> (<code>medium</code> in Claude Code)</td>
+</tr>
+<tr>
+<td><strong>Fast mode</strong></td>
+<td>No</td>
+<td>No</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<p>Prices are Claude API list prices. For benchmark results, see the <a href="https://www.anthropic.com/claude/fable">Fable 5.2 page</a>.</p>
+<p><a href="https://claude.dev/media/fbb65d6e837fa666cd299a517960de215dab52aaf70d4a59f654d8164383d4c7.mp4">Video: Claude Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5 each build the same portfolio site, shown side by side. Demo by Addy Osmani.</a> — Four portfolio sites built by Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5, shown side by side.</p>
+<h2 id="the-trade-offs">The trade-offs</h2>
+<p>When you choose between models, you're making a trade-off. When you pick a larger model, for example, you are choosing capability over latency. These are the main trade-offs to think through.</p>
+<h3 id="capability-and-cost-per-finished-task">Capability and cost per finished task</h3>
+<p>Generally, bigger models cost more per token and are more capable, but the cost vs capability trade-off isn't universally true at the task level.</p>
+<p>A higher price per token doesn't always mean a higher cost per task, or a better result. As we showed in <a href="https://claude.dev/blog/spending-your-effort/">Spending your effort</a>, on Anthropic's runs of Terminal-Bench 3.0, the previous Fable, 5.1, at <code>max</code> scored 58.0%, while Opus 5.5 at <code>high</code> scored 58.9% with half the tokens.</p>
+<p>On the hardest work, the price gap can close. On FrontierCode 2.0, Fable 5.2 at <code>high</code> scored about level with Opus 5.5 at <code>max</code> (45.3% vs. 45.5%) for roughly half the cost per task. So before you raise Opus 5.5 past <code>high</code> on a hard task, test Fable 5.2. For everyday work, Opus 5.5 at <code>medium</code> is still the place to start. For benchmark results, see the <a href="https://www.anthropic.com/claude-fable-and-mythos-5-2">launch post</a>.</p>
+<p>However, the Claude Platform's <a href="https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence">cost and intelligence measurements</a> also show the limits of a small model. These generally do well on high-volume work with checkable outputs and are less suited to long agentic loops.</p>
+<p>When you compare two models, price the hardest tasks in your set as well as the typical ones, because the hardest tasks carry most of the spend. On one 20-problem search benchmark, two problems carried 43% of the spend.</p>
+<p><a href="https://claude.dev/media/256138a2f0c93acabc4e4c891626530d7df56bf9eca51b6a9b92b100b7af3ccd.mp4">Video: Fable 5.2 shows how a game engine builds a world. It draws one 3D scene in sixteen looks, from wireframe and pixel art to ray tracing, and labels each technique. Demo by Dan Fein.</a> — A 3D lakeside scene redrawn in sixteen rendering styles, from wireframe and pixel art to ray tracing.</p>
+<h3 id="latency-against-accuracy">Latency against accuracy</h3>
+<p>A faster setup finishes sooner and can miss more. Think through how long a person can wait before you pick your model and effort level. For replies a person waits on, start Sonnet 5.5 at <code>low</code> or <code>medium</code>.</p>
+<p>Often next generation models are faster than their predecessors. Fable 5.2 generates output up to 30% faster than Fable 5.1. Sonnet 5.5 runs 30% faster than Sonnet 5.</p>
+<p>Effort level and latency are roughly correlated. Determine if the accuracy you gain is worth the extra latency. For example, on SWE-bench Pro, Opus 5.5 at <code>medium</code> scored about 2.5 points lower for about 70% of the cost as the <code>high</code> effort setting. At <code>low</code> it scored about 8 points lower for about a third of the cost. At <code>xhigh</code> it scored about 1.4 points higher for 2.5 times the cost of <code>high</code>.</p>
+<p>Often providing a means of self-verification is more cost effective and adds less latency than changing effort levels. When a model isn't good enough for a task, take these steps in order:</p>
+<ol>
+<li>Check that the model can <a href="https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/">verify its own work</a>, with a test, a build or a script that calls the endpoint.</li>
+<li>Raise effort one level.</li>
+<li>Move to the next model up, starting at a lower effort level than you used on the smaller one.</li>
+</ol>
+<p>If you can check outcomes automatically, run everything at a low level and re-run only the failures at a high one. On the same SWE-bench Pro subset, Opus 5.5 at <code>low</code> with failures re-run at <code>high</code> passed about 97% of tasks for about $0.17 each, against 95.3% for $0.29 with every task at <code>high</code>.</p>
+<p>If you need a faster reply from the same model, you can pay for speed instead of giving up capability. On the Claude API, Opus 5.5 and Fable 5.2 both offer <a href="https://platform.claude.com/docs/en/build-with-claude/fast-mode">fast mode</a>, with higher output speed at premium pricing.</p>
+<h3 id="context-against-cost">Context against cost</h3>
+<p>Every model in the current generation has a 1M-token context window. Large context can help the model complete the task but it costs you on every turn, because each turn resends it. That being said, <a href="https://claude.com/blog/claude-opus-5-5-built-for-coding-sessions-that-use-more-context">on long runs most of your input bills as cache reads</a>.</p>
+<p>Opus 5.5 charges $0.20 per million tokens for a cache read, and Sonnet 5.5 charges $0.10. Fable 5.2 charges the same $0.20, so on a long, cache-heavy run the gap between Fable and Opus comes down to uncached input and output, where Fable costs twice as much per token.</p>
+<p>In <a href="https://claude.dev/blog/what-a-task-costs-on-opus-5-5/">What a task costs on Opus 5.5</a>, a turn's cache read costs about $0.03 at 150K tokens of context. At 20K it costs about $0.004.</p>
+<p>One takeaway from this is that a lean main context matters more the bigger the main model is. Keep the expensive model's context for the decisions, and let cheaper subagents do the verbose reading.</p>
+<p>Haiku 5.5 is the only model where the token price varies by prompt length. A prompt of up to 100K tokens bills at the lower tier, and a prompt over 100K bills at five times that rate. The long-prompt tier still costs a quarter of Sonnet 5.5's per-token price. So Haiku 5.5 pays off most on short prompts, where it costs a twentieth of Sonnet 5.5's input price.</p>
+<p>When every call needs a long prompt, compare Haiku 5.5 with Sonnet 5.5 on cost per finished task, not list price.</p>
+<h2 id="mixing-models">Mixing models</h2>
+<p><a href="https://claude.dev/media/c8e9be266023661b9979d9af80bb8bc3e45766be6f55eb6726c788217b64e6d7.mp4">Video: One project, four models, each on one kind of work. Claude Fable 5.2 moves an online shop from JavaScript to TypeScript, and Opus 5.5 builds a monthly subscription. Sonnet 5.5 writes the product pages, and Haiku 5.5 sorts customer messages. Opus 5.5 starts its feature once Fable 5.2's new code is in. Demo by Dan Fein.</a> — One online coffee shop built by four models at once: Fable 5.2 migrates the code to TypeScript, Opus 5.5 builds a subscription, Sonnet 5.5 writes product pages and Haiku 5.5 sorts customer messages.</p>
+<h3 id="switch-at-a-natural-break">Switch at a natural break</h3>
+<p>The prompt cache belongs to the model that wrote it. Your first turn on a new model pays the cache-write price on the whole conversation. To make that turn smaller, run <code>/compact</code> first in Claude Code, or start a fresh session with a short written plan. On the API, open the new model's conversation with a summary of the work so far instead of the full history.</p>
+<p>Each thinking block records the model that produced it, and each model reads only some other models' blocks. On the Claude API and Claude Models on Google Cloud (Google managed), Opus 5.5 reads Sonnet 5.5's and Haiku 5.5's thinking blocks. Sonnet 5.5 reads Haiku 5.5's. Fable 5.2 reads Opus 5.5's, Sonnet 5.5's and Haiku 5.5's. On the Claude API, Fable 5.1 reads Opus 5.5's.</p>
+<p>A move down a tier loses the earlier reasoning, because a model never reads the blocks of a model above it. Other moves can lose it too. When the new model can't read the earlier model's thinking blocks, the API drops them and the request still succeeds. The new model then works without that reasoning.</p>
+<p><a href="https://platform.claude.com/docs/en/build-with-claude/preserved-thinking">Preserved thinking</a> lists every case. A move from Fable 5.2 to any other generally available model drops its reasoning.</p>
+<h3 id="put-subagents-on-smaller-models">Put subagents on smaller models</h3>
+<p><a href="https://claude.com/resources/articles/subagents-in-claude-code">A subagent runs in its own context window</a> and hands back a summary. You pay for its tokens at the rates of the model it runs on. In Claude Code, set <code>model: haiku</code> or <code>model: sonnet</code> in a subagent's definition. The <code>CLAUDE_CODE_SUBAGENT_MODEL</code> environment variable sets the default for subagents that don't specify a model.</p>
+<p>Save this as <code>.claude/agents/log-reader.md</code>:</p>
+<pre><code class="language-markdown">---
+name: log-reader
+description: Reads test output and logs, and reports each failing case. Use after a test run.
+tools: Read, Grep, Glob, Bash
+model: haiku
+---
+
+Read the logs you're given. For each failure, report the file, the test name and the first error line. Don't edit any files.
+</code></pre>
+<p>Keep small models on work where a mistake is cheap to spot, like finding files, running tests and reading logs. Keep code edits and judgment calls on the main model. When a small model misreads a search result, the main model opens the wrong file and spends tokens on it.</p>
+<p><a href="https://claude.dev/media/950d272911f41476f75100a3b79841d819cb624f5a702082e58e46bae75d3557.mp4">Video: A viewer asks for a layer, such as elevation, a bike route, fog or temperature. Opus 5.5 plans the work, and parallel Haiku 5.5 subagents draw the pieces on a shared map. Temperatures are illustrative and the fog is an impression, not a forecast. Map data © OpenStreetMap contributors; elevation from USGS 3DEP lidar. Demo by Lance Martin.</a> — A map of San Francisco's Presidio. Typed requests for elevation, a bike route, fog and temperature each fan out to a list of Haiku 5.5 subagents in a side panel, which draw their pieces onto the map.</p>
+<p>In current versions of Claude Code, the built-in Explore subagent runs on your session's model instead of always running on Haiku. On the Claude API, that model is capped at Opus. To keep exploration cheap, define your own subagent named <code>Explore</code> with <code>model: haiku</code>. You can pin the model the <code>haiku</code> alias uses with <code>ANTHROPIC_DEFAULT_HAIKU_MODEL</code>.</p>
+<p>On the Anthropic API, the <code>haiku</code> alias now resolves to Haiku 5.5, which needs Claude Code v2.1.293 or later. On Amazon Bedrock, Google Cloud, Microsoft Foundry and Claude Platform on AWS, it still resolves to Haiku 4.5. Claude Code's <a href="https://code.claude.com/docs/en/model-config">model configuration</a> docs have the details.</p>
+<p>Claude Code also has the <code>opusplan</code> alias, which plans with Opus in plan mode and then carries out the plan with Sonnet. That puts your code edits on Sonnet. The advice above does the reverse. It keeps code edits on the main model and gives smaller models only work where a mistake is cheap to spot. Measure <code>opusplan</code> on your own tasks before you make it your default.</p>
+<h3 id="escalate-hard-decisions-to-an-advisor">Escalate hard decisions to an advisor</h3>
+<p>The <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/advisor-tool">advisor tool</a> (beta) pairs a faster, cheaper executor model with a stronger advisor model. The executor runs the task and can ask the advisor for guidance partway through. Most of the tokens bill at the executor's rate. The advisor helps only when it adds capability the executor lacks and the executor asks for advice, which it does less often at low effort.</p>
+<p>Where it might pay off: agentic work where most turns are routine. The platform's cost guide is cautious: of the four pairings in its advisor table, none clearly beat its executor alone, and an advisor can help only when the executor consults it. Measure your executor's consult rate first. Check which advisors your executor accepts. A Sonnet 5.5 executor accepts Fable 5.2, Opus 5.5, Opus 5 and Sonnet 5.5, for example, and a Fable 5.2 executor accepts only Fable 5.2 or Mythos 5.2.</p>
+<p>Where it adds little: one of those pairings was an Opus 5.5 executor at <code>high</code> with a Fable 5.1 advisor on an internal coding benchmark. It scored 90.1% at $2.92 per attempt. That's 1.7 points over Opus 5.5 alone at <code>high</code> for about 2.1 times the money. A gain that size is at the edge of run-to-run noise, and about what raising effort would have bought.</p>
+<h3 id="delegate-bulk-work-to-cheaper-workers">Delegate bulk work to cheaper workers</h3>
+<p>Subagents, above, handle side tasks while one main model keeps the thread. This pattern is for work bigger than one context window. A top-tier model leads, splits the task, hands the pieces to many cheaper workers in parallel, and merges what comes back. On an internal defect-search benchmark over about 22 million tokens of source code, an Opus 5.5 lead over Sonnet 5.5 workers, up to 25 at a time, cost about a third less than Opus 5.5 alone at its default effort. It scored about the same.</p>
+<p>On the Claude Platform, <a href="https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration">multiagent orchestration</a> in Claude Managed Agents gives you a coordinator agent and a roster of workers. Skip it for one chain of dependent steps or for work that fits in one context window. There, the planning and merging cost more than they save. <a href="https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop">When to fold subagents into your main agent loop</a> covers when one agent loop beats a team of subagents.</p>
+<h2 id="check-compatibility-before-migrating">Check compatibility before migrating</h2>
+<p>Model choice is mostly a question of capability and cost, but you can't always change the model name and nothing else. Every current model supports tool use and image input, but there are differences to test before you move a request from one model to another.</p>
+<ul>
+<li><strong>Fable 5.2 extends preserved thinking to every API account.</strong> The API rejects a request with a 400 error when anything before a Fable 5.2 thinking block has changed, including the system prompt, the tools or an earlier message, unless you opt in to dropping the affected thinking. If you build requests through Claude Code, the Claude Agent SDK or <a href="https://claude.com/platform/claude-managed-agents">Claude Managed Agents</a>, you don't need to change anything. If your own code edits history, keep it append-only, and test before you switch.</li>
+<li><strong>Thinking.</strong> Opus 5.5 and Fable 5.2 always think, and a request that turns thinking off returns an error. Sonnet 5.5 thinks by default, and <code>between_tools</code> limits thinking to the gaps between tool calls. Haiku 5.5 thinks by default, and you can turn thinking off at <code>high</code> effort or below. On all of them, read content blocks by <code>type</code>, because a response can begin with a thinking block.</li>
+<li><strong>Forced tool use.</strong> A <code>tool_choice</code> of <code>any</code> or <code>tool</code> returns a 400 error on Sonnet 5.5, Opus 5.5 and Fable 5.2. Send <code>auto</code>, mark the tool <code>strict: true</code>, and say in the prompt when to use it.</li>
+<li><strong>Computer use.</strong> Opus 5.5, Sonnet 5.5, Haiku 5.5 and Fable 5.2 support computer use only through the <code>computer_toolset_20260801</code> toolset on the Claude API and Claude Models on Google Cloud (Google managed).</li>
+<li><strong>Haiku 4.5 to Haiku 5.5.</strong> Replace <code>budget_tokens</code> with an effort level, and drop non-default <code>temperature</code>, <code>top_p</code> and <code>top_k</code> values, which return a 400 error. End <code>messages</code> with a user turn, because a final assistant turn for the model to continue also returns a 400 error.</li>
+<li><strong>Safety fallbacks.</strong> Opus 5.5, Sonnet 5.5 and Fable 5.2 run safety classifiers that most often flag cybersecurity and biology content. In Claude Code, a flagged request can re-run on an older model, and a notice in the transcript tells you which. Fable 5.2 keeps the fallback models that Fable 5.1 uses. Flagged cybersecurity requests fall back to Opus 4.8, and flagged biology requests to Opus 5.</li>
+</ul>
+<p>If one system runs several models, build every request for the strictest of them: keep history append-only, send <code>tool_choice: auto</code> with strict tools, read content blocks by <code>type</code>, and write prompts and tool descriptions precisely enough for the most literal model. Then a step can move up or down a tier without a code change. When the routing rule is simple, such as one model for each step type, let code pick the model rather than asking a model to.</p>
+<h2 id="measure-on-your-own-work">Measure on your own work</h2>
+<p>Published results, like the SWE-bench Pro and Terminal-Bench numbers above, get you a starting model. Then test the candidates on your own tasks before you commit.</p>
+<ol>
+<li>Pull a sample of real tasks. Write an outcome check for each one, such as a passing test, a closed ticket or a correct row count.</li>
+<li>Run each candidate model at two or three effort levels, each in its own session so that the runs don't share a cache. Record the cost of each completed task from the <code>usage</code> field of each response.</li>
+<li>Plot score against spend. Keep a multi-model setup only if it beats every single-model point on that chart.</li>
+<li>Run the winner in shadow on a slice of real traffic before you cut over.</li>
+</ol>
+<p>For a quick check in Claude Code, run one task from your backlog on two models with <code>/model</code> and compare what <code>/usage</code> reports.</p>
+<h2 id="learn-more">Learn more</h2>
+<ul>
+<li><a href="https://claude.dev/blog/building-with-claude-sonnet-5-5/">Building with Claude Sonnet 5.5</a> covers when to choose Sonnet over Opus, pricing, migration and tuning.</li>
+<li><a href="https://claude.dev/blog/getting-the-most-out-of-opus-5-5/">Getting the most out of Opus 5.5 in Claude and Claude Code</a> covers prompting Opus 5.5 and steering long runs.</li>
+<li><a href="https://claude.dev/blog/what-a-task-costs-on-opus-5-5/">What a task costs on Opus 5.5</a> prices effort, model choice and subagents.</li>
+<li>On the Claude blog, <a href="https://claude.com/blog/claude-models-explained-choosing-the-best-model-for-your-use-case">choosing the best Claude model for your use case</a> and <a href="https://claude.com/blog/claude-model-and-effort-level-in-claude-code">picking a model and effort level in Claude Code</a> go deeper.</li>
+<li>In the docs, see <a href="https://platform.claude.com/docs/en/about-claude/models/choosing-a-model">Choosing a model</a>, <a href="https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence">Optimizing for cost and intelligence</a>, <a href="https://platform.claude.com/docs/en/build-with-claude/effort">Effort</a>, Claude Code <a href="https://code.claude.com/docs/en/model-config">model configuration</a> and <a href="https://code.claude.com/docs/en/sub-agents">subagents</a>.</li>
+</ul>
+</body>
+</html>

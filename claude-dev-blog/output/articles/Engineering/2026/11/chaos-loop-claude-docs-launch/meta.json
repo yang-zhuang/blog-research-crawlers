@@ -1,0 +1,10 @@
+{
+  "slug": "chaos-loop-claude-docs-launch",
+  "url": "https://claude.dev/blog/chaos-loop-claude-docs-launch",
+  "title": "Using a \"chaos loop\" to harden the Claude Docs launch: 60 server errors across billions of requests",
+  "date": "2026-11-17",
+  "category": "Engineering",
+  "author": "Vivek Nair",
+  "description": "Claude Docs is a doc editor that you, your teammates, and Claude all work in together. The interesting part is that a Claude session anywhere, from chat to Claude Code, can open the same doc and read, write, and comment in it live, right next to you. We released Docs on September 16, 2026. This post is about the service that runs underneath it.",
+  "reading_time_min": 9
+}
