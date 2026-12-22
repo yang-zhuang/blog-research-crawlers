@@ -104,6 +104,14 @@
     "section": "publication"
   },
   {
+    "slug": "ai-changing-ai-research",
+    "url": "https://www.anthropic.com/research/ai-changing-ai-research",
+    "title": "How AI is changing AI research",
+    "date": "2026-12-21",
+    "category": "",
+    "section": "publication"
+  },
+  {
     "slug": "ai-expectations-gap",
     "url": "https://www.anthropic.com/research/ai-expectations-gap",
     "title": "ai expectations gap",
@@ -116,6 +124,14 @@
     "url": "https://www.anthropic.com/research/AI-resistant-technical-evaluations",
     "title": "AI resistant technical evaluations",
     "date": "Jan 21, 2026",
+    "category": "",
+    "section": "publication"
+  },
+  {
+    "slug": "aligning-claude",
+    "url": "https://www.anthropic.com/research/aligning-claude",
+    "title": "Sharing our current approach to aligning Claude",
+    "date": "2026-12-21",
     "category": "",
     "section": "publication"
   },
@@ -1402,7 +1418,7 @@
   {
     "slug": "progress-on-flashprove",
     "url": "https://www.anthropic.com/research/progress-on-flashprove",
-    "title": "Progress on FlashProve : New features and improved efficiency",
+    "title": "progress on flashprove",
     "date": "2026-12-17",
     "category": "",
     "section": "publication"
@@ -1842,7 +1858,7 @@
   {
     "slug": "2026-05",
     "url": "https://www.anthropic.com/research/working-papers/2026-05",
-    "title": "AI for scientific discovery: How researchers use Claude",
+    "title": "2026 05",
     "date": "2026-12-16",
     "category": "",
     "section": "publication"

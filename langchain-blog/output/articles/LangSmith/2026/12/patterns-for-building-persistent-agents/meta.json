@@ -1,0 +1,14 @@
+{
+  "slug": "patterns-for-building-persistent-agents",
+  "url": "https://www.langchain.com/blog/patterns-for-building-persistent-agents",
+  "title": "Patterns for building persistent agents",
+  "authors": [
+    "Nathan Drezner"
+  ],
+  "date": "2026-12-19",
+  "categories": [
+    "Agent Architecture",
+    "LangSmith"
+  ],
+  "read_time_min": "27"
+}

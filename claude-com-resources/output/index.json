@@ -550,6 +550,16 @@
     "description": "Claude 2 is now available on Amazon Bedrock, helping enterprises like LexisNexis, Lonely Planet, and Ricoh USA build secure, scalable AI applications. We’re excited that Claude 2 is now available to customers on Amazon Bedrock."
   },
   {
+    "slug": "claude-3d-builds",
+    "url": "https://claude.com/resources/articles/claude-3d-builds",
+    "title": "Turn ideas into physical objects with Claude 3D Builds",
+    "date": "2026-12-21",
+    "category": "Product updates",
+    "product": "Claude apps",
+    "author": "",
+    "description": "Go from idea to 3D model with Claude 3D Builds, now in beta."
+  },
+  {
     "slug": "claude-and-slack",
     "url": "https://claude.com/resources/articles/claude-and-slack",
     "title": "Claude and Slack",

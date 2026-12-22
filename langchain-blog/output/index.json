@@ -1,5 +1,19 @@
 [
   {
+    "slug": "patterns-for-building-persistent-agents",
+    "url": "https://www.langchain.com/blog/patterns-for-building-persistent-agents",
+    "title": "Patterns for building persistent agents",
+    "authors": [
+      "Nathan Drezner"
+    ],
+    "date": "2026-12-19",
+    "categories": [
+      "Agent Architecture",
+      "LangSmith"
+    ],
+    "read_time_min": "27"
+  },
+  {
     "slug": "building-a-cli-for-coding-agents",
     "url": "https://www.langchain.com/blog/building-a-cli-for-coding-agents",
     "title": "Building a CLI for coding agents",
@@ -858,7 +872,7 @@
     "categories": [
       "Deep Agents"
     ],
-    "read_time_min": "8"
+    "read_time_min": "9"
   },
   {
     "slug": "langsmith-trajectories-tracing",
@@ -1286,7 +1300,7 @@
     "categories": [
       "LangSmith"
     ],
-    "read_time_min": "9"
+    "read_time_min": "10"
   },
   {
     "slug": "deep-agents-vs-langchain-vs-langgraph",
